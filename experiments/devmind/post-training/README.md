@@ -1,12 +1,10 @@
 # After pretraining
 
-Each stage is an ordinary run that names the previous stage's run directory as
-`training.parent_checkpoint`. The tokenizer and every weight stay the same. The
-only architecture change is the context: the long-context stages raise
-`model.max_seq_len` and add RoPE scaling (`context-16k.yaml`, then
-`context-32k.yaml`), and every later stage composes `context-32k.yaml` too,
-because Lab refuses a child whose architecture differs from its parent's in
-anything else, or whose context is shorter.
+Each stage starts from a checkpoint named in `training.parent_checkpoint`.
+The child loads the parent's weights and starts a fresh optimizer and
+schedule. It keeps the tokenizer and model shape; the long-context stages
+raise `model.max_seq_len` and adjust RoPE. Later stages should use the context
+configuration selected for their parent.
 
 ## Long context
 
@@ -81,16 +79,60 @@ at every length and depth. The full stage 2 was rerun at base 1,000,000 and
 finished with 0.25% higher held-out loss than the YaRN full run and retrieval
 across the window. The declarations here still describe YaRN.
 
-**Stage 3.** Copy the long-context mixture again with `row_tokens: 32768` and
-every quota halved (the shares stay the same), materialize it to its own
-output, and point a second copy of the paths file at it. Set
-`training.parent_checkpoint` in a copy of `long-context-32k.yaml` to the stage
-2 run, then compose and train as above with `"$R/context-32k.yaml"` in place of
-`context-16k.yaml` and `--run-id devmind-long-context-32k`. About 2.3 days on
-one card at the measured 1,285 targets/s; it needs optimizer state offload,
-which the stage sets.
+### Stage 3: 32K rehearsal
+
+Stage 3 is unstarted. On the next approved resume, reuse the materialized
+32,768-token mixture if it verifies. On a fresh host, copy the long-context
+mixture with `row_tokens: 32768` and halve every quota to preserve the shares.
+In either case, use a dedicated output and paths binding for the 32K mixture.
+
+1. Use a Model Lab checkout containing
+   [`1316ee08`](https://github.com/supernovae/model-lab/commit/1316ee08ca8727c15c4c156445579ea708f69631)
+   ([#755](https://github.com/supernovae/model-lab/pull/755)). The CPU regression
+   test loads the configured parent in both pilots and trains from the stage
+   bundle. The old checkout needed a `--promote` workaround. Keep the actual
+   Stage 2 trainer revision (`e0bbbb0c`) with the historical record.
+2. Set `training.parent_checkpoint` in a local copy of
+   [long-context-32k.yaml](../long-context-32k.yaml) to the verified
+   `devmind-lc16k-abf-500m` checkpoint (RoPE base 1,000,000, step 3,815,
+   manifest `ffdb7a3b…96af733a`). Record the full manifest digest from the
+   checkpoint verification. Compose the candidate as above, with 32K rows,
+   the intended four-device layout, and no RoPE scaling. Keep the checked-in
+   YaRN declaration as a reference; the live candidates are bases 1,000,000
+   and 2,000,000.
+3. Verify the mixture and prepare the composed config, then rehearse only
+   through warmup. Use the real four-B70 settings for this measurement and
+   confirm the bundle reports all four devices and the expected parent.
+
+```sh
+klab corpus verify-mixture "$WORK/long-context-32k-mixture.yaml" \
+  --output "$WORK/long-context-32k-mixture"
+klab data prepare "$WORK/stage3.yaml"
+klab stage "$WORK/stage3.yaml" --runtime b70-xpu --through warmup \
+  --output "$WORK/stages/long-32k"
+```
+
+The paths above are examples; use the local bindings from the host handoff.
+Save the verification output and stage receipt. In the Stage 3 record, write
+down the Lab SHA, parent digest, device layout, effective attention kernel and
+precision, peak memory per card, and measured targets/s. Track release
+verification separately across mixture verification, preparation and staging:
+for each command record elapsed time, receipt hits versus full reads, and
+logical bytes read if measured. Stage 2 read the 764 GB release three times.
+[#755](https://github.com/supernovae/model-lab/pull/755) did not re-measure that
+path; report which passes were avoided and leave unknown counts as unknown.
+
+A successful rehearsal establishes that the configuration starts on the four
+cards. It does not choose a RoPE base. Compare short paired arms from the same
+parent with matched seeds, data, target budgets and probe precision. Read
+retrieval by depth, multi-key recall and short-context results before choosing
+a base for the 250M-token run. Link the rehearsal and comparison from
+[STATUS.md](../STATUS.md#2-stage-3-32768-tokens-250-million-tokens).
 
 ## Chat
+
+For chat tuning, compose the context configuration selected by Stage 3 in
+place of the example `context-32k.yaml` if a different variant wins.
 
 `instruct.yaml` tunes on conversations rendered with the ChatML template, with
 only the assistant's replies as targets. Lab reads conversations as JSONL
