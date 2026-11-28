@@ -20,15 +20,23 @@ The stage 2 checkpoint to continue from is `devmind-lc16k-abf-500m`. YaRN had
 slightly lower loss and could not retrieve a fact from the start of a long
 context; the record explains the choice.
 
-All three final checkpoints verify, and each has a checksum-verified copy on
-a second storage pool on the training host, together with the run configs,
-launch scripts, probe outputs and the prepared 16,384-token data. The host
-keeps its own `RESUME.md` in the DevMind work directory with the local paths
-and launch commands; this page has none.
+What is kept, after a cleanup on 28 November:
 
-Nine short stage 2 arms (three position encodings, three seeds, 39 million
-tokens each) also exist on the host. They are evidence for the record and are
-not needed to continue.
+- **Working copies.** The run store holds weights for the pretraining run and
+  `devmind-lc16k-abf-500m` only. Both verified with `klab checkpoint verify`
+  after the cleanup, at full resume level.
+- **A second storage pool on the host** holds checksum-verified copies of all
+  three final checkpoints, two earlier pretraining checkpoints (steps 25,775
+  and 51,828, 28% and 57% of the budget) to restart or study the base model
+  from, the run configs, launch scripts, probe outputs and the prepared
+  16,384-token data. The YaRN full run's weights exist only there.
+- **Records without weights.** The dead pretraining attempts and the short
+  stage 2 arms (three position encodings, three seeds, 39 million tokens each)
+  keep their run records, but their weights were deleted. The arms cannot be
+  probed again; their results are in the long-context record.
+
+The host keeps its own `RESUME.md` in the DevMind work directory with the
+local paths and launch commands; this page has none.
 
 ## Before starting any run
 
@@ -45,9 +53,7 @@ before. The reasons are in [results/pretraining](results/pretraining/README.md).
 4. A changed kernel changes the runtime identity. Recovering or continuing an
    existing run then needs `--allow-runtime-drift`; a new child stage does not.
 5. Free disk covers the run: about 3 GB of data and 30 GB of checkpoints per
-   long-context run. The work volume was 97% full at the pause. The dead
-   pretraining attempts hold most of that and their checkpoints are archived;
-   `klab workspace cleanup plan` lists what can go.
+   long-context run. The work volume had 675 GB free after the cleanup.
 6. `lm-eval` loads in the interpreter that will run probes. `klab probe
    --config full` now refuses up front if it does not.
 7. Nothing else reads checkpoints while training runs.
