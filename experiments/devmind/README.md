@@ -7,11 +7,11 @@ issues and pull requests, and reference documentation. It is meant to be a
 complete demonstration of Lab, from pinned sources to a chat model, and a
 baseline to change one thing at a time.
 
-**Nothing has been trained from this recipe yet.** The declarations load with
-Lab, the model shape has been measured on four Arc Pro B70s for a few hundred
-updates on synthetic tokens, and the corpus has been built but the first real
-warmup has not run. The sections below say which
-numbers were measured and which are plans.
+**Pretraining and the first long-context stage are done; the rest is not.**
+[STATUS.md](STATUS.md) says what exists and what is left. The sections below
+were written before the run: they say which numbers were measured on the
+hardware beforehand and which were plans, and the records under
+[results](results/pretraining/README.md) say what happened.
 
 ## What it is
 
@@ -352,6 +352,7 @@ tuning, preference tuning, checking the result and what can be published.
 
 The pretraining run itself, with every interruption and what was changed to
 finish it, is recorded in [results/pretraining](results/pretraining/README.md).
+Which stages are done and what is left is in [STATUS.md](STATUS.md).
 
 ## Known gaps
 

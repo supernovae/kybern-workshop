@@ -12,7 +12,8 @@ anything else, or whose context is shorter.
 
 Pretraining stays at 4,096 tokens. Two short stages then lengthen the context,
 each from the one before: 500 million tokens at 16,384 (stage 2) and 250
-million at 32,768 (stage 3). Neither has been run.
+million at 32,768 (stage 3). Stage 2 has been run; stage 3 has not
+([status](../STATUS.md)).
 
 **Data.** Copy `corpus/long-context-mixture.template.yaml`, fill its four
 `${...}` values as for the pretraining mixture (the same family inventory file;
