@@ -99,10 +99,13 @@ them measured:
   loading the declared parent in smoke and warmup and training from the
   resulting bundle. It does not measure 32K on four B70s. The one-card
   reference is 1,285 targets/s at 22.1 GiB with optimizer state offload.
+  Stage 2 ran at about 8,300 targets/s on four cards with SDPA and
+  recomputation, at 16K.
 - On the next approved resume, follow the
   [32K rehearsal](post-training/README.md#stage-3-32k-rehearsal) from the
   selected 1M-base 16K checkpoint. Add the evidence to the Stage 3 record
   and link it here before committing to the 250M-token run.
+- Use run ID `devmind-long-context-32k` or a name that states the encoding.
 
 ### 3. Chat tuning
 
