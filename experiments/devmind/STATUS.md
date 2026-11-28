@@ -93,10 +93,16 @@ them measured:
   at about 8,300 tokens/s with SDPA attention and recomputation. Run
   `klab stage ... --through warmup` and read its memory before the real run.
 - **Starting a child stage from a parent.** Stage 2 needed a one-commit local
-  change to Lab to start an SDPA child from the flex-pretrained parent
-  ([model-lab#650](https://github.com/supernovae/model-lab/issues/650), still
-  open). Stage 3's parent already uses SDPA, so it may not need the change;
-  that is untested. The commit is kept on the host as a patch and a bundle.
+  change to Lab to start an SDPA child from the flex-pretrained parent. It is
+  now on Lab's main
+  ([model-lab#752](https://github.com/supernovae/model-lab/pull/752)), and the
+  commit the runs used is kept on the branch
+  `local/promote-across-dense-attention-kernel`. The rest of
+  [model-lab#650](https://github.com/supernovae/model-lab/issues/650) is
+  open: a child stage still needs `--promote` on the command line to pass the
+  preflight gate, and `klab stage --through warmup` refuses a child, so the
+  warmup measurement above may need the same workaround stage 2 used. The
+  trainer has not been run from a main commit that includes #752.
 - Use run ID `devmind-long-context-32k` or a name that states the encoding.
 
 ### 3. Chat tuning
