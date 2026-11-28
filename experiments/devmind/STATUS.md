@@ -92,17 +92,21 @@ them measured:
   targets/s at 22.1 GiB with optimizer state offload. Stage 2 ran four cards
   at about 8,300 tokens/s with SDPA attention and recomputation. Run
   `klab stage ... --through warmup` and read its memory before the real run.
-- **Starting a child stage from a parent.** Stage 2 needed a one-commit local
-  change to Lab to start an SDPA child from the flex-pretrained parent. It is
-  now on Lab's main
-  ([model-lab#752](https://github.com/supernovae/model-lab/pull/752)), and the
-  commit the runs used is kept on the branch
-  `local/promote-across-dense-attention-kernel`. The rest of
-  [model-lab#650](https://github.com/supernovae/model-lab/issues/650) is
-  open: a child stage still needs `--promote` on the command line to pass the
-  preflight gate, and `klab stage --through warmup` refuses a child, so the
-  warmup measurement above may need the same workaround stage 2 used. The
-  trainer has not been run from a main commit that includes #752.
+- **Starting a child stage from a parent.** Stage 2 needed a local change to
+  Lab and a `--promote` workaround to start from the flex-pretrained parent,
+  and could not be staged or measured with `klab stage`. Lab now handles a
+  child stage directly
+  ([model-lab#752](https://github.com/supernovae/model-lab/pull/752),
+  [#755](https://github.com/supernovae/model-lab/pull/755)): the config names
+  its parent in `training.parent_checkpoint`, `klab stage CHILD.yaml --through
+  warmup` runs the pilots from that parent, and `klab train` needs neither
+  `--promote` nor a preflight waiver. None of this has run on the four cards
+  yet; stage 3 is its first use, so move the trainer checkout to a main commit
+  that includes #755 and rehearse the start first. The commit stage 2 ran on
+  is kept on the Lab branch `local/promote-across-dense-attention-kernel`.
+- **Count the release verification passes while staging.** Staging stage 2
+  read the release three times. Later Lab work appears to fix that and it has
+  not been re-measured (noted in Lab's rolling backlog).
 - Use run ID `devmind-long-context-32k` or a name that states the encoding.
 
 ### 3. Chat tuning
