@@ -94,25 +94,17 @@ them measured:
 - **Data.** A 32,768-token mixture with halved quotas was materialized on the
   host but has not been verified, prepared or used. Run
   `klab corpus verify-mixture` before `klab data prepare`.
-- **Speed and memory on four cards are unknown.** One card measured 1,285
-  targets/s at 22.1 GiB with optimizer state offload. Stage 2 ran four cards
-  at about 8,300 tokens/s with SDPA attention and recomputation. Run
-  `klab stage ... --through warmup` and read its memory before the real run.
-- **Starting a child stage from a parent.** Stage 2 needed a local change to
-  Lab and a `--promote` workaround to start from the flex-pretrained parent,
-  and could not be staged or measured with `klab stage`. Lab now handles a
-  child stage directly
-  ([model-lab#752](https://github.com/supernovae/model-lab/pull/752),
-  [#755](https://github.com/supernovae/model-lab/pull/755)): the config names
-  its parent in `training.parent_checkpoint`, `klab stage CHILD.yaml --through
-  warmup` runs the pilots from that parent, and `klab train` needs neither
-  `--promote` nor a preflight waiver. None of this has run on the four cards
-  yet; stage 3 is its first use, so move the trainer checkout to a main commit
-  that includes #755 and rehearse the start first. The commit stage 2 ran on
-  is kept on the Lab branch `local/promote-across-dense-attention-kernel`.
-- **Count the release verification passes while staging.** Staging stage 2
-  read the release three times. Later Lab work appears to fix that and it has
-  not been re-measured (noted in Lab's rolling backlog).
+- **Four-card warmup and release reads are pending.** The CPU test in
+  [Model Lab #755](https://github.com/supernovae/model-lab/pull/755) covers
+  loading the declared parent in smoke and warmup and training from the
+  resulting bundle. It does not measure 32K on four B70s. The one-card
+  reference is 1,285 targets/s at 22.1 GiB with optimizer state offload.
+  Stage 2 ran at about 8,300 targets/s on four cards with SDPA and
+  recomputation, at 16K.
+- On the next approved resume, follow the
+  [32K rehearsal](post-training/README.md#stage-3-32k-rehearsal) from the
+  selected 1M-base 16K checkpoint. Add the evidence to the Stage 3 record
+  and link it here before committing to the 250M-token run.
 - Use run ID `devmind-long-context-32k` or a name that states the encoding.
 
 ### 3. Chat tuning
