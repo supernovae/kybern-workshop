@@ -1,0 +1,23 @@
+# Hybrid Muon+AdamW under Warmup-Stable-Decay (WSD).
+# Holds peak learning rate indefinitely after warmup_steps (up to 300B tokens)
+# so any verified checkpoint can branch a 1 - sqrt(t / T_decay) cooldown via
+# `klab train cooldown.yaml --promote CHECKPOINT --wsd-decay-tokens 15000000000`.
+name: muon_adamw
+lr_schedule: wsd
+peak: 0.02
+floor: 0.0002
+warmup_steps: 2000
+weight_decay: 0.0
+momentum: 0.95
+nesterov: true
+ns_steps: 5
+rms_scale: 0.2
+adamw_lr: 0.0004
+adamw_weight_decay: 0.1
+betas: [0.9, 0.95]
+eps: 1.0e-08
+state_offload: false
+state_dtype: bf16
+memory_table_optimizer: sparse_row_adagrad
+memory_table_lr_multiplier: 5.0
+memory_table_weight_decay: 0.0

@@ -17,6 +17,7 @@
   <a href="examples/synthetic-cpu/README.md">Basic CPU Smoke</a> ·
   <a href="components/README.md">Custom Components</a> ·
   <a href="experiments/devmind/README.md">Devmind</a> ·
+  <a href="experiments/darkmatter/README.md">DarkMatter</a> ·
   <a href="#community-experiments--forks">Community Experiments</a> ·
   <a href="https://kybern.dev/experiments/">Kybern Research</a>
 </p>
@@ -44,6 +45,7 @@ A few things to know before you start:
 | **Astronomy Relations** | Triples and factorized representations of the same pinned Wikidata assertions from ten planetary and dwarf-planet families. | **CPU pilot completed.** Factorization used 25% fewer serialized training tokens. At matched optimizer update time, held-out triples loss rose by 0.296 nats across three paired seeds. Both arms scored 25% on the astronomy context panel. | [Source and preparation](examples/relational-knowledge-microlab/real-domains/README.md) · [Training results](examples/relational-knowledge-microlab/real-domains/exposure/README.md#cpu-result) · [Expansion and retention](examples/relational-knowledge-microlab/real-domains/expansion/README.md) |
 | **Basic Synthetic CPU** | An offline end-to-end check: synthetic text, BPE tokenizer, one training step, evaluation and a run report. | **Ready to run.** Offline on CPU, no downloads. | [Recipe Guide](examples/synthetic-cpu/README.md) · [Offline Check (kybern.dev)](https://kybern.dev/models/cpu-smoke/) |
 | **Devmind (1.25B, 845M active)** | A from-scratch, development-leaning decoder with dense attention, pretrained at 4,096 tokens and extended to 32,768, with n-gram memory from the first update: pinned sources, a 12B-token mixture, pretraining, long-context, chat and preference stages. | **Defined, not trained.** Declarations load with Lab; the pretraining configuration was measured on four Arc Pro B70s at about 36k targets/s (synthetic tokens). The README lists the measured numbers and the open Lab gaps. | [Recipe](experiments/devmind/README.md) · [Corpus](experiments/devmind/corpus/README.md) · [Post-training](experiments/devmind/post-training/README.md) |
+| **DarkMatter (60.35B hybrid, 2.25B dense / 1.92B active)** | A 60B-class hybrid decoder engineered for four Arc Pro B70 cards (`84 GiB` host RAM cap): 2.23B dense GQA trunk + 1-block MTP head (`--mtp-draft`), 18.12B GPU-sharded `ultramem_v2` PKM across 6 layers, 40.00B `tiered_nvme` Engram (`fp8_e4m3_rowscale`, `16 GiB` Zipfian Hot Cache), `muon_adamw` WSD schedule (`bf16_sr`, `ffn_only`), `semantic_knn` + Rho-1 weighting, and branchable 32k YaRN/`local_selected` cooldowns. | **Defined, not trained.** Declarations compose and inspect with Lab (`60.35B` total, `1.92B` active/token, `16.04 GiB` Rank-0 host hot cache, `39.00 GiB` NVMe store). No training run has started yet. | [Model Card](experiments/darkmatter/README.md) · [Status](experiments/darkmatter/STATUS.md) |
 
 ---
 

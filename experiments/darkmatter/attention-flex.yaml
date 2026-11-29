@@ -1,0 +1,7 @@
+# Stage 1 pretraining attention: compiled GQA flex attention at head_dim=64.
+# Paired with runtime.memory.activation_checkpointing.strategy: ffn_only so
+# flex attention stays outside torch.utils.checkpoint while the SwiGLU/PKM
+# feed-forward sub-block recomputes cleanly under torch.compile.
+kind: dense
+implementation: flex
+rope_base: 10000.0

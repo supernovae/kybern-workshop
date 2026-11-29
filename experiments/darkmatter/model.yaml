@@ -1,0 +1,72 @@
+# DarkMatter ("Dark Matter 2.25B"): 60,345,143,744 total parameters,
+# 1,923,872,192 active per token (~2.23B dense trunk + 1-block MTP head +
+# adapters, ~18.12B UltraMemV2 Product-Key Memory across 6 layers, ~40.00B
+# tiered_nvme Engram lexical memory at Block 2).
+#
+# Hidden width (2304) and FFN width (6400) are multiples of 256 for Intel Xe2
+# XMX tiles; 36 query heads / 9 KV heads keep head_dim=64 for compiled flex
+# attention on Arc Pro B70. Pretrained at 4,096 tokens; branchable WSD
+# cooldowns promote context to 32,768 with YaRN and local_selected attention.
+vocab_size: 131072
+hidden_dim: 2304
+num_layers: 26
+num_heads: 36
+num_kv_heads: 9
+ffn_dim: 6400
+max_seq_len: 4096
+rms_norm_eps: 1.0e-06
+tie_embeddings: false
+mtp_heads: 1
+mtp_loss_weight: 0.15
+ffn: dense
+layers:
+  - blocks: [4, 8, 12, 16, 20, 24]
+    ffn:
+      kind: ultramem_v2
+      params:
+        num_heads: 2
+        key_dim: 64
+        num_subkeys: 2048
+        top_m: 32
+        top_k: 32
+        tucker_rank: 4
+        value_dim: 720
+        sparse_lr_multiplier: 5.0
+# 40.00B tiered_nvme Engram at Block 2 (orders 2 and 3, 8 hash heads = 16
+# distinct prime tables, memory_dim 128). Stored in fp8_e4m3_rowscale on NVMe
+# (~39.0 GiB on disk, O_DIRECT, zero page-cache bloat) with a single Rank-0
+# Zipfian Hot Cache capped at 16.0 GiB host RAM (fitting MemoryMax=84G).
+memory: ngram
+memory_injection: after_block
+memory_block_index: 2
+memory_ngram_size: 3
+memory_ngram_orders: [2, 3]
+memory_hash_heads: 8
+memory_dim: 128
+memory_conv_kernel_size: 4
+memory_hash_seed: 42
+memory_table_size: 13020853
+memory_table_sizes:
+  - 13020853
+  - 13020857
+  - 13020883
+  - 13020893
+  - 13020901
+  - 13020907
+  - 13020911
+  - 13020977
+  - 26041699
+  - 26041733
+  - 26041753
+  - 26041759
+  - 26041781
+  - 26041787
+  - 26041811
+  - 26041817
+memory_independent_init: true
+memory_storage: tiered_nvme
+memory_storage_dtype: fp8_e4m3_rowscale
+memory_nvme_dir: ../work/darkmatter/engram_nvme
+memory_hot_cache_gib: 16.0
+memory_io_mode: o_direct
+memory_prefetch_lookahead: true

@@ -1,0 +1,23 @@
+# Copy outside Git, fill in local paths and measured counts, and pass to
+# `klab config compose` last.
+model:
+  memory_nvme_dir: /nvme/darkmatter/engram_nvme
+  # Optional: path to `klab data engram-sizing --output sizing.json` so the
+  # 16.0 GiB Rank-0 Zipfian Hot Cache pre-populates the hottest n-gram rows.
+  memory_hot_cache_sizing_path: /nvme/darkmatter/engram_sizing.json
+tokenizer:
+  path: /data/darkmatter/tokenizer/tokenizer.json
+dataset:
+  source: local_token_mixture
+  license: Mixed; see corpus release license report
+  mixture_declaration_path: /data/darkmatter/corpus/mixture.yaml
+  mixture_output_path: /data/darkmatter/mixture
+  train_path: /data/darkmatter/mixture/train.tokens.ids
+  validation_path: /data/darkmatter/release/lm/validation.jsonl
+  cache_dir: /data/darkmatter/prepared
+  train_max_documents: REPLACE_WITH_MIXTURE_RECORDS
+  train_max_tokens: REPLACE_WITH_MIXTURE_TOKENS
+  validation_max_documents: REPLACE_WITH_VALIDATION_RECORDS
+  validation_max_tokens: REPLACE_WITH_VALIDATION_TOKENS
+logging:
+  root_dir: /data/darkmatter/runs
