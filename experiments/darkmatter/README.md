@@ -35,6 +35,7 @@ DarkMatter uses explicit token-emitting thinking blocks (`<|think_start|>...<|th
 
 ## Files
 
+- [`AGENTS.md`](AGENTS.md): hardware anti-downgrade guardrails, sparse-memory rules, and `klab runtime status` polling & pivot protocol for long-running agents.
 - [`ARCHITECTURE_AND_SCALING.md`](ARCHITECTURE_AND_SCALING.md): Threadripper 9965WX + 4× B70 hypertuning, `2.23B` vs `3.28B` Gravity Core analysis, VTune / `ze_tracer` profiling, modular PKM/Engram detach & re-attach, "Toy Model Trap" safeguards, and multi-node / cloud scaling without InfiniBand.
 - [`corpus/`](corpus/README.md): 300B-token corpus release (`corpus.yaml`, `release.yaml`, `splits.yaml`, 71 pinned sources across 20 strata with isolated Share-Alike strata, early Stage-1 `reasoning_tools` priming, Cynefin/complexity & Kybern self-architecture sources, `mixture-base.template.yaml`, `mixture-semantic-knn.template.yaml`, `gold-ref-300m.yaml` + `gold-ref-mixture.template.yaml`).
 - [`tokenizer.yaml`](tokenizer.yaml): Day-0 Byte-Level BPE tokenizer (`vocab_size: 131072`, `control_protocol: agentic_v1`, `chat_template: agentic_v1`, atomic control IDs `4..19` including `14..17` `<|effort_none|low|med|high|>`).
@@ -45,7 +46,7 @@ DarkMatter uses explicit token-emitting thinking blocks (`<|think_start|>...<|th
 - [`context-32k.yaml`](context-32k.yaml) & [`long-context/`](long-context/): composable Stage 2 32K context extensions (`context-32k-yarn.yaml`, `context-32k-abf.yaml`), `klab try` deltas (`try-abf-1m.yaml`, `try-abf-2m.yaml`), and `cooldown-mixture.template.yaml` (with a `5%` structured reasoning + tool-schema priming stratum).
 - [`rho1-reference.yaml`](rho1-reference.yaml) and [`paths-rho1-reference.example.yaml`](paths-rho1-reference.example.yaml): a separate, same-tokenizer dense reference run for Rho-1 scoring.
 - [`optimizer.yaml`](optimizer.yaml): hybrid `muon_adamw` WSD optimizer (`lr_schedule: wsd`, `state_dtype: bf16`, `sparse_row_adagrad` for Engram).
-- [`pretrain.yaml`](pretrain.yaml): Stage 1 WSD pretraining section (`4,096` tokens, `zero2`, `bf16_sr`, `ffn_only`, `rho1` weighting, up to `300B` tokens).
+- [`pretrain.yaml`](pretrain.yaml): Stage 1 WSD pretraining section (`4,096` tokens, `zero1`, `bf16_sr`, `enabled: false` recompute, `checkpoint.background: true`, `rho1` weighting, up to `300B` tokens).
 - [`cooldown-32k.yaml`](cooldown-32k.yaml): branchable `15B`-token WSD cooldown + `32,768`-token context promotion section.
 - [`post-training/`](post-training/README.md): full multi-stage post-training stack — pinned upstream `klab data convert` declarations (`conversions/`), Reverse Speculative Decoding (`distill-rsd.yaml` + Apache-2.0/MIT Teacher Model Matrix), Stage 3A sparse-damped SFT (`instruct-think-tool.yaml`, `model-sft-damped.yaml`), Stage 3B memory-frozen preference (`prefer-apo.yaml`, `model-memory-frozen.yaml`), and Stage 4 memory-frozen budgeted RLVR (`rlvr-grpo.yaml`).
 - [`sft-tools.yaml`](sft-tools.yaml), [`convert-tools.example.yaml`](convert-tools.example.yaml), [`tools.example.json`](tools.example.json), [`paths.example.yaml`](paths.example.yaml), and [`paths-sft.example.yaml`](paths-sft.example.yaml): baseline tool SFT template, sample tool schemas, and local path templates.
@@ -54,7 +55,7 @@ DarkMatter uses explicit token-emitting thinking blocks (`<|think_start|>...<|th
 
 Computed statically from declarations via `klab inspect --explain` (no hardware measurements yet):
 
-- **Per-card resident weights (4× B70 `zero2`, `bf16_sr`):** `12.58 GiB` (`4.15 GiB` dense + MTP + adapters, `8.44 GiB` sharded `ultramem_v2`, `0.00 GiB` Engram)
+- **Per-card resident weights (4× B70 `zero1`, `bf16_sr`):** `12.58 GiB` (`4.15 GiB` dense + MTP + adapters, `8.44 GiB` sharded `ultramem_v2`, `0.00 GiB` Engram)
 - **Per-card optimizer state (`muon_adamw` `bf16` + local sparse Adagrad):** `1.37 GiB`
 - **Host RAM (Rank 0 Zipfian Hot Cache + init bitmap):** `16.04 GiB` (well within `MemoryMax=84G`)
 - **NVMe backing store (`fp8_e4m3_rowscale` weights + FP32 row-wise Adagrad):** `39.00 GiB`

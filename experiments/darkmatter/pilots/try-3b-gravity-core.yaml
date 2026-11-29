@@ -25,3 +25,4 @@ set:
           sparse_lr_multiplier: 5.0
   runtime.memory.activation_checkpointing.enabled: true
   runtime.memory.activation_checkpointing.strategy: ffn_only
+  runtime.memory.activation_checkpointing.every_n_layers: 2

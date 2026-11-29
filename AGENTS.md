@@ -42,6 +42,8 @@ missing from it:
 | Change fields of a complete config | `klab config derive BASE --set field=value --output OUT.yaml` |
 | Pick an architecture by name and size | `klab architecture derive PRESET --params N --base BASE --output OUT.yaml` |
 | See whether a model fits before training | `klab inspect CONFIG` |
+| Benchmark attention and device performance levers | `klab runtime attention CONFIG --json`, `klab runtime tune CONFIG` |
+| Poll live status, ETA, and advisories on long phases | `klab runtime status TARGET`, `klab runtime status TARGET --json` |
 | Pin and materialize a dataset | `klab data lock`, `klab data snapshot` |
 | Fit a tokenizer, pack data | `klab tokenizer train`, `klab data prepare` |
 | Train, continue, or start from a parent | `klab train CONFIG`, `--resume`, `training.parent_checkpoint` |
@@ -78,7 +80,28 @@ missing from it:
 - Name the Lab commit, backend, dataset revision, run ID and status for
   anything described as trained.
 
-## 6. Before you finish
+## 6. Hardware steering and long-running phases
+
+- **Tune for the actual machine in front of you.** Optimize around the real CPU
+  (AVX-512, core count, RAM ceiling), accelerator (`xpu`, `rocm`, `cuda`, `mps`,
+  `mlx`), interconnect (`PCIe x16`, `NVLink`, Ethernet, `ConnectX-7` RDMA) and
+  NVMe storage layout. Never downgrade a recipe's tuned execution or schedule
+  settings (`attention.implementation`, `runtime.parallel`,
+  `activation_checkpointing`, `checkpoint.background`,
+  `memory_prefetch_workers`, `lr_schedule` or sparse-memory optimizer scales)
+  toward generic H100/NVLink defaults without a measured `klab runtime tune` or
+  `klab try` comparison on that hardware.
+- **Check recipe-local `AGENTS.md` files** (such as
+  [`experiments/darkmatter/AGENTS.md`](experiments/darkmatter/AGENTS.md)) before
+  editing or launching a long multi-stage experiment.
+- **Poll long phases with `klab runtime status`.** During multi-hour `train`,
+  `stage`, `score-rho1`, `engram-sizing`, `distill-rsd` or `rlvr` runs, poll
+  `klab runtime status TARGET --json` to check progress, completion estimates,
+  stale heartbeats (`NO_PROGRESS`) and structured `advisories` (`warn` health
+  alerts and `pivot` milestones). Surface advisories and pivot choices to the
+  owner rather than altering an active run silently.
+
+## 7. Before you finish
 
 ```sh
 klab config validate .          # every declaration loads with the installed Lab
