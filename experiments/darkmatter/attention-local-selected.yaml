@@ -1,0 +1,13 @@
+# Long-context cooldown attention: non-latent mean_key local_selected sparse
+# attention over 32,768-token windows with YaRN RoPE scaling. Shares the exact
+# same q_proj, k_proj, v_proj and out_proj weights (36 Q / 9 KV GQA) as Stage 1
+# dense attention, so --promote loads every tensor unchanged.
+kind: local_selected
+block_size: 64
+window_size: 2048
+selected_blocks: 32
+selector: mean_key
+rope_base: 10000.0
+rope_scaling:
+  type: yarn
+  original_max_seq_len: 4096

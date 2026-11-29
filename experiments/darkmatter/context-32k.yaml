@@ -1,0 +1,4 @@
+# 32,768-token context override for branchable WSD cooldown runs.
+# Compose after model.yaml when building cooldown-32k.yaml.
+model:
+  max_seq_len: 32768

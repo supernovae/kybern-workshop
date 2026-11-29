@@ -1,0 +1,58 @@
+# Stage 1: WSD stable pretraining at 4,096-token context (up to 300B tokens) on
+# four Intel Arc Pro B70 cards (32 GiB VRAM each, 84 GiB host RAM limit).
+# Compose with model.yaml, attention-flex.yaml, optimizer.yaml and a local
+# paths file (copied from paths.example.yaml).
+schema_version: 2
+name: darkmatter-pretrain-wsd
+seed: 42
+training:
+  # 1 row x 4,096 tokens x 128 microbatches = 524,288 targets per update
+  # (32 microbatches per card across 4 B70s).
+  seq_len: 4096
+  micro_batch_size: 1
+  gradient_accumulation: 128
+  max_steps: 572205
+  max_tokens: 300000000000
+  grad_clip_norm: 1.0
+  deterministic: false
+  # Optional offline Rho-1 selective token weighting (prepare with
+  # `klab data score-rho1 --keep-fraction 0.70 --min-weight 0.15`).
+  token_loss_weighting: rho1
+  rho1_keep_fraction: 0.70
+  rho1_min_weight: 0.15
+evaluation:
+  every_steps: null
+  every_tokens: 500000000
+  max_batches: 32
+checkpoint:
+  every_steps: null
+  every_tokens: 2000000000
+  every_minutes: 120
+  save_on_new_best: false
+  keep_periodic: true
+logging:
+  every_steps: 10
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  secondary_device_indices: [1, 2, 3]
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 2048
+  parallel:
+    mode: zero2
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: true
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
+staging:
+  smoke_steps: 2
+  warmup_steps: 8
