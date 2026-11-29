@@ -1,0 +1,335 @@
+id: wiki_wikimedia_filtered
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/wikimedia_filtered
+revision: 0641bb84bd9b7162bcddf8be7836822161a9a342
+license: CC-BY-SA-4.0
+license_url: https://huggingface.co/datasets/common-pile/wikimedia_filtered/blob/0641bb84bd9b7162bcddf8be7836822161a9a342/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/wikimedia_filtered/blob/0641bb84bd9b7162bcddf8be7836822161a9a342/README.md
+  notices:
+  - Wikimedia projects (Wikibooks, Wikiversity, Wikisource, Wiktionary, Wikipedia) from Common Pile.
+  - 'Isolated in structured_facts_sa; weight_license_status: separate_analysis_required.'
+  spdx_expression: CC-BY-SA-4.0
+domains:
+- structured_facts_sa
+document_kinds:
+- prose
+source_family: wiki_wikimedia_filtered
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 105265827140
+  bounded_shards:
+  - path: wikimedia-0000.json.gz
+    expected_sha256: dcfd152dd0da7127df156bd4d60b82ecb9808545fcfef07f776ced3701774d73
+    max_shard_bytes: 766127440
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0001.json.gz
+    expected_sha256: 601017ab7ac106c0dcea52747c1d6d320a0753aa38c7f32c3bf075492156909c
+    max_shard_bytes: 704115759
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0002.json.gz
+    expected_sha256: 046f1eb96595685ed4a0d2f877523f17542b9e5a7f0b579b84f95873a721fd0f
+    max_shard_bytes: 790847336
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0003.json.gz
+    expected_sha256: 61ccbfa441b24f0fd60416d84a7134aa69cfdb9adb912a3a49670bf34d6933e6
+    max_shard_bytes: 802865737
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0004.json.gz
+    expected_sha256: 8ffded56113eacdb6fa4aaa21f0689a101086262f91e3bc0949fd9149f82459a
+    max_shard_bytes: 600532043
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0005.json.gz
+    expected_sha256: 42649f2f480152e5cc8d1b95c206e9c2da97a26fa52543d86052dc97b726b22e
+    max_shard_bytes: 641180301
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0006.json.gz
+    expected_sha256: 7ea1e63d0c51b2d6628967f6a7725f2a6719b1014a94b6875aa8dde1b9d92b81
+    max_shard_bytes: 629345996
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0007.json.gz
+    expected_sha256: 79e31e9991a8f07fbda8c4dbf5ff7311b3a9c99a483c748b70b74aa87dfe49ee
+    max_shard_bytes: 801034972
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0008.json.gz
+    expected_sha256: 5b165d9761e530e3a056f1127db830b5ba4aab6445cefa3d87302622fca7d787
+    max_shard_bytes: 804669800
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0009.json.gz
+    expected_sha256: 62b6cf10e773b33b4eb16a63c3109d684657b17424e2332a3fa74f2ceccd5be4
+    max_shard_bytes: 748020638
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0010.json.gz
+    expected_sha256: d6f8d288cc26a41ffeb9cf6d0549f71e8717e511a78e6f13cc59361b81bcfa66
+    max_shard_bytes: 706900962
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0011.json.gz
+    expected_sha256: 063bff419a3a0c3a45332dbef65650ac4f42a8e0c6357dd19b4a740d19eff7cb
+    max_shard_bytes: 673742862
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0012.json.gz
+    expected_sha256: 9e288f283cb3227538ea348b940e97b0a6f3dc83b7a51fe008f6fa33ab44296a
+    max_shard_bytes: 605541719
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0013.json.gz
+    expected_sha256: e806c929ce9dfe0604f1bc681399a67285e9915a4c531c6998bca02a9256e1a8
+    max_shard_bytes: 691139764
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0014.json.gz
+    expected_sha256: 45399e4bb1cdd62c360077d1a0c290d12596b87c3e91f9eb959ff1f103980231
+    max_shard_bytes: 636262784
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0015.json.gz
+    expected_sha256: 5fa7d853ce9294008e42d910064032dd2ab53b19b826d79fe341fe698ce95922
+    max_shard_bytes: 650946302
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0016.json.gz
+    expected_sha256: cd9fc651b473367571976347efc613152e9d32bdc87b19818df89a53dfb71637
+    max_shard_bytes: 619046280
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0017.json.gz
+    expected_sha256: 8858d40126c1507ab4808612401c015f09fe9ebf2b4a3750724480c96977a7f4
+    max_shard_bytes: 613250621
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0018.json.gz
+    expected_sha256: e89a77a914b648042f9b7c4765bab0cbd002710c2a6d24b38cb121a55e27a6b9
+    max_shard_bytes: 615767833
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0019.json.gz
+    expected_sha256: ae3ffdb9b04c5eba5244e1ed7e5240c2021bc42cfd73e3d1a7e6d6ca28a77543
+    max_shard_bytes: 579450419
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0020.json.gz
+    expected_sha256: b7ef2a9f95f6985ae687d768900d901eef7928a38cb28e85b63738f4d581d83a
+    max_shard_bytes: 549735685
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0021.json.gz
+    expected_sha256: c90e93a48ac0861e5d8eebc64aeb547b9b330ea749f1104260a74a00789aaad9
+    max_shard_bytes: 527594300
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0022.json.gz
+    expected_sha256: 9bb56d50df185ced21d1f3d964ad4fb4ec66e6b367d7b39c7b873c6afe8bec19
+    max_shard_bytes: 557815355
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0023.json.gz
+    expected_sha256: fee126f4e6c58ea666c906690a92aa7e1fd1ee859161d82ffedf86bf99d341b9
+    max_shard_bytes: 592002187
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0024.json.gz
+    expected_sha256: 30b19e4939d920027a34b5267ad00cf10449a5d166f54da795302bea651a20f4
+    max_shard_bytes: 552205200
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0025.json.gz
+    expected_sha256: 1cce1f59a23628f506e5ad37a757ad7b6274052332ddeddddb1aa40cf85d65cd
+    max_shard_bytes: 515731533
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0026.json.gz
+    expected_sha256: 1bba0dab77186fb831e711bd715584d81918af399139af068173082c65b03de7
+    max_shard_bytes: 508109685
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0027.json.gz
+    expected_sha256: 0abe6c9be821ac100c604ac4b799faa00c90e39d139c7dccf9491e693b177ed0
+    max_shard_bytes: 480243774
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0028.json.gz
+    expected_sha256: ea570f68c97d9cc537f50be45397214851eb2c9328fe29fa4163d3759a62ef8e
+    max_shard_bytes: 535494573
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0029.json.gz
+    expected_sha256: 087d87e7fd0591e6cd48b70d40ae667147336ce182e0038f091e7a586d29faab
+    max_shard_bytes: 501767979
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0030.json.gz
+    expected_sha256: 7cfc1a6298de519773c7c7e2d476ab764c422a2a5a82e92db3f47d2c12ceee9c
+    max_shard_bytes: 505617607
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0031.json.gz
+    expected_sha256: 1574cb698c53e5708c13bec1b6555c73e54480ea4a8684b5ec7ec52b1345a0f5
+    max_shard_bytes: 509698114
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0032.json.gz
+    expected_sha256: e260599e1269a2e58269f4ca139a9dc5c43f373711dfbefdfc1c0d8055c8847d
+    max_shard_bytes: 507557284
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: wikimedia-0033.json.gz
+    expected_sha256: 0dcd656e4c436a9481ff8e5d291a207dbf7507e20231fd0b1df0f6245e9da49b
+    max_shard_bytes: 528837400
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train

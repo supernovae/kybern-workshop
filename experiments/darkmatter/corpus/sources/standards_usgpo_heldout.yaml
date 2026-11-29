@@ -1,0 +1,41 @@
+id: standards_usgpo_heldout
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/usgpo_filtered
+revision: b150cc22211de4d57f1b7f570097a00e65042424
+license: Public Domain (U.S. Government Publishing Office via Common Pile)
+license_url: https://huggingface.co/datasets/common-pile/usgpo_filtered/blob/b150cc22211de4d57f1b7f570097a00e65042424/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/usgpo_filtered/blob/b150cc22211de4d57f1b7f570097a00e65042424/README.md
+  notices:
+  - Held-out USGPO validation shard (1-in-100 row hash sample).
+domains:
+- civic_standards
+document_kinds:
+- prose
+source_family: standards_usgpo_heldout
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 1000000
+  max_bytes: 2724274565
+  bounded_shards:
+  - path: usgpo-0018.json.gz
+    expected_sha256: 3c096e3234986bde46b03322a512ec5b6b083dc34625c127543da88be966fe61
+    max_shard_bytes: 544855937
+    max_scanned_rows: 50000000
+    hash_modulus: 100
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - metadata.url
+    - id

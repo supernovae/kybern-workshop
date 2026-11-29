@@ -1,0 +1,43 @@
+id: books_pressbooks
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/pressbooks_filtered
+revision: 1a1d3b50d77f834370f8eb4c0d174668dd1676bb
+license: CC-BY-4.0
+license_url: https://huggingface.co/datasets/common-pile/pressbooks_filtered/blob/1a1d3b50d77f834370f8eb4c0d174668dd1676bb/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/pressbooks_filtered/blob/1a1d3b50d77f834370f8eb4c0d174668dd1676bb/README.md
+  notices:
+  - 'Openly licensed PressBooks textbooks (Common Pile filtered). Per-book license kept in metadata.license;
+    max_exposures: 2 allowed for textbook stratum.'
+  spdx_expression: CC-BY-4.0
+domains:
+- books_textbooks
+document_kinds:
+- prose
+source_family: books_pressbooks
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 1073741824
+  bounded_shards:
+  - path: pressbooks-0000.json.gz
+    expected_sha256: dd251acfa9b535a0aadeb7f61743a61934a1783bd1bdac947d4d136781b22d22
+    max_shard_bytes: 191726523
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - metadata.book_url
+    - metadata.url

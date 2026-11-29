@@ -1,0 +1,40 @@
+id: standards_uspto_heldout
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/uspto_filtered
+revision: 13894c5462467c843163693269d9266ec2c772b4
+license: Public Domain / CC-BY-4.0 (USPTO via Common Pile)
+license_url: https://huggingface.co/datasets/common-pile/uspto_filtered/blob/13894c5462467c843163693269d9266ec2c772b4/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/uspto_filtered/blob/13894c5462467c843163693269d9266ec2c772b4/README.md
+  notices:
+  - Held-out USPTO validation shard (1-in-200 row hash sample).
+domains:
+- civic_standards
+document_kinds:
+- prose
+source_family: standards_uspto_heldout
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 1000000
+  max_bytes: 1073741824
+  bounded_shards:
+  - path: USPTO-0255.json.gz
+    expected_sha256: 0840780ee39dceed6be510411a9e1d491a8b9fef1e38cca6cefb06f686266fc0
+    max_shard_bytes: 98445268
+    max_scanned_rows: 50000000
+    hash_modulus: 200
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - id

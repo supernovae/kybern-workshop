@@ -21,7 +21,7 @@ Like its namesake, most of DarkMatter's parameter mass sits outside the dense at
 | **Attention** | Stage 1 pretraining: compiled GQA `dense` (`implementation: flex`) at `4,096` tokens. Stage 2 cooldown: weight-identical GQA `local_selected` (`block_size: 64`, `window_size: 2048`, `selected_blocks: 32`, `selector: mean_key`) at `32,768` tokens comparing RoPE ABF (`rope_base: 1M / 2M`) against YaRN (`original_max_seq_len: 4096`) |
 | **Optimizer & precision** | Hybrid `muon_adamw` (`peak: 0.02`, `adamw_lr: 0.0004`, `state_dtype: bf16`), `runtime.master_weight_dtype: bf16_sr`, `runtime.parallel.mode: zero2` across 4× B70, `activation_checkpointing: {enabled: true, strategy: ffn_only}` in Stage 1 |
 | **Schedule** | Warmup-Stable-Decay (`optimizer.lr_schedule: wsd`): 2,000-step warmup then indefinite peak LR up to `300B` tokens (`524,288` tokens/update), with branchable `1 - sqrt(t / T_decay)` cooldowns (`--wsd-decay-tokens 15000000000`) |
-| **Data pipeline** | Sealed `int32` reference token mixture ordered by `sequence_order: {kind: semantic_knn}` (multi-core LSH + greedy NN-TSP) and offline Rho-1 selective token weighting (`klab data score-rho1 --keep-fraction 0.70 --min-weight 0.15`, `training.token_loss_weighting: rho1`) |
+| **Data pipeline** | 63-source, 16-stratum 300B-token corpus ([`corpus/README.md`](corpus/README.md)) with isolated `CC-BY-SA` strata, SWE-bench exclusions, intact long-form books (`books_pd` / `books_textbooks`), `open_science`, `civic_standards` (IETF RFCs + NIST/NASA PDFs), CC0 Wikidata prose cards, `semantic_knn` ordering, `gold-ref-300m.yaml` 4B-token Rho-1 scorer (`--keep-fraction 0.70 --min-weight 0.15`), and `klab data engram-sizing` hot-cache seeding |
 | **Target hardware** | 4× Intel Arc Pro B70 (`32 GiB` VRAM each), `84 GiB` systemd host RAM limit, PCIe Gen4/Gen5 NVMe scratch volume (`>= 200 GiB` free for Engram NVMe store + incremental checkpoints) |
 
 ## How Interleaved Thinking Drives the 40B Engram & 18.12B PKM ("Internal Self-RAG")
@@ -35,6 +35,7 @@ DarkMatter uses explicit token-emitting thinking blocks (`<|think_start|>...<|th
 
 ## Files
 
+- [`corpus/`](corpus/README.md): 300B-token corpus release (`corpus.yaml`, `release.yaml`, `splits.yaml`, 63 pinned sources across 16 strata with isolated Share-Alike strata, `conversions/wikidata-dossiers.yaml`, `conversions/commitpackft-diffs.yaml`, `mixture-base.template.yaml`, `mixture-semantic-knn.template.yaml`, `gold-ref-300m.yaml` + `gold-ref-mixture.template.yaml`).
 - [`tokenizer.yaml`](tokenizer.yaml): Day-0 Byte-Level BPE tokenizer (`vocab_size: 131072`, `control_protocol: agentic_v1`, `chat_template: agentic_v1`, atomic control IDs `4..19` including `14..17` `<|effort_none|low|med|high|>`).
 - [`model.yaml`](model.yaml): the 60.35B hybrid model section (`2.23B` dense + MTP + `role_embeddings: true` + `18.12B` `ultramem_v2` + `40.00B` `tiered_nvme` Engram with `memory_boundary_token_ids: [3, 5, 13]` and `memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]`).
 - [`attention-flex.yaml`](attention-flex.yaml): Stage 1 compiled GQA `flex` attention (`4,096` context).

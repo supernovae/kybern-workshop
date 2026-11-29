@@ -1,0 +1,119 @@
+id: code_markdown
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/stackv2_edu_filtered
+revision: c354dbe88469a1153e97c6a63ac50591849654de
+license: Per-file permissive licenses (Blue Oak approved); no dataset-level license
+license_url: https://huggingface.co/datasets/common-pile/stackv2_edu_filtered/blob/c354dbe88469a1153e97c6a63ac50591849654de/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/stackv2_edu_filtered/blob/c354dbe88469a1153e97c6a63ac50591849654de/README.md
+  notices:
+  - Per-file permissive licenses recorded in metadata.license; keep attribution for every repository used.
+  - 'Exclude SWE-bench repositories at admission: astropy, django, matplotlib, seaborn, flask, requests,
+    xarray, pylint, pytest, scikit-learn, sphinx, sympy.'
+  - 'Carries metadata.repo_name and metadata.path so sequence_order: semantic_knn packs sibling repository
+    files into adjacent context windows.'
+domains:
+- code_core
+document_kinds:
+- code
+source_family: code_markdown
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 20050411305
+  bounded_shards:
+  - path: stack-edu-0000.json.gz
+    expected_sha256: d5b9b8fd6068bfbd1a59c2ba1535b4cb0b066ee3751e17b1f1b56ba8b59388c0
+    max_shard_bytes: 502260119
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0001.json.gz
+    expected_sha256: 565dbc870579122492578ba91f1337668258c20b312398e959675f2757068b8e
+    max_shard_bytes: 503957348
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0002.json.gz
+    expected_sha256: a3d3894ffaf72239943f8ed7fcaa114db0cc2d6c481199d7885677cb0eee1d8e
+    max_shard_bytes: 503986483
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0003.json.gz
+    expected_sha256: 5bc3a379ee7628d54a83be54f0cf29505ad68cb383937374aa51f349fe771f5b
+    max_shard_bytes: 499968114
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0004.json.gz
+    expected_sha256: ac8af6b978a6817db3685dd368e2f979154a1d5e79ea0974407e9b58d7acd61d
+    max_shard_bytes: 500577045
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0005.json.gz
+    expected_sha256: cd75a04b69451fdc642e7410a39fde82ebbd0297c1a81d89249a4e14ba4f1cea
+    max_shard_bytes: 499383718
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0006.json.gz
+    expected_sha256: 15d775bcf1aa164917e33df1c7d77347a58618f1f8f98590c881137291f41d1a
+    max_shard_bytes: 499047084
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0007.json.gz
+    expected_sha256: 313da4aa3f1ee4b53af2bc5a16ff849e524908f8c69e5e8595f791b48fe6ac41
+    max_shard_bytes: 500910542
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: code
+    family_fields:
+    - metadata.repo_name
+    language_field: metadata.language
+    license_field: metadata.license
+    license_labels:
+      MIT: MIT
+      Apache-2.0: Apache-2.0
+      BSD-2-Clause: BSD-2-Clause
+      BSD-3-Clause: BSD-3-Clause
+      ISC: ISC
+    repository_field: metadata.repo_name
+    path_field: metadata.path
+    allowed_languages:
+    - Markdown

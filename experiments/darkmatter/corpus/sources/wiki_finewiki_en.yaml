@@ -1,0 +1,159 @@
+id: wiki_finewiki_en
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/HuggingFaceFW/finewiki
+revision: 8bd13e72e6a002407649b3e898535f42ceb1aeb9
+license: CC-BY-SA-4.0
+license_url: https://huggingface.co/datasets/HuggingFaceFW/finewiki/blob/8bd13e72e6a002407649b3e898535f42ceb1aeb9/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/HuggingFaceFW/finewiki/blob/8bd13e72e6a002407649b3e898535f42ceb1aeb9/README.md
+  notices:
+  - 'Wikipedia text is share-alike: attribute it and keep structured_facts_sa separable.'
+  - 'weight_license_status: separate_analysis_required; drop structured_facts_sa for non-Share-Alike builds.'
+  spdx_expression: CC-BY-SA-4.0
+domains:
+- structured_facts_sa
+document_kinds:
+- prose
+source_family: wiki_finewiki_en
+acquisition:
+  config: en
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 175922130430
+  bounded_shards:
+  - path: data/enwiki/000_00000.parquet
+    expected_sha256: 8770000c2b1fd62743601ea24cdebd784f943cf3fa7bbe33161521a6f5ca7c74
+    max_shard_bytes: 2510038994
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00001.parquet
+    expected_sha256: eb29c5b3d23010c17f225a9a6370049afa90b168f3d70744e5e015729455cb55
+    max_shard_bytes: 2559071654
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00002.parquet
+    expected_sha256: b98a10ff8a3f21291e4174564a5cbe186eab66fcca9c53c0920d182f718c5b9a
+    max_shard_bytes: 2538630293
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00003.parquet
+    expected_sha256: b8a6177f9c2135ab5182a95f33ada8a14d251eeaa052b006ab0f19fd2f24fd2d
+    max_shard_bytes: 2650498012
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00004.parquet
+    expected_sha256: 4540721a38ac4ff620b5c4bb44fa3050d5883518c8823204371c0709890e5d78
+    max_shard_bytes: 2534067646
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00005.parquet
+    expected_sha256: c25bb40b79ada5cd74377d1b95dcc3276e31a9959caebd8259f0506cc1a7f95f
+    max_shard_bytes: 2518530545
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00006.parquet
+    expected_sha256: dc10ef0d900f4b87148a1595fe9895866f960ac2affc94684a04e048813198a7
+    max_shard_bytes: 2491037678
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00007.parquet
+    expected_sha256: 8f8d47d44c23b79008d97715ec78c1f1c5d3627856182a87cde054e35196aec5
+    max_shard_bytes: 2496388319
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00008.parquet
+    expected_sha256: 5d4698f29648c267f32de6721ac7b36ea007b6b413dddfb36fd87ab7f64af201
+    max_shard_bytes: 2468522598
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00009.parquet
+    expected_sha256: c065b591184aae5eb053786afdc7f20c9d6ccc3a955147db8849cc9bc4ec7e52
+    max_shard_bytes: 2473261638
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00010.parquet
+    expected_sha256: 2bc2a319352e26f6d8aac5d5c25799fc16949f762a6a5c1ec6fba66389d428ab
+    max_shard_bytes: 2505257712
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00011.parquet
+    expected_sha256: c64481777c4ad518969680bdb3f27e8b1c9e782fa831709ee5fc30beb3aa622d
+    max_shard_bytes: 2498001030
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00012.parquet
+    expected_sha256: 2e5ca443dadb167aea3ebb4cc681b5755e33516e41dfa8c0423ef5e7a225c6de
+    max_shard_bytes: 2523665656
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  - path: data/enwiki/000_00013.parquet
+    expected_sha256: ce5d84bf8048edd55a1d91ae30d04a5c0336bc84f2926b63b4ecfe32d314e381
+    max_shard_bytes: 2417468647
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: en
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - url

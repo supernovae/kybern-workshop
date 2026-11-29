@@ -1,0 +1,155 @@
+id: books_gutenberg
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/project_gutenberg_filtered
+revision: 3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7
+license: Public Domain
+license_url: https://huggingface.co/datasets/common-pile/project_gutenberg_filtered/blob/3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/project_gutenberg_filtered/blob/3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7/README.md
+  notices:
+  - English Public Domain full books from Project Gutenberg (Common Pile filtered).
+  - Whole books remain intact (>= 32,768 tokens) for Stage 2 document_start long-context rows; Gutenberg
+    headers/footers stripped via normalizer.gutenberg_boilerplate.
+domains:
+- books_pd
+document_kinds:
+- prose
+source_family: books_gutenberg
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 36328702055
+  bounded_shards:
+  - path: project_gutenberg-dolma-0000.json.gz
+    expected_sha256: f7e3716e1e2be607a044920ffec69d1395598cca178d4ccbbd343f206b31effb
+    max_shard_bytes: 570084395
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0001.json.gz
+    expected_sha256: a38ccf7cb3851664f1c3ab256deac7ebd5597fffd90e15afff3e5e5a252e411c
+    max_shard_bytes: 534132625
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0002.json.gz
+    expected_sha256: 9ab16dff51716f6b533ce18b84145b3244aa2c516ac22559fef413dbac81c8d3
+    max_shard_bytes: 543570486
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0003.json.gz
+    expected_sha256: b06aecef29b9277fd58008a7c16821eac3bf113fdc0faa8848d3925aab9127e0
+    max_shard_bytes: 496882666
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0004.json.gz
+    expected_sha256: d4a0b9c604418fe576a5a30085f92190624e511690a988622896e841c654452f
+    max_shard_bytes: 549969581
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0005.json.gz
+    expected_sha256: 8221e942681103e0448ced869b7df6cf5b954df6647cc5372d5b6640a62a0223
+    max_shard_bytes: 515567931
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0006.json.gz
+    expected_sha256: a5ac0ad04cbe654d6a1786bddb9e381fce68b98268f70c5b70008c287942695d
+    max_shard_bytes: 552606125
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0007.json.gz
+    expected_sha256: 09c5d91204d18f15986a4d0b0166eaabac6933fcb426931c70df1d299ba8a303
+    max_shard_bytes: 527125686
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0008.json.gz
+    expected_sha256: 0ece6ee86ab76a668ab3a261eb5ce276fc2e91014b193bdcd0dbd672d14cb214
+    max_shard_bytes: 479949106
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0009.json.gz
+    expected_sha256: 6cc380a1277c74f55cac3d6691414a585456f82fa731c93a25f6ffbe358daf9d
+    max_shard_bytes: 500120549
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0010.json.gz
+    expected_sha256: 2f5a9196542fb4567e6f43788b0828042e32f715b8fa6fc9d3273f0ddfaf89da
+    max_shard_bytes: 501916290
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0011.json.gz
+    expected_sha256: 9dd947db19f52270f715638491d7249c1e5c3f9c0315e225d9f0ecff4d59899f
+    max_shard_bytes: 490610129
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0012.json.gz
+    expected_sha256: e64eb3881a43878a54b1fc8fcc43a0694248c8dfa5caa47372dd3e47124dfa46
+    max_shard_bytes: 485994740
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: project_gutenberg-dolma-0013.json.gz
+    expected_sha256: 78b3afadfaad8a396c302df39edf0ef1519604532cfa9c44377d306bcdd8b250
+    max_shard_bytes: 517224438
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train

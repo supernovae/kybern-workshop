@@ -1,0 +1,41 @@
+id: science_pes2o_heldout
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/peS2o_filtered
+revision: 297747513bfb0ff1fbf61ddad3b03319d0f04597
+license: Openly licensed STEM papers (Common Pile peS2o_filtered)
+license_url: https://huggingface.co/datasets/common-pile/peS2o_filtered/blob/297747513bfb0ff1fbf61ddad3b03319d0f04597/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/peS2o_filtered/blob/297747513bfb0ff1fbf61ddad3b03319d0f04597/README.md
+  notices:
+  - Held-out peS2o validation shard (1-in-200 row hash sample).
+domains:
+- open_science
+document_kinds:
+- prose
+source_family: science_pes2o_heldout
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 2000000
+  max_bytes: 2029919775
+  bounded_shards:
+  - path: peS2o-0090.json.gz
+    expected_sha256: 03a074483d93e0d9302c6e3d36073e8a659c4c21553c5e8c7f9df953eaa9500a
+    max_shard_bytes: 405984979
+    max_scanned_rows: 50000000
+    hash_modulus: 200
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - metadata.sha1
+    - id

@@ -1,60 +1,142 @@
 # Stage 2 branchable 15B-token WSD cooldown mixture template (32,768-token rows).
 #
-# Adds a 5% (750M-token) structured reasoning + tool-schema priming stratum
-# (`reasoning_tools`) alongside the pretraining strata so the 18.12B ultramem_v2
-# PKM sub-keys (K1, K2) and Tucker cores adapt to <|think_start|> and
-# <|tools_start|> hidden states before the 1 - sqrt(t / T_decay) LR schedule
-# decays to floor.
+# Pairs 95% (14.25B) of the 16 DarkMatter pretraining strata with a 5% (750M)
+# structured reasoning + tool-schema priming stratum (`reasoning_tools`) so the
+# 18.12B ultramem_v2 sub-keys (K1, K2) and Tucker cores adapt to <|think_start|>
+# hidden states before the 1 - sqrt(t / T_decay) LR schedule decays to floor.
 #
-# Copy outside Git, fill the ${...} placeholders from your verified corpus
-# release and tokenizer receipts, and materialize with:
-#   klab corpus materialize-mixture "$WORK/cooldown-mixture.yaml" --output "$WORK/cooldown-mixture"
-#   klab corpus verify-mixture "$WORK/cooldown-mixture.yaml" --output "$WORK/cooldown-mixture" --audit
+# Books (books_pd, books_textbooks, books_textbooks_sa) and open_science set
+# min_document_tokens: 32768 so intact long chapters and papers land on whole
+# 32,768-token rows without cross-document stitching.
 schema_version: 1
 release_path: ${RELEASE_PATH}
 tokenizer_config: ${TOKENIZER_CONFIG}
 family_inventory: ${FAMILY_INVENTORY}
 source_strata:
-  web_curated: web
-  web_curated_heldout: web
-  wiki_encyclopedia: wiki
-  wiki_encyclopedia_heldout: wiki
-  code_repositories: code
-  code_repositories_heldout: code
-  math_stem: math
-  math_stem_heldout: math
-  technical_docs: reference
-  technical_docs_heldout: reference
-  # 5% structured reasoning + tool-schema priming stratum rendered with
-  # agentic_v1 control tags (<|tools_start|>, <|think_start|>, <|effort_*|>).
+  books_doab: books_textbooks
+  books_doab_heldout: books_textbooks
+  books_gutenberg: books_pd
+  books_gutenberg_heldout: books_pd
+  books_libretexts_sa: books_textbooks_sa
+  books_oercommons: books_textbooks
+  books_openculture_common_corpus: books_pd
+  books_openculture_common_corpus_heldout: books_pd
+  books_pressbooks: books_textbooks
+  code_c: code_core
+  code_commit_diffs: code_collab_diffs
+  code_commit_diffs_heldout: code_collab_diffs
+  code_cpp: code_core
+  code_go: code_core
+  code_javascript: code_core
+  code_markdown: code_core
+  code_python: code_core
+  code_python_heldout: code_core
+  code_rust: code_core
+  code_shell: code_core
+  code_typescript: code_core
+  code_web_heldout: code_core
+  collab_github_threads: code_collab_diffs
+  collab_github_threads_heldout: code_collab_diffs
+  facts_wikidata_dossiers: structured_facts_cc0
+  facts_wikidata_dossiers_heldout: structured_facts_cc0
+  math_finemath: math
+  math_finemath_heldout: math
+  notebooks_kaggle: notebooks
+  practice_code_review: practice
+  practice_engineering_playbook: practice
+  practice_owasp_cheatsheets: practice_sa
+  practice_owasp_wstg: practice_sa
+  ref_express_docs: reference
+  ref_github_docs: reference
+  ref_kubernetes_docs: reference
+  ref_mdn: reference_sa
+  ref_node_api: reference
+  ref_python_docs: reference
+  ref_python_peps: reference
+  ref_react_docs: reference
+  ref_rust_book: reference
+  ref_tldr_pages: reference
+  ref_typescript_handbook: reference
+  science_arxiv: open_science
+  science_arxiv_heldout: open_science
+  science_openscience_common_corpus: open_science
+  science_openscience_common_corpus_heldout: open_science
+  science_pes2o: open_science
+  science_pes2o_heldout: open_science
+  standards_ietf_rfc_8501_9000: civic_standards
+  standards_ietf_rfc_9001_9500: civic_standards
+  standards_nist_nasa_handbooks: civic_standards
+  standards_usgpo: civic_standards
+  standards_usgpo_heldout: civic_standards
+  standards_uspto: civic_standards
+  standards_uspto_heldout: civic_standards
+  web_fineweb_edu: web
+  web_fineweb_edu_heldout: web
+  wiki_finewiki_en: structured_facts_sa
+  wiki_finewiki_en_heldout: structured_facts_sa
+  wiki_wikimedia_filtered: structured_facts_sa
+  wiki_wikimedia_filtered_heldout: structured_facts_sa
   reasoning_tool_priming: reasoning_tools
   reasoning_tool_priming_heldout: reasoning_tools
 target_quotas:
-  web: 5250000000           # 35%
-  wiki: 1050000000          # 7%
-  code: 4800000000          # 32%
-  math: 2250000000          # 15%
-  reference: 900000000      # 6%
-  reasoning_tools: 750000000  # 5% structured reasoning + tool-schema priming
+  web: 4560000000
+  math: 1068750000
+  notebooks: 213750000
+  books_pd: 997500000
+  books_textbooks: 213750000
+  books_textbooks_sa: 213750000
+  open_science: 1710000000
+  civic_standards: 498750000
+  structured_facts_cc0: 285000000
+  structured_facts_sa: 570000000
+  code_core: 2850000000
+  code_collab_diffs: 926250000
+  reference: 85500000
+  reference_sa: 28500000
+  practice: 14250000
+  practice_sa: 14250000
+  reasoning_tools: 750000000
 seed: 32768
 max_exposures: 2
+strata:
+  web:
+    min_document_tokens: 4096
+  math:
+    min_document_tokens: 4096
+  notebooks:
+    min_document_tokens: 4096
+  books_pd:
+    min_document_tokens: 32768
+    max_exposures: 1
+  books_textbooks:
+    min_document_tokens: 32768
+  books_textbooks_sa:
+    min_document_tokens: 32768
+  open_science:
+    min_document_tokens: 32768
+  civic_standards:
+    min_document_tokens: 4096
+  structured_facts_cc0:
+    min_document_tokens: 4096
+  structured_facts_sa:
+    min_document_tokens: 4096
+  code_core:
+    min_document_tokens: 4096
+  code_collab_diffs:
+    min_document_tokens: 4096
+  reference:
+    min_document_tokens: 4096
+  reference_sa:
+    min_document_tokens: 4096
+  practice:
+    min_document_tokens: 4096
+  practice_sa:
+    min_document_tokens: 4096
+  reasoning_tools:
+    min_document_tokens: 1024
 tokenizer_origin_release_id: ${RELEASE_ID}
 packing: document_start
 row_tokens: 32768
 token_cache: sealed
-token_output: references
-# Day-0 DarkMatter uses vocab_size: 131072, which requires int32 token IDs.
 segment_dtype: int32
-strata:
-  web:
-    min_document_tokens: 4096
-  wiki:
-    min_document_tokens: 4096
-  code:
-    min_document_tokens: 4096
-  math:
-    min_document_tokens: 4096
-  reference:
-    min_document_tokens: 4096
-  reasoning_tools:
-    min_document_tokens: 1024
+token_output: references

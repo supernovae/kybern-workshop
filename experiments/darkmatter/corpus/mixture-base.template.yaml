@@ -1,0 +1,112 @@
+# Stage 1 baseline 300B-token sealed reference mixture template.
+# Materialize this first, then materialize mixture-semantic-knn.template.yaml
+# against it to reorder each (stratum, exposure) window by semantic_knn.
+#
+# Note on segment_dtype: uint16 requires vocab_size <= 65,535 (for example
+# 49,152 or 65,280, exact multiples of 256). For the checked-in 131,072-vocab
+# tokenizer.yaml, change segment_dtype to int32 in both base and derived templates.
+schema_version: 1
+release_path: ${RELEASE_PATH}
+tokenizer_config: ${TOKENIZER_CONFIG}
+family_inventory: ${FAMILY_INVENTORY}
+source_strata:
+  books_doab: books_textbooks
+  books_doab_heldout: books_textbooks
+  books_gutenberg: books_pd
+  books_gutenberg_heldout: books_pd
+  books_libretexts_sa: books_textbooks_sa
+  books_oercommons: books_textbooks
+  books_openculture_common_corpus: books_pd
+  books_openculture_common_corpus_heldout: books_pd
+  books_pressbooks: books_textbooks
+  code_c: code_core
+  code_commit_diffs: code_collab_diffs
+  code_commit_diffs_heldout: code_collab_diffs
+  code_cpp: code_core
+  code_go: code_core
+  code_javascript: code_core
+  code_markdown: code_core
+  code_python: code_core
+  code_python_heldout: code_core
+  code_rust: code_core
+  code_shell: code_core
+  code_typescript: code_core
+  code_web_heldout: code_core
+  collab_github_threads: code_collab_diffs
+  collab_github_threads_heldout: code_collab_diffs
+  facts_wikidata_dossiers: structured_facts_cc0
+  facts_wikidata_dossiers_heldout: structured_facts_cc0
+  math_finemath: math
+  math_finemath_heldout: math
+  notebooks_kaggle: notebooks
+  practice_code_review: practice
+  practice_engineering_playbook: practice
+  practice_owasp_cheatsheets: practice_sa
+  practice_owasp_wstg: practice_sa
+  ref_express_docs: reference
+  ref_github_docs: reference
+  ref_kubernetes_docs: reference
+  ref_mdn: reference_sa
+  ref_node_api: reference
+  ref_python_docs: reference
+  ref_python_peps: reference
+  ref_react_docs: reference
+  ref_rust_book: reference
+  ref_tldr_pages: reference
+  ref_typescript_handbook: reference
+  science_arxiv: open_science
+  science_arxiv_heldout: open_science
+  science_openscience_common_corpus: open_science
+  science_openscience_common_corpus_heldout: open_science
+  science_pes2o: open_science
+  science_pes2o_heldout: open_science
+  standards_ietf_rfc_8501_9000: civic_standards
+  standards_ietf_rfc_9001_9500: civic_standards
+  standards_nist_nasa_handbooks: civic_standards
+  standards_usgpo: civic_standards
+  standards_usgpo_heldout: civic_standards
+  standards_uspto: civic_standards
+  standards_uspto_heldout: civic_standards
+  web_fineweb_edu: web
+  web_fineweb_edu_heldout: web
+  wiki_finewiki_en: structured_facts_sa
+  wiki_finewiki_en_heldout: structured_facts_sa
+  wiki_wikimedia_filtered: structured_facts_sa
+  wiki_wikimedia_filtered_heldout: structured_facts_sa
+target_quotas:
+  web: 96000000000
+  math: 22500000000
+  notebooks: 4500000000
+  books_pd: 21000000000
+  books_textbooks: 4500000000
+  books_textbooks_sa: 4500000000
+  open_science: 36000000000
+  civic_standards: 10500000000
+  structured_facts_cc0: 6000000000
+  structured_facts_sa: 12000000000
+  code_core: 60000000000
+  code_collab_diffs: 19500000000
+  reference: 1800000000
+  reference_sa: 600000000
+  practice: 300000000
+  practice_sa: 300000000
+seed: 42
+max_exposures: 2
+strata:
+  web:
+    max_exposures: 1
+  books_pd:
+    max_exposures: 1
+  books_textbooks:
+    max_exposures: 2
+  books_textbooks_sa:
+    max_exposures: 2
+  open_science:
+    max_exposures: 1
+  code_core:
+    max_exposures: 1
+tokenizer_origin_release_id: ${RELEASE_ID}
+packing: contiguous
+token_cache: sealed
+segment_dtype: uint16
+token_output: references

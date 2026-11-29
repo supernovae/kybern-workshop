@@ -1,0 +1,44 @@
+id: books_libretexts_sa
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/libretexts_filtered
+revision: 70388bca52b4a93515e14b1d56618fd7944988fd
+license: CC-BY-SA-4.0
+license_url: https://huggingface.co/datasets/common-pile/libretexts_filtered/blob/70388bca52b4a93515e14b1d56618fd7944988fd/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/libretexts_filtered/blob/70388bca52b4a93515e14b1d56618fd7944988fd/README.md
+  notices:
+  - Isolated in books_textbooks_sa because LibreTexts mixes CC-BY and CC-BY-SA STEM textbooks.
+  - 'weight_license_status: separate_analysis_required; drop books_textbooks_sa for strictly non-Share-Alike
+    builds.'
+  spdx_expression: CC-BY-SA-4.0
+domains:
+- books_textbooks_sa
+document_kinds:
+- prose
+source_family: books_libretexts_sa
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 1073741824
+  bounded_shards:
+  - path: libretexts-0000.json.gz
+    expected_sha256: 71851a2b5acfccf80659729a0eccd07ab6ed737f0edc659a662aa9c1cd2194db
+    max_shard_bytes: 115038961
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - metadata.book_url
+    - metadata.url

@@ -1,0 +1,28 @@
+id: code_commit_diffs_heldout
+kind: local
+canonical_uri: https://huggingface.co/datasets/bigcode/commitpackft
+revision: fc56fe33c030c6daa414c2b112c932b8eed085e6
+license: MIT
+license_url: https://huggingface.co/datasets/bigcode/commitpackft/blob/fc56fe33c030c6daa414c2b112c932b8eed085e6/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  spdx_expression: MIT
+  license_references:
+  - https://huggingface.co/datasets/bigcode/commitpackft/blob/fc56fe33c030c6daa414c2b112c932b8eed085e6/README.md
+  notices:
+  - Held-out validation split of unified commit diffs produced by conversions/commitpackft-diffs.yaml.
+  - 'Exclude SWE-bench repositories at admission: astropy, django, matplotlib, seaborn, flask, requests,
+    xarray, pylint, pytest, scikit-learn, sphinx, sympy.'
+domains:
+- code_collab_diffs
+document_kinds:
+- code
+source_family: code_commit_diffs_heldout
+acquisition:
+  files:
+  - path: ../../../work/darkmatter/commitpackft-diffs/validation.jsonl
+    name: code_commit_diffs_heldout.jsonl
+  max_bytes: 16106127360

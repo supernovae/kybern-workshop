@@ -1,0 +1,251 @@
+id: books_openculture_common_corpus
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/PleIAs/common_corpus
+revision: 307910e4c5d040d6f318e6edf2a2b97849155771
+license: Public Domain / Permissive Open Heritage (PleIAs Common Corpus)
+license_url: https://huggingface.co/datasets/PleIAs/common_corpus/blob/307910e4c5d040d6f318e6edf2a2b97849155771/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/PleIAs/common_corpus/blob/307910e4c5d040d6f318e6edf2a2b97849155771/README.md
+  notices:
+  - English high-OCR-quality cultural heritage and public-domain books from PleIAs/common_corpus (OpenCulture).
+  - 'Keep max_exposures: 1 in mixture declarations; pair with Rho-1 scoring to suppress residual OCR artifacts.'
+domains:
+- books_pd
+document_kinds:
+- prose
+source_family: books_openculture_common_corpus
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 52026843770
+  bounded_shards:
+  - path: common_corpus_1/subset_100_1.parquet
+    expected_sha256: 4ee719a130b7f86978b08c20cc9f490309e2bae2a5c0df4f04fd427365530f07
+    max_shard_bytes: 429963610
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_100_10.parquet
+    expected_sha256: f25c81976857f9b4a5ae26de399e4dc3235ece86a3943e45ef45b0029f8b11bf
+    max_shard_bytes: 434217836
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_100_2.parquet
+    expected_sha256: 9fe4ba76b9c2fa2ef06bde654b0396f1d2c1de4d939907b43173efe89580fc49
+    max_shard_bytes: 432007279
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_100_3.parquet
+    expected_sha256: 5c5e88303b6f24a59bedb9224dd2e591d5096f37de3dbd186749a4c86860adae
+    max_shard_bytes: 426057547
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_100_4.parquet
+    expected_sha256: 84f0270e652de2c53946689a2f33e6e637521c6235358f126597ec2a352a1857
+    max_shard_bytes: 437587900
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_100_5.parquet
+    expected_sha256: 400ce699e16eb8a0822d47b36e4c2b5828f6c9744574940c8a6ba0d07fa280c3
+    max_shard_bytes: 424091836
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_100_6.parquet
+    expected_sha256: 1b99ac2cf8e6c1f6e5938acc8c4db8405654f0ee5c89d3e0d602d8a7a1faa279
+    max_shard_bytes: 438401204
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_100_7.parquet
+    expected_sha256: 3976ca68d9f12949449bf3a13efb8a564147de3ea3bba61020cc843309e9c4ed
+    max_shard_bytes: 427411655
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_100_8.parquet
+    expected_sha256: 9e31afb7ea476f1875ff0eaf128b2c70b981c64a5948d89300f3919d2548d059
+    max_shard_bytes: 429133086
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_100_9.parquet
+    expected_sha256: 8a4640d4879c5de44d4a744a76315ea536299d455faf320ac32e1a4239d12aaa
+    max_shard_bytes: 443427250
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_10_1.parquet
+    expected_sha256: 6055ec22fdf600f10a2b02b4b0ad7a1200cc374f18dc92bf13d0846f31a022b4
+    max_shard_bytes: 427030487
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_10_10.parquet
+    expected_sha256: efbb85554b1cb5572f70e76ecaf0bd81aaac735c07472f362f5856ad25112d11
+    max_shard_bytes: 431788371
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_10_2.parquet
+    expected_sha256: 5f4ae21126a48e4e408ca9206f9f0c374e2da6accedcd54e662e32addd701e01
+    max_shard_bytes: 433857667
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_10_3.parquet
+    expected_sha256: 60ec1af3d41d3e3363211056f59509fbbc7e943e94a15ad85201d2efe995b2af
+    max_shard_bytes: 424785932
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_10_4.parquet
+    expected_sha256: 61525e4194345a55956bc8580b9304cb140510015df0edf08a0ba2a517702535
+    max_shard_bytes: 431805739
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_10_5.parquet
+    expected_sha256: ea830a850f7c981cf73e7f78a447460ee7222283ee7eae44a3503fe3f844bf17
+    max_shard_bytes: 434310781
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_10_6.parquet
+    expected_sha256: caf70d27d94b888163a2f2b165121114243414c6ecd446fe3130ffce16fcdf8e
+    max_shard_bytes: 428939872
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_10_7.parquet
+    expected_sha256: e8d4f3defe97efcaf07807beaf4e52d45033609a146eda0995cdb7e329c72685
+    max_shard_bytes: 425933301
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_10_8.parquet
+    expected_sha256: b71c4261e4a41a4b50794861ef6e745d04dabc9030b96871d4c541e33a818b4b
+    max_shard_bytes: 441621624
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_10_9.parquet
+    expected_sha256: 65cef57e238993875c6a94cd4b57996ec12214a51cf1bb3bf77e2b175616ec28
+    max_shard_bytes: 442435382
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_11_1.parquet
+    expected_sha256: 2b8e718a606ac8d77a1ad64e9a3a3152b9cbfc740d5a5cb9f4e6bc5f69afd2d4
+    max_shard_bytes: 441951859
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_11_10.parquet
+    expected_sha256: 0a986501c5445a0882e486bf80290c0e23718538b1e5c58ff2c60da4c6577791
+    max_shard_bytes: 437581966
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_11_2.parquet
+    expected_sha256: 295ddc223c0f7cd04b940861be5e2d51d23392fa6f971eb411f73ffe75da82e2
+    max_shard_bytes: 436765307
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: common_corpus_1/subset_11_3.parquet
+    expected_sha256: ad1f5b80601d8303108d613cd3578122f509f11a4bdaafb7bf98831695be1fd0
+    max_shard_bytes: 444285839
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - identifier
+    language_field: language
+    allowed_languages:
+    - English

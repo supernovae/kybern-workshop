@@ -1,0 +1,48 @@
+id: standards_nist_nasa_handbooks
+kind: pdf_documents
+canonical_uri: https://nvlpubs.nist.gov/nistpubs/
+revision: '2026-11-29'
+license: Public Domain (U.S. Federal Government Works, 17 U.S.C. 105)
+license_url: https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications
+  - https://ntrs.nasa.gov/citations/20170001761
+  notices:
+  - Public-domain U.S. Government engineering & security handbooks (NASA Systems Engineering Handbook
+    SP-2016-6105, NIST SP 800-53r5, NIST SP 800-207 Zero Trust Architecture, NIST CSF 2.0).
+  - Uses Lab's deterministic pypdf 7.0.1 PDF extractor (#419); every PDF pinned by exact SHA-256 measured
+    2026-11-29.
+domains:
+- civic_standards
+document_kinds:
+- prose
+source_family: standards_nist_nasa_handbooks
+acquisition:
+  documents:
+  - name: nasa_sp_2016_6105_systems_engineering_handbook.txt
+    url: https://ntrs.nasa.gov/api/citations/20170001761/downloads/20170001761.pdf
+    expected_sha256: 3153ae2e53e29452d5997efafe280a5f05cd21b43a047e988a17e1dd5207a38e
+    max_bytes: 5000000
+  - name: nist_cswp_29_csf_2_0.txt
+    url: https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+    expected_sha256: 3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c
+    max_bytes: 2000000
+  - name: nist_sp_800_207_zero_trust.txt
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf
+    expected_sha256: 0290d6ece24874287316f4bf430fef770aa4ec08a2227c8f2c1e5b2ff975e03d
+    max_bytes: 1500000
+  - name: nist_sp_800_53r5_security_controls.txt
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+    expected_sha256: fc63bcd61715d0181dd8e85998b1e6201ae3515fc6626102101cab1841e11ec6
+    max_bytes: 7000000
+  extraction:
+    engine: pypdf
+    version: 7.0.1
+    max_seconds: 300
+  max_pages: 2500
+  max_text_bytes: 33554432
