@@ -17,8 +17,8 @@
 #
 # Per-card B70 VRAM (4x 32 GiB, bf16_sr): ~6.11 GiB dense core + 9.00 GiB
 # sharded PKM + ~2.02 GiB Muon+AdamW state = ~17.1 GiB static footprint, leaving
-# ~14.9 GiB for gradients and 4,096-token activations (use strategy: ffn_only,
-# and every_n_layers: 2 once model-lab PR #799 merges).
+# ~14.9 GiB for gradients and 4,096-token activations (use strategy: ffn_only
+# with every_n_layers: 2).
 vocab_size: 131072
 hidden_dim: 2560
 num_layers: 32
@@ -81,3 +81,4 @@ memory_nvme_dir: ../work/darkmatter/engram_nvme_3b
 memory_hot_cache_gib: 16.0
 memory_io_mode: o_direct
 memory_prefetch_lookahead: true
+memory_prefetch_workers: 8
