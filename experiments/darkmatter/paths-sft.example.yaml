@@ -1,0 +1,21 @@
+# Copy outside Git, fill in local paths and measured counts from
+# `klab data convert` (using convert-tools.example.yaml), and pass to
+# `klab config compose` last when assembling Stage 3 (`sft-tools.yaml`).
+model:
+  memory_nvme_dir: /nvme/darkmatter/engram_nvme_sft
+  memory_hot_cache_sizing_path: /nvme/darkmatter/engram_sizing.json
+tokenizer:
+  path: /data/darkmatter/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: agentic_v1
+  license: Mixed; see converted tool-use dataset receipt
+  train_path: /data/darkmatter/sft-tools/train.jsonl
+  validation_path: /data/darkmatter/sft-tools/validation.jsonl
+  cache_dir: /data/darkmatter/prepared-sft-tools
+  train_max_documents: REPLACE_WITH_CONVERTED_TRAIN_RECORDS
+  train_max_tokens: REPLACE_WITH_CONVERTED_TRAIN_TOKENS
+  validation_max_documents: REPLACE_WITH_CONVERTED_VALIDATION_RECORDS
+  validation_max_tokens: REPLACE_WITH_CONVERTED_VALIDATION_TOKENS
+logging:
+  root_dir: /data/darkmatter/runs

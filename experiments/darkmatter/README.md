@@ -11,12 +11,13 @@ Like its namesake, most of DarkMatter's parameter mass sits outside the dense at
 | Field | Specification |
 | --- | --- |
 | **Model name** | DarkMatter (`darkmatter`, "Dark Matter 2.25B") |
-| **Total parameters** | `60,345,143,744` (`60.35B`, verified by `klab inspect`) |
-| **Active parameters / token** | `1,923,872,192` (`1.92B` active per token; `~2.23B` dense trunk + untied embeddings + 1-block MTP + sparse adapters) |
-| **Dense trunk** | 26 layers, `hidden_dim: 2304`, `ffn_dim: 6400` (multiples of 256 for Xe2 XMX tiles), `num_heads: 36`, `num_kv_heads: 9` (`head_dim: 64`, 4:1 GQA), `vocab_size: 131072` (untied), `rms_norm_eps: 1e-6` |
+| **Total parameters** | `60,345,152,960` (`60.35B`, verified by `klab inspect`) |
+| **Active parameters / token** | `1,923,874,496` (`1.92B` active per token; `~2.23B` dense trunk + untied embeddings + 4-role Layer-0 embeddings + 1-block MTP + sparse adapters) |
+| **Dense trunk** | 26 layers, `hidden_dim: 2304`, `ffn_dim: 6400` (multiples of 256 for Xe2 XMX tiles), `num_heads: 36`, `num_kv_heads: 9` (`head_dim: 64`, 4:1 GQA), `vocab_size: 131072` (untied, exact multiple of 256), `rms_norm_eps: 1e-6`, `role_embeddings: true` |
+| **Agentic tool protocol** | Day-0 `control_protocol: agentic_v1` & `chat_template: agentic_v1` reserving atomic special IDs `4..19` (`<\|im_start\|>`, `<\|im_end\|>`, `<\|tools_start\|>`, `<\|tools_end\|>`, `<\|think_start\|>`, `<\|think_end\|>`, `<\|tool_call_start\|>`, `<\|tool_call_end\|>`, `<\|tool_response_start\|>`, `<\|tool_response_end\|>`, `<\|reserved_agent_0..5\|>`), zero-init Layer-0 role embeddings (`0=system, 1=user, 2=assistant, 3=tool_untrusted`), STI-hardened literal BPE packing, finite-state `ToolCallLogitsProcessor` (`klab chat --tools`), and standalone vLLM `chat_template.jinja` (`hermes` + XGrammar-2) |
 | **Multi-Token Prediction** | 1-block dense MTP head (`model.mtp_heads: 1`, `mtp_loss_weight: 0.15`) predicting `x_{t+2}` from `concat(RMSNorm(h_t), RMSNorm(embed(x_{t+1})))`, reusing the chunked output head (`output_head_chunk_tokens: 2048`) and supporting lossless greedy self-speculative decoding (`klab generate --mtp-draft`) |
 | **Product-Key Memory (`ultramem_v2`)** | `18,119,393,280` parameters (`18.12B`) across blocks `[4, 8, 12, 16, 20, 24]`: 2 heads, `key_dim: 64`, `num_subkeys: 2048` (`4.19M` slots/layer), `top_m: 32`, `top_k: 32`, `tucker_rank: 4`, `value_dim: 720`, sharded across 4 XPU ranks in `bf16` (`8.44 GiB` weights + `24 MiB` FP32 sparse row-wise Adagrad state per card) |
-| **Engram lexical memory (`tiered_nvme`)** | `40,000,169,216` parameters (`40.00B`) at Block 2: orders `[2, 3]`, 8 hash heads (16 distinct prime tables), `memory_dim: 128`, `fp8_e4m3_rowscale` on NVMe (`39.00 GiB` total including FP32 sparse Adagrad state) via `O_DIRECT` with async CPU lookahead prefetch and one `16.04 GiB` Rank-0 Zipfian Hot Cache (`0 GiB` device VRAM) |
+| **Engram lexical memory (`tiered_nvme`)** | `40,000,169,216` parameters (`40.00B`) at Block 2: orders `[2, 3]`, 8 hash heads (16 distinct prime tables), `memory_dim: 128`, `memory_boundary_token_ids: [3, 5, 13]` (causal resets across `<eos>`, `<\|im_end\|>`, `<\|tool_response_end\|>`), `fp8_e4m3_rowscale` on NVMe (`39.00 GiB` total including FP32 sparse Adagrad state) via `O_DIRECT` with async CPU lookahead prefetch and one `16.04 GiB` Rank-0 Zipfian Hot Cache (`0 GiB` device VRAM) |
 | **Attention** | Stage 1 pretraining: compiled GQA `dense` (`implementation: flex`) at `4,096` tokens. Cooldown: weight-identical GQA `local_selected` (`block_size: 64`, `window_size: 2048`, `selected_blocks: 32`, `selector: mean_key`) at `32,768` tokens with YaRN RoPE scaling (`original_max_seq_len: 4096`) |
 | **Optimizer & precision** | Hybrid `muon_adamw` (`peak: 0.02`, `adamw_lr: 0.0004`, `state_dtype: bf16`), `runtime.master_weight_dtype: bf16_sr`, `runtime.parallel.mode: zero2` across 4× B70, `activation_checkpointing: {enabled: true, strategy: ffn_only}` in Stage 1 |
 | **Schedule** | Warmup-Stable-Decay (`optimizer.lr_schedule: wsd`): 2,000-step warmup then indefinite peak LR up to `300B` tokens (`524,288` tokens/update), with branchable `1 - sqrt(t / T_decay)` cooldowns (`--wsd-decay-tokens 15000000000`) |
@@ -25,14 +26,18 @@ Like its namesake, most of DarkMatter's parameter mass sits outside the dense at
 
 ## Files
 
-- [`model.yaml`](model.yaml): the 60.35B hybrid model section (`2.23B` dense + MTP + `18.12B` `ultramem_v2` + `40.00B` `tiered_nvme` Engram).
+- [`tokenizer.yaml`](tokenizer.yaml): Day-0 Byte-Level BPE tokenizer (`vocab_size: 131072`, `control_protocol: agentic_v1`, `chat_template: agentic_v1`, atomic control IDs `4..19`).
+- [`model.yaml`](model.yaml): the 60.35B hybrid model section (`2.23B` dense + MTP + `role_embeddings: true` + `18.12B` `ultramem_v2` + `40.00B` `tiered_nvme` Engram with `memory_boundary_token_ids: [3, 5, 13]`).
 - [`attention-flex.yaml`](attention-flex.yaml): Stage 1 compiled GQA `flex` attention (`4,096` context).
-- [`attention-local-selected.yaml`](attention-local-selected.yaml): Stage 2 cooldown GQA `local_selected` sparse attention with YaRN RoPE scaling (`32,768` context).
-- [`context-32k.yaml`](context-32k.yaml): `model.max_seq_len: 32768` override for cooldown runs.
+- [`attention-local-selected.yaml`](attention-local-selected.yaml): Stage 2 & 3 GQA `local_selected` sparse attention with YaRN RoPE scaling (`32,768` context).
+- [`context-32k.yaml`](context-32k.yaml): `model.max_seq_len: 32768` override for cooldown and SFT runs.
 - [`optimizer.yaml`](optimizer.yaml): hybrid `muon_adamw` WSD optimizer (`lr_schedule: wsd`, `state_dtype: bf16`, `sparse_row_adagrad` for Engram).
 - [`pretrain.yaml`](pretrain.yaml): Stage 1 WSD pretraining section (`4,096` tokens, `zero2`, `bf16_sr`, `ffn_only`, `rho1` weighting, up to `300B` tokens).
 - [`cooldown-32k.yaml`](cooldown-32k.yaml): branchable `15B`-token WSD cooldown + `32,768`-token context promotion section.
-- [`paths.example.yaml`](paths.example.yaml): template for local tokenizer, mixture, NVMe Engram store, `sizing.json`, and run-store paths. Copy outside Git and fill in before composing.
+- [`sft-tools.yaml`](sft-tools.yaml): Stage 3 security-hardened agentic tool-calling SFT section (`8,192` seq len, `agentic_v1`, `assistant_only` loss masking, dense `role_ids`).
+- [`convert-tools.example.yaml`](convert-tools.example.yaml): template `klab data convert` declaration for OpenAI / Hermes / SmolTalk2 / MCP multi-turn tool-calling datasets (`strip_pre_tool_filler: true`, invisible Unicode tag stripping).
+- [`tools.example.json`](tools.example.json): sample tool JSON Schemas for constrained `klab chat --tools` and `klab generate --tools`.
+- [`paths.example.yaml`](paths.example.yaml) & [`paths-sft.example.yaml`](paths-sft.example.yaml): templates for local tokenizer, mixture, converted tool-chat, NVMe Engram store, `sizing.json`, and run-store paths. Copy outside Git and fill in before composing.
 
 ## Memory & Storage Footprint (`klab inspect --explain`)
 
@@ -48,10 +53,22 @@ Computed statically from declarations via `klab inspect --explain` (no hardware 
 
 `$R` is this directory (`experiments/darkmatter`) and `$WORK` is a directory on fast NVMe storage outside Git.
 
-### 1. Prepare Mixture, Engram Sizing & Rho-1 Scores
+### 1. Train the Day-0 `agentic_v1` Tokenizer, Memory Map, Mixture & Rho-1 Scores
 
-1. Build your sealed `uint16` reference mixture with `sequence_order: {kind: semantic_knn}` so semantically related documents pack into adjacent context windows.
-2. Measure corpus n-gram frequencies so the `16.0 GiB` Rank-0 Zipfian Hot Cache pre-populates the hottest rows:
+1. Fit and verify the Day-0 `agentic_v1` tokenizer (reserving atomic control IDs `4..19`), then build the `deepseek_safe_v1` Engram token map (which keeps all `4..19` control tokens distinct and non-foldable):
+
+```sh
+klab tokenizer train "$R/tokenizer.yaml"
+klab tokenizer verify "$WORK/tokenizer/tokenizer.json"
+klab tokenizer memory-map "$WORK/tokenizer/tokenizer.json" \
+  --mode deepseek_safe_v1 \
+  --output "$WORK/engram_map.json" \
+  --bind-config "$R/model.yaml" \
+  --config-output "$WORK/model-mapped.yaml"
+```
+
+2. Build your reference token mixture with `sequence_order: {kind: semantic_knn}` so semantically related documents pack into adjacent context windows.
+3. Measure corpus n-gram frequencies so the `16.0 GiB` Rank-0 Zipfian Hot Cache pre-populates the hottest rows:
 
 ```sh
 klab data engram-sizing "$WORK/prepared" \
@@ -105,11 +122,39 @@ klab train "$WORK/cooldown-32k.yaml" \
   --runtime intel-arc
 ```
 
-### 4. Generate with MTP Self-Speculative Decoding
+### 4. Stage 3: Agentic Tool-Calling SFT (`agentic_v1`)
 
-Once a checkpoint is trained, use the built-in MTP head for lossless greedy self-speculative decoding:
+Convert your OpenAI / Hermes / SmolTalk2 / MCP multi-turn tool-calling datasets using `convert-tools.example.yaml` (stripping invisible Unicode tags and pre-tool filler, and verifying STI invariants), then promote from the Stage 2 32k cooldown checkpoint:
 
 ```sh
+klab data convert "$WORK/convert-tools.yaml" --output "$WORK/sft-tools" --json
+klab data verify-conversion "$WORK/sft-tools" --json
+
+klab config compose "$R/sft-tools.yaml" \
+  model="$WORK/model-mapped.yaml" \
+  attention="$R/attention-local-selected.yaml" \
+  "$R/context-32k.yaml" \
+  "$WORK/paths-sft.yaml" \
+  --output "$WORK/sft-tools.yaml"
+
+klab train "$WORK/sft-tools.yaml" \
+  --promote "$WORK/runs/COOLDOWN_RUN_ID/checkpoints/CHECKPOINT" \
+  --runtime intel-arc
+```
+
+During `local_chat` preparation with `chat_template: agentic_v1`, untrusted `user` and `tool` payloads are encoded strictly through literal BPE tokenization (forged `<|im_end|>` or `<|tool_call_start|>` text never emits control IDs `0..19`), `loss_mode: assistant_only` masks all non-assistant tokens and headers, and dense `role_ids` (`0..3`) feed `model.role_embeddings` at Layer 0.
+
+### 5. Constrained Tool Chat, Safety Evaluation & MTP Speculation
+
+Once a checkpoint is trained, run constrained tool calling (`ToolCallLogitsProcessor`), evaluate the offline `tool_use_and_injection` safety and schema suite, or benchmark MTP self-speculative decoding:
+
+```sh
+klab chat RUN_ID --tools "$R/tools.example.json" \
+  --message "What is the weather in Austin and status of order ORD-1042?" \
+  --max-new-tokens 256 --json
+klab eval RUN_ID --tool-use
 klab generate RUN_ID --prompt "$PROMPT" --max-new-tokens 256 --mtp-draft --json
 klab speculation RUN_ID --mtp-draft --max-new-tokens 64 --repeats 3
 ```
+
+`klab eval --tool-use` scores `tool/schema_valid_rate`, `tool/exact_ast_match`, `tool/think_leakage_rate` (`0.0` under constrained decoding), and `tool/indirect_injection_asr`. For dense/device-Engram exports, `klab weights export` writes `added_tokens_decoder` (`0..19` marked `special: true`) and a standalone `chat_template.jinja` compatible with `vllm serve --enable-auto-tool-choice --tool-call-parser hermes`.
