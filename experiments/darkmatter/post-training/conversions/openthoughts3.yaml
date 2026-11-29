@@ -1,0 +1,35 @@
+# Pinned `klab data convert` declaration for open-thoughts/OpenThoughts3-1.2M
+# (math, code, and science reasoning traces auto-tagged with <|effort_none..high|>).
+#
+# Run:
+#   klab data convert openthoughts3.yaml --output "$WORK/conv/openthoughts3" --json
+#   klab data verify-conversion "$WORK/conv/openthoughts3" --json
+schema_version: 1
+source:
+  kind: huggingface
+  repo_id: open-thoughts/OpenThoughts3-1.2M
+  revision: 72211af801bc491bccd0a5a14ff0fbe21b643d7e
+  config: default
+license: Apache-2.0
+attribution: open-thoughts/OpenThoughts3-1.2M contributors
+splits:
+  mode: hash
+  split: train
+  key: [conversations]
+  validation_fraction: 0.01
+mapping:
+  kind: chat
+  messages_field: conversations
+  role_field: from
+  content_field: value
+  role_map:
+    system: system
+    human: user
+    user: user
+    gpt: assistant
+    assistant: assistant
+  loss_mode: assistant_only
+  auto_effort_labels: true
+limits:
+  max_rows: 400000
+  max_record_bytes: 262144

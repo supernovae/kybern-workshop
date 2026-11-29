@@ -2,13 +2,20 @@
 #
 # Reserves exact atomic control token IDs 4..19 while preserving <pad>=0,
 # <unk>=1, <bos>=2, <eos>=3 and keeping vocab_size an exact multiple of 256:
-#   4: <|im_start|>, 5: <|im_end|>, 6: <|tools_start|>, 7: <|tools_end|>,
-#   8: <|think_start|>, 9: <|think_end|>, 10: <|tool_call_start|>,
-#   11: <|tool_call_end|>, 12: <|tool_response_start|>,
-#   13: <|tool_response_end|>, 14..19: <|reserved_agent_0..5|>.
+#   4:  <|im_start|>             5:  <|im_end|>
+#   6:  <|tools_start|>          7:  <|tools_end|>
+#   8:  <|think_start|>          9:  <|think_end|>
+#   10: <|tool_call_start|>      11: <|tool_call_end|>
+#   12: <|tool_response_start|>  13: <|tool_response_end|>
+#   14: <|effort_none|> (0 think tokens)
+#   15: <|effort_low|>  (<=256 think tokens)
+#   16: <|effort_med|>  (<=1024 think tokens)
+#   17: <|effort_high|> (<=4096 think tokens)
+#   18: <|reserved_agent_4|>     19: <|reserved_agent_5|>
 #
-# vocab_size: 131072 matches model.yaml (512 * 256). Use segment_dtype:
-# int32 for this tokenizer in both reference mixture declarations.
+# vocab_size: 131072 matches model.yaml (512 * 256); use segment_dtype: int32
+# in reference mixture declarations. (If deploying a uint16-safe token store,
+# derive a matching 49152- or 32768-vocab pair — both exact multiples of 256.)
 schema_version: 1
 vocab_size: 131072
 min_frequency: 2

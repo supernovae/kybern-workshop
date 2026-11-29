@@ -1,0 +1,24 @@
+# Composable Stage 3A sparse-memory damping overlay for `klab config compose`.
+#
+# Lowers the 18.12B ultramem_v2 PKM value-shard LR multiplier from 5.0 to 0.10
+# while keeping q1/q2 projections, sub-keys (K1, K2), Tucker core, W_gate,
+# role_embeddings, Engram W_K/W_V/conv, and the 1-block MTP head
+# (`mtp_loss_weight: 0.15`) at full 1.0x dense LR.
+#
+# Pair with `instruct-think-tool.yaml` (`memory_table_lr_multiplier: 0.05` on
+# the 40.00B Engram table). Compose after `model-mapped.yaml`.
+model:
+  mtp_loss_weight: 0.15
+  layers:
+    - blocks: [4, 8, 12, 16, 20, 24]
+      ffn:
+        kind: ultramem_v2
+        params:
+          num_heads: 2
+          key_dim: 64
+          num_subkeys: 2048
+          top_m: 32
+          top_k: 32
+          tucker_rank: 4
+          value_dim: 720
+          sparse_lr_multiplier: 0.10

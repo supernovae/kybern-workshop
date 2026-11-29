@@ -1,0 +1,14 @@
+# 32,768-token context extension using YaRN RoPE scaling from the 4,096-token
+# pretraining context (factor 8). Compose after model.yaml and
+# attention-local-selected.yaml when building cooldown-32k.yaml.
+#
+# Compare against context-32k-abf.yaml (and try-abf-1m.yaml / try-abf-2m.yaml)
+# before committing the full 15B-token WSD cooldown: in DevMind's 16K study,
+# RoPE ABF retrieved across >10K long_needle depths where YaRN degraded.
+model:
+  max_seq_len: 32768
+attention:
+  rope_base: 10000.0
+  rope_scaling:
+    type: yarn
+    original_max_seq_len: 4096

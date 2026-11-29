@@ -1,0 +1,7 @@
+# `klab try` delta testing RoPE ABF at base 2,000,000 for 32,768-token
+# long_needle retrieval and short-context retention against YaRN / base 1,000,000.
+kind: delta
+question: Does RoPE ABF (base 2,000,000) improve 32,768-token long_needle retrieval over base 1,000,000 without hurting short-context loss?
+set:
+  attention.rope_base: 2000000.0
+  attention.rope_scaling: null

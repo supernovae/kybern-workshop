@@ -1,0 +1,60 @@
+# Stage 2 branchable 15B-token WSD cooldown mixture template (32,768-token rows).
+#
+# Adds a 5% (750M-token) structured reasoning + tool-schema priming stratum
+# (`reasoning_tools`) alongside the pretraining strata so the 18.12B ultramem_v2
+# PKM sub-keys (K1, K2) and Tucker cores adapt to <|think_start|> and
+# <|tools_start|> hidden states before the 1 - sqrt(t / T_decay) LR schedule
+# decays to floor.
+#
+# Copy outside Git, fill the ${...} placeholders from your verified corpus
+# release and tokenizer receipts, and materialize with:
+#   klab corpus materialize-mixture "$WORK/cooldown-mixture.yaml" --output "$WORK/cooldown-mixture"
+#   klab corpus verify-mixture "$WORK/cooldown-mixture.yaml" --output "$WORK/cooldown-mixture" --audit
+schema_version: 1
+release_path: ${RELEASE_PATH}
+tokenizer_config: ${TOKENIZER_CONFIG}
+family_inventory: ${FAMILY_INVENTORY}
+source_strata:
+  web_curated: web
+  web_curated_heldout: web
+  wiki_encyclopedia: wiki
+  wiki_encyclopedia_heldout: wiki
+  code_repositories: code
+  code_repositories_heldout: code
+  math_stem: math
+  math_stem_heldout: math
+  technical_docs: reference
+  technical_docs_heldout: reference
+  # 5% structured reasoning + tool-schema priming stratum rendered with
+  # agentic_v1 control tags (<|tools_start|>, <|think_start|>, <|effort_*|>).
+  reasoning_tool_priming: reasoning_tools
+  reasoning_tool_priming_heldout: reasoning_tools
+target_quotas:
+  web: 5250000000           # 35%
+  wiki: 1050000000          # 7%
+  code: 4800000000          # 32%
+  math: 2250000000          # 15%
+  reference: 900000000      # 6%
+  reasoning_tools: 750000000  # 5% structured reasoning + tool-schema priming
+seed: 32768
+max_exposures: 2
+tokenizer_origin_release_id: ${RELEASE_ID}
+packing: document_start
+row_tokens: 32768
+token_cache: sealed
+token_output: references
+# Day-0 DarkMatter uses vocab_size: 131072, which requires int32 token IDs.
+segment_dtype: int32
+strata:
+  web:
+    min_document_tokens: 4096
+  wiki:
+    min_document_tokens: 4096
+  code:
+    min_document_tokens: 4096
+  math:
+    min_document_tokens: 4096
+  reference:
+    min_document_tokens: 4096
+  reasoning_tools:
+    min_document_tokens: 1024

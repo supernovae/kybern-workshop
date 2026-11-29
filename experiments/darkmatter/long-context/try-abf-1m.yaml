@@ -1,0 +1,7 @@
+# `klab try` delta comparing RoPE ABF (base 1,000,000) against YaRN on a
+# shortened Stage 2 cooldown arm from the same verified Stage 1 checkpoint.
+kind: delta
+question: Does RoPE ABF (base 1,000,000) beat YaRN on >10k long_needle retrieval at 32,768 tokens?
+set:
+  attention.rope_base: 1000000.0
+  attention.rope_scaling: null

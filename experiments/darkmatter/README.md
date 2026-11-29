@@ -14,31 +14,38 @@ Like its namesake, most of DarkMatter's parameter mass sits outside the dense at
 | **Total parameters** | `60,345,152,960` (`60.35B`, verified by `klab inspect`) |
 | **Active parameters / token** | `1,923,874,496` (`1.92B` active per token; `~2.23B` dense trunk + untied embeddings + 4-role Layer-0 embeddings + 1-block MTP + sparse adapters) |
 | **Dense trunk** | 26 layers, `hidden_dim: 2304`, `ffn_dim: 6400` (multiples of 256 for Xe2 XMX tiles), `num_heads: 36`, `num_kv_heads: 9` (`head_dim: 64`, 4:1 GQA), `vocab_size: 131072` (untied, exact multiple of 256), `rms_norm_eps: 1e-6`, `role_embeddings: true` |
-| **Agentic tool protocol** | Day-0 `control_protocol: agentic_v1` & `chat_template: agentic_v1` reserving atomic special IDs `4..19` (`<\|im_start\|>`, `<\|im_end\|>`, `<\|tools_start\|>`, `<\|tools_end\|>`, `<\|think_start\|>`, `<\|think_end\|>`, `<\|tool_call_start\|>`, `<\|tool_call_end\|>`, `<\|tool_response_start\|>`, `<\|tool_response_end\|>`, `<\|reserved_agent_0..5\|>`), zero-init Layer-0 role embeddings (`0=system, 1=user, 2=assistant, 3=tool_untrusted`), STI-hardened literal BPE packing, finite-state `ToolCallLogitsProcessor` (`klab chat --tools`), and standalone vLLM `chat_template.jinja` (`hermes` + XGrammar-2) |
-| **Multi-Token Prediction** | 1-block dense MTP head (`model.mtp_heads: 1`, `mtp_loss_weight: 0.15`) predicting `x_{t+2}` from `concat(RMSNorm(h_t), RMSNorm(embed(x_{t+1})))`, reusing the chunked output head (`output_head_chunk_tokens: 2048`) and supporting lossless greedy self-speculative decoding (`klab generate --mtp-draft`) |
-| **Product-Key Memory (`ultramem_v2`)** | `18,119,393,280` parameters (`18.12B`) across blocks `[4, 8, 12, 16, 20, 24]`: 2 heads, `key_dim: 64`, `num_subkeys: 2048` (`4.19M` slots/layer), `top_m: 32`, `top_k: 32`, `tucker_rank: 4`, `value_dim: 720`, sharded across 4 XPU ranks in `bf16` (`8.44 GiB` weights + `24 MiB` FP32 sparse row-wise Adagrad state per card) |
-| **Engram lexical memory (`tiered_nvme`)** | `40,000,169,216` parameters (`40.00B`) at Block 2: orders `[2, 3]`, 8 hash heads (16 distinct prime tables), `memory_dim: 128`, `memory_boundary_token_ids: [3, 5, 13]` (causal resets across `<eos>`, `<\|im_end\|>`, `<\|tool_response_end\|>`), `fp8_e4m3_rowscale` on NVMe (`39.00 GiB` total including FP32 sparse Adagrad state) via `O_DIRECT` with async CPU lookahead prefetch and one `16.04 GiB` Rank-0 Zipfian Hot Cache (`0 GiB` device VRAM) |
-| **Attention** | Stage 1 pretraining: compiled GQA `dense` (`implementation: flex`) at `4,096` tokens. Cooldown: weight-identical GQA `local_selected` (`block_size: 64`, `window_size: 2048`, `selected_blocks: 32`, `selector: mean_key`) at `32,768` tokens with YaRN RoPE scaling (`original_max_seq_len: 4096`) |
+| **Agentic tool & reasoning protocol** | Day-0 `control_protocol: agentic_v1` & `chat_template: agentic_v1` reserving atomic special IDs `4..19` (`<\|im_start\|>`, `<\|im_end\|>`, `<\|tools_start\|>`, `<\|tools_end\|>`, `<\|think_start\|>`, `<\|think_end\|>`, `<\|tool_call_start\|>`, `<\|tool_call_end\|>`, `<\|tool_response_start\|>`, `<\|tool_response_end\|>`, `14: <\|effort_none\|>` (`0` tok), `15: <\|effort_low\|>` (`<=256` tok), `16: <\|effort_med\|>` (`<=1024` tok), `17: <\|effort_high\|>` (`<=4096` tok), `18..19: <\|reserved_agent_4..5\|>`), zero-init Layer-0 role embeddings (`0=system, 1=user, 2=assistant, 3=tool_untrusted`), Interleaved Thinking history preservation across active tool turns, STI-hardened literal BPE packing, finite-state `ToolCallLogitsProcessor` with hard `<\|effort_*\|>` caps, and standalone vLLM `chat_template.jinja` (`hermes` + XGrammar-2) |
+| **Multi-Token Prediction** | 1-block dense MTP head (`model.mtp_heads: 1`, `mtp_loss_weight: 0.15`) predicting `x_{t+2}` from `concat(RMSNorm(h_t), RMSNorm(embed(x_{t+1})))`, reusing the chunked output head (`output_head_chunk_tokens: 2048`) and supporting lossless greedy self-speculative decoding (`klab generate --mtp-draft`, `klab rlvr` anchor rollouts) |
+| **Product-Key Memory (`ultramem_v2`)** | `18,119,393,280` parameters (`18.12B`) across blocks `[4, 8, 12, 16, 20, 24]`: 2 heads, `key_dim: 64`, `num_subkeys: 2048` (`4.19M` slots/layer), `top_m: 32`, `top_k: 32`, `tucker_rank: 4`, `value_dim: 720`, sharded across 4 XPU ranks in `bf16` (`8.44 GiB` weights + `24 MiB` FP32 sparse row-wise Adagrad state per card); `sparse_lr_multiplier: 5.0` (pretrain) -> `0.10` (Stage 3A SFT) -> `0.0` frozen (Stage 3B preference & Stage 4 RLVR) |
+| **Engram lexical memory (`tiered_nvme`)** | `40,000,169,216` parameters (`40.00B`) at Block 2: orders `[2, 3]`, 8 hash heads (16 distinct prime tables), `memory_dim: 128`, `memory_conv_kernel_size: 4`, `memory_boundary_token_ids: [3, 5, 13]` (causal resets across `<eos>`, `<\|im_end\|>`, `<\|tool_response_end\|>`), `memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]` (skips `<\|think_start\|>`, `<\|think_end\|>`, `<\|effort_*\|>` so n-grams bridge smoothly into `<\|tool_call_start\|>` and replies), `fp8_e4m3_rowscale` on NVMe (`39.00 GiB` total including FP32 sparse Adagrad state) via `O_DIRECT` with async CPU lookahead prefetch and one `16.04 GiB` Rank-0 Zipfian Hot Cache (`0 GiB` device VRAM); `memory_table_lr_multiplier: 5.0` -> `0.05` (Stage 3A) -> `0.0` read-only NVMe (Stage 3B & Stage 4) |
+| **Attention** | Stage 1 pretraining: compiled GQA `dense` (`implementation: flex`) at `4,096` tokens. Stage 2 cooldown: weight-identical GQA `local_selected` (`block_size: 64`, `window_size: 2048`, `selected_blocks: 32`, `selector: mean_key`) at `32,768` tokens comparing RoPE ABF (`rope_base: 1M / 2M`) against YaRN (`original_max_seq_len: 4096`) |
 | **Optimizer & precision** | Hybrid `muon_adamw` (`peak: 0.02`, `adamw_lr: 0.0004`, `state_dtype: bf16`), `runtime.master_weight_dtype: bf16_sr`, `runtime.parallel.mode: zero2` across 4× B70, `activation_checkpointing: {enabled: true, strategy: ffn_only}` in Stage 1 |
 | **Schedule** | Warmup-Stable-Decay (`optimizer.lr_schedule: wsd`): 2,000-step warmup then indefinite peak LR up to `300B` tokens (`524,288` tokens/update), with branchable `1 - sqrt(t / T_decay)` cooldowns (`--wsd-decay-tokens 15000000000`) |
 | **Data pipeline** | Sealed `int32` reference token mixture ordered by `sequence_order: {kind: semantic_knn}` (multi-core LSH + greedy NN-TSP) and offline Rho-1 selective token weighting (`klab data score-rho1 --keep-fraction 0.70 --min-weight 0.15`, `training.token_loss_weighting: rho1`) |
 | **Target hardware** | 4× Intel Arc Pro B70 (`32 GiB` VRAM each), `84 GiB` systemd host RAM limit, PCIe Gen4/Gen5 NVMe scratch volume (`>= 200 GiB` free for Engram NVMe store + incremental checkpoints) |
 
+## How Interleaved Thinking Drives the 40B Engram & 18.12B PKM ("Internal Self-RAG")
+
+DarkMatter uses explicit token-emitting thinking blocks (`<|think_start|>...<|think_end|>`) as an internal retrieval loop over its `58.12B` sparse parameter store:
+
+1. **Every emitted thought token queries both memories.** Inside `<|think_start|>...<|think_end|>`, Block 2's `40.00B` `tiered_nvme` Engram continuously hashes causal `[2, 3]`-grams (refined by `memory_conv_kernel_size: 4`) while layers `[4, 8, 12, 16, 20, 24]` query the `18.12B` `ultramem_v2` Tucker-core PKM tables from the evolving hidden state. Writing out intermediate entities, variable names, equations, or API fields actively pulls stored facts and idioms out of Engram and PKM before committing to a tool call or final answer.
+2. **Clean boundaries and tag skipping.** `memory_boundary_token_ids: [3, 5, 13]` hard-resets Engram across `<eos>`, `<|im_end|>`, and `<|tool_response_end|>` so untrusted tool output never bleeds into the next lexical window, while `memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]` excludes `<|think_start|>`, `<|think_end|>`, and `<|effort_none..high|>` from n-gram addressing so structural tags never pollute prime tables and lexical context bridges smoothly across `<|think_end|>` into `<|tool_call_start|>` or the reply.
+3. **Why token-emitting micro-thoughts instead of full-stack latent looping (`LoopLM`).** Looping hidden states through the transformer stack multiplies dense attention/FFN compute without producing fresh token IDs for Block 2's lexical n-gram index. Token-emitting micro-thoughts refresh both Engram and PKM at every step, stay bounded via `<|effort_none|low|med|high|>` caps (plus hard `\n<|think_end|>\n` closure), preserve KV-cache prefix stability across active `assistant -> tool -> assistant` steps via Interleaved Thinking retention, and hand multi-step verification off to real external tools.
+4. **Why sparse value tables are damped in SFT and frozen in Preference & RLVR.** Post-training datasets touch a tiny slice of the `500M` Engram rows and `25.1M` PKM slots; running full pretraining sparse learning rates (`5.0×`) overwrites long-tail pretraining facts. Stage 3A damps Engram values to `0.05×` and PKM value shards to `0.10×` while keeping the `2.23B` trunk, `role_embeddings`, Engram `W_K / W_V / conv`, PKM routers/sub-keys/Tucker cores/`W_gate`, and MTP head at `1.0×`. Stage 3B preference tuning and Stage 4 RLVR freeze both value tables at `0.0×`, sharpening retrieval routing and tool restraint while keeping the `40.00B` `O_DIRECT` NVMe store 100% read-only during rollouts.
+
 ## Files
 
-- [`tokenizer.yaml`](tokenizer.yaml): Day-0 Byte-Level BPE tokenizer (`vocab_size: 131072`, `control_protocol: agentic_v1`, `chat_template: agentic_v1`, atomic control IDs `4..19`).
-- [`model.yaml`](model.yaml): the 60.35B hybrid model section (`2.23B` dense + MTP + `role_embeddings: true` + `18.12B` `ultramem_v2` + `40.00B` `tiered_nvme` Engram with `memory_boundary_token_ids: [3, 5, 13]`).
+- [`tokenizer.yaml`](tokenizer.yaml): Day-0 Byte-Level BPE tokenizer (`vocab_size: 131072`, `control_protocol: agentic_v1`, `chat_template: agentic_v1`, atomic control IDs `4..19` including `14..17` `<|effort_none|low|med|high|>`).
+- [`model.yaml`](model.yaml): the 60.35B hybrid model section (`2.23B` dense + MTP + `role_embeddings: true` + `18.12B` `ultramem_v2` + `40.00B` `tiered_nvme` Engram with `memory_boundary_token_ids: [3, 5, 13]` and `memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]`).
 - [`attention-flex.yaml`](attention-flex.yaml): Stage 1 compiled GQA `flex` attention (`4,096` context).
-- [`attention-local-selected.yaml`](attention-local-selected.yaml): Stage 2 & 3 GQA `local_selected` sparse attention with YaRN RoPE scaling (`32,768` context).
-- [`context-32k.yaml`](context-32k.yaml): `model.max_seq_len: 32768` override for cooldown and SFT runs.
+- [`attention-local-selected.yaml`](attention-local-selected.yaml): Stage 2 & 3 GQA `local_selected` sparse attention (`32,768` context).
+- [`context-32k.yaml`](context-32k.yaml) & [`long-context/`](long-context/): composable Stage 2 32K context extensions (`context-32k-yarn.yaml`, `context-32k-abf.yaml`), `klab try` deltas (`try-abf-1m.yaml`, `try-abf-2m.yaml`), and `cooldown-mixture.template.yaml` (with a `5%` structured reasoning + tool-schema priming stratum).
 - [`rho1-reference.yaml`](rho1-reference.yaml) and [`paths-rho1-reference.example.yaml`](paths-rho1-reference.example.yaml): a separate, same-tokenizer dense reference run for Rho-1 scoring.
 - [`optimizer.yaml`](optimizer.yaml): hybrid `muon_adamw` WSD optimizer (`lr_schedule: wsd`, `state_dtype: bf16`, `sparse_row_adagrad` for Engram).
 - [`pretrain.yaml`](pretrain.yaml): Stage 1 WSD pretraining section (`4,096` tokens, `zero2`, `bf16_sr`, `ffn_only`, `rho1` weighting, up to `300B` tokens).
 - [`cooldown-32k.yaml`](cooldown-32k.yaml): branchable `15B`-token WSD cooldown + `32,768`-token context promotion section.
-- [`sft-tools.yaml`](sft-tools.yaml): Stage 3 security-hardened agentic tool-calling SFT section (`8,192` seq len, `agentic_v1`, `assistant_only` loss masking, dense `role_ids`).
-- [`convert-tools.example.yaml`](convert-tools.example.yaml): template `klab data convert` declaration for OpenAI / Hermes / SmolTalk2 / MCP multi-turn tool-calling datasets (`strip_pre_tool_filler: true`, invisible Unicode tag stripping).
-- [`tools.example.json`](tools.example.json): sample tool JSON Schemas for constrained `klab chat --tools` and `klab generate --tools`.
-- [`paths.example.yaml`](paths.example.yaml) & [`paths-sft.example.yaml`](paths-sft.example.yaml): templates for local tokenizer, mixture, converted tool-chat, NVMe Engram store, `sizing.json`, and run-store paths. Copy outside Git and fill in before composing.
+- [`post-training/`](post-training/README.md): full multi-stage post-training stack — pinned upstream `klab data convert` declarations (`conversions/`), Reverse Speculative Decoding (`distill-rsd.yaml` + Apache-2.0/MIT Teacher Model Matrix), Stage 3A sparse-damped SFT (`instruct-think-tool.yaml`, `model-sft-damped.yaml`), Stage 3B memory-frozen preference (`prefer-apo.yaml`, `model-memory-frozen.yaml`), and Stage 4 memory-frozen budgeted RLVR (`rlvr-grpo.yaml`).
+- [`sft-tools.yaml`](sft-tools.yaml), [`convert-tools.example.yaml`](convert-tools.example.yaml), [`tools.example.json`](tools.example.json), [`paths.example.yaml`](paths.example.yaml), and [`paths-sft.example.yaml`](paths-sft.example.yaml): baseline tool SFT template, sample tool schemas, and local path templates.
 
 ## Memory & Storage Footprint (`klab inspect --explain`)
 
@@ -135,15 +142,15 @@ klab stage "$WORK/pretrain.yaml" --through warmup --runtime intel-arc
 
 When Lab spawns the four XPU ranks (`device_index: 0`, `secondary_device_indices: [1, 2, 3]`), it automatically exports `ZE_AFFINITY_MASK` per rank together with `CCL_ZE_CACHE_OPEN_IPC_HANDLES=0`, `CCL_SYCL_ALLREDUCE_TMP_BUF=1`, `CCL_SYCL_REDUCE_SCATTER_TMP_BUF=1`, `UR_L0_ENABLE_RELAXED_ALLOCATION_LIMITS=1`, and `TORCHINDUCTOR_COMPILE_THREADS=1`.
 
-### 3. Branch a 32k WSD Cooldown from Any Verified Checkpoint
+### 3. Branch a 32K WSD Cooldown (`long-context/`)
 
-At any point during stable pretraining (for example 50B, 150B, or 285B tokens), branch an independent `15B`-token `1 - sqrt(t / T_decay)` cooldown that simultaneously extends context from `4,096` to `32,768` tokens with YaRN and `local_selected` attention:
+At any point during stable pretraining (for example 50B, 150B, or 285B tokens), branch an independent `15B`-token `1 - sqrt(t / T_decay)` cooldown with a `5%` structured reasoning + tool-schema priming stratum (`long-context/cooldown-mixture.template.yaml`) that promotes context from `4,096` to `32,768` tokens using `local_selected` attention. Compare RoPE ABF (`try-abf-1m.yaml`, `try-abf-2m.yaml`) against YaRN (`context-32k-yarn.yaml`) before committing the full `15B`-token budget (see [post-training/README.md](post-training/README.md#stage-2-32k-long-context-wsd-cooldown-long-context)):
 
 ```sh
 klab config compose "$R/cooldown-32k.yaml" \
   model="$WORK/model-mapped.yaml" \
   attention="$R/attention-local-selected.yaml" \
-  "$R/context-32k.yaml" \
+  "$R/long-context/context-32k-abf.yaml" \
   "$WORK/paths-32k.yaml" \
   --output "$WORK/cooldown-32k.yaml"
 
@@ -153,36 +160,48 @@ klab train "$WORK/cooldown-32k.yaml" \
   --runtime intel-arc
 ```
 
-### 4. Stage 3: Agentic Tool-Calling SFT (`agentic_v1`)
+### 4. Stages 3A, 3B & 4: RSD Thinking/Tool SFT, Preference & Memory-Frozen RLVR
 
-Convert your OpenAI / Hermes / SmolTalk2 / MCP multi-turn tool-calling datasets using `convert-tools.example.yaml` (stripping invisible Unicode tags and pre-tool filler, and verifying STI invariants), then promote from the Stage 2 32k cooldown checkpoint:
+Follow [`post-training/README.md`](post-training/README.md) for the complete multi-stage post-training pipeline, pinned dataset conversions (`HuggingFaceTB/smoltalk2`, `open-thoughts/OpenThoughts3-1.2M`, `nvidia/OpenCodeInstruct`, `Agent-Ark/Toucan-1.5M`), the permissive Apache-2.0/MIT Teacher Model Matrix (`Qwen/Qwen3.8-27B-FP8` 3+1 B70 split, `Muse-Glimmer-30B`, `gemma-4-31B-it-FP8-dynamic`, `GLM-5.3-Flash`, `DeepSeek-V4.1-Flash`, `gpt-oss-120b`), and sparse-memory protection:
 
 ```sh
-klab data convert "$WORK/convert-tools.yaml" --output "$WORK/sft-tools" --json
-klab data verify-conversion "$WORK/sft-tools" --json
-
-klab config compose "$R/sft-tools.yaml" \
+# Stage 3A: Student-aligned RSD traces + damped SFT (Engram 0.05x, PKM 0.10x)
+klab data distill-rsd --config "$WORK/distill-rsd.yaml" --runtime intel-arc --json
+klab config compose "$R/post-training/instruct-think-tool.yaml" \
   model="$WORK/model-mapped.yaml" \
+  "$R/post-training/model-sft-damped.yaml" \
   attention="$R/attention-local-selected.yaml" \
-  "$R/context-32k.yaml" \
-  "$WORK/paths-sft.yaml" \
-  --output "$WORK/sft-tools.yaml"
-
-klab train "$WORK/sft-tools.yaml" \
+  "$R/long-context/context-32k-abf.yaml" \
+  "$WORK/paths-instruct.yaml" \
+  --output "$WORK/instruct-think-tool.yaml"
+klab train "$WORK/instruct-think-tool.yaml" \
   --promote "$WORK/runs/COOLDOWN_RUN_ID/checkpoints/CHECKPOINT" \
   --runtime intel-arc
+
+# Stage 3B: Tool restraint & execution preference (Engram 0.0x read-only, PKM 0.0x frozen)
+klab config compose "$R/post-training/prefer-apo.yaml" \
+  model="$WORK/model-mapped.yaml" \
+  "$R/post-training/model-memory-frozen.yaml" \
+  attention="$R/attention-local-selected.yaml" \
+  "$R/long-context/context-32k-abf.yaml" \
+  "$WORK/paths-prefer.yaml" \
+  --output "$WORK/prefer-apo.yaml"
+klab train "$WORK/prefer-apo.yaml" --runtime intel-arc
+
+# Stage 4: Memory-frozen budgeted RLVR (G=8, --mtp-draft, bf16_sr, ffn_only, DECS penalty)
+klab rlvr "$WORK/rlvr-grpo.yaml" --runtime intel-arc --json
 ```
 
 During `local_chat` preparation with `chat_template: agentic_v1`, untrusted `user` and `tool` payloads are encoded strictly through literal BPE tokenization (forged `<|im_end|>` or `<|tool_call_start|>` text never emits control IDs `0..19`), `loss_mode: assistant_only` masks all non-assistant tokens and headers, and dense `role_ids` (`0..3`) feed `model.role_embeddings` at Layer 0.
 
-### 5. Constrained Tool Chat, Safety Evaluation & MTP Speculation
+### 5. Constrained Tool Chat, Effort Budgets, Safety Evaluation & MTP Speculation
 
-Once a checkpoint is trained, run constrained tool calling (`ToolCallLogitsProcessor`), evaluate the offline `tool_use_and_injection` safety and schema suite, or benchmark MTP self-speculative decoding:
+Once a checkpoint is trained, run constrained tool calling (`ToolCallLogitsProcessor` with Interleaved Thinking and `--effort none|low|med|high`), evaluate the offline `tool_use_and_injection` safety and schema suite, or benchmark MTP self-speculative decoding:
 
 ```sh
-klab chat RUN_ID --tools "$R/tools.example.json" \
+klab chat RUN_ID --tools "$R/tools.example.json" --effort med \
   --message "What is the weather in Austin and status of order ORD-1042?" \
-  --max-new-tokens 256 --json
+  --max-new-tokens 512 --json
 klab eval RUN_ID --tool-use
 klab generate RUN_ID --prompt "$PROMPT" --max-new-tokens 256 --mtp-draft --json
 klab speculation RUN_ID --mtp-draft --max-new-tokens 64 --repeats 3

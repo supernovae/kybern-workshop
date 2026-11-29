@@ -1,0 +1,31 @@
+# Reverse Speculative Decoding (RSD) student-aligned trace generator recipe
+# (Kim et al., "In Their Own Words", arXiv:2509.22230).
+#
+# Copy outside Git, point `prompts`, `runs_dir`, `student_run`, and `output` at
+# your local workspace, serve Qwen/Qwen3.8-27B-FP8 (Apache-2.0) via vLLM on
+# B70 GPUs 0..2 (3+1 split) while scoring under Stage-2 DarkMatter on GPU 3:
+#   klab data distill-rsd --config "$WORK/distill-rsd.yaml" --runtime intel-arc --json
+#
+# Filters candidate teacher traces under DarkMatter's exact next-token
+# distribution P_student(y_t | context) >= 0.02 and deterministic verifiers
+# (numeric math, sandboxed python_test, and tool_ast), emitting verified
+# local_chat v2 splits auto-tagged with <|effort_none|low|med|high|>.
+schema_version: 1
+name: darkmatter-rsd-qwen38-27b
+prompts: ../../work/darkmatter/rsd/prompts.jsonl
+runs_dir: ../../work/darkmatter/runs
+student_run: darkmatter-cooldown-32k
+teacher_endpoint: http://127.0.0.1:8000/v1/chat/completions
+teacher_model: Qwen/Qwen3.8-27B-FP8
+teacher_api_key_env: VLLM_API_KEY
+output: ../../work/darkmatter/rsd/aligned-chat
+mode: score_reject
+threshold: 0.02
+max_low_prob_fraction: 0.25
+samples_per_prompt: 4
+max_new_tokens: 4096
+temperature: 0.7
+top_k: 50
+seed: 42
+validation_fraction: 0.05
+backend: xpu

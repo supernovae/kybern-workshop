@@ -67,8 +67,16 @@ memory_table_sizes:
   - 26041817
 memory_independent_init: true
 # Reset causal n-gram windows across <eos> (3), <|im_end|> (5), and
-# <|tool_response_end|> (13) from control_protocol: agentic_v1.
+# <|tool_response_end|> (13) from control_protocol: agentic_v1 so Engram never
+# leaks across turns or untrusted tool payloads, while firing continuously
+# inside <|think_start|>...<|think_end|> reasoning blocks.
 memory_boundary_token_ids: [3, 5, 13]
+# Skip structural thinking and effort tags (<|think_start|>=8, <|think_end|>=9,
+# <|effort_none|>=14, <|effort_low|>=15, <|effort_med|>=16, <|effort_high|>=17)
+# when forming Engram [2, 3]-gram windows so structural markers do not pollute
+# prime tables and lexical context bridges smoothly from <|think_end|> into
+# <|tool_call_start|> or assistant replies.
+memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]
 memory_storage: tiered_nvme
 memory_storage_dtype: fp8_e4m3_rowscale
 memory_nvme_dir: ../work/darkmatter/engram_nvme
