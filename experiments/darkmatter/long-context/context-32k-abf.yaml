@@ -1,0 +1,12 @@
+# 32,768-token context extension using Adjusted Base Frequency (RoPE ABF,
+# base 1,000,000, no YaRN rescaling). Compose after model.yaml and
+# attention-local-selected.yaml when building cooldown-32k.yaml and later stages.
+#
+# Motivated by DevMind's 16K paired comparison (experiments/devmind/results/
+# long-context-16k/README.md), where RoPE base 1,000,000 retrieved needles at
+# every length and depth above 10,000 tokens while YaRN failed past 10K.
+model:
+  max_seq_len: 32768
+attention:
+  rope_base: 1000000.0
+  rope_scaling: null

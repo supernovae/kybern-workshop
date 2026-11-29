@@ -1,0 +1,21 @@
+# Copy outside Git, fill in local paths and measured counts from your merged
+# converted + RSD local_chat splits, and pass last to `klab config compose`
+# when assembling Stage 3A (`instruct-think-tool.yaml`).
+model:
+  memory_nvme_dir: /nvme/darkmatter/engram_nvme_sft
+  memory_hot_cache_sizing_path: /nvme/darkmatter/engram_sizing.json
+tokenizer:
+  path: /data/darkmatter/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: agentic_v1
+  license: Mixed; see post-training/README.md and conversion receipts
+  train_path: /data/darkmatter/post-training/sft-think-tool/train.jsonl
+  validation_path: /data/darkmatter/post-training/sft-think-tool/validation.jsonl
+  cache_dir: /data/darkmatter/prepared-sft-think-tool
+  train_max_documents: REPLACE_WITH_SFT_TRAIN_RECORDS
+  train_max_tokens: REPLACE_WITH_SFT_TRAIN_TOKENS
+  validation_max_documents: REPLACE_WITH_SFT_VALIDATION_RECORDS
+  validation_max_tokens: REPLACE_WITH_SFT_VALIDATION_TOKENS
+logging:
+  root_dir: /data/darkmatter/runs

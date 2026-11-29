@@ -1,0 +1,31 @@
+# Pinned `klab data convert` declaration for nvidia/OpenCodeInstruct filtered
+# strictly to rows whose unit tests all pass (`average_test_score == 1.0`).
+#
+# Run:
+#   klab data convert opencodeinstruct.yaml --output "$WORK/conv/opencodeinstruct" --json
+#   klab data verify-conversion "$WORK/conv/opencodeinstruct" --json
+schema_version: 1
+source:
+  kind: huggingface
+  repo_id: nvidia/OpenCodeInstruct
+  revision: 8f3ba5bafe4d6e8db46082cf7ae6741bc370604d
+  config: default
+license: CC-BY-4.0
+attribution: NVIDIA OpenCodeInstruct contributors
+splits:
+  mode: hash
+  split: train
+  key: [id]
+  validation_fraction: 0.01
+filters:
+  - field: average_test_score
+    op: eq
+    value: 1.0
+mapping:
+  kind: instruction
+  prompt: "{input}"
+  response: "{output}"
+  loss_mode: assistant_only
+limits:
+  max_rows: 500000
+  max_record_bytes: 262144

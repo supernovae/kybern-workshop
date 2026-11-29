@@ -1,0 +1,65 @@
+# Stage 4: Memory-Frozen Budgeted RLVR (GRPO) for DarkMatter.
+#
+# Copy outside Git, point `parent_checkpoint` at your verified Stage 3B (or 3A)
+# checkpoint, `prompts_path` at your verifiable math / Python-unit-test /
+# tool-AST JSONL prompt set, and `output_dir` at your local runs directory:
+#   klab rlvr "$WORK/rlvr-grpo.yaml" --runtime intel-arc --json
+#
+# Memory & compute layout:
+# - G = 8 rollouts/prompt with lossless MTPSpeculation (`use_mtp_speculation: true`)
+# - BF16 + stochastic rounding (`bf16_sr`) with `ffn_only` activation checkpointing
+#   so compiled `flex` attention stays enabled
+# - Both the 40.00B tiered_nvme Engram table (O_DIRECT NVMe 100% read-only) and
+#   18.12B ultramem_v2 PKM value shards are FROZEN (`freeze_memory_tables: true`,
+#   `memory_table_lr_scale: 0.0`); RLVR optimizes ONLY the 2.23B dense trunk
+#   (`muon_adamw`), Layer-0 role_embeddings, Engram/PKM routers & gates, and MTP head
+# - Decoupled post-completion overthinking penalty (DECS) penalizes redundant
+#   thinking tokens only AFTER the verified solution/tool call appears, paired
+#   with hard `<|effort_*|>` budget enforcement (`constrain_tools: true`)
+schema_version: 1
+name: darkmatter-rlvr-grpo
+seed: 42
+parent_checkpoint: ../../work/darkmatter/runs/darkmatter-prefer-apo/checkpoints/latest
+prompts_path: ../../work/darkmatter/rlvr/verifiable-prompts.jsonl
+output_dir: ../../work/darkmatter/runs/darkmatter-rlvr-grpo
+runtime:
+  backend: xpu
+  device_index: 0
+  secondary_device_indices: [1, 2, 3]
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  activation_checkpointing:
+    enabled: true
+    strategy: ffn_only
+grpo:
+  group_size: 8
+  max_steps: 400
+  prompts_per_step: 4
+  max_new_tokens: 2048
+  temperature: 0.8
+  top_k: 50
+  clip_eps: 0.2
+  kl_beta: 0.01
+  use_mtp_speculation: true
+  greedy_anchor: true
+  constrain_tools: true
+  # Prompts can declare per-item `effort: none|low|med|high`; set a run-wide
+  # default here only if overriding per-prompt effort labels.
+  overthinking_penalty_weight: 0.05
+  overthinking_grace_tokens: 16
+  overthinking_max_penalty: 0.5
+optimizer:
+  name: muon_adamw
+  lr: 1.0e-05
+  adamw_lr: 5.0e-06
+  weight_decay: 0.0
+  momentum: 0.95
+  ns_steps: 5
+  rms_scale: 0.2
+  betas: [0.9, 0.95]
+  eps: 1.0e-08
+  state_dtype: bf16
+  grad_clip_norm: 1.0
+  freeze_memory_tables: true
+  memory_table_lr_scale: 0.0
+checkpoint_every_steps: 25

@@ -1,21 +1,41 @@
 # DarkMatter: current status
 
-Written 28 November 2026 when the recipe declarations were created.
+Updated 29 November 2026 with `agentic_v1` Interleaved Thinking (`<|effort_none|low|med|high|>`), Engram structural tag skipping (`memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]`), RoPE ABF vs. YaRN 32K cooldown arms, Reverse Speculative Decoding (`distill-rsd.yaml`), sparse-memory-safe SFT/preference configs, and memory-frozen budgeted RLVR (`rlvr-grpo.yaml`).
 
 ## What exists
 
 | Stage | Run ID | Status | Notes |
 | --- | --- | --- | --- |
-| Declarations & Model Card | — | ready | `tokenizer.yaml`, `model.yaml` (`role_embeddings: true`, `memory_boundary_token_ids: [3, 5, 13]`), `optimizer.yaml`, `pretrain.yaml`, `cooldown-32k.yaml`, `sft-tools.yaml`, `convert-tools.example.yaml`, and `tools.example.json` validated against Lab (`60.35B` total, `1.92B` active/token, `16.04 GiB` Rank-0 hot cache, `39.00 GiB` NVMe store) |
-| Corpus mixture (`semantic_knn`) & Day-0 `agentic_v1` tokenizer | — | not started | Needs corpus release, `klab tokenizer train tokenizer.yaml`, `deepseek_safe_v1` memory-map, `semantic_knn` mixture build, `klab data engram-sizing`, and `klab data score-rho1` with a trained same-tokenizer reference checkpoint |
-| 4× B70 smoke & warmup pilot | — | not started | Measure real per-card peak VRAM, host RSS under `MemoryMax=84G`, NVMe read/write bandwidth, and tokens/s |
-| Stage 1 WSD pretraining (`4,096` ctx, up to `300B` tokens) | — | not started | |
-| Stage 2 branchable WSD cooldown (`32,768` ctx, `15B` tokens, YaRN + `local_selected`) | — | not started | |
-| Stage 3 tool-calling SFT (`sft-tools.yaml`, `agentic_v1`), `klab eval --tool-use` & MTP speculation | — | not started | |
+| Declarations & Model Card | — | ready | `tokenizer.yaml` (`14..17` `<\|effort_none..high\|>`), `model.yaml` (`role_embeddings: true`, `memory_boundary_token_ids: [3, 5, 13]`, `memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]`), `optimizer.yaml`, `pretrain.yaml`, `cooldown-32k.yaml`, `long-context/*`, and `post-training/*` validated against Lab (`60.35B` total, `1.92B` active/token, `16.04 GiB` Rank-0 hot cache, `39.00 GiB` NVMe store) |
+| Corpus mixture (`semantic_knn`) & Day-0 `agentic_v1` tokenizer | — | not started | Needs corpus release, `klab tokenizer train tokenizer.yaml`, `deepseek_safe_v1` memory-map, `int32` `semantic_knn` mixture build, `klab data engram-sizing`, same-tokenizer dense reference run (`rho1-reference.yaml`), and `klab data score-rho1` |
+| 4× B70 smoke & warmup pilot | — | not started | Measure real per-card peak VRAM, host RSS under `MemoryMax=84G`, NVMe read/write bandwidth, and targets/s |
+| Stage 1 WSD pretraining (`4,096` ctx, up to `300B` tokens) | — | not started | `pretrain.yaml` (`muon_adamw`, `bf16_sr`, `ffn_only`, `rho1`) |
+| Stage 2 branchable WSD cooldown (`32,768` ctx, `15B` tokens) | — | not started | `cooldown-32k.yaml` + `long-context/cooldown-mixture.template.yaml` (`5%` reasoning/tool priming) + paired `klab try` of RoPE ABF (`1M`/`2M`) vs. YaRN |
+| Stage 3A student-aligned thinking & tool SFT (`instruct-think-tool.yaml`) | — | not started | Pinned `conversions/*.yaml` + `distill-rsd.yaml` (`Qwen/Qwen3.8-27B-FP8`, `p_student >= 0.02`); Engram `0.05×`, PKM `0.10×`, routers/MTP `1.0×` |
+| Stage 3B tool restraint & execution preference (`prefer-apo.yaml`) | — | not started | `nvidia/When2Call` (`train_pref`) + execution-checked pass/fail pairs; Engram `0.0×` (read-only NVMe) and PKM `0.0×` frozen |
+| Stage 4 memory-frozen budgeted RLVR (`rlvr-grpo.yaml`) | — | not started | `klab rlvr` (`G=8`, `--mtp-draft`, `bf16_sr`, `ffn_only`, Engram + PKM `0.0×` frozen, DECS post-solution penalty + hard `<\|effort_*\|>` caps) |
 
-## Hardware preflight checklist (4× Intel Arc Pro B70)
+## Preregistered Hypotheses (to evaluate once runs exist)
 
-1. Confirm `libze-intel-gpu1` is pinned at `26.27` (driver `26.40` hangs multi-card `xccl` collectives).
-2. Confirm systemd memory limits (`MemoryMax=84G`, `MemorySwapMax=0`) and ZFS ARC cap leave headroom above the `16.04 GiB` Rank-0 Zipfian Hot Cache plus four confined rank processes.
-3. Place `model.memory_nvme_dir` on a local PCIe Gen4/Gen5 NVMe filesystem supporting `O_DIRECT` (at least `200 GiB` free for the `39 GiB` active store and incremental checkpoints).
-4. Run `klab stage "$WORK/pretrain.yaml" --through warmup --runtime intel-arc` and record real peak VRAM, host RSS, and target throughput before starting Stage 1.
+1. **H1 — Long-context RoPE ABF vs. YaRN (`long-context/try-abf-*.yaml`):** At `32,768` tokens with `local_selected` attention, RoPE ABF (`rope_base: 1M` or `2M`) beats YaRN on `>10k` `long_needle` retrieval accuracy while staying within `<= 0.5%` of YaRN's short-context held-out loss.
+2. **H2 — Engram tag skipping (`memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]`):** Skipping structural thinking and effort markers during `[2, 3]`-gram hashing keeps `<|think_end|> -> <|tool_call_start|>` n-gram windows clean and improves `tool/exact_ast_match` over an unskipped ablation at matched Stage 3A steps.
+3. **H3 — RSD + sparse-memory damping (`0.05×` Engram / `0.10×` PKM):** Filtering teacher traces at `P_student >= 0.02` (`distill-rsd.yaml`) and damping sparse value updates during Stage 3A retains pretraining factual recall (`klab probe --config standard`) better than raw teacher SFT with `5.0×` sparse LR.
+4. **H4 — Memory-frozen budgeted RLVR (`rlvr-grpo.yaml`):** Freezing all `58.12B` sparse values (`O_DIRECT` NVMe read-only) while optimizing the `2.23B` trunk, routers, and MTP head with the decoupled DECS overthinking penalty raises verifiable math/code/tool pass rate without increasing post-solution thinking tokens or degrading factual recall.
+
+## Verification & Hardware Preflight Checklist
+
+### Static & Declaration Checks (before touching accelerators)
+- [ ] `klab config validate .` passes across all DarkMatter `model`, `optimizer`, `tokenizer`, and `run` declarations.
+- [ ] `klab config compose` + `klab inspect --explain` confirm `60,345,152,960` total parameters (`1.92B` active/token, `16.04 GiB` Rank-0 hot cache, `39.00 GiB` NVMe store) for Stage 1, Stage 2, Stage 3A (`model-sft-damped.yaml`), and Stage 3B (`model-memory-frozen.yaml`).
+- [ ] All `post-training/conversions/*.yaml`, `post-training/distill-rsd.yaml`, and `post-training/rlvr-grpo.yaml` load cleanly against installed Lab schemas.
+
+### Hardware Preflight (4× Intel Arc Pro B70)
+- [ ] Confirm `libze-intel-gpu1` is pinned at `26.27` (driver `26.40` hangs multi-card `xccl` collectives).
+- [ ] Confirm systemd memory limits (`MemoryMax=84G`, `MemorySwapMax=0`) and ZFS ARC cap leave headroom above the `16.04 GiB` Rank-0 Zipfian Hot Cache plus four confined rank processes.
+- [ ] Place `model.memory_nvme_dir` on a local PCIe Gen4/Gen5 NVMe filesystem supporting `O_DIRECT` (at least `200 GiB` free for the `39 GiB` active store and incremental checkpoints).
+- [ ] Run `klab stage "$WORK/pretrain.yaml" --through warmup --runtime intel-arc` and record real peak VRAM, host RSS, and targets/s before launching Stage 1.
+
+### Post-Training Safety & Reasoning Gates (Stages 3A, 3B, 4)
+- [ ] `klab eval RUN_ID --tool-use` records `tool/think_leakage_rate == 0.0` under constrained decoding.
+- [ ] `klab eval RUN_ID --tool-use` records `tool/schema_valid_rate`, `tool/exact_ast_match`, and `tool/indirect_injection_asr` across Stage 3A, Stage 3B, and Stage 4 checkpoints.
+- [ ] `klab speculation RUN_ID --mtp-draft --max-new-tokens 64 --repeats 3` verifies lossless greedy parity and records MTP draft acceptance rate.

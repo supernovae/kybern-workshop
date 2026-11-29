@@ -1,0 +1,42 @@
+# Pinned `klab data convert` declaration for Agent-Ark/Toucan-1.5M (multi-turn
+# MCP tool-calling trajectories with interleaved reasoning and tool responses).
+#
+# Run:
+#   klab data convert toucan-1.5m.yaml --output "$WORK/conv/toucan" --json
+#   klab data verify-conversion "$WORK/conv/toucan" --json
+schema_version: 1
+source:
+  kind: huggingface
+  repo_id: Agent-Ark/Toucan-1.5M
+  revision: 0df3cf37f2abefb380370cfb02eabea2a35ae782
+  config: default
+license: Apache-2.0
+attribution: Agent-Ark/Toucan-1.5M contributors
+splits:
+  mode: hash
+  split: train
+  key: [messages]
+  validation_fraction: 0.02
+mapping:
+  kind: chat
+  messages_field: messages
+  role_field: role
+  content_field: content
+  role_map:
+    system: system
+    user: user
+    assistant: assistant
+    tool: tool
+    observation: tool
+    ipython: tool
+  tools_field: tools
+  reasoning_field: reasoning_content
+  tool_calls_field: tool_calls
+  tool_call_id_field: tool_call_id
+  tool_name_field: name
+  loss_mode: assistant_only
+  strip_pre_tool_filler: true
+  auto_effort_labels: true
+limits:
+  max_rows: 300000
+  max_record_bytes: 262144

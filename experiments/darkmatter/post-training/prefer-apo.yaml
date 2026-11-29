@@ -1,0 +1,94 @@
+# Stage 3B: Tool Restraint & Execution Preference (`local_preference`).
+#
+# Trains on paired preference records combining nvidia/When2Call (`train_pref`,
+# teaching when NOT to invoke a tool or when to ask for clarification) and
+# self-sampled execution-checked pass/fail code and tool trajectories.
+#
+# Uses Lab's built-in `preference` objective (DPO against a frozen Stage 3A
+# reference) while FREEZING both sparse memory tables completely:
+# - 40.00B tiered_nvme Engram values: `memory_table_lr_multiplier: 0.0` (100% read-only NVMe)
+# - 18.12B ultramem_v2 PKM value shards: `sparse_lr_multiplier: 0.0` via `model-memory-frozen.yaml`
+#
+# Compose with:
+#   klab config compose "$R/post-training/prefer-apo.yaml" \
+#     model="$WORK/model-mapped.yaml" \
+#     "$R/post-training/model-memory-frozen.yaml" \
+#     attention="$R/attention-local-selected.yaml" \
+#     "$R/long-context/context-32k-abf.yaml" \
+#     "$WORK/paths-prefer.yaml" \
+#     --output "$WORK/prefer-apo.yaml"
+#   klab train "$WORK/prefer-apo.yaml" --runtime intel-arc
+schema_version: 2
+name: darkmatter-prefer-apo
+seed: 42
+training:
+  # Each preference pair loads both policy and frozen reference, so keep rows
+  # concise (4,096 tokens) and batch size modest. Bind `parent_checkpoint` to
+  # your Stage 3A run directory in `$WORK/paths-prefer.yaml`.
+  seq_len: 4096
+  micro_batch_size: 1
+  gradient_accumulation: 16
+  max_steps: 1200
+  max_tokens: 78643200
+  grad_clip_norm: 1.0
+  deterministic: false
+  parent_checkpoint: REPLACE_WITH_INSTRUCT_RUN_DIRECTORY
+  objective:
+    kind: preference
+    params:
+      beta: 0.5
+optimizer:
+  name: muon_adamw
+  lr_schedule: cosine
+  peak: 0.0002
+  floor: 0.00002
+  warmup_steps: 60
+  weight_decay: 0.0
+  momentum: 0.95
+  nesterov: true
+  ns_steps: 5
+  rms_scale: 0.2
+  adamw_lr: 0.000005
+  adamw_weight_decay: 0.0
+  betas: [0.9, 0.95]
+  eps: 1.0e-08
+  state_offload: false
+  state_dtype: bf16
+  memory_table_optimizer: sparse_row_adagrad
+  # 0.0 freezes the 40.00B Engram table completely (zero NVMe writes).
+  memory_table_lr_multiplier: 0.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 100
+  max_batches: 16
+checkpoint:
+  every_steps: 300
+  every_minutes: 60
+  save_on_new_best: true
+  keep_periodic: true
+logging:
+  every_steps: 10
+runtime:
+  engine: pytorch
+  backend: xpu
+  # Lab runs the `preference` objective on one device with a frozen reference
+  # copy; keep `memory_table_lr_multiplier: 0.0` and `model-memory-frozen.yaml`
+  # so all 58.12B sparse values stay frozen (Engram remains read-only on NVMe).
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: false
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 2048
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: true
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
+staging:
+  smoke_steps: 2
+  warmup_steps: 4
