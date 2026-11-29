@@ -1,0 +1,30 @@
+id: sensemaking_cynefin_sa
+kind: local
+canonical_uri: https://cynefin.io/wiki/Main_Page
+revision: cynefin-wiki-cc-by-sa-4.0-2026-11
+license: CC-BY-SA-4.0
+license_url: https://creativecommons.org/licenses/by-sa/4.0/
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  spdx_expression: CC-BY-SA-4.0
+  license_references:
+  - https://creativecommons.org/licenses/by-sa/4.0/
+  - https://cynefin.io/wiki/Main_Page
+  notices:
+  - Cynefin.io Open Sensemaking & Complexity Wiki articles (Clear / Complicated / Complex / Chaotic /
+    Aporetic domains, Probe-Sense-Respond, Future Backwards backcasting, Estuarine mapping, Triads,
+    and Vector Theory of Change), isolated in sensemaking_sa due to CC-BY-SA-4.0 Share-Alike terms.
+  - 'Supplementable locally with the CC-BY-4.0 EU JRC Cynefin Field Guide (Snowden & Rancati, EUR 30569 EN / ISBN 978-92-76-28844-2).'
+domains:
+- sensemaking_sa
+document_kinds:
+- markdown
+source_family: sensemaking_cynefin_sa
+acquisition:
+  files:
+  - path: ../../../work/darkmatter/cynefin-wiki/cynefin_articles.jsonl
+    name: sensemaking_cynefin_sa.jsonl
+  max_bytes: 536870912

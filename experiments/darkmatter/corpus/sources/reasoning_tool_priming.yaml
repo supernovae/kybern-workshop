@@ -1,0 +1,31 @@
+id: reasoning_tool_priming
+kind: local
+canonical_uri: https://huggingface.co/datasets/open-thoughts/OpenThoughts-Agent-v1-SFT
+revision: c5dc896981f4e3b7c5382669b1d1be0bc4b6a1a6
+license: Apache-2.0
+license_url: https://huggingface.co/datasets/open-thoughts/OpenThoughts-Agent-v1-SFT/blob/c5dc896981f4e3b7c5382669b1d1be0bc4b6a1a6/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  spdx_expression: Apache-2.0
+  license_references:
+  - https://huggingface.co/datasets/open-thoughts/OpenThoughts-Agent-v1-SFT/blob/c5dc896981f4e3b7c5382669b1d1be0bc4b6a1a6/README.md
+  - https://huggingface.co/datasets/Agent-Ark/Toucan-1.5M/blob/0df3cf37f2abefb380370cfb02eabea2a35ae782/README.md
+  notices:
+  - Early Stage-1 & Stage-2 agentic, tool-schema, terminal-execution, and anti-sycophantic reasoning
+    priming rendered from permissive Apache-2.0 OpenThoughts-Agent-v1-SFT and Toucan-1.5M via
+    conversions/stage1-agentic-priming.yaml so tool circuits form in the dense trunk during pretraining
+    without requiring aggressive post-training learning rates.
+domains:
+- reasoning_tools
+document_kinds:
+- code
+- prose
+source_family: reasoning_tool_priming
+acquisition:
+  files:
+  - path: ../../../work/darkmatter/stage1-agentic-priming/train.jsonl
+    name: reasoning_tool_priming.jsonl
+  max_bytes: 17179869184

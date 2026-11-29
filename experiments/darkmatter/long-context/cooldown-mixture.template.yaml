@@ -58,11 +58,17 @@ source_strata:
   ref_tldr_pages: reference
   ref_typescript_handbook: reference
   science_arxiv: open_science
+  science_arxiv_abstracts: open_science
+  science_arxiv_abstracts_heldout: open_science
   science_arxiv_heldout: open_science
   science_openscience_common_corpus: open_science
   science_openscience_common_corpus_heldout: open_science
   science_pes2o: open_science
   science_pes2o_heldout: open_science
+  self_kybern_model_lab: self_architecture
+  self_kybern_workshop: self_architecture
+  sensemaking_cynefin_sa: sensemaking_sa
+  sensemaking_systems_safety: sensemaking_complexity
   standards_ietf_rfc_8501_9000: civic_standards
   standards_ietf_rfc_9001_9500: civic_standards
   standards_nist_nasa_handbooks: civic_standards
@@ -79,7 +85,7 @@ source_strata:
   reasoning_tool_priming: reasoning_tools
   reasoning_tool_priming_heldout: reasoning_tools
 target_quotas:
-  web: 4560000000
+  web: 4203750000
   math: 1068750000
   notebooks: 213750000
   books_pd: 997500000
@@ -91,6 +97,9 @@ target_quotas:
   structured_facts_sa: 570000000
   code_core: 2850000000
   code_collab_diffs: 926250000
+  sensemaking_complexity: 142500000
+  sensemaking_sa: 71250000
+  self_architecture: 142500000
   reference: 85500000
   reference_sa: 28500000
   practice: 14250000
@@ -132,6 +141,12 @@ strata:
     min_document_tokens: 4096
   practice_sa:
     min_document_tokens: 4096
+  sensemaking_complexity:
+    min_document_tokens: 4096
+  sensemaking_sa:
+    min_document_tokens: 1024
+  self_architecture:
+    min_document_tokens: 1024
   reasoning_tools:
     min_document_tokens: 1024
 tokenizer_origin_release_id: ${RELEASE_ID}

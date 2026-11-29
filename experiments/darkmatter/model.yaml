@@ -83,3 +83,6 @@ memory_nvme_dir: ../work/darkmatter/engram_nvme
 memory_hot_cache_gib: 16.0
 memory_io_mode: o_direct
 memory_prefetch_lookahead: true
+# Note: with supernovae/model-lab PR #799 merged, set `memory_prefetch_workers: 8`
+# in your local paths/override YAML on the 24-core/48-thread Threadripper 9965WX
+# to hash and prefetch all 4 ranks' microbatches in parallel across Zen 5 cores.

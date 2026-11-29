@@ -1,0 +1,45 @@
+# Declarative `klab data convert` recipe for Stage-1 & Stage-2 Agentic, Tool,
+# and Anti-Sycophantic Reasoning Priming (`reasoning_tool_priming`).
+#
+# Why prime agentic & tool traces at 2.0% (6.0B tokens) during Stage 1 instead
+# of waiting until Stage 3 SFT?
+# Small dense trunks (2.2B-3.3B) suffer representation shock when JSON tool
+# schemas, multi-step bash/code observations, and explicit premise-checking
+# appear for the first time at SFT with a small step budget. Seeding 2% clean,
+# Apache-2.0 trajectories in Stage 1 builds attention heads and PKM routers for
+# structured tool schemas and direct, non-sycophantic reasoning early, leaving
+# the trunk plastic so Stage 3A SFT can run at gentle learning rates.
+#
+# Run:
+#   klab data convert stage1-agentic-priming.yaml \
+#     --output "$WORK/stage1-agentic-priming" --json
+#   klab data verify-conversion "$WORK/stage1-agentic-priming" --json
+schema_version: 1
+source:
+  kind: local
+  files:
+    train: agentic_priming_documents.jsonl
+license: Apache-2.0
+attribution: OpenThoughts-Agent-v1-SFT, OpenThoughts3-1.2M, and Agent-Ark/Toucan-1.5M contributors (Apache-2.0)
+splits:
+  mode: hash
+  split: train
+  key: [episode_id]
+  validation_fraction: 0.02
+mapping:
+  kind: text
+  template: |
+    ## Task Specification ({domain_tag})
+    {task_prompt}
+
+    ## Available Tools
+    {tools_schema_json}
+
+    ## Sensemaking & Verification Trace
+    {reasoning_and_tool_steps}
+
+    ## Grounded Resolution
+    {final_resolution}
+limits:
+  max_rows: 2000000
+  max_record_bytes: 262144

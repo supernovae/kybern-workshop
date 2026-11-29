@@ -1,0 +1,43 @@
+id: science_arxiv_abstracts
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/arxiv_abstracts_filtered
+revision: dc1ceab4755eb037ec61e49cf1350dab7ceee6e7
+license: CC0-1.0
+license_url: https://info.arxiv.org/help/license/index.html
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  spdx_expression: CC0-1.0
+  license_references:
+  - https://info.arxiv.org/help/license/index.html
+  - https://huggingface.co/datasets/common-pile/arxiv_abstracts_filtered/blob/dc1ceab4755eb037ec61e49cf1350dab7ceee6e7/README.md
+  notices:
+  - 2.5M CC0-1.0 arXiv scientific abstracts across cs.AI, cs.LG, cs.CL, nlin.AO (Complex Adaptive Systems),
+    math, and physics for dense concept/terminology indexing in Engram and ultramem_v2.
+domains:
+- open_science
+document_kinds:
+- prose
+source_family: science_arxiv_abstracts
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 10000000
+  max_bytes: 4294967296
+  bounded_shards:
+  - path: arxiv-abstracts-dolma-0000.json.gz
+    expected_sha256: 2aa4dba7c362a977853619239655f073205346978931d6ad070026c7dfa1c4d2
+    max_shard_bytes: 892767245
+    max_scanned_rows: 5000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - id

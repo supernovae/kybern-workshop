@@ -35,6 +35,8 @@ assignments:
   practice_engineering_playbook: train
   practice_owasp_cheatsheets: train
   practice_owasp_wstg: train
+  reasoning_tool_priming: train
+  reasoning_tool_priming_heldout: validation
   ref_express_docs: train
   ref_github_docs: train
   ref_kubernetes_docs: train
@@ -47,11 +49,17 @@ assignments:
   ref_tldr_pages: train
   ref_typescript_handbook: train
   science_arxiv: train
+  science_arxiv_abstracts: train
+  science_arxiv_abstracts_heldout: validation
   science_arxiv_heldout: validation
   science_openscience_common_corpus: train
   science_openscience_common_corpus_heldout: validation
   science_pes2o: train
   science_pes2o_heldout: validation
+  self_kybern_model_lab: train
+  self_kybern_workshop: train
+  sensemaking_cynefin_sa: train
+  sensemaking_systems_safety: train
   standards_ietf_rfc_8501_9000: train
   standards_ietf_rfc_9001_9500: train
   standards_nist_nasa_handbooks: train

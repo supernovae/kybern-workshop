@@ -1,0 +1,41 @@
+# Pinned `klab data convert` declaration for open-thoughts/OpenThoughts-Agent-v1-SFT
+# (Apache-2.0 multi-turn terminal & bug-resolution agent trajectories from
+# December 2025, synthesized with GLM-4.6 under Terminus-2 with verified
+# container harnesses; zero OpenAI/Llama ToS encumbrance).
+#
+# Run:
+#   klab data convert openthoughts-agent-v1.yaml \
+#     --output "$WORK/conv/openthoughts-agent-v1" --json
+#   klab data verify-conversion "$WORK/conv/openthoughts-agent-v1" --json
+schema_version: 1
+source:
+  kind: huggingface
+  repo_id: open-thoughts/OpenThoughts-Agent-v1-SFT
+  revision: c5dc896981f4e3b7c5382669b1d1be0bc4b6a1a6
+  config: default
+license: Apache-2.0
+attribution: OpenThoughts-Agent contributors (Apache-2.0)
+splits:
+  mode: hash
+  split: train
+  key: [conversations]
+  validation_fraction: 0.02
+mapping:
+  kind: chat
+  messages_field: conversations
+  role_field: role
+  content_field: content
+  role_map:
+    system: system
+    user: user
+    human: user
+    assistant: assistant
+    agent: assistant
+    tool: tool
+    environment: tool
+  loss_mode: assistant_only
+  strip_pre_tool_filler: true
+  auto_effort_labels: true
+limits:
+  max_rows: 25000
+  max_record_bytes: 524288

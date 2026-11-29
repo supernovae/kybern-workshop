@@ -1,4 +1,4 @@
-# DarkMatter 300B-token corpus project: 63 pinned sources across 16 strata
+# DarkMatter 300B-token corpus project: 71 pinned sources across 20 strata
 # (with all CC-BY-SA Share-Alike sources isolated into modular *_sa strata).
 schema_version: 1
 id: darkmatter
@@ -36,6 +36,8 @@ sources:
 - sources/practice_engineering_playbook.yaml
 - sources/practice_owasp_cheatsheets.yaml
 - sources/practice_owasp_wstg.yaml
+- sources/reasoning_tool_priming.yaml
+- sources/reasoning_tool_priming_heldout.yaml
 - sources/ref_express_docs.yaml
 - sources/ref_github_docs.yaml
 - sources/ref_kubernetes_docs.yaml
@@ -48,11 +50,17 @@ sources:
 - sources/ref_tldr_pages.yaml
 - sources/ref_typescript_handbook.yaml
 - sources/science_arxiv.yaml
+- sources/science_arxiv_abstracts.yaml
+- sources/science_arxiv_abstracts_heldout.yaml
 - sources/science_arxiv_heldout.yaml
 - sources/science_openscience_common_corpus.yaml
 - sources/science_openscience_common_corpus_heldout.yaml
 - sources/science_pes2o.yaml
 - sources/science_pes2o_heldout.yaml
+- sources/self_kybern_model_lab.yaml
+- sources/self_kybern_workshop.yaml
+- sources/sensemaking_cynefin_sa.yaml
+- sources/sensemaking_systems_safety.yaml
 - sources/standards_ietf_rfc_8501_9000.yaml
 - sources/standards_ietf_rfc_9001_9500.yaml
 - sources/standards_nist_nasa_handbooks.yaml

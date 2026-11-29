@@ -20,7 +20,7 @@ policy:
     total_tokens: 300000000000
     max_exposures: 2
 mixture:
-  web: 0.32
+  web: 0.295
   math: 0.075
   notebooks: 0.015
   books_pd: 0.07
@@ -32,6 +32,10 @@ mixture:
   structured_facts_sa: 0.04
   code_core: 0.2
   code_collab_diffs: 0.065
+  reasoning_tools: 0.02
+  sensemaking_complexity: 0.003
+  sensemaking_sa: 0.001
+  self_architecture: 0.001
   reference: 0.006
   reference_sa: 0.002
   practice: 0.001

@@ -30,12 +30,17 @@ source_strata:
   ref_tldr_pages: reference
   practice_engineering_playbook: practice
   practice_code_review: practice
+  sensemaking_systems_safety: sensemaking_complexity
+  self_kybern_model_lab: self_architecture
+  self_kybern_workshop: self_architecture
 target_quotas:
   books_textbooks: 800000000
   math: 1000000000
-  open_science: 1200000000
+  open_science: 1120000000
   structured_facts_sa: 800000000
   reference: 160000000
+  sensemaking_complexity: 50000000
+  self_architecture: 30000000
   practice: 40000000
 seed: 300
 max_exposures: 2
