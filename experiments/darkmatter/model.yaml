@@ -1,7 +1,8 @@
-# DarkMatter ("Dark Matter 2.25B"): 60,345,143,744 total parameters,
-# 1,923,872,192 active per token (~2.23B dense trunk + 1-block MTP head +
-# adapters, ~18.12B UltraMemV2 Product-Key Memory across 6 layers, ~40.00B
-# tiered_nvme Engram lexical memory at Block 2).
+# DarkMatter ("Dark Matter 2.25B"): 60,345,152,960 total parameters,
+# 1,923,874,496 active per token (~2.23B dense trunk + 1-block MTP head +
+# instruction-hierarchy role embeddings + adapters, ~18.12B UltraMemV2
+# Product-Key Memory across 6 layers, ~40.00B tiered_nvme Engram lexical memory
+# at Block 2).
 #
 # Hidden width (2304) and FFN width (6400) are multiples of 256 for Intel Xe2
 # XMX tiles; 36 query heads / 9 KV heads keep head_dim=64 for compiled flex
@@ -16,6 +17,7 @@ ffn_dim: 6400
 max_seq_len: 4096
 rms_norm_eps: 1.0e-06
 tie_embeddings: false
+role_embeddings: true
 mtp_heads: 1
 mtp_loss_weight: 0.15
 ffn: dense
@@ -64,6 +66,9 @@ memory_table_sizes:
   - 26041811
   - 26041817
 memory_independent_init: true
+# Reset causal n-gram windows across <eos> (3), <|im_end|> (5), and
+# <|tool_response_end|> (13) from control_protocol: agentic_v1.
+memory_boundary_token_ids: [3, 5, 13]
 memory_storage: tiered_nvme
 memory_storage_dtype: fp8_e4m3_rowscale
 memory_nvme_dir: ../work/darkmatter/engram_nvme

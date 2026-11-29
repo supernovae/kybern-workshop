@@ -1,0 +1,29 @@
+# Day-0 DarkMatter Byte-Level BPE tokenizer with control_protocol: agentic_v1.
+#
+# Reserves exact atomic control token IDs 4..19 while preserving <pad>=0,
+# <unk>=1, <bos>=2, <eos>=3 and keeping vocab_size an exact multiple of 256:
+#   4: <|im_start|>, 5: <|im_end|>, 6: <|tools_start|>, 7: <|tools_end|>,
+#   8: <|think_start|>, 9: <|think_end|>, 10: <|tool_call_start|>,
+#   11: <|tool_call_end|>, 12: <|tool_response_start|>,
+#   13: <|tool_response_end|>, 14..19: <|reserved_agent_0..5|>.
+#
+# vocab_size: 131072 matches model.yaml (512 * 256). For sealed uint16 token
+# mixtures (segment_dtype: uint16), override vocab_size to 49152 (192 * 256)
+# in both tokenizer.yaml and model.yaml.
+schema_version: 1
+vocab_size: 131072
+min_frequency: 2
+max_documents: 500000
+control_protocol: agentic_v1
+chat_template: agentic_v1
+output_dir: ../work/darkmatter/tokenizer
+dataset:
+  source: local_text
+  license: Mixed; see corpus release license report
+  train_path: ../work/darkmatter/corpus/train.jsonl
+  validation_path: ../work/darkmatter/corpus/validation.jsonl
+  cache_dir: ../work/darkmatter/tokenizer-cache
+  train_max_documents: 500000
+  validation_max_documents: 10000
+  train_max_tokens: 2000000000
+  validation_max_tokens: 20000000
