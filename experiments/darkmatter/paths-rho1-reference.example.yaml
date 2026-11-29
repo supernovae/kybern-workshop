@@ -1,0 +1,18 @@
+# Copy outside Git. Set the dataset limits and training budget to match the reference data, and use the tokenizer fitted for the main experiment.
+tokenizer:
+  path: /data/darkmatter/tokenizer/tokenizer.json
+dataset:
+  source: local_text
+  license: REPLACE_WITH_REFERENCE_DATA_LICENSE
+  train_path: /data/darkmatter/reference/train.jsonl
+  validation_path: /data/darkmatter/reference/validation.jsonl
+  cache_dir: /data/darkmatter/reference/prepared
+  train_max_documents: REPLACE_WITH_REFERENCE_TRAIN_DOCUMENTS
+  train_max_tokens: REPLACE_WITH_REFERENCE_TRAIN_TOKENS
+  validation_max_documents: REPLACE_WITH_REFERENCE_VALIDATION_DOCUMENTS
+  validation_max_tokens: REPLACE_WITH_REFERENCE_VALIDATION_TOKENS
+training:
+  max_steps: REPLACE_WITH_REFERENCE_MAX_STEPS
+  max_tokens: REPLACE_WITH_REFERENCE_MAX_TARGETS
+logging:
+  root_dir: /data/darkmatter/reference/runs
