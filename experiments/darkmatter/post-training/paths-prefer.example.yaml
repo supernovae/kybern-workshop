@@ -1,8 +1,8 @@
 # Copy outside Git, fill in local paths and measured counts from your
 # nvidia/When2Call + execution-checked pass/fail preference JSONL splits, and
 # pass last to `klab config compose` when assembling Stage 3B (`prefer-apo.yaml`).
-training:
-  parent_checkpoint: /data/darkmatter/runs/INSTRUCT_RUN_ID
+# Set `training.parent_checkpoint` in your local copy of `prefer-apo.yaml` (or
+# with `klab config derive --set training.parent_checkpoint=...`).
 model:
   # Mounted read-only by Stage 3B (`memory_table_lr_multiplier: 0.0`).
   memory_nvme_dir: /nvme/darkmatter/engram_nvme_sft

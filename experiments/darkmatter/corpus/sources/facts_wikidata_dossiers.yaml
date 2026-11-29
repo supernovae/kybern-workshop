@@ -1,0 +1,27 @@
+id: facts_wikidata_dossiers
+kind: local
+canonical_uri: https://www.wikidata.org/wiki/Wikidata:Database_download
+revision: wikidata-cc0-dossiers-v1
+license: CC0-1.0
+license_url: https://creativecommons.org/publicdomain/zero/1.0/
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  spdx_expression: CC0-1.0
+  license_references:
+  - https://creativecommons.org/publicdomain/zero/1.0/
+  notices:
+  - CC0-1.0 Wikidata entity dossiers rendered into multi-property prose/Markdown cards via conversions/wikidata-dossiers.yaml
+    (avoiding bare RDF triples per Workshop's Astronomy Relations study).
+domains:
+- structured_facts_cc0
+document_kinds:
+- prose
+source_family: facts_wikidata_dossiers
+acquisition:
+  files:
+  - path: ../../../work/darkmatter/wikidata-dossiers/train.jsonl
+    name: facts_wikidata_dossiers.jsonl
+  max_bytes: 32212254720

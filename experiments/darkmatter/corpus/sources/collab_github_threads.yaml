@@ -1,0 +1,195 @@
+id: collab_github_threads
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/github_archive_filtered
+revision: 52282fe96670254bdc0d44dd718ee7a27210ee85
+license: Per-thread permissive licenses (Blue Oak approved); no dataset-level license
+license_url: https://huggingface.co/datasets/common-pile/github_archive_filtered/blob/52282fe96670254bdc0d44dd718ee7a27210ee85/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/github_archive_filtered/blob/52282fe96670254bdc0d44dd718ee7a27210ee85/README.md
+  notices:
+  - Threads carry per-repository licenses in metadata.license.
+  - 'Exclude SWE-bench repositories at admission: astropy, django, matplotlib, seaborn, flask, requests,
+    xarray, pylint, pytest, scikit-learn, sphinx, sympy.'
+domains:
+- code_collab_diffs
+document_kinds:
+- prose
+source_family: collab_github_threads
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 72500012210
+  bounded_shards:
+  - path: gharchive-dolma-0000.json.gz
+    expected_sha256: c0ad81b1a536a05fc8fd08ab89756a3dead8d9f71005716b230ec352c03764d8
+    max_shard_bytes: 809770524
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0001.json.gz
+    expected_sha256: 6e40dba9fd6e727caef9fdd50481015e377199de5b804055f4c961b79dc9b4be
+    max_shard_bytes: 808352355
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0002.json.gz
+    expected_sha256: 4386ee5747526a2661d27d48892b2c0dfa8f7623cffbd871de9be7890db86fc5
+    max_shard_bytes: 801404915
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0003.json.gz
+    expected_sha256: 49dbcd1c482b118fe8673d57bab7ee53b379e2f0c90a283ab54d30ff1a0d5dfb
+    max_shard_bytes: 807204538
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0004.json.gz
+    expected_sha256: 58a77aeab0381ae9089e83dbc7f60ea67a7a9151c8456645f83f14af5de89382
+    max_shard_bytes: 810662762
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0005.json.gz
+    expected_sha256: 073d07a865efca155770bc36c4fc4833f1fb68c377f1211c78d7dbfda2f4c419
+    max_shard_bytes: 802123896
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0006.json.gz
+    expected_sha256: 13433cb689a77c667fae748addc832317f029deae0d54a712c194676de4352cf
+    max_shard_bytes: 802604597
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0007.json.gz
+    expected_sha256: 9ae4b97667fdef98d88d1f7f77a5a9971fda33639319395b82ba23fd6713c4f5
+    max_shard_bytes: 809104765
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0008.json.gz
+    expected_sha256: c1dad820491e6aee310e8154f0ad7fed1da060a186d293a9e6f05d9681b92402
+    max_shard_bytes: 802252697
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0009.json.gz
+    expected_sha256: 30b6f2ac7c2cc0977ca1d8c25134f115fcbb9f59a44adefe5273edbfd04a9b11
+    max_shard_bytes: 792325737
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0010.json.gz
+    expected_sha256: b4b85233b7adbec7ef92cfafafcc0d1640dd60f40c7f4a0ee64a7ab8e8eeb1c0
+    max_shard_bytes: 808676356
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0011.json.gz
+    expected_sha256: 2fa2f60360738b7e8682c0c966aa54a8a273697f861227fbf0bada700348f2a7
+    max_shard_bytes: 808178114
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0012.json.gz
+    expected_sha256: 8230b6e832537abc30e698e6d1d6db41a98ea46356013910245b5cf6779d7168
+    max_shard_bytes: 809115898
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0013.json.gz
+    expected_sha256: 64755a14e2abfafa0e0ea2d93fb39ce17f483cd17bd988f8e33ea3cf51b3f056
+    max_shard_bytes: 800946892
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0014.json.gz
+    expected_sha256: e9f82575ed2e61b824d7752e4ac7181ddf1dfb599b407e8b2749eb968e1b13e4
+    max_shard_bytes: 808265160
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0015.json.gz
+    expected_sha256: d1cf28aed01483454b84567ca3e7d558e2a0113e9c4d4fa330fead336ac9784b
+    max_shard_bytes: 808682702
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0016.json.gz
+    expected_sha256: 12444965a490fb1c5a853806dd3e5501b3f77b2b00eb65874a7f5d166d69e641
+    max_shard_bytes: 802553222
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: gharchive-dolma-0017.json.gz
+    expected_sha256: 7f5452e49364a811631a31ad6b82babe5dcdff09adde84120a8ebe845bfc0245
+    max_shard_bytes: 807795744
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - metadata.repo

@@ -1,0 +1,194 @@
+id: standards_usgpo
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/usgpo_filtered
+revision: b150cc22211de4d57f1b7f570097a00e65042424
+license: Public Domain (U.S. Government Publishing Office via Common Pile)
+license_url: https://huggingface.co/datasets/common-pile/usgpo_filtered/blob/b150cc22211de4d57f1b7f570097a00e65042424/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/usgpo_filtered/blob/b150cc22211de4d57f1b7f570097a00e65042424/README.md
+  notices:
+  - Public-domain U.S. federal technical reports, regulatory standards, and civic documents.
+domains:
+- civic_standards
+document_kinds:
+- prose
+source_family: standards_usgpo
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 46800582460
+  bounded_shards:
+  - path: usgpo-0000.json.gz
+    expected_sha256: 4b99b5043d40e205e578b26e0827f86541bd86f4f11bd04868f61e4259fe4c20
+    max_shard_bytes: 760403838
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0001.json.gz
+    expected_sha256: 5c37f1726615bde8ba5dda46186a266f1e41fa321d89cd6859cff66a32b66070
+    max_shard_bytes: 628209190
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0002.json.gz
+    expected_sha256: 9f08dacf82536bf326f4250850592999acb456bedc9f2507f5fe117fb1f24b49
+    max_shard_bytes: 498659546
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0003.json.gz
+    expected_sha256: 3f33831ecd8eb53bf8702bf752056b35b75cdcd6596d3f8d5a50ec5e7c0f350c
+    max_shard_bytes: 542119488
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0004.json.gz
+    expected_sha256: b24b1a8c61c0ce9df2a425beee315f583037675e160e9ca36668423ec50a4936
+    max_shard_bytes: 329088849
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0005.json.gz
+    expected_sha256: e96dc456c55bb5be9774e359fb757d6fa9c81e6c4c303fb52d143b11770907bf
+    max_shard_bytes: 632716895
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0006.json.gz
+    expected_sha256: e66c06862341c9b452fc3e49910854af220d247c69cfc226e8f6dbbdaf86e5fb
+    max_shard_bytes: 557941097
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0007.json.gz
+    expected_sha256: b60d57ba8e6d7029825c634b046d6c99471fde1fdceeefa9d9db344457b65053
+    max_shard_bytes: 585636281
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0008.json.gz
+    expected_sha256: 91d0352b81b6710088d699caeeb863746e823b9a2a9a2d2c67099e35313219cb
+    max_shard_bytes: 640218016
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0009.json.gz
+    expected_sha256: f05223f9fa5b1318225f57a138273887eb629cf847c664e7f802ff8b7a6240bc
+    max_shard_bytes: 690906771
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0010.json.gz
+    expected_sha256: 8b71e9e465becb83b425c6e07e3a21fb5ee48e03e6bf0064078e8f0b11c79d2b
+    max_shard_bytes: 575263873
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0011.json.gz
+    expected_sha256: 158bb66265ab7c655a37908b772389780b92dc5db9d8c0194880e803bb5e5f4f
+    max_shard_bytes: 209488170
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0012.json.gz
+    expected_sha256: 2fc1913e93d51018a132bbc994c16a4225910aeb2954840fb02089600ee45b39
+    max_shard_bytes: 254387956
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0013.json.gz
+    expected_sha256: 1e98b6b6967d40080e9d5bd4a9d64f2cc2de02acdd0250c5fab6e4e95eb9cc18
+    max_shard_bytes: 488408237
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0014.json.gz
+    expected_sha256: c9032ecdf3efbb1a4915bd7ecdc4c605cdf297bd0cb449f13c6119fc1b9dff06
+    max_shard_bytes: 305862110
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0015.json.gz
+    expected_sha256: 6525f3da3eae1d57b6963373e44bd6a05103cb66cefb0310d41a295c471e62d0
+    max_shard_bytes: 508416213
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0016.json.gz
+    expected_sha256: 53866cff8bd678cae6efd477d9d3909c4f630387d1f275d8d7b1259fc0ea34b8
+    max_shard_bytes: 627843678
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: usgpo-0017.json.gz
+    expected_sha256: 9608f36501dff7c2c62ad2bfd2b7f81fb7c740ff0df1140288f926a5fbcfe6c7
+    max_shard_bytes: 524564716
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - metadata.url
+    - id

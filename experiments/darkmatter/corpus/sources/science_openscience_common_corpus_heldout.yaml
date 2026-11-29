@@ -1,0 +1,43 @@
+id: science_openscience_common_corpus_heldout
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/PleIAs/common_corpus
+revision: 307910e4c5d040d6f318e6edf2a2b97849155771
+license: CC-BY / Open Access Scientific Literature (PleIAs Common Corpus OpenScience)
+license_url: https://huggingface.co/datasets/PleIAs/common_corpus/blob/307910e4c5d040d6f318e6edf2a2b97849155771/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/PleIAs/common_corpus/blob/307910e4c5d040d6f318e6edf2a2b97849155771/README.md
+  notices:
+  - Held-out Common Corpus OpenScience validation shard (1-in-200 row hash sample).
+domains:
+- open_science
+document_kinds:
+- prose
+source_family: science_openscience_common_corpus_heldout
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 2000000
+  max_bytes: 2326062785
+  bounded_shards:
+  - path: common_corpus_2/subset_9_8.parquet
+    expected_sha256: 9e2e7c711fbedf846ac64506f3b84022153afe0b594ead8174baf76af0144341
+    max_shard_bytes: 465213581
+    max_scanned_rows: 50000000
+    hash_modulus: 200
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - identifier
+    language_field: language
+    allowed_languages:
+    - English

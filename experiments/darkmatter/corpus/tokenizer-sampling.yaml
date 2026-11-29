@@ -1,0 +1,88 @@
+# Seeded hash sampling across all 16 DarkMatter strata for fitting the Day-0
+# agentic_v1 tokenizer (`klab tokenizer train`). Changing seed or weights means
+# fitting the tokenizer again.
+source_strata:
+  books_doab: books_textbooks
+  books_doab_heldout: books_textbooks
+  books_gutenberg: books_pd
+  books_gutenberg_heldout: books_pd
+  books_libretexts_sa: books_textbooks_sa
+  books_oercommons: books_textbooks
+  books_openculture_common_corpus: books_pd
+  books_openculture_common_corpus_heldout: books_pd
+  books_pressbooks: books_textbooks
+  code_c: code_core
+  code_commit_diffs: code_collab_diffs
+  code_commit_diffs_heldout: code_collab_diffs
+  code_cpp: code_core
+  code_go: code_core
+  code_javascript: code_core
+  code_markdown: code_core
+  code_python: code_core
+  code_python_heldout: code_core
+  code_rust: code_core
+  code_shell: code_core
+  code_typescript: code_core
+  code_web_heldout: code_core
+  collab_github_threads: code_collab_diffs
+  collab_github_threads_heldout: code_collab_diffs
+  facts_wikidata_dossiers: structured_facts_cc0
+  facts_wikidata_dossiers_heldout: structured_facts_cc0
+  math_finemath: math
+  math_finemath_heldout: math
+  notebooks_kaggle: notebooks
+  practice_code_review: practice
+  practice_engineering_playbook: practice
+  practice_owasp_cheatsheets: practice_sa
+  practice_owasp_wstg: practice_sa
+  ref_express_docs: reference
+  ref_github_docs: reference
+  ref_kubernetes_docs: reference
+  ref_mdn: reference_sa
+  ref_node_api: reference
+  ref_python_docs: reference
+  ref_python_peps: reference
+  ref_react_docs: reference
+  ref_rust_book: reference
+  ref_tldr_pages: reference
+  ref_typescript_handbook: reference
+  science_arxiv: open_science
+  science_arxiv_heldout: open_science
+  science_openscience_common_corpus: open_science
+  science_openscience_common_corpus_heldout: open_science
+  science_pes2o: open_science
+  science_pes2o_heldout: open_science
+  standards_ietf_rfc_8501_9000: civic_standards
+  standards_ietf_rfc_9001_9500: civic_standards
+  standards_nist_nasa_handbooks: civic_standards
+  standards_usgpo: civic_standards
+  standards_usgpo_heldout: civic_standards
+  standards_uspto: civic_standards
+  standards_uspto_heldout: civic_standards
+  web_fineweb_edu: web
+  web_fineweb_edu_heldout: web
+  wiki_finewiki_en: structured_facts_sa
+  wiki_finewiki_en_heldout: structured_facts_sa
+  wiki_wikimedia_filtered: structured_facts_sa
+  wiki_wikimedia_filtered_heldout: structured_facts_sa
+byte_weights:
+  web: 24
+  math: 8
+  notebooks: 2
+  books_pd: 6
+  books_textbooks: 3
+  books_textbooks_sa: 2
+  open_science: 12
+  civic_standards: 4
+  structured_facts_cc0: 3
+  structured_facts_sa: 5
+  code_core: 22
+  code_collab_diffs: 6
+  reference: 1
+  reference_sa: 1
+  practice: 1
+  practice_sa: 1
+max_fit_bytes: 2147483648
+seed: 20261129
+audit_documents_per_stratum: 1000
+max_audit_bytes: 67108864

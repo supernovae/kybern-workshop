@@ -1,0 +1,20 @@
+# Copy outside Git, fill in local paths and measured counts from your
+# materialized 4B-token `gold-ref-mixture.yaml`, and compose with
+# `gold-ref-300m.yaml`. Must use the exact same Day-0 `agentic_v1` tokenizer
+# artifact as the main 300B DarkMatter run.
+tokenizer:
+  path: /data/darkmatter/tokenizer/tokenizer.json
+dataset:
+  source: local_token_mixture
+  license: Mixed (CC-BY / ODC-By / CC-BY-SA gold strata; see corpus/README.md)
+  mixture_declaration_path: /data/darkmatter/corpus/gold-ref-mixture.yaml
+  mixture_output_path: /data/darkmatter/gold-ref-mixture
+  train_path: /data/darkmatter/gold-ref-mixture/train.schedule.bin
+  validation_path: /data/darkmatter/release/lm/validation.jsonl
+  cache_dir: /data/darkmatter/prepared-gold-ref-300m
+  train_max_documents: REPLACE_WITH_GOLD_MIXTURE_RECORDS
+  train_max_tokens: 4000000000
+  validation_max_documents: REPLACE_WITH_VALIDATION_RECORDS
+  validation_max_tokens: REPLACE_WITH_VALIDATION_TOKENS
+logging:
+  root_dir: /data/darkmatter/runs

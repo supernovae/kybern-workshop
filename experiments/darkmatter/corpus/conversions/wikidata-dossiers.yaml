@@ -1,0 +1,44 @@
+# Declarative `klab data convert` recipe for CC0-1.0 Wikidata Entity Dossiers.
+#
+# Renders Wikidata entity assertions (exported to local JSONL/Parquet from the
+# official CC0-1.0 Wikidata JSON dump) into natural-language multi-property
+# prose/Markdown cards rather than bare RDF triples. Workshop's Astronomy
+# Relations study found that bare triples and factorized relations raised
+# held-out prose loss; rendering complete entity dossiers gives DarkMatter's
+# 40.00B tiered_nvme Engram table and 16 GiB Zipfian Hot Cache high-precision
+# lexical facts in natural prose form.
+#
+# Copy beside your extracted CC0 Wikidata entity table, then run:
+#   klab data convert wikidata-dossiers.yaml \
+#     --output "$WORK/wikidata-dossiers" --json
+#   klab data verify-conversion "$WORK/wikidata-dossiers" --json
+schema_version: 1
+source:
+  kind: local
+  files:
+    train: wikidata_entities_en.jsonl
+license: CC0-1.0
+attribution: Wikidata contributors (CC0-1.0 Public Domain Dedication)
+splits:
+  mode: hash
+  split: train
+  key: [qid]
+  validation_fraction: 0.01
+mapping:
+  kind: text
+  template: |
+    # {label} ({qid})
+
+    {description}
+
+    **Classification:** {instance_of}
+    **Also known as:** {aliases}
+
+    ## Key Facts
+    {properties_prose}
+
+    ## Summary
+    {summary}
+limits:
+  max_rows: 20000000
+  max_record_bytes: 65536

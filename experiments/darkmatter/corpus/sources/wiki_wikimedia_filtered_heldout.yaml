@@ -1,0 +1,37 @@
+id: wiki_wikimedia_filtered_heldout
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/wikimedia_filtered
+revision: 0641bb84bd9b7162bcddf8be7836822161a9a342
+license: CC-BY-SA-4.0
+license_url: https://huggingface.co/datasets/common-pile/wikimedia_filtered/blob/0641bb84bd9b7162bcddf8be7836822161a9a342/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/wikimedia_filtered/blob/0641bb84bd9b7162bcddf8be7836822161a9a342/README.md
+  notices:
+  - Held-out Wikimedia validation shard (1-in-200 row hash sample).
+  spdx_expression: CC-BY-SA-4.0
+domains:
+- structured_facts_sa
+document_kinds:
+- prose
+source_family: wiki_wikimedia_filtered_heldout
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 2000000
+  max_bytes: 2536907025
+  bounded_shards:
+  - path: wikimedia-0034.json.gz
+    expected_sha256: c4d16b0f20838f21fa2ec0ac5f57e1cabee5133feb0294c023f143188dd35dc5
+    max_shard_bytes: 507382429
+    max_scanned_rows: 50000000
+    hash_modulus: 200
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train

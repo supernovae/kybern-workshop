@@ -1,0 +1,34 @@
+id: standards_ietf_rfc_9001_9500
+kind: archive
+canonical_uri: https://ftp.ripe.net/mirrors/rfc/tar/RFCs9001-9500.tar.gz
+revision: '2026-11-29'
+license: IETF Trust Legal Provisions (BCP 78 / Simplified BSD for code components)
+license_url: https://trustee.ietf.org/documents/trust-legal-provisions/
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://trustee.ietf.org/documents/trust-legal-provisions/
+  notices:
+  - Official IETF RFC text archive (RFCs 9001-9500) fetched from the RIPE NCC RFC mirror.
+  - Uses Lab's archive reader (#419); pinned by exact SHA-256 measured 2026-11-29.
+domains:
+- civic_standards
+document_kinds:
+- prose
+source_family: standards_ietf_rfc_9001_9500
+acquisition:
+  expected_sha256: fb0f80508485654e70537602f5701ab4e8c007b945d0b2853213d3425c16e242
+  format: tar.gz
+  include:
+  - '*.txt'
+  - rfc*.txt
+  exclude:
+  - '*-index.txt'
+  max_archive_bytes: 95000000
+  max_expanded_bytes: 536870912
+  max_members: 2000
+  max_member_bytes: 16777216
+  max_bytes: 536870912

@@ -1,0 +1,80 @@
+# DarkMatter 300B-token corpus project: 63 pinned sources across 16 strata
+# (with all CC-BY-SA Share-Alike sources isolated into modular *_sa strata).
+schema_version: 1
+id: darkmatter
+sources:
+- sources/books_doab.yaml
+- sources/books_doab_heldout.yaml
+- sources/books_gutenberg.yaml
+- sources/books_gutenberg_heldout.yaml
+- sources/books_libretexts_sa.yaml
+- sources/books_oercommons.yaml
+- sources/books_openculture_common_corpus.yaml
+- sources/books_openculture_common_corpus_heldout.yaml
+- sources/books_pressbooks.yaml
+- sources/code_c.yaml
+- sources/code_commit_diffs.yaml
+- sources/code_commit_diffs_heldout.yaml
+- sources/code_cpp.yaml
+- sources/code_go.yaml
+- sources/code_javascript.yaml
+- sources/code_markdown.yaml
+- sources/code_python.yaml
+- sources/code_python_heldout.yaml
+- sources/code_rust.yaml
+- sources/code_shell.yaml
+- sources/code_typescript.yaml
+- sources/code_web_heldout.yaml
+- sources/collab_github_threads.yaml
+- sources/collab_github_threads_heldout.yaml
+- sources/facts_wikidata_dossiers.yaml
+- sources/facts_wikidata_dossiers_heldout.yaml
+- sources/math_finemath.yaml
+- sources/math_finemath_heldout.yaml
+- sources/notebooks_kaggle.yaml
+- sources/practice_code_review.yaml
+- sources/practice_engineering_playbook.yaml
+- sources/practice_owasp_cheatsheets.yaml
+- sources/practice_owasp_wstg.yaml
+- sources/ref_express_docs.yaml
+- sources/ref_github_docs.yaml
+- sources/ref_kubernetes_docs.yaml
+- sources/ref_mdn.yaml
+- sources/ref_node_api.yaml
+- sources/ref_python_docs.yaml
+- sources/ref_python_peps.yaml
+- sources/ref_react_docs.yaml
+- sources/ref_rust_book.yaml
+- sources/ref_tldr_pages.yaml
+- sources/ref_typescript_handbook.yaml
+- sources/science_arxiv.yaml
+- sources/science_arxiv_heldout.yaml
+- sources/science_openscience_common_corpus.yaml
+- sources/science_openscience_common_corpus_heldout.yaml
+- sources/science_pes2o.yaml
+- sources/science_pes2o_heldout.yaml
+- sources/standards_ietf_rfc_8501_9000.yaml
+- sources/standards_ietf_rfc_9001_9500.yaml
+- sources/standards_nist_nasa_handbooks.yaml
+- sources/standards_usgpo.yaml
+- sources/standards_usgpo_heldout.yaml
+- sources/standards_uspto.yaml
+- sources/standards_uspto_heldout.yaml
+- sources/web_fineweb_edu.yaml
+- sources/web_fineweb_edu_heldout.yaml
+- sources/wiki_finewiki_en.yaml
+- sources/wiki_finewiki_en_heldout.yaml
+- sources/wiki_wikimedia_filtered.yaml
+- sources/wiki_wikimedia_filtered_heldout.yaml
+transforms:
+- transforms/lm.yaml
+splits: splits.yaml
+release: release.yaml
+transport_budget:
+  attempt_id: darkmatter-acquire-1
+  max_source_body_bytes: 1099511627776
+  max_metadata_body_bytes: 4294967296
+  max_transfers: 1000
+  max_retries_per_shard: 3
+  max_wall_seconds: 1209600
+  max_disk_bytes: 4398046511104

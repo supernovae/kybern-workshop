@@ -1,0 +1,96 @@
+id: science_arxiv
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/arxiv_papers_filtered
+revision: 033cf7f53f9b348deec868c1a5a48484f3ee9e52
+license: CC-BY / CC0 / Public Domain (arXiv open licenses via Common Pile)
+license_url: https://huggingface.co/datasets/common-pile/arxiv_papers_filtered/blob/033cf7f53f9b348deec868c1a5a48484f3ee9e52/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/arxiv_papers_filtered/blob/033cf7f53f9b348deec868c1a5a48484f3ee9e52/README.md
+  notices:
+  - Full-text openly licensed arXiv STEM papers for deep technical derivations populating ultramem_v2
+    PKM slots.
+domains:
+- open_science
+document_kinds:
+- prose
+source_family: science_arxiv
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 29132806620
+  bounded_shards:
+  - path: arxiv-papers-0000.json.gz
+    expected_sha256: 8fcc333282a73f08e870b91d685957e43dae49746621d4183ca1ecc56595cc7f
+    max_shard_bytes: 807212863
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: arxiv-papers-0001.json.gz
+    expected_sha256: adc639bd7fec51e92b9a00d6047fd0ef370375860a1d517eff5482d0d17b0be3
+    max_shard_bytes: 825105930
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: arxiv-papers-0002.json.gz
+    expected_sha256: 111b0cd16ff4110fff6995a3b8e98f8a1d82f16894ea699796133fef5c2fb198
+    max_shard_bytes: 836456654
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: arxiv-papers-0003.json.gz
+    expected_sha256: adaff24434e6468094b17daf6b0368f77741d01329d9c8877cbce15459a72392
+    max_shard_bytes: 834878711
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: arxiv-papers-0004.json.gz
+    expected_sha256: 8f9e9006a5a8c1f1c2beb391ccd313bcd457f047e6e250de083f1f47e8c13857
+    max_shard_bytes: 840155113
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: arxiv-papers-0005.json.gz
+    expected_sha256: f54481c7318b01aa8e459d1da519d839ed2af694fd9a2c33b86d3b8be63e7470
+    max_shard_bytes: 842527523
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: arxiv-papers-0006.json.gz
+    expected_sha256: 60dbfe42596e6255eb2e54566c715c2ebddb77df0d6030154a293f570d933f32
+    max_shard_bytes: 840231698
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - metadata.url
+    - id

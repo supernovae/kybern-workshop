@@ -1,0 +1,36 @@
+id: books_gutenberg_heldout
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/project_gutenberg_filtered
+revision: 3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7
+license: Public Domain
+license_url: https://huggingface.co/datasets/common-pile/project_gutenberg_filtered/blob/3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/project_gutenberg_filtered/blob/3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7/README.md
+  notices:
+  - Held-out Project Gutenberg validation shard (1-in-50 row hash sample).
+domains:
+- books_pd
+document_kinds:
+- prose
+source_family: books_gutenberg_heldout
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 1000000
+  max_bytes: 1814648345
+  bounded_shards:
+  - path: project_gutenberg-dolma-0014.json.gz
+    expected_sha256: bdcb5e7e0e48d42489949fe2492b765c71d4eae1e1cd6de34cddfb1b4360b3ee
+    max_shard_bytes: 362930693
+    max_scanned_rows: 50000000
+    hash_modulus: 50
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train

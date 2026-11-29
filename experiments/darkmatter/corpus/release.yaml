@@ -1,0 +1,53 @@
+publication_mode: metadata_reconstruction_only
+policy:
+  duplicates:
+    heldout_overlap: drop_train_copy
+    keys:
+    - raw
+    - normalized
+    resolution: chain_smallest_id
+    rights_conflict: allow
+  documents:
+    empty_text: skip
+    exclusions: none
+    markdown_kind: first_declared
+    row_files: streaming
+  rights:
+    training_use: allowed_unless_explicitly_prohibited
+  build:
+    strategy: disk
+  mixture:
+    total_tokens: 300000000000
+    max_exposures: 2
+mixture:
+  web: 0.32
+  math: 0.075
+  notebooks: 0.015
+  books_pd: 0.07
+  books_textbooks: 0.015
+  books_textbooks_sa: 0.015
+  open_science: 0.12
+  civic_standards: 0.035
+  structured_facts_cc0: 0.02
+  structured_facts_sa: 0.04
+  code_core: 0.2
+  code_collab_diffs: 0.065
+  reference: 0.006
+  reference_sa: 0.002
+  practice: 0.001
+  practice_sa: 0.001
+lm:
+  selected: true
+  training_splits:
+  - train
+  - validation
+chat:
+  selected: false
+  training_splits: []
+keep_nonredistributable_local: true
+normalizer:
+  structure_cleaning: true
+  front_matter_extra_keys: {}
+  gutenberg_boilerplate:
+  - books_gutenberg
+  - books_gutenberg_heldout

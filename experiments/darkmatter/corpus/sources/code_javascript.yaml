@@ -1,0 +1,173 @@
+id: code_javascript
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/stackv2_edu_filtered
+revision: c354dbe88469a1153e97c6a63ac50591849654de
+license: Per-file permissive licenses (Blue Oak approved); no dataset-level license
+license_url: https://huggingface.co/datasets/common-pile/stackv2_edu_filtered/blob/c354dbe88469a1153e97c6a63ac50591849654de/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/stackv2_edu_filtered/blob/c354dbe88469a1153e97c6a63ac50591849654de/README.md
+  notices:
+  - Per-file permissive licenses recorded in metadata.license; keep attribution for every repository used.
+  - 'Exclude SWE-bench repositories at admission: astropy, django, matplotlib, seaborn, flask, requests,
+    xarray, pylint, pytest, scikit-learn, sphinx, sympy.'
+  - 'Carries metadata.repo_name and metadata.path so sequence_order: semantic_knn packs sibling repository
+    files into adjacent context windows.'
+domains:
+- code_core
+document_kinds:
+- code
+source_family: code_javascript
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 67314242890
+  bounded_shards:
+  - path: stack-edu-0050.json.gz
+    expected_sha256: b5267d4b7a8a81b0a99dcf44ab8eb940d1d9a3769f4a6a48b86eb3eafa49d265
+    max_shard_bytes: 957238258
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0051.json.gz
+    expected_sha256: ae5a27daebffca3530dd8e046556d3c9e43645e81235075ca00117e8141e80d1
+    max_shard_bytes: 962291272
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0052.json.gz
+    expected_sha256: ba991bbfb1d5f45261955ebdbe3de7f0c42f0683fdbe6841858e58a3267cfeca
+    max_shard_bytes: 960948679
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0053.json.gz
+    expected_sha256: b5af726d6bd858f99067098bd9a97109567a4563cd2b211c15561caaba03984c
+    max_shard_bytes: 959900815
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0054.json.gz
+    expected_sha256: e200037ea54b4e34121d1ab8c73be26d0e57ae22ad51a8989bef5bf077221d19
+    max_shard_bytes: 962068940
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0055.json.gz
+    expected_sha256: aaae483c2830196e72dbcee96b3f94c416e83b879c39db113c2982a33e024e8c
+    max_shard_bytes: 964346460
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0056.json.gz
+    expected_sha256: e5595fe57ef5acf5b0991453210ae58abf388446c82fb9f3b5cd4c50e0c421c2
+    max_shard_bytes: 962713806
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0057.json.gz
+    expected_sha256: 14a7e6a48ae96a48484166a7571e8274230b25ab27ea95a7fad6611ce14be050
+    max_shard_bytes: 962313863
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0058.json.gz
+    expected_sha256: 8d9b2c5947d3cae84e5503c234a66b67afdb0a2bce2e5ed8b87db2def8b63a8f
+    max_shard_bytes: 961147434
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0059.json.gz
+    expected_sha256: 75a748aec47cbabedaab678fc982b5b2d02402c05d71cc83ce367b2c27307f85
+    max_shard_bytes: 962386274
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0060.json.gz
+    expected_sha256: 5b51f3baefff19a2ccde6ae610d302dcb72eec505ad2c63ba746c0579b2694e1
+    max_shard_bytes: 965835262
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0061.json.gz
+    expected_sha256: c0a27de2f617f5a30546d8b0dcecf33707d2291f34c4502e4c98479f9ef08180
+    max_shard_bytes: 955724899
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0062.json.gz
+    expected_sha256: 8218b12f3d52b87041a62911c66b36bdda188ae41416615faca856d2ad282b59
+    max_shard_bytes: 960957132
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: stack-edu-0063.json.gz
+    expected_sha256: e685b0953ace27b7b03111361d2f80001a8c6d6a917d726edbf945ce33ed3deb
+    max_shard_bytes: 964989820
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: code
+    family_fields:
+    - metadata.repo_name
+    language_field: metadata.language
+    license_field: metadata.license
+    license_labels:
+      MIT: MIT
+      Apache-2.0: Apache-2.0
+      BSD-2-Clause: BSD-2-Clause
+      BSD-3-Clause: BSD-3-Clause
+      ISC: ISC
+    repository_field: metadata.repo_name
+    path_field: metadata.path
+    allowed_languages:
+    - JavaScript

@@ -1,0 +1,247 @@
+id: standards_uspto
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/uspto_filtered
+revision: 13894c5462467c843163693269d9266ec2c772b4
+license: Public Domain / CC-BY-4.0 (USPTO patent technical specifications via Common Pile)
+license_url: https://huggingface.co/datasets/common-pile/uspto_filtered/blob/13894c5462467c843163693269d9266ec2c772b4/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/uspto_filtered/blob/13894c5462467c843163693269d9266ec2c772b4/README.md
+  notices:
+  - Structured engineering and systems specifications from USPTO filings (Common Pile filtered).
+domains:
+- civic_standards
+document_kinds:
+- prose
+source_family: standards_uspto
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 90496665325
+  bounded_shards:
+  - path: USPTO-0000.json.gz
+    expected_sha256: 12c22ab9cd78f114a22d9e582904fa45f8d744a4dcfb12e0ab9d12c8af04e914
+    max_shard_bytes: 766820343
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0001.json.gz
+    expected_sha256: fcac39e82dbaf47958f52c5633a572ad63fa4cb5598e1d267e5f8dc6868f43cd
+    max_shard_bytes: 767841494
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0002.json.gz
+    expected_sha256: 5e73684bcb75ed8735639a3938e1973c24f8164c89395c87557d537f98070ac4
+    max_shard_bytes: 771385368
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0003.json.gz
+    expected_sha256: e8ff99073c8354f280e269e1f914c2de98b28c3983d12b35e12fd7f40c063cb3
+    max_shard_bytes: 767579555
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0004.json.gz
+    expected_sha256: 960a06abd41320821513e96a0d0ff6f24bb2648c1d48fb65c76fcd70a3d689c8
+    max_shard_bytes: 764148991
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0005.json.gz
+    expected_sha256: 285625a966b374a74183086be5ad1e8f3ecdf0e86d47b3ff868f580691ff0d29
+    max_shard_bytes: 764942521
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0006.json.gz
+    expected_sha256: 9ffadbcd7547cb8cd5026bd20f1adf0f890eee3041bf0fa189caa29605f1264c
+    max_shard_bytes: 765789803
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0007.json.gz
+    expected_sha256: e9de220fe6d5a7da55241b3fe63bcf5d0a143d5a0d96babe56fae9dc6f7fcc42
+    max_shard_bytes: 770867896
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0008.json.gz
+    expected_sha256: 3f8776ea1ddbb803c0468b1d96413fa20b6ea792c128f505fea8c5ae1b633ded
+    max_shard_bytes: 778010489
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0009.json.gz
+    expected_sha256: 351ba5b4c9e00e905a182cc54b2ba71544dbce2263343265682bae65d4c71e63
+    max_shard_bytes: 768968453
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0010.json.gz
+    expected_sha256: aa035022bfdc2fee71119b86a44aa52e389effb877e8ea4bac1f1ddf5d7bc1a2
+    max_shard_bytes: 777268879
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0011.json.gz
+    expected_sha256: ed75fa6ba78f5658898added6e8c1f4f664a9fd92cbdd5c98a80696a854b55b3
+    max_shard_bytes: 770185619
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0012.json.gz
+    expected_sha256: 1ffea3a82f3345df973878923bca3e61bd21796b34ba93e079af6452d549222b
+    max_shard_bytes: 760681580
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0013.json.gz
+    expected_sha256: 7dc24d7da30aef9123113d722123038b3204ec584b88ece9ebc223b6749e32ca
+    max_shard_bytes: 763042424
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0014.json.gz
+    expected_sha256: d2c677fccfc0d6affcb5840c3251c6cb152472fd779f04cda64c644bd3c84759
+    max_shard_bytes: 768457888
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0015.json.gz
+    expected_sha256: 5759faf32a3c965e75420e39c33edf03fd5fd18981b16e537bb84f79a75f3774
+    max_shard_bytes: 776062650
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0016.json.gz
+    expected_sha256: 38a3701856f2ee5dd54b4be49aba73d1c80b600d5b6e3419a7cde48ed0ef4566
+    max_shard_bytes: 762937943
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0017.json.gz
+    expected_sha256: 1218eff5fabac2824164829380fb9bc2da749d797e15197b5baceee8f2a8d54d
+    max_shard_bytes: 745197330
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0018.json.gz
+    expected_sha256: 545524e96940ee445f7773cdc963ecee3b118b519d0decc27c9def39b75edb2e
+    max_shard_bytes: 716125228
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0019.json.gz
+    expected_sha256: 092f3d268c36240df6db520caadf68d14b29003e895db75da1c8260468a24e7d
+    max_shard_bytes: 731314741
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0020.json.gz
+    expected_sha256: b470c7ffab4d6d9add1b0e3c2f38c6344ef0265ec4be94655547b7f1ae12ae5f
+    max_shard_bytes: 702897509
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0021.json.gz
+    expected_sha256: a6c919b122909ed5e60f4f142337cb16ad81728fd273928447f03acf5da1bd8f
+    max_shard_bytes: 710221902
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0022.json.gz
+    expected_sha256: 5cc4b13cf7358dab18437971c4f56f9aef6d8f5d377881a36a1588628a20f998
+    max_shard_bytes: 715645333
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: USPTO-0023.json.gz
+    expected_sha256: d167345b2f9689d67d4190fc3b26103dbea211174f7fcdbb269c14560a117e04
+    max_shard_bytes: 712963702
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - id

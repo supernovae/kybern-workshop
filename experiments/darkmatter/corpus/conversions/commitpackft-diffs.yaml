@@ -1,0 +1,39 @@
+# Declarative `klab data convert` recipe for bigcode/commitpackft (MIT) using
+# Lab's deterministic `{unified_diff(...)}` template converter (#416).
+#
+# Renders real open-source commits (subject, message, and unified diff) for
+# DarkMatter's `code_collab_diffs` stratum. Run once per language config
+# (for example `python`, `rust`, `c++`, `go`, `typescript`) and exclude the
+# 12 SWE-bench repositories at corpus admission.
+#
+# Run:
+#   klab data convert commitpackft-diffs.yaml \
+#     --output "$WORK/commitpackft-diffs" --json
+#   klab data verify-conversion "$WORK/commitpackft-diffs" --json
+schema_version: 1
+source:
+  kind: huggingface
+  repo_id: bigcode/commitpackft
+  revision: fc56fe33c030c6daa414c2b112c932b8eed085e6
+  config: python
+license: MIT
+attribution: BigCode CommitPackFT contributors (per-commit permissive licenses)
+splits:
+  mode: hash
+  split: train
+  key: [commit, old_file, new_file]
+  validation_fraction: 0.02
+mapping:
+  kind: text
+  template: |
+    Repository: {repos}
+    Commit: {subject}
+
+    {message}
+
+    ```diff
+    {unified_diff(old_contents, new_contents, old_file, new_file)}
+    ```
+limits:
+  max_rows: 500000
+  max_record_bytes: 131072

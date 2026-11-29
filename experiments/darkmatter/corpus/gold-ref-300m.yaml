@@ -1,0 +1,90 @@
+# Lightweight ~303M dense BF16 reference model trained for 4B tokens strictly
+# on DarkMatter's highest-purity gold strata (`gold-ref-mixture.template.yaml`:
+# OpenStax/OER/PressBooks/DOAB textbooks, FineMath 4+, peS2o_filtered,
+# FineWiki, and permissive reference/practice docs).
+#
+# Shares DarkMatter's exact Day-0 `agentic_v1` tokenizer (`vocab_size: 131072`,
+# atomic IDs 4..19) so its per-token cross-entropy L_ref(t) scores the 300B
+# prepared token stream via:
+#   klab data score-rho1 --prepared-root "$PREPARED" \
+#     --ref-checkpoint "$WORK/runs/darkmatter-gold-ref-300m/checkpoints/latest" \
+#     --keep-fraction 0.70 --min-weight 0.15
+#
+# Compose with a filled copy of `paths-gold-ref.example.yaml`:
+#   klab config compose "$R/corpus/gold-ref-300m.yaml" "$WORK/paths-gold-ref.yaml" \
+#     --output "$WORK/gold-ref-300m.yaml"
+schema_version: 2
+name: darkmatter-gold-ref-300m
+seed: 42
+model:
+  vocab_size: 131072
+  hidden_dim: 1024
+  ffn_dim: 2816
+  num_layers: 15
+  num_heads: 16
+  num_kv_heads: 4
+  max_seq_len: 4096
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  ffn: dense
+  memory: none
+  memory_storage: device
+attention:
+  kind: dense
+  implementation: flex
+training:
+  # 2 rows x 2,048 tokens x 64 microbatches = 262,144 targets/update
+  # 15,259 updates = 4,000,055,296 tokens (~4.0B gold tokens)
+  seq_len: 2048
+  micro_batch_size: 2
+  gradient_accumulation: 64
+  max_steps: 15259
+  max_tokens: 4000000000
+  grad_clip_norm: 1.0
+  deterministic: false
+  token_loss_weighting: uniform
+optimizer:
+  name: muon_adamw
+  lr_schedule: cosine
+  peak: 0.02
+  floor: 0.002
+  warmup_steps: 400
+  weight_decay: 0.0
+  momentum: 0.95
+  nesterov: true
+  ns_steps: 5
+  rms_scale: 0.2
+  adamw_lr: 0.0006
+  adamw_weight_decay: 0.1
+  betas: [0.9, 0.95]
+  eps: 1.0e-08
+  state_dtype: bf16
+evaluation:
+  every_steps: 500
+  max_batches: 32
+checkpoint:
+  every_steps: 2500
+  every_minutes: 60
+  save_on_new_best: true
+  keep_periodic: false
+logging:
+  every_steps: 20
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 2048
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: true
+      strategy: ffn_only
+staging:
+  smoke_steps: 2
+  warmup_steps: 8

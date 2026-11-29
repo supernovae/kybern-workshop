@@ -1,0 +1,68 @@
+id: books_doab
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/doab_filtered
+revision: defb24ca72ef6aba6ce0228b669eec06dcfbffbc
+license: CC-BY / Open Access Books (DOAB via Common Pile; per-book metadata.license)
+license_url: https://huggingface.co/datasets/common-pile/doab_filtered/blob/defb24ca72ef6aba6ce0228b669eec06dcfbffbc/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/doab_filtered/blob/defb24ca72ef6aba6ce0228b669eec06dcfbffbc/README.md
+  notices:
+  - Directory of Open Access Books (full English monographs intact for 32K long-context rows). Separate
+    any CC-BY-SA books via metadata.license if excluding Share-Alike.
+domains:
+- books_textbooks
+document_kinds:
+- prose
+source_family: books_doab
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 15450622580
+  bounded_shards:
+  - path: doab-0000.json.gz
+    expected_sha256: accc516500948254b21255c02c3b5582436e796f264b4268380179a3b222753c
+    max_shard_bytes: 773833725
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: doab-0001.json.gz
+    expected_sha256: b3086c46769471d5a7deac2239365a36e58baf784f5ae9efb6808694b907c6a2
+    max_shard_bytes: 777882058
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: doab-0002.json.gz
+    expected_sha256: ed7b1e2c46b9d68a9c67b79c3bd9c9ff7b18356d39d7328898cf0336f9d4ab46
+    max_shard_bytes: 771665328
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: doab-0003.json.gz
+    expected_sha256: e593b6f447b1346233cd85afce2b1412024250bf3b8868d352ffd135a0e5a00c
+    max_shard_bytes: 766747501
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - id

@@ -1,0 +1,608 @@
+id: science_pes2o
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/peS2o_filtered
+revision: 297747513bfb0ff1fbf61ddad3b03319d0f04597
+license: Openly licensed STEM papers (CC-BY / CC0 via Common Pile peS2o_filtered)
+license_url: https://huggingface.co/datasets/common-pile/peS2o_filtered/blob/297747513bfb0ff1fbf61ddad3b03319d0f04597/README.md
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://huggingface.co/datasets/common-pile/peS2o_filtered/blob/297747513bfb0ff1fbf61ddad3b03319d0f04597/README.md
+  notices:
+  - Open-access S2ORC/peS2o full-text scientific articles; per-paper OA license recorded in metadata.oa_license.
+domains:
+- open_science
+document_kinds:
+- prose
+source_family: science_pes2o
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 500000000
+  max_bytes: 201386835730
+  bounded_shards:
+  - path: peS2o-0000.json.gz
+    expected_sha256: 27707c0abf0929a9319841d3e34acd16206ab11349f312e1c224359941ae4fef
+    max_shard_bytes: 652929991
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0001.json.gz
+    expected_sha256: b3f3a77f48baa8c98b0c20eaaad0ab91ff6b1603397916d8bf2e291fe041d1ee
+    max_shard_bytes: 615006865
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0002.json.gz
+    expected_sha256: d6aedcbaf79254de43e8e58d800efb1b82540375d14519b7209b768fa1531efb
+    max_shard_bytes: 627334708
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0003.json.gz
+    expected_sha256: ba0880d543a05b1e65187a217c5895655388addea52837aff4d3520e52bae6e2
+    max_shard_bytes: 628615533
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0004.json.gz
+    expected_sha256: b1208e9e731aeae04ab69aa200140ba2277cf5692a60d355310efc07610deb2a
+    max_shard_bytes: 626499439
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0005.json.gz
+    expected_sha256: a35de0d3ca74bbe1a22ac51c9c25e9b53ca8631ada48bed95214cf008613d40c
+    max_shard_bytes: 625063297
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0006.json.gz
+    expected_sha256: 604cc40bc1d62d7f5676be956977013566b85dff15142825389ea448e1f594d4
+    max_shard_bytes: 627276831
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0007.json.gz
+    expected_sha256: 453b31154a601495c2145d81b0593b5391430bf3d65c25f15e40d9d0e4aab326
+    max_shard_bytes: 626728790
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0008.json.gz
+    expected_sha256: e1180b6d36733bb2e73ca40199ba61aa50f4bd8d31bb7272c4b131e6940ea6ea
+    max_shard_bytes: 625545609
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0009.json.gz
+    expected_sha256: 70290bef49400646ad24edb6516d863d7d9f9db9c361c66b3b53ce7c7b44768f
+    max_shard_bytes: 574958432
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0010.json.gz
+    expected_sha256: d5f2b594c49d38376e4852535801079dae00366106aba9635c586dfafe4e2655
+    max_shard_bytes: 584482292
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0011.json.gz
+    expected_sha256: 6d6c772bc47127d1b959d0b80bc1cbabba60bb21ea641b93ccff3b3a134e962b
+    max_shard_bytes: 628067122
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0012.json.gz
+    expected_sha256: fe1146bede08d183eb074f380e5d65209908f9d243fa3ccc44f242579d36890b
+    max_shard_bytes: 628236784
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0013.json.gz
+    expected_sha256: 641500ef8fa61355d943aa6a5160570402147c22ce330e117d55433c046403b7
+    max_shard_bytes: 628648943
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0014.json.gz
+    expected_sha256: c47e466e5d3ecb3a08e1dc04aa80651db3cdb396c52396e276103be0551f5835
+    max_shard_bytes: 623780106
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0015.json.gz
+    expected_sha256: de66e353815c887ac5e241cc2573bb8a18b28df98d0edf1ff73cedbdfe3ded0b
+    max_shard_bytes: 622534993
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0016.json.gz
+    expected_sha256: 7706c85ceae9a3d29a40194948a709639e252bd725dfd493909f2a533eff189a
+    max_shard_bytes: 626957879
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0017.json.gz
+    expected_sha256: 3890ddf92828894121289a4ac38cc3b84c7f34895d1ecdf91f07d22c3d85abfb
+    max_shard_bytes: 627187139
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0018.json.gz
+    expected_sha256: c124b906a262a5fb379f3c3027295875d46926a837f64f43cc27694047f2193d
+    max_shard_bytes: 629657280
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0019.json.gz
+    expected_sha256: d1efad5c8d55fcb8f269e460a1847c0dd3839f6e7c28547ea6b3558c4746a0ae
+    max_shard_bytes: 625572592
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0020.json.gz
+    expected_sha256: 9a3045cba3f0b4e870d92cd4143848763d7c134e29e5f3fac712e0d581547308
+    max_shard_bytes: 625639857
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0021.json.gz
+    expected_sha256: ed9b3941b136817f9ee9cc4342bdbf37b24045aa92fa3ed3bccc33e4a9b2aec8
+    max_shard_bytes: 778732656
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0022.json.gz
+    expected_sha256: f7dc0df13e1292bde2daf2212f8aa02e99593b83427eb3827b05467d5edd2569
+    max_shard_bytes: 626691621
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0023.json.gz
+    expected_sha256: d4aadd8986883233ad3b76f8c6e806cc6cd3f545e49efaee13b6ffcc7b30c9ba
+    max_shard_bytes: 626890759
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0024.json.gz
+    expected_sha256: 4a88d22780cace7ee6a1e8fd8e54abfd4d00561833a3284aed3729b402312f87
+    max_shard_bytes: 625592801
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0025.json.gz
+    expected_sha256: 02eb2b31f3d441ec9370a5f62188f34406b9cd6de0b89f6e95f06bf5fa5325b1
+    max_shard_bytes: 626834950
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0026.json.gz
+    expected_sha256: 6381879086a6a8eb0895234e9737fc7b4bbccb222d2782f177acff4b4bb24e17
+    max_shard_bytes: 623593430
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0027.json.gz
+    expected_sha256: 0caf39c6c385a1427322db2785bbb77bd3068a6216a8ef9679b24f313e8d7e2c
+    max_shard_bytes: 625387395
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0028.json.gz
+    expected_sha256: 97f9787155f0b9a996e33b85ebf3a6c489754b0ab5450bfeb302304bb4826ca9
+    max_shard_bytes: 615969504
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0029.json.gz
+    expected_sha256: e84f70fae1856323a4ddb79e13c22d29895349b48bc125e4db8afd1ab465bbd0
+    max_shard_bytes: 618598500
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0030.json.gz
+    expected_sha256: a459dde9135b90f12ee2cc78ba942d439a18f70e45cb6d5a8afb03291cd7fbd2
+    max_shard_bytes: 619621763
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0031.json.gz
+    expected_sha256: fd9e2c4e486e1d53cb6f4c24f82a742ad92e0f5cada1c385239b47e619750e6c
+    max_shard_bytes: 621331943
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0032.json.gz
+    expected_sha256: 94acf841bca121d0ee0f1935518c450719d21cd45eb068be020ffa8c8d88703a
+    max_shard_bytes: 618942289
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0033.json.gz
+    expected_sha256: a8bad7288b6059584c542a03a63697a5e07871d3b5e5fbcfa2d9ec053f44f172
+    max_shard_bytes: 616850827
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0034.json.gz
+    expected_sha256: 62df0553abcd7fe8fdd50e93d59e578a046355106ef8b5680c5439172ef70c06
+    max_shard_bytes: 575081657
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0035.json.gz
+    expected_sha256: 39907ce65fbd6f9d1e070d66e0211f40ea9809c7f6fdb1bdd929b787cea7ad70
+    max_shard_bytes: 597457527
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0036.json.gz
+    expected_sha256: 1cfb6c72f092d0e1d9d23617a40d8e3d675cc64aa89a383f0e570996cb46a03c
+    max_shard_bytes: 623912203
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0037.json.gz
+    expected_sha256: dcc7c464754cbd04788182aeab372e237a0104c2c2d8b630615c230ddfbfbff0
+    max_shard_bytes: 850535563
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0038.json.gz
+    expected_sha256: 9e2e4ca6ef0ae03f9b5171c86653fda2877c45a5688e9b18c1986ee709442d69
+    max_shard_bytes: 775709284
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0039.json.gz
+    expected_sha256: ae71973dcdbdee62cf92d09212142ae17dc6fbec4f9d1edb4ba0dba6c57a5471
+    max_shard_bytes: 614021354
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0040.json.gz
+    expected_sha256: 0c818fa55ce0e4955ad718a0b9efad65f08fb4d4cacafc030f0683c0c54bb3df
+    max_shard_bytes: 701943270
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0041.json.gz
+    expected_sha256: 2d8607255ef7552488097169237a6aa3f253cc6f299d8f82c3bc960e4ec626de
+    max_shard_bytes: 823621773
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0042.json.gz
+    expected_sha256: 7cdf6ce9e4a622141d488980871d6fad80a3a1a974c8028564dc61c434548289
+    max_shard_bytes: 617128811
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0043.json.gz
+    expected_sha256: ce8aa9dc118de6df13f5ad6ff7dfc988de6a74cd1498b363365a3084ec96672b
+    max_shard_bytes: 613516347
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0044.json.gz
+    expected_sha256: 758793bcf8b032a9a293c8d90116805c8463f46c602869a5b732e47f15e32c19
+    max_shard_bytes: 617175500
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0045.json.gz
+    expected_sha256: 50037b5fda0c22cbeb288b1b459fe657a6d9575bb6c93af3490e3eb75a267664
+    max_shard_bytes: 616540255
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0046.json.gz
+    expected_sha256: 1b3caac1fee774b8eb142773a08adfa8ad60dec9bbac137cce144ead09121253
+    max_shard_bytes: 603418999
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0047.json.gz
+    expected_sha256: 42c6609b9e2e8704f5e0a2720fbdc5c8a78e1cad90da6e7394f0c0a3ec61f3a2
+    max_shard_bytes: 615103676
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0048.json.gz
+    expected_sha256: 708950a24abfe9eb63d096ea59dc7aeadf3aedcb21eeff0bfb48ebcb715a1835
+    max_shard_bytes: 556693423
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0049.json.gz
+    expected_sha256: dcf2c5e80f125f0ef767f4dba37d6861104e7023ff5018fc67f4ba77b31defec
+    max_shard_bytes: 611419265
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0050.json.gz
+    expected_sha256: 29862e862dafd2f7a0f7571896d5071d3932b5a6d7f831dd2e5226a5160ec900
+    max_shard_bytes: 668187641
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0051.json.gz
+    expected_sha256: ad0d60f94dca3ed3e28a19cd655d37ad7a863cf2ab814a81d0ccf7029c748363
+    max_shard_bytes: 563728406
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0052.json.gz
+    expected_sha256: 83713a5f9a963bd27b3685c8a611220b1cb27d7bdeec9b0b77dce57e812e9a9d
+    max_shard_bytes: 616401892
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0053.json.gz
+    expected_sha256: 7f50ae524c895ef5a3561a567d275829970b5d849cbea2cb5fb17023abf7559f
+    max_shard_bytes: 615775571
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0054.json.gz
+    expected_sha256: ddffeb77ed6513a3dec7944213a13303c1a57c0d99e872c9481fcfae1134e2e0
+    max_shard_bytes: 615196734
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0055.json.gz
+    expected_sha256: 99127396cd9a99769cb015fab9e3b41e6278f2809d8ef15b5eb10d989c06cfbb
+    max_shard_bytes: 611715454
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0056.json.gz
+    expected_sha256: e703e4dc802ad68f8b76b2f8ffafabf02177a4b15cb16e8957b747bffa3d26c5
+    max_shard_bytes: 615350770
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0057.json.gz
+    expected_sha256: c56e094a0e3c3f2777599c62c1afbe11a0e6d05707c6a267416c7160c4ffbfbb
+    max_shard_bytes: 555858732
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0058.json.gz
+    expected_sha256: b5da0a184a3e7e8aba9734f8079d90363fe7b23c9a08a5608b875dc75efb50c3
+    max_shard_bytes: 615101252
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0059.json.gz
+    expected_sha256: b58eb620336864d32bf8665879474bc6afab71cd49736f752a638a25eb050347
+    max_shard_bytes: 612202567
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0060.json.gz
+    expected_sha256: 2cbdb9e6eab04b2a5a54bb6db1a324b8177f828b37267d417ddf7c00c8799c94
+    max_shard_bytes: 615450746
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0061.json.gz
+    expected_sha256: 40683080bdc770796598caaaf2fc9b2b11bdf6e2e343a004ba8f6e93796f4e74
+    max_shard_bytes: 613015212
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0062.json.gz
+    expected_sha256: cf2db8948dd3ff8c37c3d89d07218cd109099460827e3f24fa38920e5368569b
+    max_shard_bytes: 609746692
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  - path: peS2o-0063.json.gz
+    expected_sha256: b7ab680529679de60e4b6736b8ce53108873ff1a3edd549a5aea9e1408d372e4
+    max_shard_bytes: 610659186
+    max_scanned_rows: 50000000
+    hash_modulus: 1
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - metadata.sha1
+    - id

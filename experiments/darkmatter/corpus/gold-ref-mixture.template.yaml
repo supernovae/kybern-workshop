@@ -1,0 +1,46 @@
+# 4B-token highest-purity mixture for training gold-ref-300m.yaml (the Rho-1
+# reference scorer): draws strictly from OpenStax/OER/PressBooks/DOAB textbooks,
+# FineMath 4+, peS2o_filtered, FineWiki, and permissive reference/practice docs.
+# Excludes web crawls and noisy OCR books so excess loss (L_ref - L_base)
+# cleanly separates dense factual/technical tokens from boilerplate and OCR noise.
+schema_version: 1
+release_path: ${RELEASE_PATH}
+tokenizer_config: ${TOKENIZER_CONFIG}
+family_inventory: ${FAMILY_INVENTORY}
+source_strata:
+  books_pressbooks: books_textbooks
+  books_oercommons: books_textbooks
+  books_doab: books_textbooks
+  books_doab_heldout: books_textbooks
+  math_finemath: math
+  math_finemath_heldout: math
+  science_pes2o: open_science
+  science_pes2o_heldout: open_science
+  wiki_finewiki_en: structured_facts_sa
+  wiki_finewiki_en_heldout: structured_facts_sa
+  ref_python_docs: reference
+  ref_python_peps: reference
+  ref_node_api: reference
+  ref_typescript_handbook: reference
+  ref_react_docs: reference
+  ref_express_docs: reference
+  ref_kubernetes_docs: reference
+  ref_github_docs: reference
+  ref_rust_book: reference
+  ref_tldr_pages: reference
+  practice_engineering_playbook: practice
+  practice_code_review: practice
+target_quotas:
+  books_textbooks: 800000000
+  math: 1000000000
+  open_science: 1200000000
+  structured_facts_sa: 800000000
+  reference: 160000000
+  practice: 40000000
+seed: 300
+max_exposures: 2
+tokenizer_origin_release_id: ${RELEASE_ID}
+packing: contiguous
+token_cache: sealed
+segment_dtype: int32
+token_output: references
