@@ -1,6 +1,6 @@
 # DarkMatter 300B Corpus
 
-Sixty-three pinned sources across sixteen strata, targeting **300 billion tokens** for Stage 1 WSD pretraining and **15 billion tokens** at `32,768`-token context for Stage 2 cooldown. Every Hugging Face shard is pinned to its exact commit revision, byte size, and SHA-256 as reported by the Hub on 2026-11-29; every archive and PDF is pinned to its measured SHA-256; every Git source is pinned to an exact commit hash.
+Seventy-one pinned sources across twenty strata, targeting **300 billion tokens** for Stage 1 WSD pretraining and **15 billion tokens** at `32,768`-token context for Stage 2 cooldown. Every Hugging Face shard is pinned to its exact commit revision, byte size, and SHA-256 as reported by the Hub on 2026-11-29; every archive and PDF is pinned to its measured SHA-256; every Git source is pinned to an exact commit hash.
 
 Nothing has been downloaded or counted yet. Token shares below are target quotas for `release.yaml` and the mixture templates.
 
@@ -8,28 +8,32 @@ Nothing has been downloaded or counted yet. Token shares below are target quotas
 
 | Stratum | Share | Target Tokens | Max Exposures | Share-Alike Isolated? | Sources |
 | --- | ---: | ---: | :---: | :---: | --- |
-| `web` | 32.0% | 96.0B | 1 | No | `HuggingFaceTB/smollm-corpus` (`fineweb-edu-dedup`, 64 train shards + 1 held-out) |
+| `web` | 29.5% | 88.5B | 1 | No | `HuggingFaceTB/smollm-corpus` (`fineweb-edu-dedup`, 64 train shards + 1 held-out) |
 | `code_core` | 20.0% | 60.0B | 1 | No | `common-pile/stackv2_edu_filtered` — Python, JavaScript, TypeScript, C++, C, Go, Rust, Shell, Markdown (sorted with `metadata.repo_name` & `metadata.path`) |
-| `open_science` | 12.0% | 36.0B | 1 | No | `common-pile/peS2o_filtered`, `common-pile/arxiv_papers_filtered`, `PleIAs/common_corpus` (`OpenScience` English STEM shards) |
+| `open_science` | 12.0% | 36.0B | 1 | No | `common-pile/peS2o_filtered`, `common-pile/arxiv_papers_filtered`, `common-pile/arxiv_abstracts_filtered` (`2.5M` CC0 abstracts across `cs.AI`/`cs.LG`/`nlin.AO`), `PleIAs/common_corpus` (`OpenScience` English STEM shards) |
 | `math` | 7.5% | 22.5B | 2 | No | `HuggingFaceTB/finemath` (`finemath-4plus`, 63 train shards + 1 held-out) |
 | `books_pd` | 7.0% | 21.0B | 1 | No | `common-pile/project_gutenberg_filtered` (14 train + 1 held-out), `PleIAs/common_corpus` (`OpenCulture` English high-OCR-quality books) |
 | `code_collab_diffs` | 6.5% | 19.5B | 2 | No | `common-pile/github_archive_filtered` (18 train + 1 held-out; SWE-bench repos excluded), `bigcode/commitpackft` unified diffs (`conversions/commitpackft-diffs.yaml`) |
 | `structured_facts_sa` | 4.0% | 12.0B | 2 | **Yes (`CC-BY-SA`)** | `HuggingFaceFW/finewiki` (14 train + 1 held-out), `common-pile/wikimedia_filtered` (34 train + 1 held-out) |
 | `civic_standards` | 3.5% | 10.5B | 2 | No | IETF RFC archives (`RFCs8501-9000.tar.gz`, `RFCs9001-9500.tar.gz`), NIST & NASA public-domain handbooks (`pypdf` 7.0.1), `common-pile/usgpo_filtered`, `common-pile/uspto_filtered` |
 | `structured_facts_cc0` | 2.0% | 6.0B | 2 | No (`CC0-1.0`) | Wikidata entity dossiers rendered into multi-property prose/Markdown cards (`conversions/wikidata-dossiers.yaml`) |
+| `reasoning_tools` | 2.0% | 6.0B | 2 | No (`Apache-2.0`) | Early Stage-1 agentic, tool-schema, terminal-execution & anti-sycophantic reasoning priming (`OpenThoughts-Agent-v1-SFT` + `Toucan-1.5M`, `conversions/stage1-agentic-priming.yaml`) |
 | `books_textbooks` | 1.5% | 4.5B | 2 | No (`CC-BY`) | `common-pile/pressbooks_filtered`, `common-pile/oercommons_filtered` (OpenStax / Open Textbook Library OER), `common-pile/doab_filtered` |
 | `books_textbooks_sa` | 1.5% | 4.5B | 2 | **Yes (`CC-BY-SA`)** | `common-pile/libretexts_filtered` (OER STEM textbooks containing CC-BY-SA sections) |
 | `notebooks` | 1.5% | 4.5B | 2 | No | Kaggle notebooks (reused from Devmind) |
 | `reference` | 0.6% | 1.8B | 2 | No | Python docs & PEPs, Node.js API, TypeScript handbook, React, Express, Kubernetes, GitHub docs, the Rust book, tldr pages |
+| `sensemaking_complexity` | 0.3% | 0.9B | 2 | No (Public Domain) | NASA System Safety Handbook Vol. 1 (`SP-2010-580`) & Vol. 2 (`SP-2014-612` complex socio-technical systems), NIST SP 800-160v1r1, NIST AI 100-1 & AI 600-1 |
 | `reference_sa` | 0.2% | 0.6B | 2 | **Yes (`CC-BY-SA`)** | MDN Web Docs |
+| `sensemaking_sa` | 0.1% | 0.3B | 2 | **Yes (`CC-BY-SA`)** | Cynefin.io Open Sensemaking & Complexity Wiki (*Cynefin*, *Future Backwards*, *Probe-Sense-Respond*, *Estuarine Mapping*) |
+| `self_architecture` | 0.1% | 0.3B | 2 | No (`MIT`) | `supernovae/model-lab` & `supernovae/kybern-workshop` pinned Git repositories (DarkMatter's own `DenseLM`, `ultramem_v2`, `tiered_nvme` Engram, and `klab` codebase & docs) |
 | `practice` | 0.1% | 0.3B | 2 | No | Microsoft engineering playbook, Google code review guide |
 | `practice_sa` | 0.1% | 0.3B | 2 | **Yes (`CC-BY-SA`)** | OWASP Cheat Sheet Series, OWASP Web Security Testing Guide |
 
-Grouped by domain: **32.0% web**, **26.5% code & collaboration/diffs**, **12.0% open science**, **10.0% books & textbooks**, **7.5% math**, **6.0% structured facts**, **3.5% civic & technical standards**, **1.5% notebooks**, and **1.0% reference & practice**.
+Grouped by domain: **29.5% web**, **26.5% code & collaboration/diffs**, **12.0% open science**, **10.0% books & textbooks**, **7.5% math**, **6.0% structured facts**, **3.5% civic & technical standards**, **2.0% early agentic & tool priming**, **1.5% notebooks**, **1.0% reference & practice**, and **0.5% Cynefin sensemaking, systems complexity & self-architecture**.
 
 ## License Hygiene & Share-Alike Isolation
 
-Every source carries `weight_license_status: separate_analysis_required` and `redistribution_mode: metadata_reconstruction_only`. Every Share-Alike (`CC-BY-SA`) source sits in its own dedicated `*_sa` stratum (`books_textbooks_sa`, `structured_facts_sa`, `reference_sa`, `practice_sa`), so a strictly non-Share-Alike build can drop those four strata cleanly without touching any other source.
+Every source carries `weight_license_status: separate_analysis_required` and `redistribution_mode: metadata_reconstruction_only`. Every Share-Alike (`CC-BY-SA`) source sits in its own dedicated `*_sa` stratum (`books_textbooks_sa`, `structured_facts_sa`, `sensemaking_sa`, `reference_sa`, `practice_sa`), so a strictly non-Share-Alike build can drop those five strata cleanly without touching any other source.
 
 ### Benchmark Hygiene & Deduplication
 

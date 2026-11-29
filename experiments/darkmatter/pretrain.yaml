@@ -30,6 +30,7 @@ checkpoint:
   every_minutes: 120
   save_on_new_best: false
   keep_periodic: true
+  background: true
 logging:
   every_steps: 10
 runtime:
@@ -43,13 +44,21 @@ runtime:
   compile_output_head_loss: false
   output_head_chunk_tokens: 2048
   parallel:
-    mode: zero2
+    # Measured on 4x Arc Pro B70 over PCIe Gen5 x16: zero1 keeps 93% single-card
+    # scaling (1 reduce_scatter per step across 32 microbatches vs 128 under zero2),
+    # while 2.23B dense bf16 gradients cost only 4.15 GiB per 32 GiB card.
+    mode: zero1
   memory:
     policy: balanced
     estimate_policy: observe
     max_device_memory_fraction: 0.9
     activation_checkpointing:
-      enabled: true
+      # At 4,096 context on 32 GiB B70 cards, keeping activations live saves ~25%
+      # recomputation FLOPs while pairing with attention.implementation: flex
+      # (44 TFLOPS vs 21 TFLOPS SDPA at head_dim=64). For model-3b-core.yaml or
+      # tighter budgets, toggle enabled: true (and optionally every_n_layers: 2
+      # once model-lab PR #799 is merged).
+      enabled: false
       strategy: ffn_only
     activation_offload:
       enabled: false

@@ -70,6 +70,7 @@ Every declaration under [`conversions/`](conversions/) pins an exact Hugging Fac
 | [`openthoughts3.yaml`](conversions/openthoughts3.yaml) | `open-thoughts/OpenThoughts3-1.2M` (`72211af801bc491bccd0a5a14ff0fbe21b643d7e`) | Apache-2.0 | Math, code, and science thinking traces with effort buckets |
 | [`opencodeinstruct.yaml`](conversions/opencodeinstruct.yaml) | `nvidia/OpenCodeInstruct` (`8f3ba5bafe4d6e8db46082cf7ae6741bc370604d`) | CC-BY-4.0 | Filtered declaratively to `average_test_score == 1.0` |
 | [`toucan-1.5m.yaml`](conversions/toucan-1.5m.yaml) | `Agent-Ark/Toucan-1.5M` (`0df3cf37f2abefb380370cfb02eabea2a35ae782`) | Apache-2.0 | Multi-turn MCP tool-calling trajectories |
+| [`openthoughts-agent-v1.yaml`](conversions/openthoughts-agent-v1.yaml) | `open-thoughts/OpenThoughts-Agent-v1-SFT` (`c5dc896981f4e3b7c5382669b1d1be0bc4b6a1a6`) | Apache-2.0 | Dec 2025 multi-turn terminal & bug-resolution agent traces (`GLM-4.6`, Terminus-2) |
 
 Convert and verify each source with `klab data convert` and `klab data verify-conversion`:
 
@@ -81,9 +82,9 @@ for decl in "$R"/post-training/conversions/*.yaml; do
 done
 ```
 
-### 2. Reverse Speculative Decoding (`distill-rsd.yaml`)
+### 2. Reverse Speculative Decoding (`distill-rsd.yaml` & `distill-rsd-cynefin.yaml`)
 
-Distilling a `2.23B`-active backbone directly from raw frontier teacher traces introduces high-surprisal tokens that degrade calibration. Following Kim et al. ([In Their Own Words](https://arxiv.org/abs/2509.22230)), [`distill-rsd.yaml`](distill-rsd.yaml) runs `klab data distill-rsd` against the Stage 2 DarkMatter checkpoint (`P_student(y_t | context) >= 0.02`, `max_low_prob_fraction: 0.25`) with deterministic numeric, sandboxed Python unit-test, and tool-AST verifiers:
+Distilling a `2.23B–3.28B` Gravity Core directly from raw frontier teacher traces introduces high-surprisal tokens that degrade calibration. Following Kim et al. ([In Their Own Words](https://arxiv.org/abs/2509.22230)), [`distill-rsd.yaml`](distill-rsd.yaml) and [`distill-rsd-cynefin.yaml`](distill-rsd-cynefin.yaml) run `klab data distill-rsd` against the Stage 2 DarkMatter checkpoint (`P_student(y_t | context) >= 0.02`, `max_low_prob_fraction: 0.25`) with deterministic numeric, sandboxed Python unit-test, and tool-AST verifiers. See [`cynefin-sensemaking-protocol.md`](cynefin-sensemaking-protocol.md) for programmatic Cynefin domain classification (`Clear | Complicated | Complex | Chaotic` -> `<|effort_none..high|>`), **Future-Backwards** backcasting, and **anti-sycophancy** premise verification:
 
 ```sh
 # 3+1 Quad-B70 split: serve Qwen/Qwen3.8-27B-FP8 on GPUs 0..2 via vLLM,

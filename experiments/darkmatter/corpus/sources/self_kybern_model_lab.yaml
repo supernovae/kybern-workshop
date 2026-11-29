@@ -1,0 +1,32 @@
+id: self_kybern_model_lab
+kind: git
+canonical_uri: https://github.com/supernovae/model-lab
+revision: fabfa677acb88451536159f1eb504ab5ca27a14f
+license: MIT
+license_url: https://github.com/supernovae/model-lab/blob/fabfa677acb88451536159f1eb504ab5ca27a14f/LICENSE
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  spdx_expression: MIT
+  license_references:
+  - https://github.com/supernovae/model-lab/blob/fabfa677acb88451536159f1eb504ab5ca27a14f/LICENSE
+  notices:
+  - Kybern Model Lab source & documentation (MIT, Copyright 2026 Byron Miller) so DarkMatter natively
+    understands its own DenseLM gravity core, ultramem_v2 Tucker PKM, tiered_nvme Engram, Muon+AdamW,
+    agentic_v1 control protocol, and klab experiment harnesses.
+domains:
+- self_architecture
+document_kinds:
+- code
+- markdown
+source_family: self_kybern_model_lab
+acquisition:
+  include:
+  - README.md
+  - docs/*.md
+  - src/klab/*.py
+  - src/klab/*/*.py
+  - src/klab/*/*/*.py
+  max_bytes: 134217728

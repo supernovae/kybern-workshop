@@ -1,0 +1,27 @@
+# Reverse Speculative Decoding (RSD) recipe for Cynefin Sensemaking,
+# Future-Backwards Backcasting, and Anti-Sycophantic Premise Verification.
+#
+# Synthesizes student-aligned (<|effort_none|low|med|high|>) traces from an
+# Apache-2.0 teacher (Qwen/Qwen3.8-27B-FP8 or GLM-4.6) scored under DarkMatter's
+# own distribution (P_student(y_t | context) >= 0.02) so structured Cynefin
+# sensemaking never introduces high-surprisal teacher tokens that clobber the
+# dense gravity core. See `cynefin-sensemaking-protocol.md` for prompt schemas.
+schema_version: 1
+name: darkmatter-rsd-cynefin-sensemaking
+prompts: ../../work/darkmatter/rsd/cynefin-sensemaking-prompts.jsonl
+runs_dir: ../../work/darkmatter/runs
+student_run: darkmatter-cooldown-32k
+teacher_endpoint: http://127.0.0.1:8000/v1/chat/completions
+teacher_model: Qwen/Qwen3.8-27B-FP8
+teacher_api_key_env: VLLM_API_KEY
+output: ../../work/darkmatter/rsd/cynefin-aligned-chat
+mode: score_reject
+threshold: 0.02
+max_low_prob_fraction: 0.25
+samples_per_prompt: 4
+max_new_tokens: 4096
+temperature: 0.65
+top_k: 50
+seed: 137
+validation_fraction: 0.05
+backend: xpu

@@ -1,0 +1,42 @@
+id: science_arxiv_abstracts_heldout
+kind: huggingface_dataset
+canonical_uri: https://huggingface.co/datasets/common-pile/arxiv_abstracts_filtered
+revision: dc1ceab4755eb037ec61e49cf1350dab7ceee6e7
+license: CC0-1.0
+license_url: https://info.arxiv.org/help/license/index.html
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  spdx_expression: CC0-1.0
+  license_references:
+  - https://info.arxiv.org/help/license/index.html
+  - https://huggingface.co/datasets/common-pile/arxiv_abstracts_filtered/blob/dc1ceab4755eb037ec61e49cf1350dab7ceee6e7/README.md
+  notices:
+  - Held-out shard-disjoint arXiv abstract validation sample (1-in-100 hash sample).
+domains:
+- open_science
+document_kinds:
+- prose
+source_family: science_arxiv_abstracts_heldout
+acquisition:
+  config: default
+  split: train
+  text_field: text
+  max_rows: 200000
+  max_bytes: 536870912
+  bounded_shards:
+  - path: arxiv-abstracts-dolma-0001.json.gz
+    expected_sha256: 451ff8bbc867360d66ddca2794459377d1cc56f91b2243587857f8ded982af36
+    max_shard_bytes: 235617026
+    max_scanned_rows: 2000000
+    hash_modulus: 100
+    hash_remainders:
+    - 0
+    declared_config: default
+    declared_split: train
+  qualification:
+    profile: web_text
+    family_fields:
+    - id

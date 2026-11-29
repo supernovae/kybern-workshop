@@ -1,0 +1,9 @@
+# Rapid 4x B70 throughput pilot delta: measures exact wall-clock tok/s and peak
+# VRAM of `zero1` + `activation_checkpointing.enabled: false` vs `zero2` +
+# `ffn_only` over a short 200-step Stage 1 window before launching 300B tokens.
+kind: delta
+question: How much wall-clock tok/s does zero1 without activation recomputation gain over zero2 + ffn_only on 4x Arc Pro B70 at 4,096 context?
+set:
+  runtime.parallel.mode: zero2
+  runtime.memory.activation_checkpointing.enabled: true
+  runtime.memory.activation_checkpointing.strategy: ffn_only

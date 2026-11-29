@@ -1,0 +1,31 @@
+id: self_kybern_workshop
+kind: git
+canonical_uri: https://github.com/supernovae/kybern-workshop
+revision: c9b61645eb38ba44251522423953670ace0c9378
+license: MIT
+license_url: https://github.com/supernovae/kybern-workshop/blob/c9b61645eb38ba44251522423953670ace0c9378/LICENSE
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  spdx_expression: MIT
+  license_references:
+  - https://github.com/supernovae/kybern-workshop/blob/c9b61645eb38ba44251522423953670ace0c9378/LICENSE
+  notices:
+  - Kybern Workshop declarations & research reports (MIT, Copyright 2026 Byron Miller) so DarkMatter
+    grounds its own architecture card, ablation methodology, and experimental recipes in its PKM & Engram
+    memory.
+domains:
+- self_architecture
+document_kinds:
+- markdown
+source_family: self_kybern_workshop
+acquisition:
+  include:
+  - README.md
+  - experiments/*/*.md
+  - experiments/*/*/*.md
+  - examples/*/*.md
+  - examples/*/*/*.md
+  max_bytes: 67108864

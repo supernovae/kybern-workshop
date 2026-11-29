@@ -42,6 +42,8 @@ source_strata:
   practice_engineering_playbook: practice
   practice_owasp_cheatsheets: practice_sa
   practice_owasp_wstg: practice_sa
+  reasoning_tool_priming: reasoning_tools
+  reasoning_tool_priming_heldout: reasoning_tools
   ref_express_docs: reference
   ref_github_docs: reference
   ref_kubernetes_docs: reference
@@ -54,11 +56,17 @@ source_strata:
   ref_tldr_pages: reference
   ref_typescript_handbook: reference
   science_arxiv: open_science
+  science_arxiv_abstracts: open_science
+  science_arxiv_abstracts_heldout: open_science
   science_arxiv_heldout: open_science
   science_openscience_common_corpus: open_science
   science_openscience_common_corpus_heldout: open_science
   science_pes2o: open_science
   science_pes2o_heldout: open_science
+  self_kybern_model_lab: self_architecture
+  self_kybern_workshop: self_architecture
+  sensemaking_cynefin_sa: sensemaking_sa
+  sensemaking_systems_safety: sensemaking_complexity
   standards_ietf_rfc_8501_9000: civic_standards
   standards_ietf_rfc_9001_9500: civic_standards
   standards_nist_nasa_handbooks: civic_standards
@@ -73,7 +81,7 @@ source_strata:
   wiki_wikimedia_filtered: structured_facts_sa
   wiki_wikimedia_filtered_heldout: structured_facts_sa
 target_quotas:
-  web: 96000000000
+  web: 88500000000
   math: 22500000000
   notebooks: 4500000000
   books_pd: 21000000000
@@ -85,6 +93,10 @@ target_quotas:
   structured_facts_sa: 12000000000
   code_core: 60000000000
   code_collab_diffs: 19500000000
+  reasoning_tools: 6000000000
+  sensemaking_complexity: 900000000
+  sensemaking_sa: 300000000
+  self_architecture: 300000000
   reference: 1800000000
   reference_sa: 600000000
   practice: 300000000

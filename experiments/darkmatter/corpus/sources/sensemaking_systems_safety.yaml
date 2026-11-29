@@ -1,0 +1,53 @@
+id: sensemaking_systems_safety
+kind: pdf_documents
+canonical_uri: https://ntrs.nasa.gov/citations/20150015500
+revision: '2026-11-29'
+license: Public Domain (U.S. Federal Government Works, 17 U.S.C. 105)
+license_url: https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications
+explicit_training_restriction: none_found
+rights:
+  training_eligibility: eligible_with_obligations
+  redistribution_mode: metadata_reconstruction_only
+  weight_license_status: separate_analysis_required
+  license_references:
+  - https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications
+  - https://ntrs.nasa.gov/citations/20120003299
+  - https://ntrs.nasa.gov/citations/20150015500
+  notices:
+  - Public-domain U.S. Government complex adaptive systems, system safety, operational sensemaking,
+    and AI risk management monographs (NASA System Safety Handbook Vol. 1 SP-2010-580 & Vol. 2 SP-2014-612,
+    NIST SP 800-160v1r1 Engineering Trustworthy Secure Systems, NIST AI 100-1 AI RMF 1.0, NIST AI 600-1).
+  - Extracted deterministically with pypdf 7.0.1; every PDF pinned by exact SHA-256 verified 2026-11-29.
+domains:
+- sensemaking_complexity
+document_kinds:
+- prose
+source_family: sensemaking_systems_safety
+acquisition:
+  documents:
+  - name: nasa_sp_2010_580_system_safety_handbook_vol1.txt
+    url: https://ntrs.nasa.gov/api/citations/20120003299/downloads/20120003299.pdf
+    expected_sha256: 078c6fd98daabf549db3e76cc0d405a366fa32920fd58efe05ba8586dc44185d
+    max_bytes: 3500000
+  - name: nasa_sp_2014_612_system_safety_handbook_vol2_complexity.txt
+    url: https://ntrs.nasa.gov/api/citations/20150015500/downloads/20150015500.pdf
+    expected_sha256: 5bf506972f70e97cc55864eb8ac551981574fbbbdfb8bf18d18b89235f866d17
+    max_bytes: 8000000
+  - name: nist_ai_100_1_ai_rmf_1_0.txt
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
+    expected_sha256: 7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1
+    max_bytes: 2500000
+  - name: nist_ai_600_1_genai_profile.txt
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+    expected_sha256: 6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a
+    max_bytes: 1800000
+  - name: nist_sp_800_160v1r1_systems_security_engineering.txt
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-160v1r1.pdf
+    expected_sha256: eced250e47e542698ddfd5e72bd7feae14268e72a1e9ea49af9984c0e01ff7b8
+    max_bytes: 9500000
+  extraction:
+    engine: pypdf
+    version: 7.0.1
+    max_seconds: 300
+  max_pages: 2500
+  max_text_bytes: 33554432

@@ -1,0 +1,27 @@
+# Rapid 4x B70 Gravity Core scaling pilot delta: compares the 32-layer, 2560-dim
+# ~3.28B Gravity Core (`model-3b-core.yaml`) against the 26-layer, 2304-dim
+# 2.23B core (`model.yaml`) on identical held-out tokens to measure exact
+# loss-per-wall-hour and peak VRAM on 4x B70 before committing to 300B tokens.
+kind: delta
+question: Does the 32-layer 2560-dim 3B Gravity Core improve held-out loss per wall-clock hour on 4x Arc Pro B70 compared to the 26-layer 2.23B core?
+set:
+  model.hidden_dim: 2560
+  model.num_layers: 32
+  model.num_heads: 40
+  model.num_kv_heads: 8
+  model.ffn_dim: 6912
+  model.layers:
+    - blocks: [5, 10, 15, 20, 25, 30]
+      ffn:
+        kind: ultramem_v2
+        params:
+          num_heads: 2
+          key_dim: 64
+          num_subkeys: 2048
+          top_m: 32
+          top_k: 32
+          tucker_rank: 4
+          value_dim: 768
+          sparse_lr_multiplier: 5.0
+  runtime.memory.activation_checkpointing.enabled: true
+  runtime.memory.activation_checkpointing.strategy: ffn_only

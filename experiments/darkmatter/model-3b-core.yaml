@@ -1,0 +1,83 @@
+# DarkMatter 3B Gravity Core ("Dark Matter 3.0B"): 62,351,626,944 total
+# parameters, 2,688,852,416 active per token (3,024,104,896 = 3.02B dense trunk
+# + 1-block MTP head + instruction-hierarchy role embeddings + sparse adapters,
+# 19,327,352,832 = 19.33B UltraMemV2 Product-Key Memory across 6 layers,
+# 40,000,169,216 = 40.00B tiered_nvme Engram lexical memory at Block 2).
+#
+# Designed around the ~3B reasoning/tool-use phase transition while staying
+# 100% aligned to Intel Arc Pro B70 Xe2 XMX systolic tiles and compiled flex
+# attention:
+# - hidden_dim: 2560 (10 x 256) and ffn_dim: 6912 (27 x 256)
+# - 32 layers (+6 circuit depth over model.yaml for multi-step agentic tool
+#   loops and Cynefin Complex/Complicated decomposition)
+# - 40 query heads / 8 KV heads (head_dim = 64 for 44 TFLOPS compiled flex
+#   attention; 5:1 GQA yields an 11% narrower per-layer KV projection than 9 KV
+#   heads, keeping 32K inference KV cache compact)
+# - value_dim: 768 (3 x 256 XMX-aligned) across blocks [5, 10, 15, 20, 25, 30]
+#
+# Per-card B70 VRAM (4x 32 GiB, bf16_sr): ~6.11 GiB dense core + 9.00 GiB
+# sharded PKM + ~2.02 GiB Muon+AdamW state = ~17.1 GiB static footprint, leaving
+# ~14.9 GiB for gradients and 4,096-token activations (use strategy: ffn_only,
+# and every_n_layers: 2 once model-lab PR #799 merges).
+vocab_size: 131072
+hidden_dim: 2560
+num_layers: 32
+num_heads: 40
+num_kv_heads: 8
+ffn_dim: 6912
+max_seq_len: 4096
+rms_norm_eps: 1.0e-06
+tie_embeddings: false
+role_embeddings: true
+mtp_heads: 1
+mtp_loss_weight: 0.15
+ffn: dense
+layers:
+  - blocks: [5, 10, 15, 20, 25, 30]
+    ffn:
+      kind: ultramem_v2
+      params:
+        num_heads: 2
+        key_dim: 64
+        num_subkeys: 2048
+        top_m: 32
+        top_k: 32
+        tucker_rank: 4
+        value_dim: 768
+        sparse_lr_multiplier: 5.0
+memory: ngram
+memory_injection: after_block
+memory_block_index: 2
+memory_ngram_size: 3
+memory_ngram_orders: [2, 3]
+memory_hash_heads: 8
+memory_dim: 128
+memory_conv_kernel_size: 4
+memory_hash_seed: 42
+memory_table_size: 13020853
+memory_table_sizes:
+  - 13020853
+  - 13020857
+  - 13020883
+  - 13020893
+  - 13020901
+  - 13020907
+  - 13020911
+  - 13020977
+  - 26041699
+  - 26041733
+  - 26041753
+  - 26041759
+  - 26041781
+  - 26041787
+  - 26041811
+  - 26041817
+memory_independent_init: true
+memory_boundary_token_ids: [3, 5, 13]
+memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]
+memory_storage: tiered_nvme
+memory_storage_dtype: fp8_e4m3_rowscale
+memory_nvme_dir: ../work/darkmatter/engram_nvme_3b
+memory_hot_cache_gib: 16.0
+memory_io_mode: o_direct
+memory_prefetch_lookahead: true
