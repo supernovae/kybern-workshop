@@ -21,7 +21,7 @@ Like its namesake, most of DarkMatter's parameter mass sits outside the dense at
 | **Attention** | Stage 1 pretraining: compiled GQA `dense` (`implementation: flex`) at `4,096` tokens. Cooldown: weight-identical GQA `local_selected` (`block_size: 64`, `window_size: 2048`, `selected_blocks: 32`, `selector: mean_key`) at `32,768` tokens with YaRN RoPE scaling (`original_max_seq_len: 4096`) |
 | **Optimizer & precision** | Hybrid `muon_adamw` (`peak: 0.02`, `adamw_lr: 0.0004`, `state_dtype: bf16`), `runtime.master_weight_dtype: bf16_sr`, `runtime.parallel.mode: zero2` across 4× B70, `activation_checkpointing: {enabled: true, strategy: ffn_only}` in Stage 1 |
 | **Schedule** | Warmup-Stable-Decay (`optimizer.lr_schedule: wsd`): 2,000-step warmup then indefinite peak LR up to `300B` tokens (`524,288` tokens/update), with branchable `1 - sqrt(t / T_decay)` cooldowns (`--wsd-decay-tokens 15000000000`) |
-| **Data pipeline** | Sealed `uint16` reference token mixture ordered by `sequence_order: {kind: semantic_knn}` (multi-core LSH + greedy NN-TSP) and offline Rho-1 selective token weighting (`klab data score-rho1 --keep-fraction 0.70 --min-weight 0.15`, `training.token_loss_weighting: rho1`) |
+| **Data pipeline** | Sealed `int32` reference token mixture ordered by `sequence_order: {kind: semantic_knn}` (multi-core LSH + greedy NN-TSP) and offline Rho-1 selective token weighting (`klab data score-rho1 --keep-fraction 0.70 --min-weight 0.15`, `training.token_loss_weighting: rho1`) |
 | **Target hardware** | 4× Intel Arc Pro B70 (`32 GiB` VRAM each), `84 GiB` systemd host RAM limit, PCIe Gen4/Gen5 NVMe scratch volume (`>= 200 GiB` free for Engram NVMe store + incremental checkpoints) |
 
 ## Files
@@ -31,6 +31,7 @@ Like its namesake, most of DarkMatter's parameter mass sits outside the dense at
 - [`attention-flex.yaml`](attention-flex.yaml): Stage 1 compiled GQA `flex` attention (`4,096` context).
 - [`attention-local-selected.yaml`](attention-local-selected.yaml): Stage 2 & 3 GQA `local_selected` sparse attention with YaRN RoPE scaling (`32,768` context).
 - [`context-32k.yaml`](context-32k.yaml): `model.max_seq_len: 32768` override for cooldown and SFT runs.
+- [`rho1-reference.yaml`](rho1-reference.yaml) and [`paths-rho1-reference.example.yaml`](paths-rho1-reference.example.yaml): a separate, same-tokenizer dense reference run for Rho-1 scoring.
 - [`optimizer.yaml`](optimizer.yaml): hybrid `muon_adamw` WSD optimizer (`lr_schedule: wsd`, `state_dtype: bf16`, `sparse_row_adagrad` for Engram).
 - [`pretrain.yaml`](pretrain.yaml): Stage 1 WSD pretraining section (`4,096` tokens, `zero2`, `bf16_sr`, `ffn_only`, `rho1` weighting, up to `300B` tokens).
 - [`cooldown-32k.yaml`](cooldown-32k.yaml): branchable `15B`-token WSD cooldown + `32,768`-token context promotion section.
@@ -55,10 +56,10 @@ Computed statically from declarations via `klab inspect --explain` (no hardware 
 
 ### 1. Train the Day-0 `agentic_v1` Tokenizer, Memory Map, Mixture & Rho-1 Scores
 
-1. Fit and verify the Day-0 `agentic_v1` tokenizer (reserving atomic control IDs `4..19`), then build the `deepseek_safe_v1` Engram token map (which keeps all `4..19` control tokens distinct and non-foldable):
+1. Copy `tokenizer.yaml` to `$WORK/tokenizer.yaml` and set its source paths and `output_dir` to your local corpus and `$WORK/tokenizer`. Fit and verify the Day-0 `agentic_v1` tokenizer (reserving atomic control IDs `4..19`), then build the `deepseek_safe_v1` Engram token map (which keeps all `4..19` control tokens distinct and non-foldable):
 
 ```sh
-klab tokenizer train "$R/tokenizer.yaml"
+klab tokenizer train "$WORK/tokenizer.yaml"
 klab tokenizer verify "$WORK/tokenizer/tokenizer.json"
 klab tokenizer memory-map "$WORK/tokenizer/tokenizer.json" \
   --mode deepseek_safe_v1 \
@@ -67,32 +68,62 @@ klab tokenizer memory-map "$WORK/tokenizer/tokenizer.json" \
   --config-output "$WORK/model-mapped.yaml"
 ```
 
-2. Build your reference token mixture with `sequence_order: {kind: semantic_knn}` so semantically related documents pack into adjacent context windows.
-3. Measure corpus n-gram frequencies so the `16.0 GiB` Rank-0 Zipfian Hot Cache pre-populates the hottest rows:
+2. Materialize the base and reordered mixtures using the same tokenizer, release, and selection settings. Use these settings in **both** declarations:
+
+```yaml
+packing: contiguous
+token_cache: sealed
+token_output: references
+segment_dtype: int32
+```
+
+`uint16` only holds IDs through 65,535; the Day-0 tokenizer and model stay at 131,072. In the derived declaration, add `sequence_order: {kind: semantic_knn, base_declaration: <base YAML>, base_output: <base output>}`. Keep both declarations beside each other if they use relative paths.
 
 ```sh
-klab data engram-sizing "$WORK/prepared" \
+klab corpus materialize-mixture "$WORK/mixture-base.yaml" --output "$WORK/mixture-base"
+klab corpus materialize-mixture "$WORK/mixture.yaml" --output "$WORK/mixture"
+```
+
+Use the derived mixture's reported `train_schedule_path` as `dataset.train_path` (see [paths.example.yaml](paths.example.yaml)). Compose the Stage 1 config as shown below, leaving the optional sizing output unbound on this first compose. Prepare that config and use the actual prepared directory for both sizing and scoring:
+
+```sh
+PREPARED=$(klab data prepare "$WORK/pretrain.yaml")
+klab data engram-sizing "$PREPARED" \
   --config "$WORK/pretrain.yaml" \
   --output "$WORK/engram_sizing.json"
 ```
 
-3. Score the prepared token cache once offline with a small reference model (e.g. 340M dense BF16 on XPU) to write `loss_weights.fp16.npy`:
+3. Score those prepared tokens with a **trained, verified PyTorch reference checkpoint that uses device storage and the exact same Day-0 `agentic_v1` tokenizer artifact**. Check the tokenizer SHA-256 recorded with the reference against the tokenizer used to prepare this mixture. Matching vocabulary sizes alone does not establish matching token IDs. Older 32,768-vocabulary DevMind checkpoints cannot score these IDs.
+
+If no compatible checkpoint exists, compose [rho1-reference.yaml](rho1-reference.yaml) with a filled copy of [paths-rho1-reference.example.yaml](paths-rho1-reference.example.yaml). It trains a small dense reference from scratch with uniform loss. Choose a reference training budget and a trusted reference split that excludes the main run's held-out evaluation data. This prepares a reference; it does not start DarkMatter.
+
+```sh
+klab config compose "$R/rho1-reference.yaml" "$WORK/paths-rho1-reference.yaml" \
+  --output "$WORK/rho1-reference.yaml"
+klab tokenizer verify "$WORK/rho1-reference.yaml" --json
+klab train "$WORK/rho1-reference.yaml" --run-id rho1-reference-001
+```
+
+Set `REF_CHECKPOINT` to the completed reference run's exact checkpoint generation directory under `checkpoints/`. `score-rho1` verifies that checkpoint and records its digest with the score file. Scores are bound to the prepared stream; score again if that stream changes.
 
 ```sh
 klab data score-rho1 \
-  --prepared-root "$WORK/prepared" \
-  --ref-checkpoint "$WORK/ref-340m" \
+  --prepared-root "$PREPARED" \
+  --ref-checkpoint "$REF_CHECKPOINT" \
+  --batch-size 1 \
   --keep-fraction 0.70 \
   --min-weight 0.15
 ```
 
+The default `fp16` score file needs about two bytes per prepared training token, separate from the mixture and prepared-data storage. After scoring, bind the sizing file in the local paths file, recompose, and use that scored prepared input for Stage 1.
+
 ### 2. Compose & Stage Pretraining (WSD Stable Phase)
 
-Copy `paths.example.yaml` to `$WORK/paths.yaml`, fill in your local paths and measured counts, then compose and inspect:
+Copy `paths.example.yaml` to `$WORK/paths.yaml`, fill in your local paths and measured counts, then compose and inspect. Use the mapped model from Step 1 for pretraining and both later stages. Run warmup after the Rho-1 scoring step above:
 
 ```sh
 klab config compose "$R/pretrain.yaml" \
-  model="$R/model.yaml" \
+  model="$WORK/model-mapped.yaml" \
   attention="$R/attention-flex.yaml" \
   optimizer="$R/optimizer.yaml" \
   "$WORK/paths.yaml" \
@@ -110,7 +141,7 @@ At any point during stable pretraining (for example 50B, 150B, or 285B tokens), 
 
 ```sh
 klab config compose "$R/cooldown-32k.yaml" \
-  model="$R/model.yaml" \
+  model="$WORK/model-mapped.yaml" \
   attention="$R/attention-local-selected.yaml" \
   "$R/context-32k.yaml" \
   "$WORK/paths-32k.yaml" \

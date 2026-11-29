@@ -4,7 +4,7 @@ model:
   memory_nvme_dir: /nvme/darkmatter/engram_nvme
   # Optional: path to `klab data engram-sizing --output sizing.json` so the
   # 16.0 GiB Rank-0 Zipfian Hot Cache pre-populates the hottest n-gram rows.
-  memory_hot_cache_sizing_path: /nvme/darkmatter/engram_sizing.json
+  # memory_hot_cache_sizing_path: /nvme/darkmatter/engram_sizing.json
 tokenizer:
   path: /data/darkmatter/tokenizer/tokenizer.json
 dataset:
@@ -12,7 +12,7 @@ dataset:
   license: Mixed; see corpus release license report
   mixture_declaration_path: /data/darkmatter/corpus/mixture.yaml
   mixture_output_path: /data/darkmatter/mixture
-  train_path: /data/darkmatter/mixture/train.tokens.ids
+  train_path: /data/darkmatter/mixture/train.schedule.bin
   validation_path: /data/darkmatter/release/lm/validation.jsonl
   cache_dir: /data/darkmatter/prepared
   train_max_documents: REPLACE_WITH_MIXTURE_RECORDS

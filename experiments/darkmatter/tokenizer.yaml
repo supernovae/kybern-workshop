@@ -7,9 +7,8 @@
 #   11: <|tool_call_end|>, 12: <|tool_response_start|>,
 #   13: <|tool_response_end|>, 14..19: <|reserved_agent_0..5|>.
 #
-# vocab_size: 131072 matches model.yaml (512 * 256). For sealed uint16 token
-# mixtures (segment_dtype: uint16), override vocab_size to 49152 (192 * 256)
-# in both tokenizer.yaml and model.yaml.
+# vocab_size: 131072 matches model.yaml (512 * 256). Use segment_dtype:
+# int32 for this tokenizer in both reference mixture declarations.
 schema_version: 1
 vocab_size: 131072
 min_frequency: 2
