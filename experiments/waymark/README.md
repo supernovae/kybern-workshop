@@ -34,6 +34,10 @@ run starts with random weights and a tokenizer fitted on public examples.
   entity grades and option rotations. Held-out retrieval accuracy reached
   49.62%. It answered all 231 public JevBench items and got 77 right.
   [Mixed training and evaluation record](results/2026-11-30-rotations.md)
+- **Binary evidence fine-tune.** A third four-B70 run balanced yes/no labels
+  and added context retention and failure detection. The evaluation tracks
+  both labels and the effect of FP32 option scoring.
+  [Binary evidence results](results/2026-11-30-binary.md)
 
 ## Train the CPU pilot
 
@@ -286,6 +290,60 @@ klab eval waymark-dense-1p5b-quad-rotations-41 --runs-dir "$MIX/scale-runs" \
 For the donor test, concatenate `$MIX/citation/test.decisions.jsonl` and
 `$MIX/entity-grade/test.decisions.jsonl` outside Git. Pass that file in place
 of the retrieval test file and read the category slices in each report.
+
+### Train on balanced binary evidence
+
+Both prior 1.49B fine-tunes answered “no” on every retrieval yes/no test
+item. This variant keeps the pretrained parent, 48,000 supervised targets,
+learning rate and hardware from the mixed experiment. It makes “yes” and
+“no” equally frequent among hard labels within each training category.
+It also adds two rule-labeled Open-Jev sources. Context retention asks what
+past records a workflow still needs. Silent failure asks whether an operation
+actually delivered the requested result, including bodies whose visible
+content disagrees with the transport status.
+
+Set `RECIPE`, `IR`, `QUAD` and `MIX` as above, and `BINARY` to a new work
+directory. Use a Lab build with `--balance-train-truth`.
+
+```sh
+mkdir -p "$BINARY"
+export KLAB_WORK_DIR="$BINARY/state"
+for family in context-retention silent-failure; do
+  klab data import-decisions "$RECIPE/$family-truth.yaml" --output "$BINARY/$family"
+done
+klab data prepare-decisions \
+  --train "$IR/train.decisions.jsonl" \
+  --train "$MIX/citation/train.decisions.jsonl" \
+  --train "$MIX/entity-grade/train.decisions.jsonl" \
+  --train "$BINARY/context-retention/train.decisions.jsonl" \
+  --train "$BINARY/silent-failure/train.decisions.jsonl" \
+  --validation "$IR/validation.decisions.jsonl" --seed 41 \
+  --balance-train-truth --rotate-train-options --output "$BINARY/binary-sft"
+cp "$RECIPE/scale-binary.overlay.yaml" "$BINARY/"
+klab config compose "$MIX/quad-rotations.yaml" "$BINARY/scale-binary.overlay.yaml" \
+  --output "$BINARY/quad-binary.yaml"
+klab inspect "$BINARY/quad-binary.yaml" --explain
+klab train "$BINARY/quad-binary.yaml" --runtime "$RUNTIME" \
+  --resource-envelope "$RECIPE/scale-quad-b70-resources.yaml" \
+  --promote "$QUAD/scale-runs/waymark-dense-1p5b-quad-pretrain-41/checkpoints/step_00000512_gen_000003" \
+  --run-id waymark-dense-1p5b-quad-binary-41
+```
+
+Poll the run with `klab runtime status "$BINARY/scale-runs/waymark-dense-1p5b-quad-binary-41" --json`.
+Compare the final checkpoint to the mixed run at unit temperature on the
+640 retrieval OOD yes/no items. Use both per-label recalls and their mean.
+Score the full retrieval test again to measure the effect on choice and
+ordinal answers. Keep both added sources' test rows out of training.
+
+```sh
+jq -c 'select(.kind=="truth")' "$IR/ood.decisions.jsonl" > "$BINARY/retrieval-ood-truth.decisions.jsonl"
+klab eval waymark-dense-1p5b-quad-rotations-41 --runs-dir "$MIX/scale-runs" \
+  --checkpoint step_00000251_gen_000004 --backend xpu --runtime "$RUNTIME" \
+  --decisions "$BINARY/retrieval-ood-truth.decisions.jsonl"
+klab eval waymark-dense-1p5b-quad-binary-41 --runs-dir "$BINARY/scale-runs" \
+  --checkpoint step_00000255_gen_000004 --backend xpu --runtime "$RUNTIME" \
+  --decisions "$BINARY/retrieval-ood-truth.decisions.jsonl"
+```
 
 ## JevBench and complexity
 
