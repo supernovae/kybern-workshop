@@ -41,3 +41,31 @@ after collection.
 klab eval "$RUN_ID" --runs-dir runs --checkpoint "$GENERATION" --backend rocm --runtime "$ROCM_RUNTIME" --decisions actions/validation.decisions.jsonl
 klab eval "$RUN_ID" --runs-dir runs --checkpoint "$GENERATION" --backend rocm --runtime "$ROCM_RUNTIME" --decision-rollouts rollout.yaml
 ```
+
+## Inventory capacity pairs
+
+This continuation uses the same bootstrap and a separate simulator dataset.
+Each pair holds the named item, the other item, and the question fixed while
+changing free capacity. Reserve-eligible items must flip from no to yes.
+An existing reservation and a blocked item supply the two stability controls.
+
+Set `PANEL_DIR` to the extracted evidence bundle with the four decision JSONL
+files. Use a clean work directory with the pinned `rotated.yaml` and the
+`inventory-capacity.overlay.yaml` from this directory. Set `BOOTSTRAP_RUNS`
+to the directory containing `typed-bootstrap`. The parent generation and its
+manifest digest are recorded with the scores. The scoring files include both
+option orders as separate views.
+
+```sh
+klab data prepare-decisions --train "$PANEL_DIR/train.decisions.jsonl" --validation "$PANEL_DIR/heldout.decisions.jsonl" --seed 41 --rotate-train-options --output prepared
+klab config compose rotated.yaml inventory-capacity.overlay.yaml --output capacity.yaml
+klab train capacity.yaml --run-id inventory-capacity-41 --backend rocm --runtime "$ROCM_RUNTIME" --promote "$BOOTSTRAP_RUNS/typed-bootstrap/checkpoints/latest.json"
+klab eval typed-bootstrap --runs-dir "$BOOTSTRAP_RUNS" --checkpoint step_00000256_gen_000003 --backend rocm --runtime "$ROCM_RUNTIME" --decisions "$PANEL_DIR/heldout-scoring.decisions.jsonl"
+klab eval inventory-capacity-41 --runs-dir runs --checkpoint "$GENERATION" --backend rocm --runtime "$ROCM_RUNTIME" --decisions "$PANEL_DIR/heldout-scoring.decisions.jsonl"
+```
+
+Use each saved generation in turn, and repeat evaluation with
+`train-scoring.decisions.jsonl` to measure training-set fit. A pair earns
+credit when both capacities are correct in both answer orders. Report
+capacity 0→1 separately from capacity 0→3 because capacity three was
+absent from training.

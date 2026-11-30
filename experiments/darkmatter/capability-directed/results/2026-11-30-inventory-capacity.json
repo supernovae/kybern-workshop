@@ -1,0 +1,2216 @@
+{
+  "format": "workshop-darkmatter-inventory-capacity-v1",
+  "status": "completed",
+  "model_lab_effective_revision": "46551b15b63aa6dacd3c2d101c2112b4fc44301e",
+  "model_lab_checkout_base": "ddeee1b444c7f8e7179efdd02e4497d5249516a2",
+  "workshop_base": "9af1c62800bac2d99eb0b50ce4491db3f812d8ba",
+  "run_id": "inventory-capacity-41",
+  "parameters": 910464,
+  "seed": 41,
+  "backend": "rocm",
+  "accelerator": "AMD Radeon RX 7900 XTX",
+  "framework": "2.15.0+rocm10.0",
+  "precision": "fp32",
+  "training": {
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "floor": 3e-05,
+      "name": "adamw",
+      "peak": 0.0003,
+      "state_offload": false,
+      "warmup_steps": 8,
+      "weight_decay": 0.01
+    },
+    "micro_batch_size": 4,
+    "sequence_length": 512,
+    "config_sha256": "d5e62ff527590245e92ef8fd3cdf78ec7d33702c74d686def5f729da54065889",
+    "packed_data_manifest_sha256": "d9de4e404812b00cfcdf84dbca584829fba27e808a8285f63f50b65209b8f46b",
+    "prepare_decisions_receipt_sha256": "782595138ec4dda72ff2bd7510d5658f191c1222e1a50e00962b6ac23b16f6e9",
+    "rendered_training_rows": 192,
+    "best_validation": {
+      "relative_path": "step_00000064_gen_000002",
+      "manifest_sha256": "0dc5b9605f138ea91bccc8420ca0f6ca3786a102c76851532ce160d9eb8ca73b",
+      "step": 64,
+      "tokens_seen": 2764,
+      "validation_loss": 0.1839079771723066
+    },
+    "optimizer_update_seconds": 16.690567615019972,
+    "training_loop_seconds": 19.443235261001973,
+    "invocation_wall_seconds": 46,
+    "single_gpu_invocation_hours": 0.012777777777777779,
+    "teacher_calls": 0,
+    "teacher_tokens": 0,
+    "cuda_or_rocm_joules": null,
+    "flops": null,
+    "full_prompt_token_exposure": null
+  },
+  "panels": {
+    "split_seed": 204,
+    "simulator_sha256": "730c18b92f893fa49a7bce6b5ff5b08e11feb822da0255b5aeda75c96d49f777",
+    "generator_sha256": "33eb7baf4c840cb4336dd749e18ad0c0296a7796cfa334b4969559acaa93dbd3",
+    "layout_counts": {
+      "train": {
+        "store_stable": 12,
+        "reserve_switch": 24,
+        "blocked_stable": 12
+      },
+      "heldout": {
+        "store_stable": 6,
+        "reserve_switch": 12,
+        "blocked_stable": 6
+      }
+    },
+    "focused_item_states_shared_by_stratum": {
+      "store_stable": 2
+    },
+    "training_capacities": [
+      0,
+      1,
+      2
+    ],
+    "heldout_capacities": [
+      0,
+      1,
+      3
+    ],
+    "outputs": {
+      "heldout-scoring.decisions.jsonl": "1173e3c51b79593a3be9bbf3fc1b5edaf7e581fa0894f356e562a7fc4da1f5c2",
+      "heldout.decisions.jsonl": "d17486c6b2768be3f6d0c4e17c0c01a9d65bdae6fafc901935093f14dbd1c867",
+      "train-scoring.decisions.jsonl": "b6b99f2894b4d33176acc851a83f4ebb0061a2cfbc4ea3a2c3949f1e8f3dc558",
+      "train.decisions.jsonl": "1948883387901e68cfd3ad081cf1ea1f9a8547f9213e21cf7dbcb74c4f2ac3d4"
+    }
+  },
+  "metric": "Both capacities must be correct in both option orders. Ties earn no credit. The 0-to-1 and 0-to-3 rows reuse held-out layouts. Only use any_positive for training, where each layout has just one positive capacity.",
+  "scope": "One training seed. Held-out development layouts and held-out focused reserve/blocked states. The two focused store states are reused. No matched unpaired objective, closed-loop execution or final test.",
+  "context_audit": {
+    "backend": "cpu",
+    "measure": "All supervised A/B blocks where the entire typed-decision prompt can be found in one block. Compare the same label logits with the full retained prefix, with just the question, and with a different same-length prefix drawn half a pass away.",
+    "results": [
+      {
+        "generation": "step_00000000_gen_000001",
+        "checkpoint_sha256": "eb6c35a0ec1b106ede1839817d5299989b2630b1c101e1a5d936b05748e38951",
+        "assistant_label_positions": 189,
+        "full_prompt_matches": 122,
+        "matching_packed_correct": 65,
+        "matching_isolated_correct": 65,
+        "same_position_prefix_replacement": {
+          "eligible": 121,
+          "original_correct": 64,
+          "replacement_correct": 64,
+          "prediction_changes": 0
+        },
+        "training_rows": 192,
+        "training_input_sha256": "ea42b973e88365289fb0faf29827f3b6083f47c7511ad5c10ceec8db1efa16ff",
+        "training_mask_sha256": "cb4de8d8a7fcb159ee99df332fc28e97e1d2d96de5ffc58288a7fe158984cd30"
+      },
+      {
+        "generation": "step_00000064_gen_000002",
+        "checkpoint_sha256": "0dc5b9605f138ea91bccc8420ca0f6ca3786a102c76851532ce160d9eb8ca73b",
+        "assistant_label_positions": 189,
+        "full_prompt_matches": 122,
+        "matching_packed_correct": 57,
+        "matching_isolated_correct": 57,
+        "same_position_prefix_replacement": {
+          "eligible": 121,
+          "original_correct": 57,
+          "replacement_correct": 57,
+          "prediction_changes": 0
+        },
+        "training_rows": 192,
+        "training_input_sha256": "ea42b973e88365289fb0faf29827f3b6083f47c7511ad5c10ceec8db1efa16ff",
+        "training_mask_sha256": "cb4de8d8a7fcb159ee99df332fc28e97e1d2d96de5ffc58288a7fe158984cd30"
+      },
+      {
+        "generation": "step_00000759_gen_000013",
+        "checkpoint_sha256": "12bdb8d88bb7c7fe1326141cf63624d45810434c1d0f08db2db01f9b71c6dc10",
+        "assistant_label_positions": 189,
+        "full_prompt_matches": 122,
+        "matching_packed_correct": 122,
+        "matching_isolated_correct": 65,
+        "same_position_prefix_replacement": {
+          "eligible": 121,
+          "original_correct": 121,
+          "replacement_correct": 81,
+          "prediction_changes": 40
+        },
+        "training_rows": 192,
+        "training_input_sha256": "ea42b973e88365289fb0faf29827f3b6083f47c7511ad5c10ceec8db1efa16ff",
+        "training_mask_sha256": "cb4de8d8a7fcb159ee99df332fc28e97e1d2d96de5ffc58288a7fe158984cd30"
+      }
+    ]
+  },
+  "context_isolation_followup": "https://github.com/supernovae/model-lab/issues/817",
+  "parent": {
+    "train": {
+      "run_id": "typed-bootstrap",
+      "generation": "step_00000256_gen_000003",
+      "checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+      "step": 256,
+      "tokens_seen": 1048576,
+      "overall_accuracy": 0.5,
+      "overall_nll": 0.7798699541017413,
+      "mean_option_order_tv": 0.3979759292894529,
+      "accuracy_by_capacity_and_stratum": {
+        "1": {
+          "store_stable": {
+            "pairs": 6,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": 6.36e-05
+          },
+          "blocked_stable": {
+            "pairs": 6,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": 6.06e-05
+          },
+          "reserve_switch": {
+            "pairs": 12,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": 6.32e-05
+          }
+        },
+        "any_positive": {
+          "store_stable": {
+            "pairs": 12,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": -7.63e-05
+          },
+          "reserve_switch": {
+            "pairs": 24,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": -7.57e-05
+          },
+          "blocked_stable": {
+            "pairs": 12,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": -7.85e-05
+          }
+        },
+        "2": {
+          "reserve_switch": {
+            "pairs": 12,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": -0.0002147
+          },
+          "store_stable": {
+            "pairs": 6,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": -0.0002162
+          },
+          "blocked_stable": {
+            "pairs": 6,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": -0.0002176
+          }
+        }
+      },
+      "evaluation_sha256": "7e9883d274081506bd05da23ae4442ab06426ca3a3acfe8a2f0778e48e708d67"
+    },
+    "heldout": {
+      "run_id": "typed-bootstrap",
+      "generation": "step_00000256_gen_000003",
+      "checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+      "step": 256,
+      "tokens_seen": 1048576,
+      "overall_accuracy": 0.5,
+      "overall_nll": 0.763251302142938,
+      "mean_option_order_tv": 0.3508869702440303,
+      "accuracy_by_capacity_and_stratum": {
+        "1": {
+          "store_stable": {
+            "pairs": 6,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": 6.54e-05
+          },
+          "reserve_switch": {
+            "pairs": 12,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": 6.11e-05
+          },
+          "blocked_stable": {
+            "pairs": 6,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": 5.97e-05
+          }
+        },
+        "3": {
+          "store_stable": {
+            "pairs": 6,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": -0.0009383
+          },
+          "reserve_switch": {
+            "pairs": 12,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": -0.0009321
+          },
+          "blocked_stable": {
+            "pairs": 6,
+            "joint_both_orders": 0,
+            "zero_both_orders": 0,
+            "positive_both_orders": 0,
+            "positive_minus_zero_mean_yes_probability": -0.0009331
+          }
+        }
+      },
+      "evaluation_sha256": "950c75502d6c8a1fc50edee951de12a15aa941948958df919ce38390338ea1ab"
+    }
+  },
+  "curve": [
+    {
+      "step": 0,
+      "generation": "step_00000000_gen_000001",
+      "checkpoint_sha256": "eb6c35a0ec1b106ede1839817d5299989b2630b1c101e1a5d936b05748e38951",
+      "supervised_targets": 0,
+      "effective_passes": 0.0,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000000_gen_000001",
+        "checkpoint_sha256": "eb6c35a0ec1b106ede1839817d5299989b2630b1c101e1a5d936b05748e38951",
+        "step": 0,
+        "tokens_seen": 0,
+        "overall_accuracy": 0.5,
+        "overall_nll": 0.7798699541017413,
+        "mean_option_order_tv": 0.3979759292894529,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 6.36e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 6.06e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 6.32e-05
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -7.63e-05
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -7.57e-05
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -7.85e-05
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002147
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002162
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002176
+            }
+          }
+        },
+        "evaluation_sha256": "3b88ac3909f10daa7f134ca264ce0a9e81e6e691849926226253c5ed2b174454"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000000_gen_000001",
+        "checkpoint_sha256": "eb6c35a0ec1b106ede1839817d5299989b2630b1c101e1a5d936b05748e38951",
+        "step": 0,
+        "tokens_seen": 0,
+        "overall_accuracy": 0.5,
+        "overall_nll": 0.763251302142938,
+        "mean_option_order_tv": 0.3508869702440303,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 6.54e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 6.11e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 5.97e-05
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0009383
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0009321
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0009331
+            }
+          }
+        },
+        "evaluation_sha256": "c8f8c82cd66c91fb50efd556dfc9dee020010abf2b2fd27668e5b45dc48b5f73"
+      }
+    },
+    {
+      "step": 64,
+      "generation": "step_00000064_gen_000002",
+      "checkpoint_sha256": "0dc5b9605f138ea91bccc8420ca0f6ca3786a102c76851532ce160d9eb8ca73b",
+      "supervised_targets": 2764,
+      "effective_passes": 3.6560846560846563,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000064_gen_000002",
+        "checkpoint_sha256": "0dc5b9605f138ea91bccc8420ca0f6ca3786a102c76851532ce160d9eb8ca73b",
+        "step": 64,
+        "tokens_seen": 2764,
+        "overall_accuracy": 0.5,
+        "overall_nll": 0.7346554300747812,
+        "mean_option_order_tv": 0.2821023325860521,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -2.6e-06
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -3.3e-06
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -3.3e-06
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -1.49e-05
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -1.54e-05
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -1.49e-05
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -2.75e-05
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -2.72e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -2.66e-05
+            }
+          }
+        },
+        "evaluation_sha256": "814b7e162e771c6bc0df3808b7cd3f81610901cf8265774b28ab3e8f85d9e4e3"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000064_gen_000002",
+        "checkpoint_sha256": "0dc5b9605f138ea91bccc8420ca0f6ca3786a102c76851532ce160d9eb8ca73b",
+        "step": 64,
+        "tokens_seen": 2764,
+        "overall_accuracy": 0.5,
+        "overall_nll": 0.734041834043132,
+        "mean_option_order_tv": 0.2800138622942694,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -2e-06
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -3.8e-06
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -3.8e-06
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -7.7e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -7.66e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -7.65e-05
+            }
+          }
+        },
+        "evaluation_sha256": "37101a89b4b32702e7ba2fdedda8fed1688189d23353e760c64964db1de0cf60"
+      }
+    },
+    {
+      "step": 128,
+      "generation": "step_00000128_gen_000003",
+      "checkpoint_sha256": "9bd1e85ee9931a20a23b110c7b27051cecebc678003fa96d8f31df9586c4d571",
+      "supervised_targets": 5513,
+      "effective_passes": 7.292328042328043,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000128_gen_000003",
+        "checkpoint_sha256": "9bd1e85ee9931a20a23b110c7b27051cecebc678003fa96d8f31df9586c4d571",
+        "step": 128,
+        "tokens_seen": 5513,
+        "overall_accuracy": 0.5,
+        "overall_nll": 0.9008783110572646,
+        "mean_option_order_tv": 0.5831548091578682,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0003775
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0003899
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0003781
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0002552
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0002578
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0002653
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001375
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001328
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001406
+            }
+          }
+        },
+        "evaluation_sha256": "f2550e89c5eaf9aa822e52962cc9d8ed027e7fea709214db4b66b027c4e4cf3b"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000128_gen_000003",
+        "checkpoint_sha256": "9bd1e85ee9931a20a23b110c7b27051cecebc678003fa96d8f31df9586c4d571",
+        "step": 128,
+        "tokens_seen": 5513,
+        "overall_accuracy": 0.5,
+        "overall_nll": 0.8993536942741938,
+        "mean_option_order_tv": 0.5788919556646127,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.000382
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0003738
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0003763
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0003643
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0003777
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0003796
+            }
+          }
+        },
+        "evaluation_sha256": "95f7ed48ca1e50f061f8d9a661b142ae08f55dd722c4cbf555795ef299bc2421"
+      }
+    },
+    {
+      "step": 192,
+      "generation": "step_00000192_gen_000004",
+      "checkpoint_sha256": "5668d8ec7c6a8f172dc5f19abcfda9da01341f95f23987bdc99937368f8f7727",
+      "supervised_targets": 8296,
+      "effective_passes": 10.973544973544973,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000192_gen_000004",
+        "checkpoint_sha256": "5668d8ec7c6a8f172dc5f19abcfda9da01341f95f23987bdc99937368f8f7727",
+        "step": 192,
+        "tokens_seen": 8296,
+        "overall_accuracy": 0.5,
+        "overall_nll": 1.2527531124651432,
+        "mean_option_order_tv": 0.8181754450013649,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0001791
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0001571
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.000165
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0001171
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0001126
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0001033
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -6.01e-05
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -5.51e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -4.94e-05
+            }
+          }
+        },
+        "evaluation_sha256": "a4c645ae15de364a606e0edfb93c541aedd412566bbe57ff28d58f97f3f4ab05"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000192_gen_000004",
+        "checkpoint_sha256": "5668d8ec7c6a8f172dc5f19abcfda9da01341f95f23987bdc99937368f8f7727",
+        "step": 192,
+        "tokens_seen": 8296,
+        "overall_accuracy": 0.5,
+        "overall_nll": 1.2285702907376819,
+        "mean_option_order_tv": 0.80692791896248,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0001868
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.000161
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0001591
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002538
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002482
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002347
+            }
+          }
+        },
+        "evaluation_sha256": "e758d693882282d749064f507a5bd2c700634f4e61ad0bad4d68b98fcd88e198"
+      }
+    },
+    {
+      "step": 256,
+      "generation": "step_00000256_gen_000005",
+      "checkpoint_sha256": "24bd82ac7f14bbdbffcd3a53488bb21cdfbd5497cb988dd7907b3a01209f9307",
+      "supervised_targets": 11056,
+      "effective_passes": 14.624338624338625,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000256_gen_000005",
+        "checkpoint_sha256": "24bd82ac7f14bbdbffcd3a53488bb21cdfbd5497cb988dd7907b3a01209f9307",
+        "step": 256,
+        "tokens_seen": 11056,
+        "overall_accuracy": 0.4947916666666667,
+        "overall_nll": 0.7246797331608832,
+        "mean_option_order_tv": 0.21204098708607355,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 9.78e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 7.47e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 6.88e-05
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 5.74e-05
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 2.06e-05
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 2.47e-05
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -2.75e-05
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.71e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -2.54e-05
+            }
+          }
+        },
+        "evaluation_sha256": "7ef84bfa8b51ce719cd21520005825160f47d451b7417e1ca0fef6ac38a52cf9"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000256_gen_000005",
+        "checkpoint_sha256": "24bd82ac7f14bbdbffcd3a53488bb21cdfbd5497cb988dd7907b3a01209f9307",
+        "step": 256,
+        "tokens_seen": 11056,
+        "overall_accuracy": 0.5069444444444444,
+        "overall_nll": 0.7155977845605876,
+        "mean_option_order_tv": 0.15292422337929296,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001072
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 7.56e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 1,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 8.56e-05
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001938
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001662
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 1,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001595
+            }
+          }
+        },
+        "evaluation_sha256": "38ec12fbf54fc5bd1028d4aac2a5ba842c373f4e168bafde47f791bb1d77a30f"
+      }
+    },
+    {
+      "step": 320,
+      "generation": "step_00000320_gen_000006",
+      "checkpoint_sha256": "2066bfd5f4f63021ad8140d0c5603f17653e9b1c261ad93cd4b352548b8a368d",
+      "supervised_targets": 13827,
+      "effective_passes": 18.28968253968254,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000320_gen_000006",
+        "checkpoint_sha256": "2066bfd5f4f63021ad8140d0c5603f17653e9b1c261ad93cd4b352548b8a368d",
+        "step": 320,
+        "tokens_seen": 13827,
+        "overall_accuracy": 0.5,
+        "overall_nll": 1.3683433835491694,
+        "mean_option_order_tv": 0.8290245864757421,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.000228
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0004938
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0004648
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0003929
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0007301
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.000757
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0009954
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0005578
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0010202
+            }
+          }
+        },
+        "evaluation_sha256": "71e63bc3f437b6f2266b0ada661bf2a1c442682ce2c943f77c65de645b4f9496"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000320_gen_000006",
+        "checkpoint_sha256": "2066bfd5f4f63021ad8140d0c5603f17653e9b1c261ad93cd4b352548b8a368d",
+        "step": 320,
+        "tokens_seen": 13827,
+        "overall_accuracy": 0.5,
+        "overall_nll": 1.4950756786468749,
+        "mean_option_order_tv": 0.8837998733801659,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002093
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002578
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.000233
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0007253
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0005268
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0004528
+            }
+          }
+        },
+        "evaluation_sha256": "50ed165f746d60cabb359b733b685ee00562e2328ba0b1b97c4077ae317911da"
+      }
+    },
+    {
+      "step": 384,
+      "generation": "step_00000384_gen_000007",
+      "checkpoint_sha256": "da5338259eb5ddf51b557d4856693435a139a6816f56ffefe2701876e521ff5f",
+      "supervised_targets": 16592,
+      "effective_passes": 21.947089947089946,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000384_gen_000007",
+        "checkpoint_sha256": "da5338259eb5ddf51b557d4856693435a139a6816f56ffefe2701876e521ff5f",
+        "step": 384,
+        "tokens_seen": 16592,
+        "overall_accuracy": 0.5,
+        "overall_nll": 1.4669669044136147,
+        "mean_option_order_tv": 0.7451794517053644,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 7.97e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0002605
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0003411
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 6.11e-05
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0003203
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0002301
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0002995
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 4.25e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001996
+            }
+          }
+        },
+        "evaluation_sha256": "f2a424408c2c0023be18abdd45d32231c41e7de777a8e5f32965d6ce9205c174"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000384_gen_000007",
+        "checkpoint_sha256": "da5338259eb5ddf51b557d4856693435a139a6816f56ffefe2701876e521ff5f",
+        "step": 384,
+        "tokens_seen": 16592,
+        "overall_accuracy": 0.5,
+        "overall_nll": 1.8316070813000098,
+        "mean_option_order_tv": 0.8938909014834918,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 9.55e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 8.66e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 4.49e-05
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 3.19e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 5.18e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 7.9e-06
+            }
+          }
+        },
+        "evaluation_sha256": "ddfa2fa12bd215caf47185e5b1098952f342260cbaf1a41a333a25b27c8894cb"
+      }
+    },
+    {
+      "step": 448,
+      "generation": "step_00000448_gen_000008",
+      "checkpoint_sha256": "ec6bf740794e8e7f1fce1f18fb4e5d68d0df2384e51a5c59fa5ea0788e06695d",
+      "supervised_targets": 19356,
+      "effective_passes": 25.603174603174605,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000448_gen_000008",
+        "checkpoint_sha256": "ec6bf740794e8e7f1fce1f18fb4e5d68d0df2384e51a5c59fa5ea0788e06695d",
+        "step": 448,
+        "tokens_seen": 19356,
+        "overall_accuracy": 0.5,
+        "overall_nll": 2.82591249209266,
+        "mean_option_order_tv": 0.9905073670600825,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.63e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 2.66e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 4.29e-05
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.41e-05
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 3.69e-05
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 2.26e-05
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 3.09e-05
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.19e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.85e-05
+            }
+          }
+        },
+        "evaluation_sha256": "84bce654a42559d43a36e89fc262697227c99a67ff5f3e3f579b5f1dbc0a96cc"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000448_gen_000008",
+        "checkpoint_sha256": "ec6bf740794e8e7f1fce1f18fb4e5d68d0df2384e51a5c59fa5ea0788e06695d",
+        "step": 448,
+        "tokens_seen": 19356,
+        "overall_accuracy": 0.5,
+        "overall_nll": 3.0381092746465583,
+        "mean_option_order_tv": 0.9948624377488507,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 2.01e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.19e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.01e-05
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.66e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.66e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 9.1e-06
+            }
+          }
+        },
+        "evaluation_sha256": "4e01406e3864d5536092d956613218ad6aeec02fae9109770134436f32e2e1c1"
+      }
+    },
+    {
+      "step": 512,
+      "generation": "step_00000512_gen_000009",
+      "checkpoint_sha256": "343450ebc1c5426d0c5cbda8bde37e4cc1e9678e72973ec36e8689d3b029dea9",
+      "supervised_targets": 22117,
+      "effective_passes": 29.255291005291006,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000512_gen_000009",
+        "checkpoint_sha256": "343450ebc1c5426d0c5cbda8bde37e4cc1e9678e72973ec36e8689d3b029dea9",
+        "step": 512,
+        "tokens_seen": 22117,
+        "overall_accuracy": 0.5,
+        "overall_nll": 2.2826470584695926,
+        "mean_option_order_tv": 0.9707364035424108,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 7.81e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 8.86e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0002118
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001015
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0002404
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001195
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.000269
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001249
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001505
+            }
+          }
+        },
+        "evaluation_sha256": "943e8e1a693425f8a9a9cf6453c6dc85b68913d885398ef73daff0f4163ab1a0"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000512_gen_000009",
+        "checkpoint_sha256": "343450ebc1c5426d0c5cbda8bde37e4cc1e9678e72973ec36e8689d3b029dea9",
+        "step": 512,
+        "tokens_seen": 22117,
+        "overall_accuracy": 0.5,
+        "overall_nll": 2.4667174146694983,
+        "mean_option_order_tv": 0.9834626223525174,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001039
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 6.63e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 4.25e-05
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 9.87e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001054
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 6.39e-05
+            }
+          }
+        },
+        "evaluation_sha256": "5f307a7685b4ff4398f1212cf92cb563ced271e9e6b36360d2e789ead2423211"
+      }
+    },
+    {
+      "step": 576,
+      "generation": "step_00000576_gen_000010",
+      "checkpoint_sha256": "c5cd16f6889a2bcbfa17add171b4b0c5dbfbf03d775908362a9821555a6ef645",
+      "supervised_targets": 24884,
+      "effective_passes": 32.91534391534392,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000576_gen_000010",
+        "checkpoint_sha256": "c5cd16f6889a2bcbfa17add171b4b0c5dbfbf03d775908362a9821555a6ef645",
+        "step": 576,
+        "tokens_seen": 24884,
+        "overall_accuracy": 0.5,
+        "overall_nll": 2.3795387160947334,
+        "mean_option_order_tv": 0.9767435098567443,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 3.63e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 7.84e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 5.25e-05
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.29e-05
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.64e-05
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 3.06e-05
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -1.97e-05
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -1.05e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -1.72e-05
+            }
+          }
+        },
+        "evaluation_sha256": "a36fb270669fb1996e6dccc94bad4b3871eab64d0dfbc7b9930af93c4e3e30b6"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000576_gen_000010",
+        "checkpoint_sha256": "c5cd16f6889a2bcbfa17add171b4b0c5dbfbf03d775908362a9821555a6ef645",
+        "step": 576,
+        "tokens_seen": 24884,
+        "overall_accuracy": 0.5,
+        "overall_nll": 2.55539890495614,
+        "mean_option_order_tv": 0.9857622431357385,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 2.15e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 4.98e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 1.54e-05
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -6.74e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -4.76e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -2.11e-05
+            }
+          }
+        },
+        "evaluation_sha256": "0ed66dd2d6b96bac5ca82e706e300109a6203d5e28c39cd6f6d70db5d68391f2"
+      }
+    },
+    {
+      "step": 640,
+      "generation": "step_00000640_gen_000011",
+      "checkpoint_sha256": "b9e28aa11abe406fa9353e942a038e18fb55fe51d6289a11264393d597410198",
+      "supervised_targets": 27645,
+      "effective_passes": 36.567460317460316,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000640_gen_000011",
+        "checkpoint_sha256": "b9e28aa11abe406fa9353e942a038e18fb55fe51d6289a11264393d597410198",
+        "step": 640,
+        "tokens_seen": 27645,
+        "overall_accuracy": 0.5,
+        "overall_nll": 4.327173521841492,
+        "mean_option_order_tv": 0.999461886801773,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -4.4e-06
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -4e-07
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -5.6e-06
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -1.6e-06
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -6.8e-06
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -7e-07
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -3.1e-06
+            }
+          }
+        },
+        "evaluation_sha256": "5baa7b6629b99e59cd70533c4961fd3dc0e2a43339fe00526c947db06a102bf2"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000640_gen_000011",
+        "checkpoint_sha256": "b9e28aa11abe406fa9353e942a038e18fb55fe51d6289a11264393d597410198",
+        "step": 640,
+        "tokens_seen": 27645,
+        "overall_accuracy": 0.5,
+        "overall_nll": 4.5644613840579495,
+        "mean_option_order_tv": 0.9997287527491596,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -5e-07
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 3e-07
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -1e-07
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -2e-07
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0
+            }
+          }
+        },
+        "evaluation_sha256": "aac11b6e5d666825124aece6ac680e586d139b04df1f8de21aa2799dbdbc3267"
+      }
+    },
+    {
+      "step": 704,
+      "generation": "step_00000704_gen_000012",
+      "checkpoint_sha256": "9737775c007cc11a9305c693fde331a5e8d6d35c0475f1a4ffc60875e4ca920a",
+      "supervised_targets": 30416,
+      "effective_passes": 40.232804232804234,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000704_gen_000012",
+        "checkpoint_sha256": "9737775c007cc11a9305c693fde331a5e8d6d35c0475f1a4ffc60875e4ca920a",
+        "step": 704,
+        "tokens_seen": 30416,
+        "overall_accuracy": 0.5,
+        "overall_nll": 3.829065511680009,
+        "mean_option_order_tv": 0.9973244280925596,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -1.46e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -7.87e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002429
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -1.12e-05
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0001953
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -6.53e-05
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0001477
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -7.9e-06
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -5.19e-05
+            }
+          }
+        },
+        "evaluation_sha256": "2d66000f30d0bb78e37b3778192f3e8ec4dcda18a0758d6128a2b22d033c1e81"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000704_gen_000012",
+        "checkpoint_sha256": "9737775c007cc11a9305c693fde331a5e8d6d35c0475f1a4ffc60875e4ca920a",
+        "step": 704,
+        "tokens_seen": 30416,
+        "overall_accuracy": 0.5,
+        "overall_nll": 4.1889473485683135,
+        "mean_option_order_tv": 0.9984624503366866,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -3.19e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -9.2e-06
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -9.7e-06
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0001786
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0002406
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 5.9e-05
+            }
+          }
+        },
+        "evaluation_sha256": "bc7d374e9b9138a3535498f8f5dae6dc0cc33a28a3f5087a6451d369523aa648"
+      }
+    },
+    {
+      "step": 759,
+      "generation": "step_00000759_gen_000013",
+      "checkpoint_sha256": "12bdb8d88bb7c7fe1326141cf63624d45810434c1d0f08db2db01f9b71c6dc10",
+      "supervised_targets": 32768,
+      "effective_passes": 43.34391534391534,
+      "train": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000759_gen_000013",
+        "checkpoint_sha256": "12bdb8d88bb7c7fe1326141cf63624d45810434c1d0f08db2db01f9b71c6dc10",
+        "step": 759,
+        "tokens_seen": 32768,
+        "overall_accuracy": 0.5,
+        "overall_nll": 4.139328903554467,
+        "mean_option_order_tv": 0.9952939124978347,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -5.6e-06
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0004571
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.00018
+            }
+          },
+          "any_positive": {
+            "store_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -2.31e-05
+            },
+            "reserve_switch": {
+              "pairs": 24,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002047
+            },
+            "blocked_stable": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0004601
+            }
+          },
+          "2": {
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0002294
+            },
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -4.06e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -0.0004631
+            }
+          }
+        },
+        "evaluation_sha256": "bfb5dbd82e6bb0dabbd7fd04677521526ab674b12443dc354cd4eae9af022a66"
+      },
+      "heldout": {
+        "run_id": "inventory-capacity-41",
+        "generation": "step_00000759_gen_000013",
+        "checkpoint_sha256": "12bdb8d88bb7c7fe1326141cf63624d45810434c1d0f08db2db01f9b71c6dc10",
+        "step": 759,
+        "tokens_seen": 32768,
+        "overall_accuracy": 0.5,
+        "overall_nll": 4.671422080557893,
+        "mean_option_order_tv": 0.9959575800242715,
+        "accuracy_by_capacity_and_stratum": {
+          "1": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -3.92e-05
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -8.34e-05
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": -3.5e-06
+            }
+          },
+          "3": {
+            "store_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0004958
+            },
+            "reserve_switch": {
+              "pairs": 12,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 0.0014262
+            },
+            "blocked_stable": {
+              "pairs": 6,
+              "joint_both_orders": 0,
+              "zero_both_orders": 0,
+              "positive_both_orders": 0,
+              "positive_minus_zero_mean_yes_probability": 3.75e-05
+            }
+          }
+        },
+        "evaluation_sha256": "c0b627ec36b1cf011e30017b970eb68b26ff6a07d2fd0b30c6b3806d1058dbe8"
+      }
+    }
+  ]
+}
