@@ -1,0 +1,2208 @@
+{
+  "format": "workshop-darkmatter-teacher-output-v1",
+  "note": "The native check uses two workflows. The first three conditions use eight matched workflows.",
+  "runs": [
+    {
+      "mode": "raw",
+      "receipt_sha256": "1eb133ff58fe576b53ee21dcbcd9b4a0825a4ca322dd07a64fc856a545920d3b",
+      "source_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "simulator_sha256": "5cbbe4a4647745d04bfa53a3f5f4034c066c1827f66eb54c9968ac903dd3b574",
+      "trace_pairs": 0,
+      "changed_program_pairs": 0,
+      "validation_traces": 0,
+      "training_inputs_ready": false,
+      "outputs": {
+        "attempts.jsonl": "3c17b59796158ca75db4168c9dae38448fcb853164d3f51296d05f0e68ad4e86",
+        "excluded.jsonl": "72c0a2be1cd05606205f43466fd40d702c340ca81c7727cf71f164602865bbda",
+        "one-shot.jsonl": "ac02856890c410f6bacc48c880326b908d267205e4f399f4bbaafdb1eaa56f51",
+        "revised.jsonl": "ac02856890c410f6bacc48c880326b908d267205e4f399f4bbaafdb1eaa56f51",
+        "study.json": "06a7aba0141c45920a89c969972c88e17140191bdc0965c203432444e84ee831",
+        "validation.jsonl": "dd2e012874f16264b29b030c5e806ce4cb3574797da1811b74410673df55869f"
+      },
+      "teacher": {
+        "model": "qwen2.5-coder:7b",
+        "revision": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "temperature": 0.0
+      },
+      "suite": {
+        "seeds": [
+          11
+        ],
+        "tasks": [
+          {
+            "development": [
+              10000,
+              10001
+            ],
+            "family": "build_test",
+            "heldout": [
+              10002,
+              10003,
+              10004,
+              10005
+            ],
+            "id": "build_test-6",
+            "size": 6,
+            "step_limit": 12
+          },
+          {
+            "development": [
+              10010,
+              10011
+            ],
+            "family": "build_test",
+            "heldout": [
+              10012,
+              10013,
+              10014,
+              10015
+            ],
+            "id": "build_test-8",
+            "size": 8,
+            "step_limit": 16
+          },
+          {
+            "development": [
+              10020,
+              10021
+            ],
+            "family": "build_test",
+            "heldout": [
+              10022,
+              10023,
+              10024,
+              10025
+            ],
+            "id": "build_test-10",
+            "size": 10,
+            "step_limit": 20
+          },
+          {
+            "development": [
+              10030,
+              10031
+            ],
+            "family": "build_test",
+            "heldout": [
+              10032,
+              10033,
+              10034,
+              10035
+            ],
+            "id": "build_test-12",
+            "size": 12,
+            "step_limit": 24
+          },
+          {
+            "development": [
+              10040,
+              10041
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10042,
+              10043,
+              10044,
+              10045
+            ],
+            "id": "targeted_rerun-6",
+            "size": 6,
+            "step_limit": 12
+          },
+          {
+            "development": [
+              10050,
+              10051
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10052,
+              10053,
+              10054,
+              10055
+            ],
+            "id": "targeted_rerun-8",
+            "size": 8,
+            "step_limit": 16
+          },
+          {
+            "development": [
+              10060,
+              10061
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10062,
+              10063,
+              10064,
+              10065
+            ],
+            "id": "targeted_rerun-10",
+            "size": 10,
+            "step_limit": 20
+          },
+          {
+            "development": [
+              10070,
+              10071
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10072,
+              10073,
+              10074,
+              10075
+            ],
+            "id": "targeted_rerun-12",
+            "size": 12,
+            "step_limit": 24
+          }
+        ],
+        "validation_tasks": [
+          "build_test-12",
+          "targeted_rerun-12"
+        ],
+        "revisions": 1,
+        "max_new_tokens": 384
+      },
+      "conditions": {
+        "interface": {
+          "attempts": [
+            {
+              "completion_rate": 0.0,
+              "development_steps": 0,
+              "episodes": 32,
+              "heldout_steps": 0,
+              "input_tokens": 1228,
+              "invalid_program_rate": 1.0,
+              "output_tokens": 1215,
+              "programs": 8,
+              "wall_seconds": 11.873037123979884
+            },
+            {
+              "completion_rate": 0.0,
+              "development_steps": 0,
+              "episodes": 32,
+              "heldout_steps": 0,
+              "input_tokens": 2451,
+              "invalid_program_rate": 1.0,
+              "output_tokens": 1669,
+              "programs": 8,
+              "wall_seconds": 16.431092333979905
+            }
+          ],
+          "selected": {
+            "completion_rate": 0.0,
+            "development_steps": 0,
+            "episodes": 32,
+            "heldout_steps": 0,
+            "input_tokens": 3679,
+            "invalid_program_rate": 1.0,
+            "output_tokens": 2884,
+            "programs": 8,
+            "wall_seconds": 28.30412945795979
+          }
+        },
+        "source": {
+          "attempts": [
+            {
+              "completion_rate": 0.0,
+              "development_steps": 0,
+              "episodes": 32,
+              "heldout_steps": 0,
+              "input_tokens": 3020,
+              "invalid_program_rate": 1.0,
+              "output_tokens": 1247,
+              "programs": 8,
+              "wall_seconds": 19.38529039597779
+            },
+            {
+              "completion_rate": 0.0,
+              "development_steps": 0,
+              "episodes": 32,
+              "heldout_steps": 0,
+              "input_tokens": 4333,
+              "invalid_program_rate": 1.0,
+              "output_tokens": 1387,
+              "programs": 8,
+              "wall_seconds": 13.78037185400899
+            }
+          ],
+          "selected": {
+            "completion_rate": 0.0,
+            "development_steps": 0,
+            "episodes": 32,
+            "heldout_steps": 0,
+            "input_tokens": 7353,
+            "invalid_program_rate": 1.0,
+            "output_tokens": 2634,
+            "programs": 8,
+            "wall_seconds": 33.16566224998678
+          }
+        }
+      },
+      "attempts": [
+        {
+          "condition": "source",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 365,
+          "output_tokens": 84
+        },
+        {
+          "condition": "source",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 495,
+          "output_tokens": 95
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 151,
+          "output_tokens": 74
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 267,
+          "output_tokens": 100
+        },
+        {
+          "condition": "source",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 365,
+          "output_tokens": 84
+        },
+        {
+          "condition": "source",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 495,
+          "output_tokens": 95
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 151,
+          "output_tokens": 74
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 267,
+          "output_tokens": 100
+        },
+        {
+          "condition": "source",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 366,
+          "output_tokens": 84
+        },
+        {
+          "condition": "source",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 496,
+          "output_tokens": 95
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 152,
+          "output_tokens": 70
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 264,
+          "output_tokens": 95
+        },
+        {
+          "condition": "source",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 366,
+          "output_tokens": 84
+        },
+        {
+          "condition": "source",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 496,
+          "output_tokens": 95
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 152,
+          "output_tokens": 74
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 268,
+          "output_tokens": 100
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 389,
+          "output_tokens": 224
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 607,
+          "output_tokens": 262
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 155,
+          "output_tokens": 177
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 346,
+          "output_tokens": 253
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 389,
+          "output_tokens": 274
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 607,
+          "output_tokens": 321
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 155,
+          "output_tokens": 228
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 346,
+          "output_tokens": 328
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 390,
+          "output_tokens": 324
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 608,
+          "output_tokens": 321
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 156,
+          "output_tokens": 291
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 346,
+          "output_tokens": 384
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 390,
+          "output_tokens": 89
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 529,
+          "output_tokens": 103
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 156,
+          "output_tokens": 227
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 347,
+          "output_tokens": 309
+        }
+      ]
+    },
+    {
+      "mode": "json-object",
+      "receipt_sha256": "7802c83180c5d44dacfc1b6bfd6f19e1f36957142cdb73f5b5c58d2382dcfe91",
+      "source_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "simulator_sha256": "5cbbe4a4647745d04bfa53a3f5f4034c066c1827f66eb54c9968ac903dd3b574",
+      "trace_pairs": 0,
+      "changed_program_pairs": 0,
+      "validation_traces": 0,
+      "training_inputs_ready": false,
+      "outputs": {
+        "attempts.jsonl": "370d0f1eb923c092d5c4da935b2d9cd69f5fb4678430bc9cfdacd4cd75e4f422",
+        "excluded.jsonl": "72c0a2be1cd05606205f43466fd40d702c340ca81c7727cf71f164602865bbda",
+        "one-shot.jsonl": "ac02856890c410f6bacc48c880326b908d267205e4f399f4bbaafdb1eaa56f51",
+        "revised.jsonl": "ac02856890c410f6bacc48c880326b908d267205e4f399f4bbaafdb1eaa56f51",
+        "study.json": "24c758ac0d3b79af4de5545f9c0821b98570b8608bc85402af50447ae1b3bf99",
+        "validation.jsonl": "dd2e012874f16264b29b030c5e806ce4cb3574797da1811b74410673df55869f"
+      },
+      "teacher": {
+        "model": "qwen2.5-coder:7b",
+        "revision": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "temperature": 0.0
+      },
+      "suite": {
+        "seeds": [
+          11
+        ],
+        "tasks": [
+          {
+            "development": [
+              10000,
+              10001
+            ],
+            "family": "build_test",
+            "heldout": [
+              10002,
+              10003,
+              10004,
+              10005
+            ],
+            "id": "build_test-6",
+            "size": 6,
+            "step_limit": 12
+          },
+          {
+            "development": [
+              10010,
+              10011
+            ],
+            "family": "build_test",
+            "heldout": [
+              10012,
+              10013,
+              10014,
+              10015
+            ],
+            "id": "build_test-8",
+            "size": 8,
+            "step_limit": 16
+          },
+          {
+            "development": [
+              10020,
+              10021
+            ],
+            "family": "build_test",
+            "heldout": [
+              10022,
+              10023,
+              10024,
+              10025
+            ],
+            "id": "build_test-10",
+            "size": 10,
+            "step_limit": 20
+          },
+          {
+            "development": [
+              10030,
+              10031
+            ],
+            "family": "build_test",
+            "heldout": [
+              10032,
+              10033,
+              10034,
+              10035
+            ],
+            "id": "build_test-12",
+            "size": 12,
+            "step_limit": 24
+          },
+          {
+            "development": [
+              10040,
+              10041
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10042,
+              10043,
+              10044,
+              10045
+            ],
+            "id": "targeted_rerun-6",
+            "size": 6,
+            "step_limit": 12
+          },
+          {
+            "development": [
+              10050,
+              10051
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10052,
+              10053,
+              10054,
+              10055
+            ],
+            "id": "targeted_rerun-8",
+            "size": 8,
+            "step_limit": 16
+          },
+          {
+            "development": [
+              10060,
+              10061
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10062,
+              10063,
+              10064,
+              10065
+            ],
+            "id": "targeted_rerun-10",
+            "size": 10,
+            "step_limit": 20
+          },
+          {
+            "development": [
+              10070,
+              10071
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10072,
+              10073,
+              10074,
+              10075
+            ],
+            "id": "targeted_rerun-12",
+            "size": 12,
+            "step_limit": 24
+          }
+        ],
+        "validation_tasks": [
+          "build_test-12",
+          "targeted_rerun-12"
+        ],
+        "revisions": 1,
+        "max_new_tokens": 384
+      },
+      "conditions": {
+        "interface": {
+          "attempts": [
+            {
+              "completion_rate": 0.125,
+              "development_steps": 29,
+              "episodes": 32,
+              "heldout_steps": 56,
+              "input_tokens": 1228,
+              "invalid_program_rate": 0.875,
+              "output_tokens": 1457,
+              "programs": 8,
+              "wall_seconds": 14.29373184502765
+            },
+            {
+              "completion_rate": 0.125,
+              "development_steps": 29,
+              "episodes": 32,
+              "heldout_steps": 56,
+              "input_tokens": 2520,
+              "invalid_program_rate": 0.875,
+              "output_tokens": 1227,
+              "programs": 8,
+              "wall_seconds": 12.508994934963994
+            }
+          ],
+          "selected": {
+            "completion_rate": 0.125,
+            "development_steps": 58,
+            "episodes": 32,
+            "heldout_steps": 56,
+            "input_tokens": 3748,
+            "invalid_program_rate": 0.875,
+            "output_tokens": 2684,
+            "programs": 8,
+            "wall_seconds": 26.802726779991644
+          }
+        },
+        "source": {
+          "attempts": [
+            {
+              "completion_rate": 0.0,
+              "development_steps": 24,
+              "episodes": 32,
+              "heldout_steps": 48,
+              "input_tokens": 3020,
+              "invalid_program_rate": 0.875,
+              "output_tokens": 795,
+              "programs": 8,
+              "wall_seconds": 8.280367220984772
+            },
+            {
+              "completion_rate": 0.0,
+              "development_steps": 24,
+              "episodes": 32,
+              "heldout_steps": 48,
+              "input_tokens": 4184,
+              "invalid_program_rate": 0.875,
+              "output_tokens": 781,
+              "programs": 8,
+              "wall_seconds": 8.33749005998834
+            }
+          ],
+          "selected": {
+            "completion_rate": 0.0,
+            "development_steps": 48,
+            "episodes": 32,
+            "heldout_steps": 48,
+            "input_tokens": 7204,
+            "invalid_program_rate": 0.875,
+            "output_tokens": 1576,
+            "programs": 8,
+            "wall_seconds": 16.617857280973112
+          }
+        }
+      },
+      "attempts": [
+        {
+          "condition": "source",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 365,
+          "output_tokens": 80
+        },
+        {
+          "condition": "source",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 491,
+          "output_tokens": 91
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 151,
+          "output_tokens": 70
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 263,
+          "output_tokens": 96
+        },
+        {
+          "condition": "source",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 365,
+          "output_tokens": 80
+        },
+        {
+          "condition": "source",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 491,
+          "output_tokens": 91
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "53a69c556f4c3f510638b09e7f951ae0767ba715a94abb0657e9829de4d860ca",
+          "input_tokens": 151,
+          "output_tokens": 60
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "53a69c556f4c3f510638b09e7f951ae0767ba715a94abb0657e9829de4d860ca",
+          "input_tokens": 279,
+          "output_tokens": 49
+        },
+        {
+          "condition": "source",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 366,
+          "output_tokens": 80
+        },
+        {
+          "condition": "source",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 492,
+          "output_tokens": 91
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 152,
+          "output_tokens": 66
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 260,
+          "output_tokens": 91
+        },
+        {
+          "condition": "source",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 366,
+          "output_tokens": 80
+        },
+        {
+          "condition": "source",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 492,
+          "output_tokens": 91
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 152,
+          "output_tokens": 66
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 260,
+          "output_tokens": 91
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "f4e6ed9a0191c81f2e863ab810fe37ae36efbc633c68bfac726c8910ab6fcf99",
+          "input_tokens": 389,
+          "output_tokens": 220
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "f4e6ed9a0191c81f2e863ab810fe37ae36efbc633c68bfac726c8910ab6fcf99",
+          "input_tokens": 644,
+          "output_tokens": 162
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 155,
+          "output_tokens": 199
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 345,
+          "output_tokens": 211
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 389,
+          "output_tokens": 85
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 524,
+          "output_tokens": 85
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 155,
+          "output_tokens": 258
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 371,
+          "output_tokens": 305
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 390,
+          "output_tokens": 85
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 525,
+          "output_tokens": 85
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 156,
+          "output_tokens": 369
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 371,
+          "output_tokens": 192
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 390,
+          "output_tokens": 85
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 525,
+          "output_tokens": 85
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": "expected a valid JSON decision program",
+          "program_sha256": null,
+          "input_tokens": 156,
+          "output_tokens": 369
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": "program filter is outside the simulator interface",
+          "program_sha256": null,
+          "input_tokens": 371,
+          "output_tokens": 192
+        }
+      ]
+    },
+    {
+      "mode": "schema-prototype",
+      "receipt_sha256": "be62f662c899f9a79a14e4943102bca124a723505d3c8ce17e4fac5be8ba2805",
+      "source_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "simulator_sha256": "5cbbe4a4647745d04bfa53a3f5f4034c066c1827f66eb54c9968ac903dd3b574",
+      "trace_pairs": 0,
+      "changed_program_pairs": 0,
+      "validation_traces": 0,
+      "training_inputs_ready": false,
+      "outputs": {
+        "attempts.jsonl": "1d05fd86b3b53f156e55f79957d6997db88771d11c29974e7be3e37e98929a32",
+        "excluded.jsonl": "72c0a2be1cd05606205f43466fd40d702c340ca81c7727cf71f164602865bbda",
+        "one-shot.jsonl": "ac02856890c410f6bacc48c880326b908d267205e4f399f4bbaafdb1eaa56f51",
+        "revised.jsonl": "ac02856890c410f6bacc48c880326b908d267205e4f399f4bbaafdb1eaa56f51",
+        "study.json": "ced6b20049135f1803d1989f85b15f6a1b01108e8fc0a9f9d755f07a231ff76f",
+        "validation.jsonl": "dd2e012874f16264b29b030c5e806ce4cb3574797da1811b74410673df55869f"
+      },
+      "teacher": {
+        "model": "qwen2.5-coder:7b",
+        "revision": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "temperature": 0.0
+      },
+      "suite": {
+        "seeds": [
+          11
+        ],
+        "tasks": [
+          {
+            "development": [
+              10000,
+              10001
+            ],
+            "family": "build_test",
+            "heldout": [
+              10002,
+              10003,
+              10004,
+              10005
+            ],
+            "id": "build_test-6",
+            "size": 6,
+            "step_limit": 12
+          },
+          {
+            "development": [
+              10010,
+              10011
+            ],
+            "family": "build_test",
+            "heldout": [
+              10012,
+              10013,
+              10014,
+              10015
+            ],
+            "id": "build_test-8",
+            "size": 8,
+            "step_limit": 16
+          },
+          {
+            "development": [
+              10020,
+              10021
+            ],
+            "family": "build_test",
+            "heldout": [
+              10022,
+              10023,
+              10024,
+              10025
+            ],
+            "id": "build_test-10",
+            "size": 10,
+            "step_limit": 20
+          },
+          {
+            "development": [
+              10030,
+              10031
+            ],
+            "family": "build_test",
+            "heldout": [
+              10032,
+              10033,
+              10034,
+              10035
+            ],
+            "id": "build_test-12",
+            "size": 12,
+            "step_limit": 24
+          },
+          {
+            "development": [
+              10040,
+              10041
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10042,
+              10043,
+              10044,
+              10045
+            ],
+            "id": "targeted_rerun-6",
+            "size": 6,
+            "step_limit": 12
+          },
+          {
+            "development": [
+              10050,
+              10051
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10052,
+              10053,
+              10054,
+              10055
+            ],
+            "id": "targeted_rerun-8",
+            "size": 8,
+            "step_limit": 16
+          },
+          {
+            "development": [
+              10060,
+              10061
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10062,
+              10063,
+              10064,
+              10065
+            ],
+            "id": "targeted_rerun-10",
+            "size": 10,
+            "step_limit": 20
+          },
+          {
+            "development": [
+              10070,
+              10071
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10072,
+              10073,
+              10074,
+              10075
+            ],
+            "id": "targeted_rerun-12",
+            "size": 12,
+            "step_limit": 24
+          }
+        ],
+        "validation_tasks": [
+          "build_test-12",
+          "targeted_rerun-12"
+        ],
+        "revisions": 1,
+        "max_new_tokens": 384
+      },
+      "conditions": {
+        "interface": {
+          "attempts": [
+            {
+              "completion_rate": 0.5,
+              "development_steps": 273,
+              "episodes": 32,
+              "heldout_steps": 543,
+              "input_tokens": 1228,
+              "invalid_program_rate": 0.0,
+              "output_tokens": 2166,
+              "programs": 8,
+              "wall_seconds": 21.11549683607882
+            },
+            {
+              "completion_rate": 0.0,
+              "development_steps": 280,
+              "episodes": 32,
+              "heldout_steps": 576,
+              "input_tokens": 3808,
+              "invalid_program_rate": 0.0,
+              "output_tokens": 1824,
+              "programs": 8,
+              "wall_seconds": 18.477279493032256
+            }
+          ],
+          "selected": {
+            "completion_rate": 0.5,
+            "development_steps": 553,
+            "episodes": 32,
+            "heldout_steps": 543,
+            "input_tokens": 5036,
+            "invalid_program_rate": 0.0,
+            "output_tokens": 3990,
+            "programs": 8,
+            "wall_seconds": 39.592776329111075
+          }
+        },
+        "source": {
+          "attempts": [
+            {
+              "completion_rate": 0.5,
+              "development_steps": 273,
+              "episodes": 32,
+              "heldout_steps": 543,
+              "input_tokens": 3020,
+              "invalid_program_rate": 0.0,
+              "output_tokens": 2302,
+              "programs": 8,
+              "wall_seconds": 22.44091204898723
+            },
+            {
+              "completion_rate": 0.03125,
+              "development_steps": 280,
+              "episodes": 32,
+              "heldout_steps": 574,
+              "input_tokens": 5461,
+              "invalid_program_rate": 0.0,
+              "output_tokens": 1308,
+              "programs": 8,
+              "wall_seconds": 13.652060931985034
+            }
+          ],
+          "selected": {
+            "completion_rate": 0.5,
+            "development_steps": 553,
+            "episodes": 32,
+            "heldout_steps": 543,
+            "input_tokens": 8481,
+            "invalid_program_rate": 0.0,
+            "output_tokens": 3610,
+            "programs": 8,
+            "wall_seconds": 36.09297298097226
+          }
+        }
+      },
+      "attempts": [
+        {
+          "condition": "source",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "a68826a83980457c156496d403e8bd6ad2b7abcbfbbbc781adc7b9beec8b1b74",
+          "input_tokens": 365,
+          "output_tokens": 260
+        },
+        {
+          "condition": "source",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "fa3f4b4721fd642b12b19ffeedd024a5e52bf82a237c5b5f0168ce45aa1a4304",
+          "input_tokens": 643,
+          "output_tokens": 190
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "7c77cf8c8d74de6afc132725120c0cb58548a95685ecc4a7866506016063985f",
+          "input_tokens": 151,
+          "output_tokens": 274
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "4003dfb0f1bbca03d21bb75ee258612bcf8c7de2c70597383f8147a4d20d3d5e",
+          "input_tokens": 493,
+          "output_tokens": 250
+        },
+        {
+          "condition": "source",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "57dbef186a94a7b0f41d1358ecbe30e80b669b39c517580550d8336a46680943",
+          "input_tokens": 365,
+          "output_tokens": 300
+        },
+        {
+          "condition": "source",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "6b93262d8ec1d7b5285e267621c01dd4ab4fb44dc014fa5117d4759aa588c772",
+          "input_tokens": 675,
+          "output_tokens": 220
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "7c77cf8c8d74de6afc132725120c0cb58548a95685ecc4a7866506016063985f",
+          "input_tokens": 151,
+          "output_tokens": 274
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "4003dfb0f1bbca03d21bb75ee258612bcf8c7de2c70597383f8147a4d20d3d5e",
+          "input_tokens": 493,
+          "output_tokens": 250
+        },
+        {
+          "condition": "source",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "7c77cf8c8d74de6afc132725120c0cb58548a95685ecc4a7866506016063985f",
+          "input_tokens": 366,
+          "output_tokens": 340
+        },
+        {
+          "condition": "source",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "4003dfb0f1bbca03d21bb75ee258612bcf8c7de2c70597383f8147a4d20d3d5e",
+          "input_tokens": 708,
+          "output_tokens": 250
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "7c77cf8c8d74de6afc132725120c0cb58548a95685ecc4a7866506016063985f",
+          "input_tokens": 152,
+          "output_tokens": 274
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "4003dfb0f1bbca03d21bb75ee258612bcf8c7de2c70597383f8147a4d20d3d5e",
+          "input_tokens": 494,
+          "output_tokens": 250
+        },
+        {
+          "condition": "source",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "7c77cf8c8d74de6afc132725120c0cb58548a95685ecc4a7866506016063985f",
+          "input_tokens": 366,
+          "output_tokens": 340
+        },
+        {
+          "condition": "source",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "09ad4d9ecf1ae1870b3eaf1868a61b7bf4d82ef5a1151fa0c3327a55995e0a4f",
+          "input_tokens": 708,
+          "output_tokens": 190
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "7c77cf8c8d74de6afc132725120c0cb58548a95685ecc4a7866506016063985f",
+          "input_tokens": 152,
+          "output_tokens": 274
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "4003dfb0f1bbca03d21bb75ee258612bcf8c7de2c70597383f8147a4d20d3d5e",
+          "input_tokens": 494,
+          "output_tokens": 250
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "f4e6ed9a0191c81f2e863ab810fe37ae36efbc633c68bfac726c8910ab6fcf99",
+          "input_tokens": 389,
+          "output_tokens": 220
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "f4e6ed9a0191c81f2e863ab810fe37ae36efbc633c68bfac726c8910ab6fcf99",
+          "input_tokens": 644,
+          "output_tokens": 162
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "867db38f2737835bdf54a9752d0211d1f037fef5619bf86f7335f4ae785d5eec",
+          "input_tokens": 155,
+          "output_tokens": 230
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "867db38f2737835bdf54a9752d0211d1f037fef5619bf86f7335f4ae785d5eec",
+          "input_tokens": 458,
+          "output_tokens": 206
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "82f905b596c4756db42ba5418502771ff774df7960a0f1c854c184aaed1c21f7",
+          "input_tokens": 389,
+          "output_tokens": 270
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "82f905b596c4756db42ba5418502771ff774df7960a0f1c854c184aaed1c21f7",
+          "input_tokens": 685,
+          "output_tokens": 200
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "867db38f2737835bdf54a9752d0211d1f037fef5619bf86f7335f4ae785d5eec",
+          "input_tokens": 155,
+          "output_tokens": 280
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-8",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "867db38f2737835bdf54a9752d0211d1f037fef5619bf86f7335f4ae785d5eec",
+          "input_tokens": 458,
+          "output_tokens": 206
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "5ad95861407c4e54a20a62e2befa81ef2731f68c0c51e612a7c509a9303f807c",
+          "input_tokens": 390,
+          "output_tokens": 286
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "cb4e918777f371038b16e421993176cd81f24b6cb831099d659226c9e8028ea7",
+          "input_tokens": 699,
+          "output_tokens": 48
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "867db38f2737835bdf54a9752d0211d1f037fef5619bf86f7335f4ae785d5eec",
+          "input_tokens": 156,
+          "output_tokens": 280
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-10",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "867db38f2737835bdf54a9752d0211d1f037fef5619bf86f7335f4ae785d5eec",
+          "input_tokens": 459,
+          "output_tokens": 206
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "5ad95861407c4e54a20a62e2befa81ef2731f68c0c51e612a7c509a9303f807c",
+          "input_tokens": 390,
+          "output_tokens": 286
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "cb4e918777f371038b16e421993176cd81f24b6cb831099d659226c9e8028ea7",
+          "input_tokens": 699,
+          "output_tokens": 48
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "program_sha256": "867db38f2737835bdf54a9752d0211d1f037fef5619bf86f7335f4ae785d5eec",
+          "input_tokens": 156,
+          "output_tokens": 280
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-12",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "program_sha256": "867db38f2737835bdf54a9752d0211d1f037fef5619bf86f7335f4ae785d5eec",
+          "input_tokens": 459,
+          "output_tokens": 206
+        }
+      ]
+    },
+    {
+      "mode": "schema-native",
+      "receipt_sha256": "db686ed691dd7ae5c7815fca66fed14aff71c289890832d8c445e8278d6e9e9c",
+      "source_sha256": "2445348fe69c4361c5daf2e74edff4f52c6846021cb1d20d7259a7373191b6de",
+      "simulator_sha256": "5cbbe4a4647745d04bfa53a3f5f4034c066c1827f66eb54c9968ac903dd3b574",
+      "trace_pairs": 0,
+      "changed_program_pairs": 0,
+      "validation_traces": 0,
+      "training_inputs_ready": false,
+      "response_formats": {
+        "build_test": {
+          "json_schema": {
+            "name": "build_test_program",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "action": {
+                          "enum": [
+                            "build",
+                            "test"
+                          ],
+                          "type": "string"
+                        },
+                        "where": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "built": {
+                              "type": "boolean"
+                            },
+                            "cached": {
+                              "type": "boolean"
+                            },
+                            "ready": {
+                              "type": "boolean"
+                            },
+                            "tested": {
+                              "type": "boolean"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "action"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "action": {
+                          "enum": [
+                            "stop"
+                          ],
+                          "type": "string"
+                        },
+                        "where": {
+                          "additionalProperties": false,
+                          "properties": {},
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "action"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                "rules": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "action": {
+                            "enum": [
+                              "build",
+                              "test"
+                            ],
+                            "type": "string"
+                          },
+                          "where": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "built": {
+                                "type": "boolean"
+                              },
+                              "cached": {
+                                "type": "boolean"
+                              },
+                              "ready": {
+                                "type": "boolean"
+                              },
+                              "tested": {
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "action"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "action": {
+                            "enum": [
+                              "stop"
+                            ],
+                            "type": "string"
+                          },
+                          "where": {
+                            "additionalProperties": false,
+                            "properties": {},
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "action"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "maxItems": 16,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "rules",
+                "default"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "targeted_rerun": {
+          "json_schema": {
+            "name": "targeted_rerun_program",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "action": {
+                          "enum": [
+                            "repair",
+                            "rerun"
+                          ],
+                          "type": "string"
+                        },
+                        "where": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "passed": {
+                              "type": "boolean"
+                            },
+                            "repair_needed": {
+                              "type": "boolean"
+                            },
+                            "repaired": {
+                              "type": "boolean"
+                            },
+                            "retryable": {
+                              "type": "boolean"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "action"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "action": {
+                          "enum": [
+                            "stop"
+                          ],
+                          "type": "string"
+                        },
+                        "where": {
+                          "additionalProperties": false,
+                          "properties": {},
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "action"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                "rules": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "action": {
+                            "enum": [
+                              "repair",
+                              "rerun"
+                            ],
+                            "type": "string"
+                          },
+                          "where": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "passed": {
+                                "type": "boolean"
+                              },
+                              "repair_needed": {
+                                "type": "boolean"
+                              },
+                              "repaired": {
+                                "type": "boolean"
+                              },
+                              "retryable": {
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "action"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "action": {
+                            "enum": [
+                              "stop"
+                            ],
+                            "type": "string"
+                          },
+                          "where": {
+                            "additionalProperties": false,
+                            "properties": {},
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "action"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "maxItems": 16,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "rules",
+                "default"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "outputs": {
+        "attempts.jsonl": "841d0a1e255687ff0c3db782603880174a733236f4406374661234cfcae3b960",
+        "excluded.jsonl": "86b962bdef63802ab7e19e763fe4be52538b4852f2afdb044187fa593144f66f",
+        "one-shot.jsonl": "ac02856890c410f6bacc48c880326b908d267205e4f399f4bbaafdb1eaa56f51",
+        "revised.jsonl": "ac02856890c410f6bacc48c880326b908d267205e4f399f4bbaafdb1eaa56f51",
+        "study.json": "8017198642f513248d847a0237d644a2c9975fbc2a5155751bdc52fc026cfef8",
+        "validation.jsonl": "dd2e012874f16264b29b030c5e806ce4cb3574797da1811b74410673df55869f"
+      },
+      "teacher": {
+        "model": "qwen2.5-coder:7b",
+        "revision": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "temperature": 0.0,
+        "response_format": "json_schema"
+      },
+      "suite": {
+        "seeds": [
+          11
+        ],
+        "tasks": [
+          {
+            "development": [
+              10000,
+              10001
+            ],
+            "family": "build_test",
+            "heldout": [
+              10002,
+              10003,
+              10004,
+              10005
+            ],
+            "id": "build_test-6",
+            "size": 6,
+            "step_limit": 12
+          },
+          {
+            "development": [
+              10040,
+              10041
+            ],
+            "family": "targeted_rerun",
+            "heldout": [
+              10042,
+              10043,
+              10044,
+              10045
+            ],
+            "id": "targeted_rerun-6",
+            "size": 6,
+            "step_limit": 12
+          }
+        ],
+        "validation_tasks": [
+          "targeted_rerun-6"
+        ],
+        "revisions": 1,
+        "max_new_tokens": 384
+      },
+      "conditions": {
+        "interface": {
+          "attempts": [
+            {
+              "completion_rate": 0.0,
+              "development_steps": 48,
+              "episodes": 8,
+              "heldout_steps": 96,
+              "input_tokens": 306,
+              "invalid_program_counts": {},
+              "invalid_program_rate": 0.0,
+              "output_tokens": 399,
+              "programs": 2,
+              "wall_seconds": 4.189231625990942
+            },
+            {
+              "completion_rate": 0.0,
+              "development_steps": 48,
+              "episodes": 8,
+              "heldout_steps": 96,
+              "input_tokens": 685,
+              "invalid_program_counts": {},
+              "invalid_program_rate": 0.0,
+              "output_tokens": 216,
+              "programs": 2,
+              "wall_seconds": 2.462101953002275
+            }
+          ],
+          "selected": {
+            "completion_rate": 0.0,
+            "development_steps": 96,
+            "episodes": 8,
+            "heldout_steps": 96,
+            "input_tokens": 991,
+            "invalid_program_counts": {},
+            "invalid_program_rate": 0.0,
+            "output_tokens": 615,
+            "programs": 2,
+            "wall_seconds": 6.651333578993217
+          }
+        },
+        "source": {
+          "attempts": [
+            {
+              "completion_rate": 0.0,
+              "development_steps": 48,
+              "episodes": 8,
+              "heldout_steps": 96,
+              "input_tokens": 754,
+              "invalid_program_counts": {},
+              "invalid_program_rate": 0.0,
+              "output_tokens": 560,
+              "programs": 2,
+              "wall_seconds": 13.476664196001366
+            },
+            {
+              "completion_rate": 0.0,
+              "development_steps": 48,
+              "episodes": 8,
+              "heldout_steps": 96,
+              "input_tokens": 1352,
+              "invalid_program_counts": {},
+              "invalid_program_rate": 0.0,
+              "output_tokens": 178,
+              "programs": 2,
+              "wall_seconds": 2.109143588982988
+            }
+          ],
+          "selected": {
+            "completion_rate": 0.0,
+            "development_steps": 96,
+            "episodes": 8,
+            "heldout_steps": 96,
+            "input_tokens": 2106,
+            "invalid_program_counts": {},
+            "invalid_program_rate": 0.0,
+            "output_tokens": 738,
+            "programs": 2,
+            "wall_seconds": 15.585807784984354
+          }
+        }
+      },
+      "attempts": [
+        {
+          "condition": "source",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "error_code": null,
+          "program_sha256": "a1cafeadb9e3f8d3c1750d2218f8d8b0e171c75f414713d003e9500d6907fc24",
+          "input_tokens": 365,
+          "output_tokens": 340
+        },
+        {
+          "condition": "source",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "error_code": null,
+          "program_sha256": "3c3561964a8b7d18249cd880a6a8d310e6080608ad2b143c9bb3b968cee0de87",
+          "input_tokens": 708,
+          "output_tokens": 130
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "error_code": null,
+          "program_sha256": "57161d436218b6accfaadccf80cb988fc9634074d01ac0bc45a19fe52886fe47",
+          "input_tokens": 151,
+          "output_tokens": 72
+        },
+        {
+          "condition": "interface",
+          "task": "build_test-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "error_code": null,
+          "program_sha256": "57161d436218b6accfaadccf80cb988fc9634074d01ac0bc45a19fe52886fe47",
+          "input_tokens": 280,
+          "output_tokens": 59
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "error_code": null,
+          "program_sha256": "f4e6ed9a0191c81f2e863ab810fe37ae36efbc633c68bfac726c8910ab6fcf99",
+          "input_tokens": 389,
+          "output_tokens": 220
+        },
+        {
+          "condition": "source",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "error_code": null,
+          "program_sha256": "cb4e918777f371038b16e421993176cd81f24b6cb831099d659226c9e8028ea7",
+          "input_tokens": 644,
+          "output_tokens": 48
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 0,
+          "error": null,
+          "error_code": null,
+          "program_sha256": "2079da4b5fcc4f4467cf18ca00cadfdc0ad7e0e84ce55a11a1a8e58d92f24298",
+          "input_tokens": 155,
+          "output_tokens": 327
+        },
+        {
+          "condition": "interface",
+          "task": "targeted_rerun-6",
+          "seed": 11,
+          "attempt": 1,
+          "error": null,
+          "error_code": null,
+          "program_sha256": "2079da4b5fcc4f4467cf18ca00cadfdc0ad7e0e84ce55a11a1a8e58d92f24298",
+          "input_tokens": 405,
+          "output_tokens": 157
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,990 @@
+{
+  "format": "workshop-darkmatter-engram-recall-v1",
+  "runtime": "RX 7900 XTX, WSL2 ROCm, PyTorch FP32",
+  "lab_patch_commit": "8cbf24c35490aaa4388812563023c7f1ea11fb41",
+  "training": {
+    "try_id": "try-20261130T214738Z-87620dd5",
+    "status": "completed",
+    "code": {
+      "git_commit": "187f8d6a5874c9629390a7cf6c0670cae14432f6",
+      "git_dirty": true,
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d"
+    },
+    "seed": {
+      "baseline": 42,
+      "candidate": 42,
+      "changed_by_delta": false,
+      "override": null
+    },
+    "comparison": {
+      "checks": {
+        "finite_losses": true,
+        "same_eval_protocol": true,
+        "same_scored_targets": true,
+        "same_tokenizer": true,
+        "same_training_data": true,
+        "same_validation_data": true,
+        "validation_distinct_from_train": true
+      },
+      "comparable": true,
+      "failed": [],
+      "heldout_delta": -0.005891919136047363,
+      "heldout_relative": -0.004986312232430248,
+      "metric": "loss",
+      "verdict": "CANDIDATE_LOWER_LOSS"
+    },
+    "record_sha256": "363745303693f9188c8a45560fe7a0ae5ca2958a0d35010c6c9b255d18618320",
+    "arms": {
+      "baseline": {
+        "run_id": "lab-base-ea19089ccad35173-try-20261130T214738Z-87620dd5",
+        "checkpoint_sha256": "4d5fa193b15a89a9948f27907ea0e2eb2bbec76555220dcb0c548507c5d3fd7b",
+        "status": "completed",
+        "parameters": 43168,
+        "step": 256,
+        "tokens_seen": 65536,
+        "training_targets_applied": 65536,
+        "train_seconds": 19.714,
+        "heldout": {
+          "batches": 4,
+          "loss": 1.181618571281433,
+          "ms_per_token": 0.09891596776867573,
+          "perplexity": 3.2596459046751733,
+          "split": "validation",
+          "valid_targets": 1024,
+          "window_counts": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "window_sums": [
+            80.58740234375,
+            87.13777923583984,
+            60.83142852783203,
+            69.20866394042969,
+            86.58592224121094,
+            76.99757385253906,
+            57.79263687133789,
+            85.24459838867188,
+            82.92626190185547,
+            64.95368957519531,
+            67.82817077636719,
+            83.28486633300781,
+            81.09567260742188,
+            59.229000091552734,
+            82.68479919433594,
+            83.5889663696289
+          ]
+        }
+      },
+      "candidate": {
+        "run_id": "lab-try-20261130T214738Z-87620dd5",
+        "checkpoint_sha256": "cb8897a4a67b1dfa369e25dbd4af5ab950baacf0235cd121f3316682f2f45da9",
+        "status": "completed",
+        "parameters": 48368,
+        "step": 256,
+        "tokens_seen": 65536,
+        "training_targets_applied": 65536,
+        "train_seconds": 19.924,
+        "heldout": {
+          "batches": 4,
+          "loss": 1.1757266521453857,
+          "ms_per_token": 0.038362536130875924,
+          "perplexity": 3.240496802469804,
+          "split": "validation",
+          "valid_targets": 1024,
+          "window_counts": [
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64,
+            64
+          ],
+          "window_sums": [
+            79.6519775390625,
+            86.9117431640625,
+            60.615966796875,
+            68.928466796875,
+            86.36895751953125,
+            76.62171936035156,
+            57.609073638916016,
+            84.75517272949219,
+            82.49374389648438,
+            64.58271789550781,
+            67.41439056396484,
+            82.84115600585938,
+            80.7018051147461,
+            58.96207046508789,
+            82.13957214355469,
+            83.34561157226562
+          ]
+        }
+      }
+    }
+  },
+  "evaluations": [
+    {
+      "run_id": "lab-base-ea19089ccad35173-try-20261130T214738Z-87620dd5",
+      "step": 0,
+      "tokens_seen": 0,
+      "checkpoint_sha256": "11581e4c17b615b1cf5e6e1d27441b9ddcd37af9ac0e7e1b9658860c6f5f0a47",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "not_configured",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 368,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        }
+      },
+      "evaluation_sha256": "2b53da13e7c74340e32ee1fe3c66c0efaf3efbd29967ab8ac1aa632aef1a24bb"
+    },
+    {
+      "run_id": "lab-base-ea19089ccad35173-try-20261130T214738Z-87620dd5",
+      "step": 64,
+      "tokens_seen": 16384,
+      "checkpoint_sha256": "0ab1f71c250c992874080e335530c1ab563589f7233c62fab4d8736d5c7d3b60",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "not_configured",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 368,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        }
+      },
+      "evaluation_sha256": "f91cf7e4e4e3927be6543a5daae2a94a08c32a0b700e419e1bd9eec5a22d4cba"
+    },
+    {
+      "run_id": "lab-base-ea19089ccad35173-try-20261130T214738Z-87620dd5",
+      "step": 128,
+      "tokens_seen": 32768,
+      "checkpoint_sha256": "ac6155fc1fabbecbd4cb251b10588e735ff4061a5b5830d6922605c86aa72eda",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "not_configured",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 208,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        }
+      },
+      "evaluation_sha256": "b3ccc5487f6bb6001b0bbafd1a802fdc70556625cb82456de789f5579ea53ccb"
+    },
+    {
+      "run_id": "lab-base-ea19089ccad35173-try-20261130T214738Z-87620dd5",
+      "step": 192,
+      "tokens_seen": 49152,
+      "checkpoint_sha256": "b1abb099bf4d7ffab9701ea9f5d9a97e3225d5c66f25bc013eff297f8356e9db",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "not_configured",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 208,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        }
+      },
+      "evaluation_sha256": "20d67914bed15ce059afce7a5a97b01ba72633bbe7deea087d15db68050b7c06"
+    },
+    {
+      "run_id": "lab-base-ea19089ccad35173-try-20261130T214738Z-87620dd5",
+      "step": 256,
+      "tokens_seen": 65536,
+      "checkpoint_sha256": "4d5fa193b15a89a9948f27907ea0e2eb2bbec76555220dcb0c548507c5d3fd7b",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "not_configured",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 208,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        }
+      },
+      "evaluation_sha256": "9c5c0f307bdb138134f5c2ff9e0a2287516b11ed42fc0fe8dc5ff1f64787b5d3"
+    },
+    {
+      "run_id": "lab-try-20261130T214738Z-87620dd5",
+      "step": 0,
+      "tokens_seen": 0,
+      "checkpoint_sha256": "f09ef96363eb89b45bc94b9eae05513945af4ad33a700e76edf662f377c71f7c",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "bypassed",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 368,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        }
+      },
+      "evaluation_sha256": "4f4126bfcc76f37616cb7c670efc64862394ed1123c577045a72c7c37227c55d"
+    },
+    {
+      "run_id": "lab-try-20261130T214738Z-87620dd5",
+      "step": 0,
+      "tokens_seen": 0,
+      "checkpoint_sha256": "f09ef96363eb89b45bc94b9eae05513945af4ad33a700e76edf662f377c71f7c",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "enabled",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 368,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        }
+      },
+      "evaluation_sha256": "2d94e93f9c33f07cf46c62dd82014e6c9849180fbbbc4c65f7b966d75a221186"
+    },
+    {
+      "run_id": "lab-try-20261130T214738Z-87620dd5",
+      "step": 64,
+      "tokens_seen": 16384,
+      "checkpoint_sha256": "a7018fe26ae19c773238b4bf83bbcee193886c67c713ca1d2ed2c85bb78b2040",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "bypassed",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 368,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        }
+      },
+      "evaluation_sha256": "588d48253d1ec81d433f673ae0d2470cdc069c656ebd2357a81ed448d1c09514"
+    },
+    {
+      "run_id": "lab-try-20261130T214738Z-87620dd5",
+      "step": 64,
+      "tokens_seen": 16384,
+      "checkpoint_sha256": "a7018fe26ae19c773238b4bf83bbcee193886c67c713ca1d2ed2c85bb78b2040",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "enabled",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 760,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 0,
+          "valid_form": 0,
+          "length_limited": 16,
+          "completion_tokens": 192,
+          "forward_input_positions": 368,
+          "accuracy": 0.0,
+          "item_wilson_95": [
+            0.0,
+            0.1748657135534743
+          ]
+        }
+      },
+      "evaluation_sha256": "9f099fa4a50d91d2925b05e9e11c6bd29d1fbb4263a8c783e8a3813d42a2589a"
+    },
+    {
+      "run_id": "lab-try-20261130T214738Z-87620dd5",
+      "step": 128,
+      "tokens_seen": 32768,
+      "checkpoint_sha256": "0362515f172b10ab663d3c0119ddae29d64ef4360a1ec554e9e3a2c315da20fb",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "bypassed",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 208,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        }
+      },
+      "evaluation_sha256": "0c10e1372c2b97318b5b3dc28f0a2aff5fd6fa766a0f3b346ea500adda6dc43e"
+    },
+    {
+      "run_id": "lab-try-20261130T214738Z-87620dd5",
+      "step": 128,
+      "tokens_seen": 32768,
+      "checkpoint_sha256": "0362515f172b10ab663d3c0119ddae29d64ef4360a1ec554e9e3a2c315da20fb",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "enabled",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 208,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        }
+      },
+      "evaluation_sha256": "1990a3a614f6eebf5a947c6797e72de0eb6243dbccd7a30b98492bc36d073d98"
+    },
+    {
+      "run_id": "lab-try-20261130T214738Z-87620dd5",
+      "step": 192,
+      "tokens_seen": 49152,
+      "checkpoint_sha256": "bc7750fb04779f0526dad2a2f67cf5cbbdf364c26492778bb0c245421c0be338",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "bypassed",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 208,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        }
+      },
+      "evaluation_sha256": "6775c3739d230d23f2662ed891548c105ba6358be9ed525f3caf031a0f463a1c"
+    },
+    {
+      "run_id": "lab-try-20261130T214738Z-87620dd5",
+      "step": 192,
+      "tokens_seen": 49152,
+      "checkpoint_sha256": "bc7750fb04779f0526dad2a2f67cf5cbbdf364c26492778bb0c245421c0be338",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "enabled",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 208,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        }
+      },
+      "evaluation_sha256": "8de99736a348729ac4ca7c9a71ea21669b450bb9dac7d121c21b0c0c7b5089c3"
+    },
+    {
+      "run_id": "lab-try-20261130T214738Z-87620dd5",
+      "step": 256,
+      "tokens_seen": 65536,
+      "checkpoint_sha256": "cb8897a4a67b1dfa369e25dbd4af5ab950baacf0235cd121f3316682f2f45da9",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "bypassed",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 208,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        }
+      },
+      "evaluation_sha256": "996efb02fdef0d20f170b7d03b00a3fc438553edf3d52e19e9a779e62049647a"
+    },
+    {
+      "run_id": "lab-try-20261130T214738Z-87620dd5",
+      "step": 256,
+      "tokens_seen": 65536,
+      "checkpoint_sha256": "cb8897a4a67b1dfa369e25dbd4af5ab950baacf0235cd121f3316682f2f45da9",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "2de7dadbfd96972c03c9b6e6c1b51171daea715adf80e82c16bcdaa4d9a39591",
+      "data_sha256": {
+        "train": "f8ffb7b154eb7ed8fd1701e814802398ba14f47de849461fc4e27396178583ae",
+        "validation": "0f91535e47e678ca49fe68fae3e25bb7582358ba980ef84c4c1e5d56ee3861b7"
+      },
+      "lexical_engram": "enabled",
+      "panel_sha256": "7d4a8923e3de2a29259e66707a50a94558df1180c32addc3ebded5451b6b6fe7",
+      "capabilities": {
+        "context.override": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "context.retrieval": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 600,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        },
+        "knowledge.recall": {
+          "items": 16,
+          "correct": 1,
+          "valid_form": 16,
+          "length_limited": 0,
+          "completion_tokens": 32,
+          "forward_input_positions": 208,
+          "accuracy": 0.0625,
+          "item_wilson_95": [
+            0.0,
+            0.2547876745612452
+          ]
+        }
+      },
+      "evaluation_sha256": "4cdbc5e7e1773c5dde09a46714ded9aea8454980994288f733bc345fede37071"
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+{
+  "model_lab_base": "ddeee1b444c7f8e7179efdd02e4497d5249516a2",
+  "model_lab_policy_output_patch": "d2e67515b468f1b0e2204fcaa4e9b3bebfda440d",
+  "training_seed": 41,
+  "rollout_option_seed": 43,
+  "teacher": "Verified scripted simulator policy. Qwen outputs were not used.",
+  "training_fit_order": "Reconstructed initial per-item option permutation from preparation seed 41.",
+  "rotation_limitations": "Mixed choice counts alter relative views per semantic example. Targets matched; optimizer updates differed.",
+  "rows": [
+    {
+      "stage": "initial",
+      "run_id": "typed-bootstrap",
+      "checkpoint": "9c25a638e22971eb2126f03a44c4547f27ecc1ec67501fa1a4144a815a546fbb",
+      "parameters": 910464,
+      "training_updates": 0,
+      "training_targets": 0,
+      "training_seconds": 0,
+      "heldout_action_accuracy": 0.06680584551148225,
+      "heldout_action_chance": 0.07764521150251225,
+      "heldout_action_nll": 2.621734488732133,
+      "heldout_option_order_tv": 0.13579010170249287,
+      "training_view_accuracy": null,
+      "training_view_chance": null,
+      "completed_rollouts": 0,
+      "rollout_episodes": 48,
+      "build_completions": 0,
+      "rerun_completions": 0,
+      "layout_budget_exhaustions": 42,
+      "run": {
+        "run_id": "typed-bootstrap",
+        "step": 0,
+        "tokens_seen": 0,
+        "checkpoint_sha256": "9c25a638e22971eb2126f03a44c4547f27ecc1ec67501fa1a4144a815a546fbb",
+        "source_identity_sha256": "2445348fe69c4361c5daf2e74edff4f52c6846021cb1d20d7259a7373191b6de",
+        "tokenizer_sha256": "85314bafb2467008ee8541612253d8fab9c3b03ec28252c4cb04987f758cfa4f",
+        "data_sha256": {
+          "train": "76714f44612c3b21092df352405dd950698c59454ab3c4d945942a5560dfebd2",
+          "validation": "00168881666be88fea90aa965eaf524dbb934d8fc1d3e8537a1cfdede052ff5d"
+        }
+      },
+      "evaluation_sha256": {
+        "decisions": "ad0c00dd7ecf0ae8fda7a6b39e9142d7b365ed6cf819550e48c49e857a9a6429",
+        "rollouts": "f9695246611fc3146df3215a51ae400c30bc8c249d30a9dafa96c91abdb168fe"
+      },
+      "heldout_action_slices": {
+        "build_test": {
+          "items": 281,
+          "answered": 281,
+          "answer_coverage": 1.0,
+          "accuracy": 0.05693950177935943,
+          "chance": 0.07778904973797166,
+          "nll": 2.6201349696230634,
+          "brier": 0.9272401193573157,
+          "option_order_tv": 0.13152427073481465,
+          "ece": 0.053886319528250765,
+          "at_50_percent_coverage": {
+            "coverage": 0.501779359430605,
+            "accuracy": 0.0851063829787234
+          },
+          "at_80_percent_coverage": {
+            "coverage": 0.800711743772242,
+            "accuracy": 0.057777777777777775
+          },
+          "at_90_percent_coverage": {
+            "coverage": 0.900355871886121,
+            "accuracy": 0.05928853754940711
+          }
+        },
+        "targeted_rerun": {
+          "items": 198,
+          "answered": 198,
+          "answer_coverage": 1.0,
+          "accuracy": 0.08080808080808081,
+          "chance": 0.07744107744107745,
+          "nll": 2.6240045133263172,
+          "brier": 0.9275850063048117,
+          "option_order_tv": 0.1418441345404604,
+          "ece": 0.02173644299810801,
+          "at_50_percent_coverage": {
+            "coverage": 0.5,
+            "accuracy": 0.13131313131313133
+          },
+          "at_80_percent_coverage": {
+            "coverage": 0.803030303030303,
+            "accuracy": 0.10062893081761007
+          },
+          "at_90_percent_coverage": {
+            "coverage": 0.9040404040404041,
+            "accuracy": 0.0893854748603352
+          }
+        }
+      },
+      "rollout_families": {
+        "build_test": {
+          "episodes": 24,
+          "success_rate": 0.0,
+          "mean_forward_passes": 12.25,
+          "mean_excess_success_steps": null
+        },
+        "targeted_rerun": {
+          "episodes": 24,
+          "success_rate": 0.0,
+          "mean_forward_passes": 11.083333333333334,
+          "mean_excess_success_steps": null
+        }
+      }
+    },
+    {
+      "stage": "bootstrap",
+      "run_id": "typed-bootstrap",
+      "checkpoint": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+      "parameters": 910464,
+      "training_updates": 256,
+      "training_targets": 1048576,
+      "training_seconds": 18.090896081004757,
+      "heldout_action_accuracy": 0.07933194154488518,
+      "heldout_action_chance": 0.07764521150251225,
+      "heldout_action_nll": 2.6808960405421405,
+      "heldout_option_order_tv": 0.1527444637059539,
+      "training_view_accuracy": 0.08652792990142388,
+      "training_view_chance": 0.07704422516612452,
+      "completed_rollouts": 0,
+      "rollout_episodes": 48,
+      "build_completions": 0,
+      "rerun_completions": 0,
+      "layout_budget_exhaustions": 45,
+      "run": {
+        "run_id": "typed-bootstrap",
+        "step": 256,
+        "tokens_seen": 1048576,
+        "checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+        "source_identity_sha256": "2445348fe69c4361c5daf2e74edff4f52c6846021cb1d20d7259a7373191b6de",
+        "tokenizer_sha256": "85314bafb2467008ee8541612253d8fab9c3b03ec28252c4cb04987f758cfa4f",
+        "data_sha256": {
+          "train": "76714f44612c3b21092df352405dd950698c59454ab3c4d945942a5560dfebd2",
+          "validation": "00168881666be88fea90aa965eaf524dbb934d8fc1d3e8537a1cfdede052ff5d"
+        }
+      },
+      "evaluation_sha256": {
+        "decisions": "a1109a6239e2cea392c6a4d870073de149dc454ed6d86cf7351ca3a65c1846f5",
+        "rollouts": "4dc45106a247b60e34aac9f5bb5d8916230e610b8a7eef814d7236bde9700d31"
+      },
+      "heldout_action_slices": {
+        "build_test": {
+          "items": 281,
+          "answered": 281,
+          "answer_coverage": 1.0,
+          "accuracy": 0.08540925266903915,
+          "chance": 0.07778904973797166,
+          "nll": 2.648478992468946,
+          "brier": 0.9313237501676742,
+          "option_order_tv": 0.16079607066147017,
+          "ece": 0.04349330104432801,
+          "at_50_percent_coverage": {
+            "coverage": 0.501779359430605,
+            "accuracy": 0.09929078014184398
+          },
+          "at_80_percent_coverage": {
+            "coverage": 0.800711743772242,
+            "accuracy": 0.08888888888888889
+          },
+          "at_90_percent_coverage": {
+            "coverage": 0.900355871886121,
+            "accuracy": 0.08695652173913043
+          }
+        },
+        "targeted_rerun": {
+          "items": 198,
+          "answered": 198,
+          "answer_coverage": 1.0,
+          "accuracy": 0.0707070707070707,
+          "chance": 0.07744107744107745,
+          "nll": 2.7269020532116746,
+          "brier": 0.9403416113740656,
+          "option_order_tv": 0.14131768817817575,
+          "ece": 0.053398278634579875,
+          "at_50_percent_coverage": {
+            "coverage": 0.5,
+            "accuracy": 0.10101010101010101
+          },
+          "at_80_percent_coverage": {
+            "coverage": 0.803030303030303,
+            "accuracy": 0.08176100628930817
+          },
+          "at_90_percent_coverage": {
+            "coverage": 0.9040404040404041,
+            "accuracy": 0.07262569832402235
+          }
+        }
+      },
+      "rollout_families": {
+        "build_test": {
+          "episodes": 24,
+          "success_rate": 0.0,
+          "mean_forward_passes": 12.375,
+          "mean_excess_success_steps": null
+        },
+        "targeted_rerun": {
+          "episodes": 24,
+          "success_rate": 0.0,
+          "mean_forward_passes": 12.0,
+          "mean_excess_success_steps": null
+        }
+      }
+    },
+    {
+      "stage": "single-view",
+      "run_id": "typed-single-view",
+      "checkpoint": "576b05e27eb3906a5d5bc082399757eca752b4185f5c8b806e8f84568d89a64e",
+      "parameters": 910464,
+      "training_updates": 74,
+      "training_targets": 4096,
+      "training_seconds": 11.903180200999486,
+      "heldout_action_accuracy": 0.06889352818371608,
+      "heldout_action_chance": 0.07764521150251225,
+      "heldout_action_nll": 2.6802136738763225,
+      "heldout_option_order_tv": 0.22936699050322695,
+      "training_view_accuracy": 0.09090909090909091,
+      "training_view_chance": 0.07704422516612452,
+      "completed_rollouts": 0,
+      "rollout_episodes": 48,
+      "build_completions": 0,
+      "rerun_completions": 0,
+      "layout_budget_exhaustions": 44,
+      "run": {
+        "run_id": "typed-single-view",
+        "step": 74,
+        "tokens_seen": 4096,
+        "checkpoint_sha256": "576b05e27eb3906a5d5bc082399757eca752b4185f5c8b806e8f84568d89a64e",
+        "source_identity_sha256": "2445348fe69c4361c5daf2e74edff4f52c6846021cb1d20d7259a7373191b6de",
+        "tokenizer_sha256": "85314bafb2467008ee8541612253d8fab9c3b03ec28252c4cb04987f758cfa4f",
+        "data_sha256": {
+          "train": "76714f44612c3b21092df352405dd950698c59454ab3c4d945942a5560dfebd2",
+          "validation": "00168881666be88fea90aa965eaf524dbb934d8fc1d3e8537a1cfdede052ff5d"
+        }
+      },
+      "evaluation_sha256": {
+        "decisions": "eed5af8070bb9ed460ac8eea50c1a386778c0733b1a73bfa598e4cf38f76662a",
+        "rollouts": "696aefc950d8c3e63237a4bfb8b6991edd00809415810ac365e770eff64e7234"
+      },
+      "heldout_action_slices": {
+        "build_test": {
+          "items": 281,
+          "answered": 281,
+          "answer_coverage": 1.0,
+          "accuracy": 0.06761565836298933,
+          "chance": 0.07778904973797166,
+          "nll": 2.680511157283579,
+          "brier": 0.9348816736188468,
+          "option_order_tv": 0.22041848596500854,
+          "ece": 0.06036590200604908,
+          "at_50_percent_coverage": {
+            "coverage": 0.501779359430605,
+            "accuracy": 0.07801418439716312
+          },
+          "at_80_percent_coverage": {
+            "coverage": 0.800711743772242,
+            "accuracy": 0.07111111111111111
+          },
+          "at_90_percent_coverage": {
+            "coverage": 0.900355871886121,
+            "accuracy": 0.06719367588932806
+          }
+        },
+        "targeted_rerun": {
+          "items": 198,
+          "answered": 198,
+          "answer_coverage": 1.0,
+          "accuracy": 0.0707070707070707,
+          "chance": 0.07744107744107745,
+          "nll": 2.6797914878286497,
+          "brier": 0.9366434378475146,
+          "option_order_tv": 0.24206663583271879,
+          "ece": 0.07196746882798422,
+          "at_50_percent_coverage": {
+            "coverage": 0.5,
+            "accuracy": 0.050505050505050504
+          },
+          "at_80_percent_coverage": {
+            "coverage": 0.803030303030303,
+            "accuracy": 0.06918238993710692
+          },
+          "at_90_percent_coverage": {
+            "coverage": 0.9040404040404041,
+            "accuracy": 0.07262569832402235
+          }
+        }
+      },
+      "rollout_families": {
+        "build_test": {
+          "episodes": 24,
+          "success_rate": 0.0,
+          "mean_forward_passes": 12.166666666666666,
+          "mean_excess_success_steps": null
+        },
+        "targeted_rerun": {
+          "episodes": 24,
+          "success_rate": 0.0,
+          "mean_forward_passes": 12.083333333333334,
+          "mean_excess_success_steps": null
+        }
+      }
+    },
+    {
+      "stage": "rotated",
+      "run_id": "typed-rotated",
+      "checkpoint": "7eaa9aa34d546cd520f391a511e5fc49e9d6a747e16e04abb49f00bb99c76965",
+      "parameters": 910464,
+      "training_updates": 79,
+      "training_targets": 4096,
+      "training_seconds": 17.325949509002385,
+      "heldout_action_accuracy": 0.0709812108559499,
+      "heldout_action_chance": 0.07764521150251225,
+      "heldout_action_nll": 2.682470624531485,
+      "heldout_option_order_tv": 0.20360680159302041,
+      "training_view_accuracy": 0.07886089813800658,
+      "training_view_chance": 0.07704422516612452,
+      "completed_rollouts": 0,
+      "rollout_episodes": 48,
+      "build_completions": 0,
+      "rerun_completions": 0,
+      "layout_budget_exhaustions": 43,
+      "run": {
+        "run_id": "typed-rotated",
+        "step": 79,
+        "tokens_seen": 4096,
+        "checkpoint_sha256": "7eaa9aa34d546cd520f391a511e5fc49e9d6a747e16e04abb49f00bb99c76965",
+        "source_identity_sha256": "2445348fe69c4361c5daf2e74edff4f52c6846021cb1d20d7259a7373191b6de",
+        "tokenizer_sha256": "85314bafb2467008ee8541612253d8fab9c3b03ec28252c4cb04987f758cfa4f",
+        "data_sha256": {
+          "train": "159f26bd2f9ec1750cd9d6946642c9cdf78385ef715b9bcb1dc1430e28cd7c77",
+          "validation": "00168881666be88fea90aa965eaf524dbb934d8fc1d3e8537a1cfdede052ff5d"
+        }
+      },
+      "evaluation_sha256": {
+        "decisions": "8cfbb407c39b812a8589c67123b687e3023c198f0b3f88a10cb95798a3f73d44",
+        "rollouts": "3b2810ba65e59babe293cbb5165f736820f3ec055fe7ea64bc0f4def51fbadf6"
+      },
+      "heldout_action_slices": {
+        "build_test": {
+          "items": 281,
+          "answered": 281,
+          "answer_coverage": 1.0,
+          "accuracy": 0.08540925266903915,
+          "chance": 0.07778904973797166,
+          "nll": 2.6446218193637945,
+          "brier": 0.9299396405205425,
+          "option_order_tv": 0.1940692605232048,
+          "ece": 0.048367373462294194,
+          "at_50_percent_coverage": {
+            "coverage": 0.501779359430605,
+            "accuracy": 0.09929078014184398
+          },
+          "at_80_percent_coverage": {
+            "coverage": 0.800711743772242,
+            "accuracy": 0.08888888888888889
+          },
+          "at_90_percent_coverage": {
+            "coverage": 0.900355871886121,
+            "accuracy": 0.08300395256916997
+          }
+        },
+        "targeted_rerun": {
+          "items": 198,
+          "answered": 198,
+          "answer_coverage": 1.0,
+          "accuracy": 0.050505050505050504,
+          "chance": 0.07744107744107745,
+          "nll": 2.7361853429765413,
+          "brier": 0.9403288758929135,
+          "option_order_tv": 0.2171424028082638,
+          "ece": 0.0870472862906497,
+          "at_50_percent_coverage": {
+            "coverage": 0.5,
+            "accuracy": 0.06060606060606061
+          },
+          "at_80_percent_coverage": {
+            "coverage": 0.803030303030303,
+            "accuracy": 0.0440251572327044
+          },
+          "at_90_percent_coverage": {
+            "coverage": 0.9040404040404041,
+            "accuracy": 0.0446927374301676
+          }
+        }
+      },
+      "rollout_families": {
+        "build_test": {
+          "episodes": 24,
+          "success_rate": 0.0,
+          "mean_forward_passes": 11.25,
+          "mean_excess_success_steps": null
+        },
+        "targeted_rerun": {
+          "episodes": 24,
+          "success_rate": 0.0,
+          "mean_forward_passes": 12.375,
+          "mean_excess_success_steps": null
+        }
+      }
+    }
+  ],
+  "format": "workshop-darkmatter-typed-decision-rocm-v1",
+  "teacher_receipt": {
+    "receipt_sha256": "a4fa170a0b3afca6f3bce53f1cb6ab5dd17cef1137eda24990e959a1e35d11bf",
+    "outputs": {
+      "attempts.jsonl": "fb5278403f074b079ea421d4fadfffa349135c32d474d3f69c2944f5054a92db",
+      "one-shot.jsonl": "a53ddd4e2510bae3fe7e52f241766b2c253f7b90c35d5dc44e7624a35b21cd1b",
+      "revised.jsonl": "afd7ac521993544e55e9658044d8c0edd9797a015927c1baca62442e71666e27",
+      "validation.jsonl": "7aa0bcddae74ed959d573d6c89e35b83f5f728c67eb21c444bfeaa66ef9f9c33",
+      "excluded.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "study.json": "d3fce0686cd7c8b91708acab7ce0da10a7e4022db7db8e0c4c1809f4df6f5e03"
+    }
+  },
+  "actions_receipt": {
+    "receipt_sha256": "c3ce5d5cd78aba87db0c09c749adbfdd5a33d1f8951a6880e52419eeb7a86026",
+    "rows": {
+      "train": 913,
+      "validation": 479
+    },
+    "outputs": {
+      "train.decisions.jsonl": "c604e9e4d49b344c1c56d616812e98e17c172fbb941db078c2c9e0aaa87d6103",
+      "train.jsonl": "0ca0d2bb92e651c9d5dcd574c4069f6f20b4ed44bcef3aa2e8aa27f00bf3060b",
+      "validation.decisions.jsonl": "54e8441389f2dd62f8ec5fbbf48ddf2ecb76d66890c63cd8cdbed8311ef82ea5",
+      "validation.jsonl": "c12843dcae5efda0fb6c793c2e935c57a8370189a28e9986ad1109c9c1d347fe"
+    },
+    "sampling_seed": 41
+  },
+  "single-view_receipt": {
+    "receipt_sha256": "42d7f408eda1df5b640dc11aa810e6ce6b9e972848f7f767f1b6e10c555f3832",
+    "rows": {
+      "train": 913,
+      "validation": 479
+    },
+    "outputs": {
+      "train.decisions.jsonl": "c604e9e4d49b344c1c56d616812e98e17c172fbb941db078c2c9e0aaa87d6103",
+      "train.jsonl": "9b6e61968495790e97d77177f560b7c4ac5ccb81343805e15ba4e026532031b7",
+      "validation.decisions.jsonl": "54e8441389f2dd62f8ec5fbbf48ddf2ecb76d66890c63cd8cdbed8311ef82ea5",
+      "validation.jsonl": "090eb1b296db2cdea883d5f7ca631fd441a2d8636412127c26da6ae9570a0fe3"
+    },
+    "sampling_seed": 41
+  },
+  "rotated_receipt": {
+    "receipt_sha256": "5d09249ddbcfe8b2204974cd61ccbabf4bf49924adaf29628b747a04f5d96240",
+    "rows": {
+      "train": 913,
+      "validation": 479
+    },
+    "rendered_training_rows": 12609,
+    "outputs": {
+      "train.decisions.jsonl": "c604e9e4d49b344c1c56d616812e98e17c172fbb941db078c2c9e0aaa87d6103",
+      "train.jsonl": "bc941e25e79d5d3305c55aecfc9adf40542354b2a2390c1baa7a57738f7b4b12",
+      "validation.decisions.jsonl": "54e8441389f2dd62f8ec5fbbf48ddf2ecb76d66890c63cd8cdbed8311ef82ea5",
+      "validation.jsonl": "090eb1b296db2cdea883d5f7ca631fd441a2d8636412127c26da6ae9570a0fe3"
+    },
+    "sampling_seed": 41
+  }
+}

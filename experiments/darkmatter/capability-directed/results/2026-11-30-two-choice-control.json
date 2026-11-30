@@ -1,0 +1,1176 @@
+{
+  "format": "workshop-darkmatter-two-choice-v1",
+  "runs": {
+    "full-short": {
+      "protocol": {
+        "purpose": "Two-choice label-only training positive control. No closed-loop rollouts.",
+        "objective": "Cross-entropy on one letter per prompt, normalized over only the two legal option logits.",
+        "parent": {
+          "run_id": "typed-bootstrap",
+          "generation": "step_00000256_gen_000003",
+          "checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+          "parameters": 910464,
+          "source_identity_sha256": "2445348fe69c4361c5daf2e74edff4f52c6846021cb1d20d7259a7373191b6de"
+        },
+        "runtime": {
+          "backend": "rocm",
+          "device": "AMD Radeon RX 7900 XTX",
+          "torch": "2.15.0+rocm10.0",
+          "hip": "7.15.26333",
+          "precision": "fp32"
+        },
+        "seed": 41,
+        "optimizer": "AdamW",
+        "learning_rate": 0.002,
+        "weight_decay": 0.01,
+        "micro_batch_size": 8,
+        "steps": [
+          0,
+          32,
+          64,
+          128,
+          256
+        ],
+        "fit_threshold": 0.9,
+        "fresh_screen_threshold": 0.75,
+        "source_decision_digests": {
+          "fit": "c604e9e4d49b344c1c56d616812e98e17c172fbb941db078c2c9e0aaa87d6103",
+          "fresh": "54e8441389f2dd62f8ec5fbbf48ddf2ecb76d66890c63cd8cdbed8311ef82ea5"
+        },
+        "panel_digests": {
+          "fit": "8eaca6b3212e882e4fb50afd6d43906bc79f7ae753b2ac13b2ab10721f2d22aa",
+          "fresh": "51d2a83b15eae2b6aed2779d4ee89b61d4d196c610d671ed1c45177ffc6b3d0e"
+        },
+        "source_action_receipt_sha256": "c3ce5d5cd78aba87db0c09c749adbfdd5a33d1f8951a6880e52419eeb7a86026",
+        "script_sha256": "e1b682d4e6e67ee787c2d2861f873c089838a46830f883d72f697e42df3fc679",
+        "limitations": "A single seed and small simulator panels. Both candidate verbs refer to the same named item."
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "supervised_targets": 0,
+          "unpadded_training_prompt_tokens": 0,
+          "elapsed_seconds": 0.0,
+          "fit": {
+            "correct": 31,
+            "views": 64,
+            "accuracy": 0.484375,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6968952417373657,
+            "option_order_tv": 0.06838030368089676
+          },
+          "fresh": {
+            "correct": 33,
+            "views": 64,
+            "accuracy": 0.515625,
+            "both_order_correct": 1,
+            "decisions": 32,
+            "nll": 0.6963553428649902,
+            "option_order_tv": 0.06299114227294922
+          }
+        },
+        {
+          "step": 32,
+          "supervised_targets": 256,
+          "unpadded_training_prompt_tokens": 58160,
+          "elapsed_seconds": 1.3815,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7125442028045654,
+            "option_order_tv": 0.19040334224700928
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7124150395393372,
+            "option_order_tv": 0.18971247971057892
+          },
+          "weight_sha256": "0a10330b1f0f3689a96d375f78583888ced2c9f9a5a39acc8316f0870ecbfed8"
+        },
+        {
+          "step": 64,
+          "supervised_targets": 512,
+          "unpadded_training_prompt_tokens": 116320,
+          "elapsed_seconds": 2.0317,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7689903974533081,
+            "option_order_tv": 0.37428295612335205
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7688397765159607,
+            "option_order_tv": 0.373852014541626
+          },
+          "weight_sha256": "b45c6440f4550d3dccf26d41a27c165edd9cf561c511614946b6d82439e93001"
+        },
+        {
+          "step": 128,
+          "supervised_targets": 1024,
+          "unpadded_training_prompt_tokens": 232640,
+          "elapsed_seconds": 3.1241,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7063169479370117,
+            "option_order_tv": 0.16253045201301575
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7065317034721375,
+            "option_order_tv": 0.1624029278755188
+          },
+          "weight_sha256": "e5f63f790febc9d402f717e3450397121ea29636d298a5d37bf1fdb733b83ac3"
+        },
+        {
+          "step": 256,
+          "supervised_targets": 2048,
+          "unpadded_training_prompt_tokens": 465280,
+          "elapsed_seconds": 5.1136,
+          "fit": {
+            "correct": 33,
+            "views": 64,
+            "accuracy": 0.515625,
+            "both_order_correct": 1,
+            "decisions": 32,
+            "nll": 0.683120846748352,
+            "option_order_tv": 0.08258041739463806
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6951403617858887,
+            "option_order_tv": 0.06857559829950333
+          },
+          "weight_sha256": "4c29876882b3c02e05d6b710fad68765a0de874743d8f1645311dd76c199303f"
+        }
+      ]
+    },
+    "full-0.002": {
+      "protocol": {
+        "purpose": "Two-choice label-only training positive control. No closed-loop rollouts.",
+        "objective": "Cross-entropy on one letter per prompt, normalized over only the two legal option logits.",
+        "parent": {
+          "run_id": "typed-bootstrap",
+          "generation": "step_00000256_gen_000003",
+          "checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+          "parameters": 910464,
+          "source_identity_sha256": "2445348fe69c4361c5daf2e74edff4f52c6846021cb1d20d7259a7373191b6de"
+        },
+        "runtime": {
+          "backend": "rocm",
+          "device": "AMD Radeon RX 7900 XTX",
+          "torch": "2.15.0+rocm10.0",
+          "hip": "7.15.26333",
+          "precision": "fp32"
+        },
+        "seed": 41,
+        "optimizer": "AdamW",
+        "learning_rate": 0.002,
+        "weight_decay": 0.01,
+        "micro_batch_size": 8,
+        "steps": [
+          0,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "state_view": "full",
+        "fit_threshold": 0.9,
+        "fresh_screen_threshold": 0.75,
+        "source_decision_digests": {
+          "fit": "c604e9e4d49b344c1c56d616812e98e17c172fbb941db078c2c9e0aaa87d6103",
+          "fresh": "54e8441389f2dd62f8ec5fbbf48ddf2ecb76d66890c63cd8cdbed8311ef82ea5"
+        },
+        "panel_digests": {
+          "fit": "8eaca6b3212e882e4fb50afd6d43906bc79f7ae753b2ac13b2ab10721f2d22aa",
+          "fresh": "51d2a83b15eae2b6aed2779d4ee89b61d4d196c610d671ed1c45177ffc6b3d0e"
+        },
+        "source_action_receipt_sha256": "c3ce5d5cd78aba87db0c09c749adbfdd5a33d1f8951a6880e52419eeb7a86026",
+        "script_sha256": "176bc1492eaedf8ff9ce07b2116ae8de4d632d775cba6b5988ef396b736e2062",
+        "limitations": "A single seed and small simulator panels. Both candidate verbs refer to the same named item."
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "supervised_targets": 0,
+          "unpadded_training_prompt_tokens": 0,
+          "elapsed_seconds": 0.0,
+          "fit": {
+            "correct": 31,
+            "views": 64,
+            "accuracy": 0.484375,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6968952417373657,
+            "option_order_tv": 0.06838030368089676
+          },
+          "fresh": {
+            "correct": 33,
+            "views": 64,
+            "accuracy": 0.515625,
+            "both_order_correct": 1,
+            "decisions": 32,
+            "nll": 0.6963553428649902,
+            "option_order_tv": 0.06299114227294922
+          }
+        },
+        {
+          "step": 32,
+          "supervised_targets": 256,
+          "unpadded_training_prompt_tokens": 58160,
+          "elapsed_seconds": 1.0276,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7125442028045654,
+            "option_order_tv": 0.19040334224700928
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7124150395393372,
+            "option_order_tv": 0.18971247971057892
+          },
+          "weight_sha256": "0a10330b1f0f3689a96d375f78583888ced2c9f9a5a39acc8316f0870ecbfed8"
+        },
+        {
+          "step": 64,
+          "supervised_targets": 512,
+          "unpadded_training_prompt_tokens": 116320,
+          "elapsed_seconds": 1.608,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7689903974533081,
+            "option_order_tv": 0.37428295612335205
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7688397765159607,
+            "option_order_tv": 0.373852014541626
+          },
+          "weight_sha256": "b45c6440f4550d3dccf26d41a27c165edd9cf561c511614946b6d82439e93001"
+        },
+        {
+          "step": 128,
+          "supervised_targets": 1024,
+          "unpadded_training_prompt_tokens": 232640,
+          "elapsed_seconds": 2.6477,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7063169479370117,
+            "option_order_tv": 0.16253045201301575
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7065317034721375,
+            "option_order_tv": 0.1624029278755188
+          },
+          "weight_sha256": "e5f63f790febc9d402f717e3450397121ea29636d298a5d37bf1fdb733b83ac3"
+        },
+        {
+          "step": 256,
+          "supervised_targets": 2048,
+          "unpadded_training_prompt_tokens": 465280,
+          "elapsed_seconds": 4.7005,
+          "fit": {
+            "correct": 33,
+            "views": 64,
+            "accuracy": 0.515625,
+            "both_order_correct": 1,
+            "decisions": 32,
+            "nll": 0.683120846748352,
+            "option_order_tv": 0.08258041739463806
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6951403617858887,
+            "option_order_tv": 0.06857559829950333
+          },
+          "weight_sha256": "4c29876882b3c02e05d6b710fad68765a0de874743d8f1645311dd76c199303f"
+        },
+        {
+          "step": 512,
+          "supervised_targets": 4096,
+          "unpadded_training_prompt_tokens": 930560,
+          "elapsed_seconds": 8.6264,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6923334002494812,
+            "option_order_tv": 0.06977848708629608
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.705394983291626,
+            "option_order_tv": 0.07238227874040604
+          },
+          "weight_sha256": "c0fcf5c4664234c9e9bccc5e126f2c64c2789f54b1e71689dd7037274332a431"
+        },
+        {
+          "step": 1024,
+          "supervised_targets": 8192,
+          "unpadded_training_prompt_tokens": 1861120,
+          "elapsed_seconds": 16.518,
+          "fit": {
+            "correct": 34,
+            "views": 64,
+            "accuracy": 0.53125,
+            "both_order_correct": 2,
+            "decisions": 32,
+            "nll": 0.68614661693573,
+            "option_order_tv": 0.03727439418435097
+          },
+          "fresh": {
+            "correct": 33,
+            "views": 64,
+            "accuracy": 0.515625,
+            "both_order_correct": 1,
+            "decisions": 32,
+            "nll": 0.7022897005081177,
+            "option_order_tv": 0.03532705828547478
+          },
+          "weight_sha256": "8eab56154b6303f2991bbbe0141c960050e7306d37e193842fffc27d21c957e8"
+        },
+        {
+          "step": 2048,
+          "supervised_targets": 16384,
+          "unpadded_training_prompt_tokens": 3722240,
+          "elapsed_seconds": 32.0607,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6931558847427368,
+            "option_order_tv": 0.0042731743305921555
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6931556463241577,
+            "option_order_tv": 0.004267883487045765
+          },
+          "weight_sha256": "0330591a92a898bef9472051c834d7420fa83693028de919f1261d5802945486"
+        }
+      ]
+    },
+    "focal-0.002": {
+      "protocol": {
+        "purpose": "Two-choice label-only training positive control. No closed-loop rollouts.",
+        "objective": "Cross-entropy on one letter per prompt, normalized over only the two legal option logits.",
+        "parent": {
+          "run_id": "typed-bootstrap",
+          "generation": "step_00000256_gen_000003",
+          "checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+          "parameters": 910464,
+          "source_identity_sha256": "2445348fe69c4361c5daf2e74edff4f52c6846021cb1d20d7259a7373191b6de"
+        },
+        "runtime": {
+          "backend": "rocm",
+          "device": "AMD Radeon RX 7900 XTX",
+          "torch": "2.15.0+rocm10.0",
+          "hip": "7.15.26333",
+          "precision": "fp32"
+        },
+        "seed": 41,
+        "optimizer": "AdamW",
+        "learning_rate": 0.002,
+        "weight_decay": 0.01,
+        "micro_batch_size": 8,
+        "steps": [
+          0,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "state_view": "focal",
+        "fit_threshold": 0.9,
+        "fresh_screen_threshold": 0.75,
+        "source_decision_digests": {
+          "fit": "c604e9e4d49b344c1c56d616812e98e17c172fbb941db078c2c9e0aaa87d6103",
+          "fresh": "54e8441389f2dd62f8ec5fbbf48ddf2ecb76d66890c63cd8cdbed8311ef82ea5"
+        },
+        "panel_digests": {
+          "fit": "ba3f023981c191fe7735ffff072bb5cc0ca9c20fa1e31d0c602540af16ac24f6",
+          "fresh": "f262e838cb374a0419d5231dcca7b7b4d77ff6d28c6b6d7c38da6e3f1fea4313"
+        },
+        "source_action_receipt_sha256": "c3ce5d5cd78aba87db0c09c749adbfdd5a33d1f8951a6880e52419eeb7a86026",
+        "script_sha256": "176bc1492eaedf8ff9ce07b2116ae8de4d632d775cba6b5988ef396b736e2062",
+        "limitations": "A single seed and small simulator panels. Both candidate verbs refer to the same named item."
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "supervised_targets": 0,
+          "unpadded_training_prompt_tokens": 0,
+          "elapsed_seconds": 0.0,
+          "fit": {
+            "correct": 33,
+            "views": 64,
+            "accuracy": 0.515625,
+            "both_order_correct": 1,
+            "decisions": 32,
+            "nll": 0.7037918567657471,
+            "option_order_tv": 0.11332336068153381
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7045795321464539,
+            "option_order_tv": 0.11830796301364899
+          }
+        },
+        {
+          "step": 32,
+          "supervised_targets": 256,
+          "unpadded_training_prompt_tokens": 21104,
+          "elapsed_seconds": 1.0294,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7222535610198975,
+            "option_order_tv": 0.2376432865858078
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7223551273345947,
+            "option_order_tv": 0.23804786801338196
+          },
+          "weight_sha256": "0511a0715c8ede4cda09ba6ac3e5cf1e335868c5a901d7a57e2624146d019afb"
+        },
+        {
+          "step": 64,
+          "supervised_targets": 512,
+          "unpadded_training_prompt_tokens": 42208,
+          "elapsed_seconds": 1.6057,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7450919151306152,
+            "option_order_tv": 0.3140976130962372
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7451764941215515,
+            "option_order_tv": 0.31433504819869995
+          },
+          "weight_sha256": "bf85a8f037ea2d6f82dfa9452696981f42ed3dedae78a1d5fc2053c5a73623ae"
+        },
+        {
+          "step": 128,
+          "supervised_targets": 1024,
+          "unpadded_training_prompt_tokens": 84416,
+          "elapsed_seconds": 2.7528,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6948093771934509,
+            "option_order_tv": 0.057588130235672
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6948083639144897,
+            "option_order_tv": 0.05755525454878807
+          },
+          "weight_sha256": "43fea8660b03b1e094d62cbdec96e8e92d75889720089f1b6ebfbc66eceb45a3"
+        },
+        {
+          "step": 256,
+          "supervised_targets": 2048,
+          "unpadded_training_prompt_tokens": 168832,
+          "elapsed_seconds": 4.9193,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6942698955535889,
+            "option_order_tv": 0.04728984087705612
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6942710280418396,
+            "option_order_tv": 0.04729347676038742
+          },
+          "weight_sha256": "795c314aac8fcceabe8bc93bb882466bf5c59efec83e18aefdeaeca5be2bb006"
+        },
+        {
+          "step": 512,
+          "supervised_targets": 4096,
+          "unpadded_training_prompt_tokens": 337664,
+          "elapsed_seconds": 8.9249,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7062815427780151,
+            "option_order_tv": 0.16100864112377167
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7062829732894897,
+            "option_order_tv": 0.1610085666179657
+          },
+          "weight_sha256": "02e0cd67a8e20a2642c37988372de81d840d42156bdea18e27b43dc4cad52d5c"
+        },
+        {
+          "step": 1024,
+          "supervised_targets": 8192,
+          "unpadded_training_prompt_tokens": 675328,
+          "elapsed_seconds": 16.9637,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6931833028793335,
+            "option_order_tv": 0.008575111627578735
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6931852102279663,
+            "option_order_tv": 0.008575395680963993
+          },
+          "weight_sha256": "69827602a0a5f2982c08505464b031bfe8559cc952e1c2772af6be1b7dd2c7f9"
+        },
+        {
+          "step": 2048,
+          "supervised_targets": 16384,
+          "unpadded_training_prompt_tokens": 1350656,
+          "elapsed_seconds": 32.6856,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6931436061859131,
+            "option_order_tv": 0.0014273133128881454
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6931501626968384,
+            "option_order_tv": 0.0014247214421629906
+          },
+          "weight_sha256": "11f7e4641d32591638ee65ff25270a0592129711aa5a9155d60f1ec3d9dba65d"
+        }
+      ]
+    },
+    "focal-0.0003": {
+      "protocol": {
+        "purpose": "Two-choice label-only training positive control. No closed-loop rollouts.",
+        "objective": "Cross-entropy on one letter per prompt, normalized over only the two legal option logits.",
+        "parent": {
+          "run_id": "typed-bootstrap",
+          "generation": "step_00000256_gen_000003",
+          "checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+          "parameters": 910464,
+          "source_identity_sha256": "2445348fe69c4361c5daf2e74edff4f52c6846021cb1d20d7259a7373191b6de"
+        },
+        "runtime": {
+          "backend": "rocm",
+          "device": "AMD Radeon RX 7900 XTX",
+          "torch": "2.15.0+rocm10.0",
+          "hip": "7.15.26333",
+          "precision": "fp32"
+        },
+        "seed": 41,
+        "optimizer": "AdamW",
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "micro_batch_size": 8,
+        "steps": [
+          0,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "state_view": "focal",
+        "fit_threshold": 0.9,
+        "fresh_screen_threshold": 0.75,
+        "source_decision_digests": {
+          "fit": "c604e9e4d49b344c1c56d616812e98e17c172fbb941db078c2c9e0aaa87d6103",
+          "fresh": "54e8441389f2dd62f8ec5fbbf48ddf2ecb76d66890c63cd8cdbed8311ef82ea5"
+        },
+        "panel_digests": {
+          "fit": "ba3f023981c191fe7735ffff072bb5cc0ca9c20fa1e31d0c602540af16ac24f6",
+          "fresh": "f262e838cb374a0419d5231dcca7b7b4d77ff6d28c6b6d7c38da6e3f1fea4313"
+        },
+        "source_action_receipt_sha256": "c3ce5d5cd78aba87db0c09c749adbfdd5a33d1f8951a6880e52419eeb7a86026",
+        "script_sha256": "7dd63e211efb054da7c0de6bd3b0831395c07a23b449f6f1aed51da99cb25f89",
+        "limitations": "A single seed and small simulator panels. Both candidate verbs refer to the same named item."
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "supervised_targets": 0,
+          "unpadded_training_prompt_tokens": 0,
+          "elapsed_seconds": 0.0,
+          "fit": {
+            "correct": 33,
+            "views": 64,
+            "accuracy": 0.515625,
+            "both_order_correct": 1,
+            "decisions": 32,
+            "nll": 0.7037918567657471,
+            "option_order_tv": 0.11332336068153381
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7045795321464539,
+            "option_order_tv": 0.11830796301364899
+          }
+        },
+        {
+          "step": 32,
+          "supervised_targets": 256,
+          "unpadded_training_prompt_tokens": 21104,
+          "elapsed_seconds": 1.0608,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6995596885681152,
+            "option_order_tv": 0.09831611067056656
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7007280588150024,
+            "option_order_tv": 0.10839109122753143
+          },
+          "weight_sha256": "13f8235590b333a3ab43adddd34cb2f8dd445d5794a5bbcdf506f2851030c23c"
+        },
+        {
+          "step": 64,
+          "supervised_targets": 512,
+          "unpadded_training_prompt_tokens": 42208,
+          "elapsed_seconds": 1.736,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7596702575683594,
+            "option_order_tv": 0.3529200255870819
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7601715922355652,
+            "option_order_tv": 0.3542511463165283
+          },
+          "weight_sha256": "bf27ef7c17e28dfdd8fb20c0ab4174b3ce027f1c09b112461626461ddfd2e2af"
+        },
+        {
+          "step": 128,
+          "supervised_targets": 1024,
+          "unpadded_training_prompt_tokens": 84416,
+          "elapsed_seconds": 2.7784,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6960961222648621,
+            "option_order_tv": 0.07691298425197601
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6961671113967896,
+            "option_order_tv": 0.07780385762453079
+          },
+          "weight_sha256": "fa87ae679637efebc5249f756a2c7d4f504cee00e7cff139f690096c0446eb34"
+        },
+        {
+          "step": 256,
+          "supervised_targets": 2048,
+          "unpadded_training_prompt_tokens": 168832,
+          "elapsed_seconds": 4.8588,
+          "fit": {
+            "correct": 46,
+            "views": 64,
+            "accuracy": 0.71875,
+            "both_order_correct": 15,
+            "decisions": 32,
+            "nll": 0.531257688999176,
+            "option_order_tv": 0.192451611161232
+          },
+          "fresh": {
+            "correct": 44,
+            "views": 64,
+            "accuracy": 0.6875,
+            "both_order_correct": 14,
+            "decisions": 32,
+            "nll": 0.6260424852371216,
+            "option_order_tv": 0.17736952006816864
+          },
+          "weight_sha256": "8324eed4a0034769f91df0299df1a0760a0497daa4631812c415958fb60fa997"
+        },
+        {
+          "step": 512,
+          "supervised_targets": 4096,
+          "unpadded_training_prompt_tokens": 337664,
+          "elapsed_seconds": 8.921,
+          "fit": {
+            "correct": 48,
+            "views": 64,
+            "accuracy": 0.75,
+            "both_order_correct": 16,
+            "decisions": 32,
+            "nll": 0.34397396445274353,
+            "option_order_tv": 0.018060581758618355
+          },
+          "fresh": {
+            "correct": 48,
+            "views": 64,
+            "accuracy": 0.75,
+            "both_order_correct": 16,
+            "decisions": 32,
+            "nll": 0.3512493968009949,
+            "option_order_tv": 0.018125087022781372
+          },
+          "weight_sha256": "29ed359aa6f145a00ad37f79f655c192c3ea0507e8a8517e1b367f6bc6556bb4"
+        },
+        {
+          "step": 1024,
+          "supervised_targets": 8192,
+          "unpadded_training_prompt_tokens": 675328,
+          "elapsed_seconds": 17.0596,
+          "fit": {
+            "correct": 64,
+            "views": 64,
+            "accuracy": 1.0,
+            "both_order_correct": 32,
+            "decisions": 32,
+            "nll": 4.667414032155648e-05,
+            "option_order_tv": 2.5348737835884094e-05
+          },
+          "fresh": {
+            "correct": 53,
+            "views": 64,
+            "accuracy": 0.828125,
+            "both_order_correct": 26,
+            "decisions": 32,
+            "nll": 1.412783145904541,
+            "option_order_tv": 0.022051725536584854
+          },
+          "weight_sha256": "a446d907c365270b496954e59f117ee50d1c8c989f54996b91c5e473333ddd95"
+        },
+        {
+          "step": 2048,
+          "supervised_targets": 16384,
+          "unpadded_training_prompt_tokens": 1350656,
+          "elapsed_seconds": 32.8641,
+          "fit": {
+            "correct": 64,
+            "views": 64,
+            "accuracy": 1.0,
+            "both_order_correct": 32,
+            "decisions": 32,
+            "nll": 9.52363097894704e-06,
+            "option_order_tv": 4.108995199203491e-06
+          },
+          "fresh": {
+            "correct": 53,
+            "views": 64,
+            "accuracy": 0.828125,
+            "both_order_correct": 26,
+            "decisions": 32,
+            "nll": 1.6957263946533203,
+            "option_order_tv": 0.03271876275539398
+          },
+          "weight_sha256": "473508b09eb7ec57f468643d1cafe8211eeb6390649b2b8aacefc0c9915843d1"
+        }
+      ]
+    },
+    "full-0.0003": {
+      "protocol": {
+        "purpose": "Two-choice label-only training positive control. No closed-loop rollouts.",
+        "objective": "Cross-entropy on one letter per prompt, normalized over only the two legal option logits.",
+        "parent": {
+          "run_id": "typed-bootstrap",
+          "generation": "step_00000256_gen_000003",
+          "checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+          "parameters": 910464,
+          "source_identity_sha256": "2445348fe69c4361c5daf2e74edff4f52c6846021cb1d20d7259a7373191b6de"
+        },
+        "runtime": {
+          "backend": "rocm",
+          "device": "AMD Radeon RX 7900 XTX",
+          "torch": "2.15.0+rocm10.0",
+          "hip": "7.15.26333",
+          "precision": "fp32"
+        },
+        "seed": 41,
+        "optimizer": "AdamW",
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "micro_batch_size": 8,
+        "steps": [
+          0,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "state_view": "full",
+        "fit_threshold": 0.9,
+        "fresh_screen_threshold": 0.75,
+        "source_decision_digests": {
+          "fit": "c604e9e4d49b344c1c56d616812e98e17c172fbb941db078c2c9e0aaa87d6103",
+          "fresh": "54e8441389f2dd62f8ec5fbbf48ddf2ecb76d66890c63cd8cdbed8311ef82ea5"
+        },
+        "panel_digests": {
+          "fit": "8eaca6b3212e882e4fb50afd6d43906bc79f7ae753b2ac13b2ab10721f2d22aa",
+          "fresh": "51d2a83b15eae2b6aed2779d4ee89b61d4d196c610d671ed1c45177ffc6b3d0e"
+        },
+        "source_action_receipt_sha256": "c3ce5d5cd78aba87db0c09c749adbfdd5a33d1f8951a6880e52419eeb7a86026",
+        "script_sha256": "7dd63e211efb054da7c0de6bd3b0831395c07a23b449f6f1aed51da99cb25f89",
+        "limitations": "A single seed and small simulator panels. Both candidate verbs refer to the same named item."
+      },
+      "trajectory": [
+        {
+          "step": 0,
+          "supervised_targets": 0,
+          "unpadded_training_prompt_tokens": 0,
+          "elapsed_seconds": 0.0,
+          "fit": {
+            "correct": 31,
+            "views": 64,
+            "accuracy": 0.484375,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6968952417373657,
+            "option_order_tv": 0.06838030368089676
+          },
+          "fresh": {
+            "correct": 33,
+            "views": 64,
+            "accuracy": 0.515625,
+            "both_order_correct": 1,
+            "decisions": 32,
+            "nll": 0.6963553428649902,
+            "option_order_tv": 0.06299114227294922
+          }
+        },
+        {
+          "step": 32,
+          "supervised_targets": 256,
+          "unpadded_training_prompt_tokens": 58160,
+          "elapsed_seconds": 1.0763,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6934672594070435,
+            "option_order_tv": 0.019437434151768684
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6934486627578735,
+            "option_order_tv": 0.016741463914513588
+          },
+          "weight_sha256": "fde29f30a685544f3476a19a1a227a2bbc8499cc43c584b8402f4d5159aa16c5"
+        },
+        {
+          "step": 64,
+          "supervised_targets": 512,
+          "unpadded_training_prompt_tokens": 116320,
+          "elapsed_seconds": 1.6767,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.7554098963737488,
+            "option_order_tv": 0.34195616841316223
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.755164384841919,
+            "option_order_tv": 0.3412739038467407
+          },
+          "weight_sha256": "4c0af535caffdfa6d76cc5a9687c42e784829c0b6d37c6ceb1c2824000d2dc2b"
+        },
+        {
+          "step": 128,
+          "supervised_targets": 1024,
+          "unpadded_training_prompt_tokens": 232640,
+          "elapsed_seconds": 2.8865,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.695652425289154,
+            "option_order_tv": 0.06745412945747375
+          },
+          "fresh": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6956343650817871,
+            "option_order_tv": 0.066067636013031
+          },
+          "weight_sha256": "da6d429da68f95c70ff5af4d96013e51febea06a5ba5b9d191ac17085900e42f"
+        },
+        {
+          "step": 256,
+          "supervised_targets": 2048,
+          "unpadded_training_prompt_tokens": 465280,
+          "elapsed_seconds": 4.9882,
+          "fit": {
+            "correct": 32,
+            "views": 64,
+            "accuracy": 0.5,
+            "both_order_correct": 0,
+            "decisions": 32,
+            "nll": 0.6929429173469543,
+            "option_order_tv": 0.008959761820733547
+          },
+          "fresh": {
+            "correct": 33,
+            "views": 64,
+            "accuracy": 0.515625,
+            "both_order_correct": 1,
+            "decisions": 32,
+            "nll": 0.6932840347290039,
+            "option_order_tv": 0.008878999389708042
+          },
+          "weight_sha256": "040c43765f103437330c6f7d046d972a6dea4918e90e0be16026fbb2376f562a"
+        },
+        {
+          "step": 512,
+          "supervised_targets": 4096,
+          "unpadded_training_prompt_tokens": 930560,
+          "elapsed_seconds": 9.1784,
+          "fit": {
+            "correct": 54,
+            "views": 64,
+            "accuracy": 0.84375,
+            "both_order_correct": 23,
+            "decisions": 32,
+            "nll": 0.3504188358783722,
+            "option_order_tv": 0.18002238869667053
+          },
+          "fresh": {
+            "correct": 22,
+            "views": 64,
+            "accuracy": 0.34375,
+            "both_order_correct": 6,
+            "decisions": 32,
+            "nll": 2.121563196182251,
+            "option_order_tv": 0.2566802501678467
+          },
+          "weight_sha256": "148804840d3d18a8bb676d4a4edf24951ef4718b27905c3587cf4ad487700139"
+        },
+        {
+          "step": 1024,
+          "supervised_targets": 8192,
+          "unpadded_training_prompt_tokens": 1861120,
+          "elapsed_seconds": 17.2771,
+          "fit": {
+            "correct": 64,
+            "views": 64,
+            "accuracy": 1.0,
+            "both_order_correct": 32,
+            "decisions": 32,
+            "nll": 2.3835482352296822e-05,
+            "option_order_tv": 2.1988525986671448e-05
+          },
+          "fresh": {
+            "correct": 20,
+            "views": 64,
+            "accuracy": 0.3125,
+            "both_order_correct": 4,
+            "decisions": 32,
+            "nll": 6.874340057373047,
+            "option_order_tv": 0.3814469575881958
+          },
+          "weight_sha256": "1d5a6580c92958334e35d96762d567248f8b1767551f131260d3ccacfeb7b9fd"
+        },
+        {
+          "step": 2048,
+          "supervised_targets": 16384,
+          "unpadded_training_prompt_tokens": 3722240,
+          "elapsed_seconds": 33.3337,
+          "fit": {
+            "correct": 64,
+            "views": 64,
+            "accuracy": 1.0,
+            "both_order_correct": 32,
+            "decisions": 32,
+            "nll": 5.591626177192666e-06,
+            "option_order_tv": 4.887580871582031e-06
+          },
+          "fresh": {
+            "correct": 19,
+            "views": 64,
+            "accuracy": 0.296875,
+            "both_order_correct": 4,
+            "decisions": 32,
+            "nll": 7.881677150726318,
+            "option_order_tv": 0.35861071944236755
+          },
+          "weight_sha256": "1b30108fd3f4dba541d23b61bb2c3388bca40858bc91b1094c4cab02f11f0e1b"
+        }
+      ]
+    }
+  }
+}

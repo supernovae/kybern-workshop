@@ -1,0 +1,48 @@
+schema_version: 2
+name: darkmatter-typed-bootstrap
+seed: 41
+model:
+  vocab_size: 448
+  hidden_dim: 128
+  num_layers: 4
+  num_heads: 4
+  ffn_dim: 384
+  max_seq_len: 1024
+  tie_embeddings: true
+tokenizer:
+  path: tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: chatml
+  license: MIT (Lab simulator fixture)
+  train_path: actions/train.jsonl
+  validation_path: actions/validation.jsonl
+  cache_dir: prepared/bootstrap
+  train_max_documents: 4000
+  validation_max_documents: 1000
+  train_max_tokens: 3000000
+  validation_max_tokens: 800000
+training:
+  seq_len: 1024
+  max_steps: 320
+  max_tokens: 1048576
+  micro_batch_size: 4
+  gradient_accumulation: 1
+optimizer:
+  name: adamw
+  peak: 0.002
+  floor: 0.0002
+  warmup_steps: 8
+  weight_decay: 0.01
+evaluation:
+  every_steps: 128
+  max_batches: 8
+checkpoint:
+  every_steps: 128
+logging:
+  root_dir: runs
+  every_steps: 32
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32
