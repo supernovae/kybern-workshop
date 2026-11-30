@@ -26,6 +26,10 @@ run starts with random weights and a tokenizer fitted on public examples.
   It completed 64 updates and 1,048,576 FineWeb-Edu targets in 184 seconds.
   Its verified final checkpoint had a held-out text loss of 7.425 nats per target.
   [Intel run settings and checkpoint](results/2026-11-30.md#300m-dense-training-canary)
+- **Intel quad-B70 run.** The 1.49B dense decoder pretrained from scratch for
+  16.78M targets in 23 minutes, then fine-tuned on 12,000 supervised retrieval
+  targets. Both stages ran in BF16 with four-card ZeRO-2.
+  [Quad-B70 run record](results/2026-11-30-quad-b70.md)
 
 ## Train the CPU pilot
 
@@ -187,6 +191,43 @@ preserving upstream license and task-family identifiers. The
 mix and [Tev1's GitHub dataset builders](https://github.com/togethercomputer/tev1)
 are candidates for breadth. Keep separately licensed components distinct.
 Use the synthetic teacher only for task families with verifiable outcomes.
+
+### Run the 1.5B model on four Arc Pro B70s
+
+`scale-quad-b70.overlay.yaml` sets four XPU ranks with ZeRO-2, compiled
+FlexAttention, and 32,768 training targets per update. The first run starts
+from random weights and retains checkpoints at 8.39M and 16.78M targets.
+Use the shared scale tokenizer and pinned FineWeb-Edu source.
+
+```sh
+klab architecture derive "$WORK/dense.preset.yaml" --params 1.5B \
+  --base "$WORK/scale-base.yaml" --name waymark-dense-1.5b-quad \
+  --output "$WORK/dense-1.5b.yaml"
+klab config compose "$WORK/dense-1.5b.yaml" "$WORK/scale-quad-b70.overlay.yaml" \
+  --output "$WORK/quad.yaml"
+klab inspect "$WORK/quad.yaml" --explain
+klab runtime attention "$WORK/quad.yaml" --runtime "$RUNTIME" --json
+klab stage "$WORK/quad.yaml" --through warmup --runtime "$RUNTIME" \
+  --resource-envelope "$WORK/scale-quad-b70-resources.yaml" --output "$WORK/quad-stage"
+klab train "$WORK/quad.yaml" --runtime "$RUNTIME" --require-prepared \
+  --stage-bundle "$WORK/quad-stage" --resource-envelope "$WORK/scale-quad-b70-resources.yaml" \
+  --run-id waymark-dense-1p5b-quad-pretrain-41
+```
+
+Use the assistant-only retrieval bundle from the CPU recipe. Promote the final
+pretraining checkpoint so Lab checks the fine-tune's tokenizer against the
+parent and prepares the chat data during startup.
+
+```sh
+klab config compose "$WORK/quad.yaml" "$WORK/scale-retrieval.overlay.yaml" \
+  --output "$WORK/quad-retrieval-base.yaml"
+klab config derive "$WORK/quad-retrieval-base.yaml" \
+  --set 'name="waymark-dense-1.5b-quad-retrieval"' --output "$WORK/quad-retrieval.yaml"
+klab train "$WORK/quad-retrieval.yaml" --runtime "$RUNTIME" \
+  --resource-envelope "$WORK/scale-quad-b70-resources.yaml" \
+  --promote "$WORK/scale-runs/waymark-dense-1p5b-quad-pretrain-41/checkpoints/latest.json" \
+  --run-id waymark-dense-1p5b-quad-retrieval-41
+```
 
 ## JevBench and complexity
 
