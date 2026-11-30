@@ -1,0 +1,380 @@
+{
+  "format": "workshop-darkmatter-item-first-v1",
+  "model_lab_base": "ddeee1b444c7f8e7179efdd02e4497d5249516a2",
+  "model_lab_policy_output_patch": "d2e67515b468f1b0e2204fcaa4e9b3bebfda440d",
+  "protocol": {
+    "purpose": "Pilot comparison of flat and greedy item-first action selection.",
+    "parent": {
+      "generation": "step_00000256_gen_000003",
+      "run_id": "typed-bootstrap",
+      "checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+      "parameters": 910464
+    },
+    "seed": 41,
+    "device": "AMD Radeon RX 7900 XTX",
+    "torch": "2.15.0+rocm10.0",
+    "learning_rate": 0.0003,
+    "batch_labels": 8,
+    "updates": 2048,
+    "source_width_protocol_sha256": "671e6acad5af91eaa814bc1f53f2b68acf8d06ccd6e1fffa176208bfc1a7fac0",
+    "panel_sha256": {
+      "fit": "5d91196cb2210853ab5b63ed969c54aa1130b82c26735ce444d7f0d167fe601b",
+      "fresh": "5b7ad4d6392f95e28e04dcff601b51ec6ef1b27a49f0b8c21c909f39a7f62eac"
+    },
+    "script_sha256": "1b00b7554795de41afcd32bffe5e74c27eb4255f33d1be11280f79617b0a1dc4",
+    "label_budget": "One label per flat case. Two labels per item-first case. Same 16,384 labels and optimizer updates per arm. Flat step 1024 matches the item-first endpoint on case exposures.",
+    "decode": "Greedy item then verb, scored end-to-end. The evaluator also scores the verb given the true item and joint argmax.",
+    "scope": "One seed, 32 layout groups per split, four correlated views per group, no closed-loop execution.",
+    "outputs": {
+      "item-first.safetensors": "3d233de73f525f1f413364027449fb44c448658b31c07c0b4e1dbbeef8ce066f",
+      "item-first.jsonl": "e1ca13f01b9abbd278e422bf46c671b2942e6ac11cb4b93fb4ee30a93e462364",
+      "flat.safetensors": "3927f51b0d01062e595ccd8b78e15f03749570af3cdd6563522e5f5978aa14ed",
+      "flat.jsonl": "96a0bd8f22ab47ac1ac89dd8b5ccb4c1d4de5475e366ec4a5e94000269697362"
+    }
+  },
+  "controls": {
+    "label_matched": {
+      "flat_step": 2048,
+      "item_first_step": 2048
+    },
+    "case_exposure_matched": {
+      "flat_step": 1024,
+      "item_first_step": 2048
+    },
+    "flat_matches_prior_widening": true,
+    "greedy_inference_forwards": {
+      "flat": 1,
+      "item_first": 2
+    },
+    "joint_distribution_projections": {
+      "flat": 1,
+      "item_first": 3
+    }
+  },
+  "curves": {
+    "flat": [
+      {
+        "mode": "flat",
+        "step": 0,
+        "supervised_labels": 0,
+        "case_exposures": 0,
+        "unpadded_prompt_tokens": 0,
+        "fit": {
+          "correct": 32,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.41745924949646,
+          "brier": 0.7648648023605347,
+          "mean_confidence": 0.3207848072052002,
+          "ece_10": 0.0707848109304905,
+          "mean_true_prob_order_range": 0.14645740389823914
+        },
+        "fresh": {
+          "correct": 31,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.4173455238342285,
+          "brier": 0.7649250030517578,
+          "mean_confidence": 0.3217264711856842,
+          "ece_10": 0.0795389786362648,
+          "mean_true_prob_order_range": 0.14601753652095795
+        }
+      },
+      {
+        "mode": "flat",
+        "step": 256,
+        "supervised_labels": 2048,
+        "case_exposures": 2048,
+        "unpadded_prompt_tokens": 249216,
+        "fit": {
+          "correct": 32,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.384827733039856,
+          "brier": 0.7492992877960205,
+          "mean_confidence": 0.26971152424812317,
+          "ece_10": 0.019711531698703766,
+          "mean_true_prob_order_range": 0.034942228347063065
+        },
+        "fresh": {
+          "correct": 32,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.389083981513977,
+          "brier": 0.7513840198516846,
+          "mean_confidence": 0.27000218629837036,
+          "ece_10": 0.020002201199531555,
+          "mean_true_prob_order_range": 0.03594803810119629
+        }
+      },
+      {
+        "mode": "flat",
+        "step": 512,
+        "supervised_labels": 4096,
+        "case_exposures": 4096,
+        "unpadded_prompt_tokens": 498432,
+        "fit": {
+          "correct": 54,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.2117714881896973,
+          "brier": 0.6638742685317993,
+          "mean_confidence": 0.4233814477920532,
+          "ece_10": 0.0655796374194324,
+          "mean_true_prob_order_range": 0.2763490080833435
+        },
+        "fresh": {
+          "correct": 31,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.6365292072296143,
+          "brier": 0.8300129175186157,
+          "mean_confidence": 0.4382409155368805,
+          "ece_10": 0.20050294348038733,
+          "mean_true_prob_order_range": 0.2857893705368042
+        }
+      },
+      {
+        "mode": "flat",
+        "step": 1024,
+        "supervised_labels": 8192,
+        "case_exposures": 8192,
+        "unpadded_prompt_tokens": 996864,
+        "fit": {
+          "correct": 124,
+          "views": 128,
+          "all_orders_correct": 28,
+          "cases": 32,
+          "nll": 0.11009984463453293,
+          "brier": 0.04348115622997284,
+          "mean_confidence": 0.9696389436721802,
+          "ece_10": 0.0071878687012940645,
+          "mean_true_prob_order_range": 0.15103836357593536
+        },
+        "fresh": {
+          "correct": 35,
+          "views": 128,
+          "all_orders_correct": 1,
+          "cases": 32,
+          "nll": 4.837131023406982,
+          "brier": 1.3003408908843994,
+          "mean_confidence": 0.8970433473587036,
+          "ece_10": 0.6236058585345745,
+          "mean_true_prob_order_range": 0.610221803188324
+        }
+      },
+      {
+        "mode": "flat",
+        "step": 2048,
+        "supervised_labels": 16384,
+        "case_exposures": 16384,
+        "unpadded_prompt_tokens": 1993728,
+        "fit": {
+          "correct": 128,
+          "views": 128,
+          "all_orders_correct": 32,
+          "cases": 32,
+          "nll": 9.258927457267419e-05,
+          "brier": 1.9543692886259123e-08,
+          "mean_confidence": 0.999907374382019,
+          "ece_10": 9.259022772312164e-05,
+          "mean_true_prob_order_range": 0.00013758055865764618
+        },
+        "fresh": {
+          "correct": 33,
+          "views": 128,
+          "all_orders_correct": 2,
+          "cases": 32,
+          "nll": 6.967654228210449,
+          "brier": 1.4464704990386963,
+          "mean_confidence": 0.974735677242279,
+          "ece_10": 0.7233046949841082,
+          "mean_true_prob_order_range": 0.49402153491973877
+        }
+      }
+    ],
+    "item_first": [
+      {
+        "mode": "item-first",
+        "step": 0,
+        "supervised_labels": 0,
+        "case_exposures": 0,
+        "unpadded_prompt_tokens": 0,
+        "fit": {
+          "correct": 30,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.411412000656128,
+          "brier": 0.7625356316566467,
+          "mean_confidence": 0.3184128701686859,
+          "ece_10": 0.08403786644339561,
+          "mean_true_prob_order_range": 0.11084704846143723,
+          "item_correct": 64,
+          "verb_correct_given_true_item": 61,
+          "joint_argmax_correct": 30
+        },
+        "fresh": {
+          "correct": 34,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.400560736656189,
+          "brier": 0.7569907307624817,
+          "mean_confidence": 0.3128490746021271,
+          "ece_10": 0.057110690511763096,
+          "mean_true_prob_order_range": 0.10139928013086319,
+          "item_correct": 64,
+          "verb_correct_given_true_item": 67,
+          "joint_argmax_correct": 34
+        }
+      },
+      {
+        "mode": "item-first",
+        "step": 256,
+        "supervised_labels": 2048,
+        "case_exposures": 1024,
+        "unpadded_prompt_tokens": 236928,
+        "fit": {
+          "correct": 32,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.4505565166473389,
+          "brier": 0.7831606864929199,
+          "mean_confidence": 0.397505521774292,
+          "ece_10": 0.14750553667545319,
+          "mean_true_prob_order_range": 0.2250848263502121,
+          "item_correct": 64,
+          "verb_correct_given_true_item": 65,
+          "joint_argmax_correct": 32
+        },
+        "fresh": {
+          "correct": 32,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.45383882522583,
+          "brier": 0.7839025855064392,
+          "mean_confidence": 0.3968038558959961,
+          "ece_10": 0.1468038558959961,
+          "mean_true_prob_order_range": 0.22420352697372437,
+          "item_correct": 64,
+          "verb_correct_given_true_item": 65,
+          "joint_argmax_correct": 32
+        }
+      },
+      {
+        "mode": "item-first",
+        "step": 512,
+        "supervised_labels": 4096,
+        "case_exposures": 2048,
+        "unpadded_prompt_tokens": 473856,
+        "fit": {
+          "correct": 32,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.4552550315856934,
+          "brier": 0.7873719334602356,
+          "mean_confidence": 0.41996896266937256,
+          "ece_10": 0.16996897011995316,
+          "mean_true_prob_order_range": 0.25955531001091003,
+          "item_correct": 64,
+          "verb_correct_given_true_item": 65,
+          "joint_argmax_correct": 32
+        },
+        "fresh": {
+          "correct": 32,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.4793272018432617,
+          "brier": 0.7960636615753174,
+          "mean_confidence": 0.42467767000198364,
+          "ece_10": 0.17467770259827375,
+          "mean_true_prob_order_range": 0.26678144931793213,
+          "item_correct": 64,
+          "verb_correct_given_true_item": 65,
+          "joint_argmax_correct": 32
+        }
+      },
+      {
+        "mode": "item-first",
+        "step": 1024,
+        "supervised_labels": 8192,
+        "case_exposures": 4096,
+        "unpadded_prompt_tokens": 947712,
+        "fit": {
+          "correct": 31,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.380008578300476,
+          "brier": 0.7498708367347717,
+          "mean_confidence": 0.3642718195915222,
+          "ece_10": 0.17318892758339643,
+          "mean_true_prob_order_range": 0.17080628871917725,
+          "item_correct": 64,
+          "verb_correct_given_true_item": 63,
+          "joint_argmax_correct": 31
+        },
+        "fresh": {
+          "correct": 31,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.4293298721313477,
+          "brier": 0.7728736400604248,
+          "mean_confidence": 0.35020533204078674,
+          "ece_10": 0.10801783483475447,
+          "mean_true_prob_order_range": 0.14679153263568878,
+          "item_correct": 64,
+          "verb_correct_given_true_item": 63,
+          "joint_argmax_correct": 31
+        }
+      },
+      {
+        "mode": "item-first",
+        "step": 2048,
+        "supervised_labels": 16384,
+        "case_exposures": 8192,
+        "unpadded_prompt_tokens": 1895424,
+        "fit": {
+          "correct": 100,
+          "views": 128,
+          "all_orders_correct": 17,
+          "cases": 32,
+          "nll": 0.627225399017334,
+          "brier": 0.3473641872406006,
+          "mean_confidence": 0.8122743368148804,
+          "ece_10": 0.11190039478242397,
+          "mean_true_prob_order_range": 0.4345591366291046,
+          "item_correct": 118,
+          "verb_correct_given_true_item": 109,
+          "joint_argmax_correct": 100
+        },
+        "fresh": {
+          "correct": 57,
+          "views": 128,
+          "all_orders_correct": 9,
+          "cases": 32,
+          "nll": 2.4571919441223145,
+          "brier": 0.897418737411499,
+          "mean_confidence": 0.7801991701126099,
+          "ece_10": 0.3786452997010201,
+          "mean_true_prob_order_range": 0.48511457443237305,
+          "item_correct": 86,
+          "verb_correct_given_true_item": 74,
+          "joint_argmax_correct": 58
+        }
+      }
+    ]
+  }
+}
