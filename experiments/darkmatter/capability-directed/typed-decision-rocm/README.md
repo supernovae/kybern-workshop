@@ -124,3 +124,19 @@ klab eval "$RUN_ID" --runs-dir runs --checkpoint "$GENERATION" --backend rocm --
 Use the combined scoring file only for evaluation. Count a pair as correct
 when zero and the specified positive count are both correct in both answer
 orders. Keep the training-wording and held-out-wording results separate.
+
+### Warm up the seed-43 capacity-only run
+
+From the capacity-only work directory, compose the saved `seed-43.yaml`
+with this overlay. It ramps the learning rate over the first 32 optimizer
+updates, then uses the same 0.0003 rate as the zero-warmup control. Use the
+same parent, prepared data, seed, and 32,768-target budget.
+
+```sh
+klab config compose seed-43.yaml capacity-only-warmup32.overlay.yaml --output warmup32.yaml
+klab train warmup32.yaml --run-id inventory-capacity-only-warmup32-43 --backend rocm --runtime "$ROCM_RUNTIME" --promote "$BOOTSTRAP_RUNS/typed-bootstrap/checkpoints/step_00000256_gen_000003"
+klab eval inventory-capacity-only-warmup32-43 --runs-dir runs --checkpoint "$GENERATION" --backend rocm --runtime "$ROCM_RUNTIME" --decisions "$PANEL_DIR/scoring.decisions.jsonl"
+```
+
+Compare corresponding checkpoints by committed supervised targets. Use the
+same full-pair rule for the control and warmup run.
