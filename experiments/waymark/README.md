@@ -1,0 +1,235 @@
+# Waymark
+
+Waymark is a small typed decision model for deciding which evidence to trust,
+where a request should go, and which action moves a workflow forward. The
+caller supplies the state, question and options. The model returns a
+distribution over a choice, a yes/no proposition, or an ordered rubric in
+one forward pass per question. Software can use that distribution to route
+confident cases and defer uncertain ones.
+
+TypeSafe describes a purpose-built architecture and a method it calls
+Reinforcement Learning for Calibrated Decisions. Its launch announcement
+does not identify a Qwen base. Together AI's Tev1 documents a different route
+using a dense Qwen checkpoint and answer-letter supervision. The first Waymark
+run starts with random weights and a tokenizer fitted on public examples.
+[TypeSafe's Jev announcement](https://typesafe.ai/blog/introducing-system-one-models-and-jev)
+· [Together AI's Tev1 recipe](https://github.com/togethercomputer/tev1)
+
+## Completed runs
+
+- **CPU pilot.** The 951K dense decoder started from random weights and ran
+  through answer-only fine-tuning and simulator policy fine-tuning. The scratch
+  checkpoint led retrieval validation at 36.26% and got 45 of 231 public
+  JevBench items right. [CPU results and checkpoint IDs](results/2026-11-30.md#cpu-pilot)
+- **Intel XPU canary.** The 302M dense decoder trained from scratch in BF16 on
+  **one Intel Arc Pro B70**, configured as device 1 on the four-card host.
+  It completed 64 updates and 1,048,576 FineWeb-Edu targets in 184 seconds.
+  Its verified final checkpoint had a held-out text loss of 7.425 nats per target.
+  [Intel run settings and checkpoint](results/2026-11-30.md#300m-dense-training-canary)
+
+## Train the CPU pilot
+
+Use a Model Lab checkout with the typed decision changes in
+[Model Lab PR #805](https://github.com/supernovae/model-lab/pull/805) and its
+activated environment. Set `LAB` and `WORK` to the Lab checkout and a fresh work
+directory outside Git. Run these commands from the Workshop root.
+
+```sh
+mkdir -p "$WORK"
+cp experiments/waymark/*.yaml "$WORK/"
+export KLAB_WORK_DIR="$WORK/state"
+
+klab data import-decisions "$WORK/retrieval.yaml" --output "$WORK/retrieval"
+klab tokenizer train "$WORK/tokenizer.yaml"
+klab train "$WORK/pilot.yaml" --run-id waymark-scratch-41
+klab runtime status "$WORK/runs/waymark-scratch-41" --json
+
+klab data prepare-decisions --train "$WORK/retrieval/train.decisions.jsonl" \\
+  --validation "$WORK/retrieval/validation.decisions.jsonl" \\
+  --output "$WORK/retrieval-sft" --seed 41
+klab config compose "$WORK/pilot.yaml" "$WORK/retrieval-sft.overlay.yaml" \\
+  --output "$WORK/retrieval-sft.yaml"
+klab train "$WORK/retrieval-sft.yaml" --run-id waymark-retrieval-sft-41 \\
+  --promote "$WORK/runs/waymark-scratch-41/checkpoints/latest.json"
+```
+
+The pinned Open-Jev retrieval control is original CC0 synthetic data. It
+covers relevance, applicability, and passage selection in fictional technical
+systems. Lab checks that states grouped by system family stay within a split.
+The scratch stage learns the complete typed transcript. The next stage
+freezes the vocabulary and supervises the answer token and reply ending using
+the same training families. Both use one reproducible draw per reference
+distribution, with randomized option positions. The original reference
+distributions remain available for scoring. [Dataset card and source terms](https://huggingface.co/datasets/ZefanCai/Open-Jev)
+
+Set `RUN` to each run name and `GENERATION` to a retained checkpoint path.
+Score validation on both stages. Fit temperature on the calibration split
+before scoring the selected checkpoint on test or out-of-domain families.
+Keep selection on validation and retain the full report with the run. The
+[first pilot record](results/2026-11-30.md) lists the selected checkpoint
+and its measured outcomes.
+
+```sh
+klab eval "$RUN" --runs-dir "$WORK/runs" --checkpoint "$GENERATION" \\
+  --decisions "$WORK/retrieval/validation.decisions.jsonl" \\
+  --decision-calibration "$WORK/retrieval/calibration.decisions.jsonl"
+```
+
+## Learn actions from readable world models
+
+The Lab example ships two deterministic simulators. Their readable source shows
+how build dependencies, cached tests, transient failures and repairs change
+the world. Policy synthesis asks a fixed teacher to write and revise a small
+rule program from simulator feedback. Lab checks that program on development
+and held-out layouts. The exported training rows show the observation and
+the action chosen by the successful program on a fresh layout.
+
+To reproduce the wiring check, start the [Lab fixture teacher](https://github.com/supernovae/model-lab/tree/main/examples/policy-synthesis)
+in a second terminal using the Lab environment.
+
+```sh
+python "$LAB/examples/policy-synthesis/fixture_teacher.py"
+```
+
+For a capability run, copy the example collection declaration outside Git
+with its replay files, set the teacher to a served local coding model, and
+record the revision or weight digest. Keep the teacher fixed for the source
+and interface-only conditions. Use a fresh collection ID for each experiment.
+The CPU pilot uses the original fixture declaration.
+
+```sh
+klab data synthesize-policies "$LAB/examples/policy-synthesis/collection.yaml" \\
+  --id waymark-source
+klab data synthesize-policies --verify "$KLAB_WORK_DIR/policy-synthesis/waymark-source"
+klab data policy-decisions "$WORK/policy-decisions.yaml" --output "$WORK/policy"
+klab config compose "$WORK/pilot.yaml" "$WORK/policy.overlay.yaml" --output "$WORK/policy.yaml"
+klab train "$WORK/policy.yaml" --run-id waymark-policy-sft-41 \\
+  --promote "$WORK/runs/waymark-retrieval-sft-41/checkpoints/latest.json"
+```
+
+Score teacher agreement on `policy/validation.decisions.jsonl`. Then evaluate
+the retrieval parent and the new checkpoint on the same fresh workflow layouts.
+Keep the retrieval validation check to measure forgetting.
+
+```sh
+klab eval "$RUN" --runs-dir "$WORK/runs" --checkpoint "$GENERATION" \\
+  --decision-rollouts "$WORK/policy-rollout.yaml"
+```
+
+For a source-access or revision comparison, keep the teacher, simulator
+layouts, optimizer budget and three student seeds fixed across arms. Advance
+an arm only if its receipt covers the same layout set with comparable targets.
+Report teacher failures and student completion together. Figure out where a
+decision policy fails before adding reinforcement learning. For verifiable,
+single-step decisions, supervised distributions and held-out calibration give
+a strong baseline. For coupled decisions, a finite-action RL arm should sample
+directly from legal options, give credit for verified episode completion,
+penalize excess simulator steps and compare against the same SFT parent at a
+matched environment-step budget. Lab's text GRPO serves generated continuations. The finite-action objective
+and its supervised control are tracked in
+[Model Lab #806](https://github.com/supernovae/model-lab/issues/806).
+
+## Scale and compare dense with micro-MoE
+
+Start with dense grouped-query attention. At a fixed total size, the four-expert
+model spends fewer parameters on each token, while the dense model uses shared
+capacity on every decision. The micro-MoE routes to one expert and always runs
+a shared expert. Both presets use the same attention family. Run comparisons
+at matched total parameters first, then measure an active-parameter or
+accelerator-time match. Record total and active counts, executed tokens,
+GPU memory and p50/p95 latency on the same device and input lengths.
+Keep random initialization, corpus, tokenizer, update targets, held-out
+cases and checkpoint intervals fixed in the parameter-matched comparison.
+Use paired seeds 41, 43 and 47 to confirm a candidate. One seed screens options.
+
+The scale declarations fit a shared 16K ChatML-capable tokenizer from a pinned
+FineWeb-Edu sample and screen the first 51.2M targets of pretraining, retaining
+a checkpoint roughly every 10.24M targets. This short budget is a comparison
+point. Competitive broad-domain claims need a larger, deduplicated corpus and
+decision supervision across many unrelated task families. FineWeb-Edu is a
+web corpus. Screen the pretraining and post-training data against the chosen
+benchmark before using scores to claim generalization. Hold the 8192-token
+inference window fixed and measure a longer training-context arm separately.
+[FineWeb-Edu source](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu)
+
+Set `RUNTIME` to the registered XPU runtime for the host. The range is open
+ended. Change `SIZE` to `600M`, `900M`, `1.2B`, `1.5B` or another target.
+Repeat the inspection and warmup for each shape. Lab records the exact sizes.
+
+```sh
+klab tokenizer train "$WORK/scale-tokenizer.yaml"
+SIZE=300M
+FAMILY=dense
+klab architecture derive "$WORK/$FAMILY.preset.yaml" --params "$SIZE" \\
+  --base "$WORK/scale-base.yaml" --name "waymark-$FAMILY-$SIZE" \\
+  --output "$WORK/$FAMILY-$SIZE.yaml"
+klab inspect "$WORK/$FAMILY-$SIZE.yaml" --explain
+klab runtime attention "$WORK/$FAMILY-$SIZE.yaml" --runtime "$RUNTIME" --json
+klab runtime tune "$WORK/$FAMILY-$SIZE.yaml" --runtime "$RUNTIME"
+klab stage "$WORK/$FAMILY-$SIZE.yaml" --through warmup --runtime "$RUNTIME" \\
+  --resource-envelope "$WORK/resource-envelope.yaml" --output "$WORK/staged-$FAMILY-$SIZE"
+klab train "$WORK/$FAMILY-$SIZE.yaml" --runtime "$RUNTIME" --require-prepared \\
+  --stage-bundle "$WORK/staged-$FAMILY-$SIZE" --run-id "waymark-$FAMILY-$SIZE-s41" \\
+  --resource-envelope "$WORK/resource-envelope.yaml"
+```
+
+Use `scale-canary.overlay.yaml` to rehearse the same shape for 64 updates
+and 1,048,576 targets. Compose it before preparing data or running warmup.
+The sized text cap keeps this first throughput and checkpoint exercise small.
+Set `FAMILY=micro-moe` for the routed arm. Use `klab runtime status` during
+training. Fine-tune each retained checkpoint with `scale-retrieval.overlay.yaml`
+using the promotion commands above, followed by `scale-policy.overlay.yaml`
+for the simulator arm. Set unique run IDs and keep the same evaluation files
+and target budgets for every checkpoint. Prepare a larger mixed decision
+bundle for confirmation, using the shared finite decision schema and
+preserving upstream license and task-family identifiers. The
+[DecisionBank](https://huggingface.co/datasets/jgeuter/DecisionBank) research
+mix and [Tev1's GitHub dataset builders](https://github.com/togethercomputer/tev1)
+are candidates for breadth. Keep separately licensed components distinct.
+Use the synthetic teacher only for task families with verifiable outcomes.
+
+## JevBench and complexity
+
+Use the upstream evaluator on a pinned checkout. This recipe pins
+`609a664e81f46e03731600bd7bd9f1b7a61257c5`. Set `BENCH` to the checkout.
+Start the Waymark server in its own terminal and let it load before timing.
+Use the selected checkpoint's measured temperature when available.
+
+```sh
+klab serve "$RUN" --runs-dir "$WORK/runs" --checkpoint "$GENERATION" \\
+  --backend cpu --port 8327 --model-id waymark --decisions
+```
+
+```sh
+cat "$BENCH/datasets/public/"{easy,original,hard}.jsonl > "$WORK/jevbench-public.jsonl"
+PYTHONPATH="$BENCH" python -m jevbench.cli run --adapter typesafe \\
+  --endpoint http://127.0.0.1:8327 --model waymark --key-env '' \\
+  --tasks "$WORK/jevbench-public.jsonl" --results "$WORK/jevbench-results.jsonl" \\
+  --raw-dir "$WORK/jevbench-raw" --ledger "$WORK/jevbench-ledger.jsonl" \\
+  --cap-usd 0 --reserve-usd 0 --price-in-per-m 0 --price-out-per-m 0 \\
+  --cost-basis local_no_provider_fee_compute_excluded
+PYTHONPATH="$BENCH" python -m jevbench.cli summarize \\
+  --tasks "$WORK/jevbench-public.jsonl" --results "$WORK/jevbench-results.jsonl"
+```
+
+The public harness result measures transfer and local performance. Keep it
+marked public and report failures on the full denominator. To claim
+competitiveness, compare with deployed open checkpoints such as the 0.8B Tev1
+and a strong 2B–4B decision model on the same pinned protocol. A working
+study target is a paired capability difference within two percentage points
+of that open reference on untouched tasks, plus comparable Brier score and
+equal or lower median latency. Report uncertainty over task groups and training
+seeds, and compare full official ranks only on the same official benchmark
+edition and input coverage.
+[JevBench protocol and public data](https://github.com/fstandhartinger/jevbench)
+
+Complexity is useful when it lets an operator decide when to defer. Start with
+observable task structure. The policy action report groups decisions by
+unfinished items, and the rollout report records minimum legal steps and
+excess actions. For policy and retrieval cases, annotate independent measures
+such as rule depth, number of evidence items, distractor count and the number
+of plausible options. Report accuracy, calibration and coverage across these
+slices, with controlled swaps that change the answer. Compare a deferral
+policy that uses the complexity measures plus confidence against confidence
+alone at matched coverage. A single complexity score earns a place only if it
+predicts errors or improves deferral on new families.

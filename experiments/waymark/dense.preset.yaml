@@ -1,0 +1,13 @@
+description: Dense SwiGLU feed-forward and grouped-query attention.
+model:
+  vocab_size: 16384
+  hidden_dim: 768
+  num_layers: 12
+  num_heads: 12
+  num_kv_heads: 4
+  ffn_dim: 2048
+  max_seq_len: 8192
+  tie_embeddings: true
+attention:
+  kind: dense
+  implementation: sdpa

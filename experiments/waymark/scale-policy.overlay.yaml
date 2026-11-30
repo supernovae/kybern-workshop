@@ -1,0 +1,25 @@
+dataset:
+  source: local_chat
+  dataset_id: null
+  revision: null
+  dataset_config: null
+  chat_template: chatml
+  license: MIT (simulator) and locally reviewed teacher outputs
+  train_path: policy/train.jsonl
+  validation_path: policy/validation.jsonl
+  cache_dir: prepared/scale-policy
+  train_max_documents: 2000
+  validation_max_documents: 250
+  train_max_tokens: 750000
+  validation_max_tokens: 100000
+training:
+  max_steps: 400
+  max_tokens: 4000
+optimizer:
+  peak: 0.00007
+  floor: 0.000007
+  warmup_steps: 10
+evaluation:
+  every_steps: 100
+checkpoint:
+  every_steps: 100

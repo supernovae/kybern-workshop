@@ -1,0 +1,15 @@
+name: waymark-retrieval-sft-pilot
+dataset:
+  train_path: retrieval-sft/train.jsonl
+  validation_path: retrieval-sft/validation.jsonl
+  cache_dir: prepared/retrieval-sft
+training:
+  max_steps: 200
+  max_tokens: 3600
+optimizer:
+  peak: 0.0005
+  floor: 0.00005
+evaluation:
+  every_steps: 100
+checkpoint:
+  every_steps: 100
