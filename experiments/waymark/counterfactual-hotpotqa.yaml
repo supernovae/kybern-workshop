@@ -1,0 +1,26 @@
+decision_source:
+  kind: huggingface
+  repo_id: prajaktakini/counterfactual-hotpotqa
+  revision: dc442a3c84ce28d122467bd92ef72957418f611d
+  config: default
+license: CC-BY-SA-4.0
+attribution: Prajakta Kini, Counterfactual HotpotQA, Zenodo 21863314
+decision_columns:
+  layout: paired_truth
+  category: counterfactual-hotpotqa
+  question_prefix: "Answer using only the supplied passages. "
+  original_state: passages
+  edited_state: counterfactual_passages
+  original_label: original_answer
+  edited_label: counterfactual_answer
+  validation: validation
+kinds:
+  truth: truth
+allowed_categories: [counterfactual-hotpotqa]
+splits:
+  train: train
+  validation: validation
+max_source_rows: 3000
+max_selected_rows: 6000
+max_input_bytes: 4096
+sampling_seed: 41

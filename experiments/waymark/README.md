@@ -26,6 +26,22 @@ run starts with random weights and a tokenizer fitted on public examples.
   It completed 64 updates and 1,048,576 FineWeb-Edu targets in 184 seconds.
   Its verified final checkpoint had a held-out text loss of 7.425 nats per target.
   [Intel run settings and checkpoint](results/2026-11-30.md#300m-dense-training-canary)
+- **Intel quad-B70 run.** The 1.49B dense decoder pretrained from scratch for
+  16.78M targets in 23 minutes, then fine-tuned on 12,000 supervised retrieval
+  targets. Both stages ran in BF16 with four-card ZeRO-2.
+  [Quad-B70 run record](results/2026-11-30-quad-b70.md)
+- **Mixed decision fine-tune.** A second four-B70 run added citation choices,
+  entity grades and option rotations. Held-out retrieval accuracy reached
+  49.62%. It answered all 231 public JevBench items and got 77 right.
+  [Mixed training and evaluation record](results/2026-11-30-rotations.md)
+- **Binary evidence fine-tune.** A third four-B70 run balanced yes/no labels
+  and added context retention and failure detection. The evaluation tracks
+  both labels and the effect of FP32 option scoring.
+  [Binary evidence results](results/2026-11-30-binary.md)
+- **Paired evidence continuation.** A fourth four-B70 run added minimally
+  edited passages and procedural evidence, event and arithmetic decisions.
+  It improved retrieval score ranking, and public JevBench fell to 74 of 231.
+  [Paired evidence results](results/2026-11-30-pairs.md)
 
 ## Train the CPU pilot
 
@@ -188,6 +204,195 @@ mix and [Tev1's GitHub dataset builders](https://github.com/togethercomputer/tev
 are candidates for breadth. Keep separately licensed components distinct.
 Use the synthetic teacher only for task families with verifiable outcomes.
 
+### Run the 1.5B model on four Arc Pro B70s
+
+`scale-quad-b70.overlay.yaml` sets four XPU ranks with ZeRO-2, compiled
+FlexAttention, and 32,768 training targets per update. The first run starts
+from random weights and retains checkpoints at 8.39M and 16.78M targets.
+Use the shared scale tokenizer and pinned FineWeb-Edu source.
+
+```sh
+klab architecture derive "$WORK/dense.preset.yaml" --params 1.5B \
+  --base "$WORK/scale-base.yaml" --name waymark-dense-1.5b-quad \
+  --output "$WORK/dense-1.5b.yaml"
+klab config compose "$WORK/dense-1.5b.yaml" "$WORK/scale-quad-b70.overlay.yaml" \
+  --output "$WORK/quad.yaml"
+klab inspect "$WORK/quad.yaml" --explain
+klab runtime attention "$WORK/quad.yaml" --runtime "$RUNTIME" --json
+klab stage "$WORK/quad.yaml" --through warmup --runtime "$RUNTIME" \
+  --resource-envelope "$WORK/scale-quad-b70-resources.yaml" --output "$WORK/quad-stage"
+klab train "$WORK/quad.yaml" --runtime "$RUNTIME" --require-prepared \
+  --stage-bundle "$WORK/quad-stage" --resource-envelope "$WORK/scale-quad-b70-resources.yaml" \
+  --run-id waymark-dense-1p5b-quad-pretrain-41
+```
+
+Use the assistant-only retrieval bundle from the CPU recipe. Promote the final
+pretraining checkpoint so Lab checks the fine-tune's tokenizer against the
+parent and prepares the chat data during startup.
+
+```sh
+klab config compose "$WORK/quad.yaml" "$WORK/scale-retrieval.overlay.yaml" \
+  --output "$WORK/quad-retrieval-base.yaml"
+klab config derive "$WORK/quad-retrieval-base.yaml" \
+  --set 'name="waymark-dense-1.5b-quad-retrieval"' --output "$WORK/quad-retrieval.yaml"
+klab train "$WORK/quad-retrieval.yaml" --runtime "$RUNTIME" \
+  --resource-envelope "$WORK/scale-quad-b70-resources.yaml" \
+  --promote "$WORK/scale-runs/waymark-dense-1p5b-quad-pretrain-41/checkpoints/latest.json" \
+  --run-id waymark-dense-1p5b-quad-retrieval-41
+```
+
+### Fine-tune on citation, entity grades and option rotations
+
+The first quad run improved yes/no answers and struggled with ordinal grades
+and option order. This variant starts from the same final pretrained
+checkpoint. It adds citation-support choices and entity-alignment grades
+from the pinned Open-Jev configs. Lab renders each training decision with
+its answer under every legal option letter, then shuffles the rendered views
+before training. The retrieval validation set keeps its original rendering.
+
+Set `RECIPE` to this directory, `QUAD` to the completed quad work directory,
+and `IR` to the original retrieval import directory. Use a new work directory
+`MIX` and Model Lab with `--rotate-train-options`.
+
+```sh
+mkdir -p "$MIX"
+export KLAB_WORK_DIR="$MIX/state"
+klab data import-decisions "$RECIPE/citation.yaml" --output "$MIX/citation"
+klab data import-decisions "$RECIPE/entity-grade.yaml" --output "$MIX/entity-grade"
+klab data prepare-decisions \
+  --train "$IR/train.decisions.jsonl" \
+  --train "$MIX/citation/train.decisions.jsonl" \
+  --train "$MIX/entity-grade/train.decisions.jsonl" \
+  --validation "$IR/validation.decisions.jsonl" --rotate-train-options \
+  --seed 41 --output "$MIX/mixed-sft"
+cp "$RECIPE/scale-rotations.overlay.yaml" "$MIX/"
+klab config compose "$QUAD/quad-retrieval.yaml" "$MIX/scale-rotations.overlay.yaml" \
+  --output "$MIX/quad-rotations.yaml"
+klab inspect "$MIX/quad-rotations.yaml" --explain
+klab train "$MIX/quad-rotations.yaml" --runtime "$RUNTIME" \
+  --resource-envelope "$RECIPE/scale-quad-b70-resources.yaml" \
+  --promote "$QUAD/scale-runs/waymark-dense-1p5b-quad-pretrain-41/checkpoints/step_00000512_gen_000003" \
+  --run-id waymark-dense-1p5b-quad-rotations-41
+```
+
+The variant keeps the four-card training layout. It caps supervised targets
+at 48,000 and uses a peak learning rate of 0.00005 with 12 warmup updates.
+During training, use `klab runtime status "$MIX/scale-runs/waymark-dense-1p5b-quad-rotations-41" --json`.
+For retrieval, compare the final checkpoints at unit temperature and
+score the same 986 test decisions from `$IR`. The donor test sets measure
+transfer within the newly added families.
+
+```sh
+klab eval waymark-dense-1p5b-quad-retrieval-41 --runs-dir "$QUAD/scale-runs" \
+  --checkpoint step_00000047_gen_000002 --backend xpu --runtime "$RUNTIME" \
+  --decisions "$IR/test.decisions.jsonl"
+klab eval waymark-dense-1p5b-quad-rotations-41 --runs-dir "$MIX/scale-runs" \
+  --checkpoint step_00000251_gen_000004 --backend xpu --runtime "$RUNTIME" \
+  --decisions "$IR/test.decisions.jsonl"
+```
+
+For the donor test, concatenate `$MIX/citation/test.decisions.jsonl` and
+`$MIX/entity-grade/test.decisions.jsonl` outside Git. Pass that file in place
+of the retrieval test file and read the category slices in each report.
+
+### Train on balanced binary evidence
+
+Both prior 1.49B fine-tunes answered “no” on every retrieval yes/no test
+item. This variant keeps the pretrained parent, 48,000 supervised targets,
+learning rate and hardware from the mixed experiment. It makes “yes” and
+“no” equally frequent among hard labels within each training category.
+It also adds two rule-labeled Open-Jev sources. Context retention asks what
+past records a workflow still needs. Silent failure asks whether an operation
+actually delivered the requested result, including bodies whose visible
+content disagrees with the transport status.
+
+Set `RECIPE`, `IR`, `QUAD` and `MIX` as above, and `BINARY` to a new work
+directory. Use a Lab build with `--balance-train-truth`.
+
+```sh
+mkdir -p "$BINARY"
+export KLAB_WORK_DIR="$BINARY/state"
+for family in context-retention silent-failure; do
+  klab data import-decisions "$RECIPE/$family-truth.yaml" --output "$BINARY/$family"
+done
+klab data prepare-decisions \
+  --train "$IR/train.decisions.jsonl" \
+  --train "$MIX/citation/train.decisions.jsonl" \
+  --train "$MIX/entity-grade/train.decisions.jsonl" \
+  --train "$BINARY/context-retention/train.decisions.jsonl" \
+  --train "$BINARY/silent-failure/train.decisions.jsonl" \
+  --validation "$IR/validation.decisions.jsonl" --seed 41 \
+  --balance-train-truth --rotate-train-options --output "$BINARY/binary-sft"
+cp "$RECIPE/scale-binary.overlay.yaml" "$BINARY/"
+klab config compose "$MIX/quad-rotations.yaml" "$BINARY/scale-binary.overlay.yaml" \
+  --output "$BINARY/quad-binary.yaml"
+klab inspect "$BINARY/quad-binary.yaml" --explain
+klab train "$BINARY/quad-binary.yaml" --runtime "$RUNTIME" \
+  --resource-envelope "$RECIPE/scale-quad-b70-resources.yaml" \
+  --promote "$QUAD/scale-runs/waymark-dense-1p5b-quad-pretrain-41/checkpoints/step_00000512_gen_000003" \
+  --run-id waymark-dense-1p5b-quad-binary-41
+```
+
+Poll the run with `klab runtime status "$BINARY/scale-runs/waymark-dense-1p5b-quad-binary-41" --json`.
+Compare the final checkpoint to the mixed run at unit temperature on the
+640 retrieval OOD yes/no items. Use both per-label recalls and their mean.
+Score the full retrieval test again to measure the effect on choice and
+ordinal answers. Keep both added sources' test rows out of training.
+
+```sh
+jq -c 'select(.kind=="truth")' "$IR/ood.decisions.jsonl" > "$BINARY/retrieval-ood-truth.decisions.jsonl"
+klab eval waymark-dense-1p5b-quad-rotations-41 --runs-dir "$MIX/scale-runs" \
+  --checkpoint step_00000251_gen_000004 --backend xpu --runtime "$RUNTIME" \
+  --decisions "$BINARY/retrieval-ood-truth.decisions.jsonl"
+klab eval waymark-dense-1p5b-quad-binary-41 --runs-dir "$BINARY/scale-runs" \
+  --checkpoint step_00000255_gen_000004 --backend xpu --runtime "$RUNTIME" \
+  --decisions "$BINARY/retrieval-ood-truth.decisions.jsonl"
+```
+
+### Continue the mixed checkpoint on paired evidence
+
+The binary run changed which label Waymark favored. This continuation starts
+from the earlier mixed checkpoint and replays its source decisions. Add a
+set of original and edited passages with opposite labels, plus rule-generated
+shared-state decisions for evidence support, temporal replay and arithmetic.
+Both passages in a pair use the same question and holdout group. Keep all
+option rotations and the 48,000-target budget. Use a peak learning rate of
+0.00002 for this continuation.
+
+Set `PAIRS` to a new working directory. Use a Lab build with the paired
+truth and System One decision layouts.
+
+```sh
+mkdir -p "$PAIRS"
+export KLAB_WORK_DIR="$PAIRS/state"
+for source in counterfactual-hotpotqa procedural-evidence procedural-events procedural-arithmetic; do
+  klab data import-decisions "$RECIPE/$source.yaml" --output "$PAIRS/$source"
+done
+klab data prepare-decisions \
+  --train "$MIX/mixed-sft/train.decisions.jsonl" \
+  --train "$PAIRS/counterfactual-hotpotqa/train.decisions.jsonl" \
+  --train "$PAIRS/procedural-evidence/train.decisions.jsonl" \
+  --train "$PAIRS/procedural-events/train.decisions.jsonl" \
+  --train "$PAIRS/procedural-arithmetic/train.decisions.jsonl" \
+  --validation "$IR/validation.decisions.jsonl" --rotate-train-options \
+  --seed 41 --output "$PAIRS/pair-sft"
+cp "$RECIPE/scale-pairs.overlay.yaml" "$PAIRS/"
+klab config compose "$MIX/quad-rotations.yaml" "$PAIRS/scale-pairs.overlay.yaml" \
+  --output "$PAIRS/quad-pairs.yaml"
+klab inspect "$PAIRS/quad-pairs.yaml" --explain
+klab train "$PAIRS/quad-pairs.yaml" --runtime "$RUNTIME" \
+  --resource-envelope "$RECIPE/scale-quad-b70-resources.yaml" \
+  --promote "$MIX/scale-runs/waymark-dense-1p5b-quad-rotations-41/checkpoints/step_00000251_gen_000004" \
+  --run-id waymark-dense-1p5b-quad-evidence-pairs-41
+```
+
+Use `klab runtime status "$PAIRS/scale-runs/waymark-dense-1p5b-quad-evidence-pairs-41" --json`.
+Use the FP32 option projection for both checkpoints. Score the paired
+HotpotQA holdout at unit temperature using `klab eval` with
+`--decisions "$PAIRS/counterfactual-hotpotqa/validation.decisions.jsonl"`.
+Report each label's recall and the fraction of evidence pairs where both
+answers are right. Keep this holdout out of training and cutoff fitting.
+
 ## JevBench and complexity
 
 Use the upstream evaluator on a pinned checkout. This recipe pins
@@ -196,19 +401,23 @@ Start the Waymark server in its own terminal and let it load before timing.
 Use the selected checkpoint's measured temperature when available.
 
 ```sh
-klab serve "$RUN" --runs-dir "$WORK/runs" --checkpoint "$GENERATION" \\
+klab serve "$RUN" --runs-dir "$WORK/runs" --checkpoint "$GENERATION" \
   --backend cpu --port 8327 --model-id waymark --decisions
 ```
 
+For a B70 run, set `--runs-dir` to the relevant `scale-runs` directory and use
+`--backend xpu --runtime "$RUNTIME"`. Score both checkpoints at the same
+temperature for the comparison in the mixed run record.
+
 ```sh
 cat "$BENCH/datasets/public/"{easy,original,hard}.jsonl > "$WORK/jevbench-public.jsonl"
-PYTHONPATH="$BENCH" python -m jevbench.cli run --adapter typesafe \\
-  --endpoint http://127.0.0.1:8327 --model waymark --key-env '' \\
-  --tasks "$WORK/jevbench-public.jsonl" --results "$WORK/jevbench-results.jsonl" \\
-  --raw-dir "$WORK/jevbench-raw" --ledger "$WORK/jevbench-ledger.jsonl" \\
-  --cap-usd 0 --reserve-usd 0 --price-in-per-m 0 --price-out-per-m 0 \\
+PYTHONPATH="$BENCH" python -m jevbench.cli run --adapter typesafe \
+  --endpoint http://127.0.0.1:8327 --model waymark --key-env '' \
+  --tasks "$WORK/jevbench-public.jsonl" --results "$WORK/jevbench-results.jsonl" \
+  --raw-dir "$WORK/jevbench-raw" --ledger "$WORK/jevbench-ledger.jsonl" \
+  --cap-usd 0 --reserve-usd 0 --price-in-per-m 0 --price-out-per-m 0 \
   --cost-basis local_no_provider_fee_compute_excluded
-PYTHONPATH="$BENCH" python -m jevbench.cli summarize \\
+PYTHONPATH="$BENCH" python -m jevbench.cli summarize \
   --tasks "$WORK/jevbench-public.jsonl" --results "$WORK/jevbench-results.jsonl"
 ```
 
