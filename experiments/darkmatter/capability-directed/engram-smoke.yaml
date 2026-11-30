@@ -1,0 +1,8 @@
+kind: delta
+question: Can the same small dense baseline train and report with a bounded lexical Engram?
+set:
+  model.memory: ngram
+  model.memory_table_size: 127
+  model.memory_ngram_size: 2
+  model.memory_dim: 8
+  model.memory_independent_init: true
