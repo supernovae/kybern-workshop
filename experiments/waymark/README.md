@@ -30,6 +30,10 @@ run starts with random weights and a tokenizer fitted on public examples.
   16.78M targets in 23 minutes, then fine-tuned on 12,000 supervised retrieval
   targets. Both stages ran in BF16 with four-card ZeRO-2.
   [Quad-B70 run record](results/2026-11-30-quad-b70.md)
+- **Mixed decision fine-tune.** A second four-B70 run added citation choices,
+  entity grades and option rotations. Held-out retrieval accuracy reached
+  49.62%. It answered all 231 public JevBench items and got 77 right.
+  [Mixed training and evaluation record](results/2026-11-30-rotations.md)
 
 ## Train the CPU pilot
 
@@ -229,6 +233,60 @@ klab train "$WORK/quad-retrieval.yaml" --runtime "$RUNTIME" \
   --run-id waymark-dense-1p5b-quad-retrieval-41
 ```
 
+### Fine-tune on citation, entity grades and option rotations
+
+The first quad run improved yes/no answers and struggled with ordinal grades
+and option order. This variant starts from the same final pretrained
+checkpoint. It adds citation-support choices and entity-alignment grades
+from the pinned Open-Jev configs. Lab renders each training decision with
+its answer under every legal option letter, then shuffles the rendered views
+before training. The retrieval validation set keeps its original rendering.
+
+Set `RECIPE` to this directory, `QUAD` to the completed quad work directory,
+and `IR` to the original retrieval import directory. Use a new work directory
+`MIX` and Model Lab with `--rotate-train-options`.
+
+```sh
+mkdir -p "$MIX"
+export KLAB_WORK_DIR="$MIX/state"
+klab data import-decisions "$RECIPE/citation.yaml" --output "$MIX/citation"
+klab data import-decisions "$RECIPE/entity-grade.yaml" --output "$MIX/entity-grade"
+klab data prepare-decisions \
+  --train "$IR/train.decisions.jsonl" \
+  --train "$MIX/citation/train.decisions.jsonl" \
+  --train "$MIX/entity-grade/train.decisions.jsonl" \
+  --validation "$IR/validation.decisions.jsonl" --rotate-train-options \
+  --seed 41 --output "$MIX/mixed-sft"
+cp "$RECIPE/scale-rotations.overlay.yaml" "$MIX/"
+klab config compose "$QUAD/quad-retrieval.yaml" "$MIX/scale-rotations.overlay.yaml" \
+  --output "$MIX/quad-rotations.yaml"
+klab inspect "$MIX/quad-rotations.yaml" --explain
+klab train "$MIX/quad-rotations.yaml" --runtime "$RUNTIME" \
+  --resource-envelope "$RECIPE/scale-quad-b70-resources.yaml" \
+  --promote "$QUAD/scale-runs/waymark-dense-1p5b-quad-pretrain-41/checkpoints/step_00000512_gen_000003" \
+  --run-id waymark-dense-1p5b-quad-rotations-41
+```
+
+The variant keeps the four-card training layout. It caps supervised targets
+at 48,000 and uses a peak learning rate of 0.00005 with 12 warmup updates.
+During training, use `klab runtime status "$MIX/scale-runs/waymark-dense-1p5b-quad-rotations-41" --json`.
+For retrieval, compare the final checkpoints at unit temperature and
+score the same 986 test decisions from `$IR`. The donor test sets measure
+transfer within the newly added families.
+
+```sh
+klab eval waymark-dense-1p5b-quad-retrieval-41 --runs-dir "$QUAD/scale-runs" \
+  --checkpoint step_00000047_gen_000002 --backend xpu --runtime "$RUNTIME" \
+  --decisions "$IR/test.decisions.jsonl"
+klab eval waymark-dense-1p5b-quad-rotations-41 --runs-dir "$MIX/scale-runs" \
+  --checkpoint step_00000251_gen_000004 --backend xpu --runtime "$RUNTIME" \
+  --decisions "$IR/test.decisions.jsonl"
+```
+
+For the donor test, concatenate `$MIX/citation/test.decisions.jsonl` and
+`$MIX/entity-grade/test.decisions.jsonl` outside Git. Pass that file in place
+of the retrieval test file and read the category slices in each report.
+
 ## JevBench and complexity
 
 Use the upstream evaluator on a pinned checkout. This recipe pins
@@ -237,19 +295,23 @@ Start the Waymark server in its own terminal and let it load before timing.
 Use the selected checkpoint's measured temperature when available.
 
 ```sh
-klab serve "$RUN" --runs-dir "$WORK/runs" --checkpoint "$GENERATION" \\
+klab serve "$RUN" --runs-dir "$WORK/runs" --checkpoint "$GENERATION" \
   --backend cpu --port 8327 --model-id waymark --decisions
 ```
 
+For a B70 run, set `--runs-dir` to the relevant `scale-runs` directory and use
+`--backend xpu --runtime "$RUNTIME"`. Score both checkpoints at the same
+temperature for the comparison in the mixed run record.
+
 ```sh
 cat "$BENCH/datasets/public/"{easy,original,hard}.jsonl > "$WORK/jevbench-public.jsonl"
-PYTHONPATH="$BENCH" python -m jevbench.cli run --adapter typesafe \\
-  --endpoint http://127.0.0.1:8327 --model waymark --key-env '' \\
-  --tasks "$WORK/jevbench-public.jsonl" --results "$WORK/jevbench-results.jsonl" \\
-  --raw-dir "$WORK/jevbench-raw" --ledger "$WORK/jevbench-ledger.jsonl" \\
-  --cap-usd 0 --reserve-usd 0 --price-in-per-m 0 --price-out-per-m 0 \\
+PYTHONPATH="$BENCH" python -m jevbench.cli run --adapter typesafe \
+  --endpoint http://127.0.0.1:8327 --model waymark --key-env '' \
+  --tasks "$WORK/jevbench-public.jsonl" --results "$WORK/jevbench-results.jsonl" \
+  --raw-dir "$WORK/jevbench-raw" --ledger "$WORK/jevbench-ledger.jsonl" \
+  --cap-usd 0 --reserve-usd 0 --price-in-per-m 0 --price-out-per-m 0 \
   --cost-basis local_no_provider_fee_compute_excluded
-PYTHONPATH="$BENCH" python -m jevbench.cli summarize \\
+PYTHONPATH="$BENCH" python -m jevbench.cli summarize \
   --tasks "$WORK/jevbench-public.jsonl" --results "$WORK/jevbench-results.jsonl"
 ```
 
