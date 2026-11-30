@@ -1,0 +1,83 @@
+# Copy into the work directory, then bind the local teacher and replay.
+teacher:
+  endpoint: http://127.0.0.1:8000/v1/chat/completions
+  model: REPLACE_WITH_SERVED_MODEL_NAME
+  revision: REPLACE_WITH_WEIGHT_DIGEST_OR_PINNED_REVISION
+  temperature: 0.2
+seeds: [1, 2, 3]
+revisions: 2
+max_new_tokens: 512
+validation_tasks: [build_test-10, targeted_rerun-10]
+tasks:
+  - id: build_test-5
+    family: build_test
+    size: 5
+    step_limit: 10
+    development: [1800, 1801]
+    heldout: [1802, 1803, 1804, 1805, 1806, 1807, 1808, 1809]
+  - id: build_test-6
+    family: build_test
+    size: 6
+    step_limit: 12
+    development: [1900, 1901]
+    heldout: [1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909]
+  - id: build_test-7
+    family: build_test
+    size: 7
+    step_limit: 14
+    development: [2000, 2001]
+    heldout: [2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009]
+  - id: build_test-8
+    family: build_test
+    size: 8
+    step_limit: 16
+    development: [2100, 2101]
+    heldout: [2102, 2103, 2104, 2105, 2106, 2107, 2108, 2109]
+  - id: build_test-9
+    family: build_test
+    size: 9
+    step_limit: 18
+    development: [2200, 2201]
+    heldout: [2202, 2203, 2204, 2205, 2206, 2207, 2208, 2209]
+  - id: build_test-10
+    family: build_test
+    size: 10
+    step_limit: 20
+    development: [2300, 2301]
+    heldout: [2302, 2303, 2304, 2305, 2306, 2307, 2308, 2309]
+  - id: targeted_rerun-5
+    family: targeted_rerun
+    size: 5
+    step_limit: 10
+    development: [1800, 1801]
+    heldout: [1802, 1803, 1804, 1805, 1806, 1807, 1808, 1809]
+  - id: targeted_rerun-6
+    family: targeted_rerun
+    size: 6
+    step_limit: 12
+    development: [1900, 1901]
+    heldout: [1902, 1903, 1904, 1905, 1906, 1907, 1908, 1909]
+  - id: targeted_rerun-7
+    family: targeted_rerun
+    size: 7
+    step_limit: 14
+    development: [2000, 2001]
+    heldout: [2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009]
+  - id: targeted_rerun-8
+    family: targeted_rerun
+    size: 8
+    step_limit: 16
+    development: [2100, 2101]
+    heldout: [2102, 2103, 2104, 2105, 2106, 2107, 2108, 2109]
+  - id: targeted_rerun-9
+    family: targeted_rerun
+    size: 9
+    step_limit: 18
+    development: [2200, 2201]
+    heldout: [2202, 2203, 2204, 2205, 2206, 2207, 2208, 2209]
+  - id: targeted_rerun-10
+    family: targeted_rerun
+    size: 10
+    step_limit: 20
+    development: [2300, 2301]
+    heldout: [2302, 2303, 2304, 2305, 2306, 2307, 2308, 2309]

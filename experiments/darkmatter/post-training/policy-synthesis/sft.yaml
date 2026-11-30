@@ -1,0 +1,19 @@
+# Compose over the selected Stage 3A configuration, the existing
+# model-memory-frozen overlay, and a local parent/path binding.
+name: darkmatter-policy-synthesis
+training:
+  objective:
+    kind: next_token
+  max_steps: 128
+  max_tokens: 65536
+  gradient_accumulation: 4
+optimizer:
+  peak: 0.00015
+  floor: 0.000015
+  warmup_steps: 5
+  adamw_lr: 0.00003
+  memory_table_lr_multiplier: 0.0
+checkpoint:
+  every_steps: 16
+evaluation:
+  every_steps: 16

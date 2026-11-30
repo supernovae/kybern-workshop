@@ -1,0 +1,5 @@
+baseline: policy-one-shot.yaml
+question: Does feedback-revised policy supervision improve transfer to unseen developer workflows over paired seeds?
+seeds: [1, 2, 3]
+vary:
+  dataset.train_path: [policy-synthesis/darkmatter-developer-v1/revised.jsonl]

@@ -1,0 +1,4 @@
+kind: delta
+question: Does feedback-revised policy supervision improve transfer to unseen developer workflows?
+set:
+  dataset.train_path: policy-synthesis/darkmatter-developer-v1/revised.jsonl

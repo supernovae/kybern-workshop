@@ -136,6 +136,14 @@ klab train "$WORK/instruct-think-tool-budget.yaml" \
 
 ---
 
+## Experimental branch after Stage 3A: policy synthesis
+
+The [developer policy-synthesis study](policy-synthesis/README.md) compares
+verified one-shot programs with verified feedback-revised programs in a short
+supervised child run. Both arms start from the selected Stage 3A instruction
+checkpoint with Engram and PKM value tables frozen. The study has its own
+transfer suite and promotion gate.
+
 ## Stage 3B: Tool Restraint & Execution Preference (`prefer-apo.yaml`)
 
 [`prefer-apo.yaml`](prefer-apo.yaml) pairs `nvidia/When2Call` (`train_pref`, CC-BY-4.0, teaching when to abstain from tool calls or request missing parameters) with self-sampled execution-checked pass/fail code and tool trajectories formatted as `local_preference` JSONL (`{"messages": [...], "chosen": "...", "rejected": "..."}`).
