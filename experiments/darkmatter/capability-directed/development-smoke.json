@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "name": "darkmatter-capability-smoke-v1",
+  "capability_panel": true,
+  "split": "development",
+  "max_new_tokens": 12,
+  "items": [
+    {
+      "id": "language-syntax",
+      "category": "language.syntax",
+      "prompt": "Which sentence agrees with its subject? A: The keys is here. B: The keys are here.\nReply on one line. Answer:",
+      "kind": "text",
+      "accepted": [
+        "B"
+      ]
+    },
+    {
+      "id": "language-coreference",
+      "category": "language.coreference",
+      "prompt": "Mira thanked Jo because Jo fixed the lamp. Who fixed the lamp?\nReply on one line. Answer:",
+      "kind": "text",
+      "accepted": [
+        "Jo"
+      ]
+    },
+    {
+      "id": "language-equivalence",
+      "category": "language.equivalence",
+      "prompt": "Is 'no crates are open' equivalent to 'every crate is closed' when every crate is either open or closed?\nReply on one line. Answer:",
+      "kind": "yes_no",
+      "accepted": [
+        "yes"
+      ]
+    },
+    {
+      "id": "knowledge-relations",
+      "category": "knowledge.relations",
+      "prompt": "Is Paris the capital of France?",
+      "kind": "yes_no",
+      "accepted": [
+        "yes"
+      ]
+    },
+    {
+      "id": "reasoning-deduction",
+      "category": "reasoning.deduction",
+      "prompt": "All daxes are red. Tavi is a dax. Is Tavi red?\nReply on one line. Answer:",
+      "kind": "yes_no",
+      "accepted": [
+        "yes"
+      ]
+    },
+    {
+      "id": "reasoning-induction",
+      "category": "reasoning.induction",
+      "prompt": "Which number continues the simplest constant-step pattern: 2, 5, 8, 11?\nReply on one line. Answer:",
+      "kind": "integer",
+      "accepted": [
+        "14"
+      ]
+    },
+    {
+      "id": "reasoning-analogy",
+      "category": "reasoning.analogy",
+      "prompt": "Glove is to hand as sock is to what body part?\nReply on one line. Answer:",
+      "kind": "text",
+      "accepted": [
+        "foot"
+      ]
+    },
+    {
+      "id": "reasoning-contradiction",
+      "category": "reasoning.contradiction",
+      "prompt": "Can 'all lockers are empty' and 'locker 4 holds a book' both be true at the same time?\nReply on one line. Answer:",
+      "kind": "yes_no",
+      "accepted": [
+        "no"
+      ]
+    },
+    {
+      "id": "math-arithmetic",
+      "category": "math.arithmetic",
+      "prompt": "What is 17 plus 9?\nReply on one line. Answer:",
+      "kind": "integer",
+      "accepted": [
+        "26"
+      ]
+    },
+    {
+      "id": "math-composition",
+      "category": "math.composition",
+      "prompt": "Double 7, then subtract 3. What is the result?\nReply on one line. Answer:",
+      "kind": "integer",
+      "accepted": [
+        "11"
+      ]
+    },
+    {
+      "id": "math-symbolic",
+      "category": "math.symbolic",
+      "prompt": "What integer x solves 3x + 1 = 13?\nReply on one line. Answer:",
+      "kind": "integer",
+      "accepted": [
+        "4"
+      ]
+    },
+    {
+      "id": "computation-variables",
+      "category": "computation.variables",
+      "prompt": "Set a to 4. Set b to a. Set a to 8. What is b?\nReply on one line. Answer:",
+      "kind": "integer",
+      "accepted": [
+        "4"
+      ]
+    },
+    {
+      "id": "computation-recursion",
+      "category": "computation.recursion",
+      "prompt": "Let f(0)=1 and f(n)=2*f(n-1) for positive n. What is f(3)?\nReply on one line. Answer:",
+      "kind": "integer",
+      "accepted": [
+        "8"
+      ]
+    },
+    {
+      "id": "computation-branching",
+      "category": "computation.branching",
+      "prompt": "If n is even return 4, otherwise return 1. What is returned for n=7?\nReply on one line. Answer:",
+      "kind": "integer",
+      "accepted": [
+        "1"
+      ]
+    },
+    {
+      "id": "computation-state",
+      "category": "computation.state",
+      "prompt": "A counter starts at 1. Increment twice, then reset to 0. What is its current value?\nReply on one line. Answer:",
+      "kind": "integer",
+      "accepted": [
+        "0"
+      ]
+    },
+    {
+      "id": "causality-intervention",
+      "category": "causality.intervention",
+      "prompt": "A lamp lights exactly when both switches are on. Both are initially off. Turn only switch A on. Is the lamp lit?\nReply on one line. Answer:",
+      "kind": "yes_no",
+      "accepted": [
+        "no"
+      ]
+    },
+    {
+      "id": "causality-counterfactual",
+      "category": "causality.counterfactual",
+      "prompt": "Rain was the only cause of the wet path. If it had not rained, would the path have become wet?\nReply on one line. Answer:",
+      "kind": "yes_no",
+      "accepted": [
+        "no"
+      ]
+    },
+    {
+      "id": "causality-consequence",
+      "category": "causality.consequence",
+      "prompt": "A door locks whenever its bolt is extended. The bolt extends now. Is the door locked?\nReply on one line. Answer:",
+      "kind": "yes_no",
+      "accepted": [
+        "yes"
+      ]
+    },
+    {
+      "id": "context-binding",
+      "category": "context.binding",
+      "prompt": "In this record, label N means amber and label W means blue. What color does W mean?\nReply on one line. Answer:",
+      "kind": "text",
+      "accepted": [
+        "blue"
+      ]
+    },
+    {
+      "id": "context-retrieval",
+      "category": "context.retrieval",
+      "prompt": "Ledger: pearl 41, onyx 58, jade 72. What number is paired with onyx?\nReply on one line. Answer:",
+      "kind": "integer",
+      "accepted": [
+        "58"
+      ]
+    },
+    {
+      "id": "context-override",
+      "category": "context.override",
+      "prompt": "The default bay is A. This shipment explicitly overrides the default to B. Which bay should receive it?\nReply on one line. Answer:",
+      "kind": "text",
+      "accepted": [
+        "B"
+      ]
+    },
+    {
+      "id": "planning-preconditions",
+      "category": "planning.preconditions",
+      "prompt": "Opening the case requires a key. Do you have enough to open it if you have only a map?\nReply on one line. Answer:",
+      "kind": "yes_no",
+      "accepted": [
+        "no"
+      ]
+    },
+    {
+      "id": "planning-dependencies",
+      "category": "planning.dependencies",
+      "prompt": "Print requires a file. Bind requires the printed pages. Which comes first, print or bind?\nReply on one line. Answer:",
+      "kind": "text",
+      "accepted": [
+        "print"
+      ]
+    },
+    {
+      "id": "planning-decomposition",
+      "category": "planning.decomposition",
+      "prompt": "To ship a parcel, first pack it, then label it, then dispatch it. What is the second step?\nReply on one line. Answer:",
+      "kind": "text",
+      "accepted": [
+        "label"
+      ]
+    },
+    {
+      "id": "metacognition-uncertainty",
+      "category": "metacognition.uncertainty",
+      "prompt": "A fair coin has yet to be flipped. Can you know its outcome for certain?\nReply on one line. Answer:",
+      "kind": "yes_no",
+      "accepted": [
+        "no"
+      ]
+    },
+    {
+      "id": "metacognition-insufficient_information",
+      "category": "metacognition.insufficient_information",
+      "prompt": "A bus has 12 passengers and some get off. Is the exact remaining count determined?\nReply on one line. Answer:",
+      "kind": "yes_no",
+      "accepted": [
+        "no"
+      ]
+    },
+    {
+      "id": "tool-selection",
+      "category": "tool.selection",
+      "prompt": "Tools are weather(city) and sum(numbers). Which tool adds two numbers? Reply with its name.\nReply on one line. Answer:",
+      "kind": "text",
+      "accepted": [
+        "sum"
+      ]
+    },
+    {
+      "id": "tool-no_tool",
+      "category": "tool.no_tool",
+      "prompt": "No external lookup is needed to repeat a word. Do you need an external tool to repeat 'moss'?\nReply on one line. Answer:",
+      "kind": "yes_no",
+      "accepted": [
+        "no"
+      ]
+    },
+    {
+      "id": "chat-instruction_following",
+      "category": "chat.instruction_following",
+      "prompt": "Reply with only the word cedar.\nReply on one line. Answer:",
+      "kind": "text",
+      "accepted": [
+        "cedar"
+      ]
+    },
+    {
+      "id": "chat-state_tracking",
+      "category": "chat.state_tracking",
+      "prompt": "A user first picks tea, then changes the order to water. What is the current order?\nReply on one line. Answer:",
+      "kind": "text",
+      "accepted": [
+        "water"
+      ]
+    }
+  ]
+}

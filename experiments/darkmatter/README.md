@@ -6,6 +6,12 @@ Like its namesake, DarkMatter pairs a compact, high-density **dense "gravity cor
 
 **Defined, not trained.** Declarations load and inspect cleanly with Kybern Model Lab (`klab inspect --explain`); no pretraining or cooldown run has started yet. See [STATUS.md](STATUS.md) for current readiness and hardware preflight checks.
 
+## Research program
+
+The [capability-directed training program](capability-directed/README.md)
+defines the small-model comparisons and evidence needed before the long
+DarkMatter 1.0 run.
+
 ## Model Card
 
 | Field | Specification |
