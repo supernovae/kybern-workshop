@@ -1,0 +1,31 @@
+collection: policy-synthesis/darkmatter-developer-v1
+phase: final
+development_suite: policy-development.yaml
+seeds: [1]
+revisions: 2
+max_new_tokens: 512
+tasks:
+  - id: build_test-12
+    family: build_test
+    size: 12
+    step_limit: 24
+    development: [8200, 8201]
+    heldout: [8202, 8203, 8204, 8205, 8206, 8207, 8208, 8209, 8210, 8211, 8212, 8213, 8214, 8215, 8216, 8217, 8218, 8219, 8220, 8221, 8222, 8223, 8224, 8225]
+  - id: build_test-14
+    family: build_test
+    size: 14
+    step_limit: 28
+    development: [8400, 8401]
+    heldout: [8402, 8403, 8404, 8405, 8406, 8407, 8408, 8409, 8410, 8411, 8412, 8413, 8414, 8415, 8416, 8417, 8418, 8419, 8420, 8421, 8422, 8423, 8424, 8425]
+  - id: targeted_rerun-12
+    family: targeted_rerun
+    size: 12
+    step_limit: 24
+    development: [8200, 8201]
+    heldout: [8202, 8203, 8204, 8205, 8206, 8207, 8208, 8209, 8210, 8211, 8212, 8213, 8214, 8215, 8216, 8217, 8218, 8219, 8220, 8221, 8222, 8223, 8224, 8225]
+  - id: targeted_rerun-14
+    family: targeted_rerun
+    size: 14
+    step_limit: 28
+    development: [8400, 8401]
+    heldout: [8402, 8403, 8404, 8405, 8406, 8407, 8408, 8409, 8410, 8411, 8412, 8413, 8414, 8415, 8416, 8417, 8418, 8419, 8420, 8421, 8422, 8423, 8424, 8425]

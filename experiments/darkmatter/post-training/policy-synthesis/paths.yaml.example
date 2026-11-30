@@ -1,0 +1,18 @@
+model:
+  # Fresh workspace for this experimental branch, outside other live stores.
+  memory_nvme_dir: /nvme/darkmatter/policy-synthesis-working-engram
+training:
+  parent_checkpoint: /data/darkmatter/runs/INSTRUCTION_RUN/checkpoints/INSTRUCTION_GENERATION
+dataset:
+  source: local_chat
+  chat_template: agentic_v1
+  train_path: policy-synthesis/darkmatter-developer-v1/one-shot.jsonl
+  validation_path: policy-synthesis/darkmatter-developer-v1/validation.jsonl
+  cache_dir: /data/darkmatter/prepared-policy-synthesis
+  license: See the policy collection receipt and the licensed replay source.
+  train_max_documents: 10000
+  train_max_tokens: 4000000
+  validation_max_documents: 2000
+  validation_max_tokens: 800000
+logging:
+  root_dir: /data/darkmatter/policy-rehearsal-runs
