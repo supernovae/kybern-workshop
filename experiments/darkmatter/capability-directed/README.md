@@ -1,154 +1,94 @@
 # Capability-directed training for DarkMatter 1.0
 
-DarkMatter 1.0 should follow instructions in chat, track state across turns,
-and use tools reliably. Start with small matched controls before choosing the
-data, objectives, and memory configuration for a 30–60 day run. Recover and
-pin DevMind 340M as a frozen historical comparison if its original checkpoint,
-tokenizer and evaluation settings are available. The current [DevMind recipe](../../devmind/README.md)
-does not supply that older checkpoint. Record it as unavailable until verified.
-Use same-size, same-seed DarkMatter controls for treatment effects.
+DarkMatter 1.0 should follow instructions in chat, carry state across turns,
+and use tools reliably. This program uses small local runs to decide what
+data, objectives, memory, and tool interfaces earn a place in the proposed
+30–60 day training run.
 
-The [results index](results/README.md) follows the ROCm experiments from
-policy rehearsal and Engram through typed decisions and action widening.
-It links each run to its checkpoint scores or collection receipts.
+Start with the [findings tables](results/README.md). They cover the completed
+runs, their controls, and the limits of each result. The [typed-decision
+recipe](typed-decision-rocm/README.md) reproduces the most developed simulator
+pilot through Model Lab.
 
-## First run
+## What we need to learn before the full run
 
-Copy the Workshop synthetic recipe to a fresh work directory. Use an activated
-Model Lab checkout with capability answer reporting from [Lab #809](https://github.com/supernovae/model-lab/pull/809).
-Set `WORKSHOP` to the
-Workshop checkout and run from a writable location outside both checkouts.
-
-```sh
-RECIPE="$WORKSHOP/experiments/darkmatter/capability-directed"
-WORK="$KLAB_WORK_DIR/darkmatter-capability-smoke"
-mkdir -p "$WORK"
-cp "$WORKSHOP/examples/synthetic-cpu/"*.json "$WORK/"
-cd "$WORK"
-klab tokenizer train tokenizer-config.json
-klab config derive run.json --set model.max_seq_len=256 --output baseline.yaml
-klab inspect baseline.yaml
-klab try "$RECIPE/engram-smoke.yaml" --vs baseline.yaml --config no-probes
-klab report TRY_ID --json
-```
-
-Read each arm's run ID and explicit checkpoint generation from the try
-report. Evaluate the same panel on both arms and on their step-zero
-generations when retained. Run the dashboard against the same store.
-
-```sh
-klab eval RUN_ID --runs-dir "$KLAB_WORK_DIR/lab/runs" --checkpoint GENERATION \
-  --backend cpu --answers "$RECIPE/development-smoke.json"
-klab eval HYBRID_RUN_ID --runs-dir "$KLAB_WORK_DIR/lab/runs" --checkpoint GENERATION \
-  --backend cpu --answers "$RECIPE/development-smoke.json" --engram-off
-klab dashboard --runs-dir "$KLAB_WORK_DIR/lab/runs"
-```
-
-The Evaluation tab groups observations by panel digest. This tiny synthetic
-run checks wiring. A single item per skill offers no basis for a capability
-claim. The architecture contrast adds memory and changes parameter count.
-Use a separately trained matched backbone and a same-checkpoint Engram
-bypass to distinguish training adaptation from inference-time contribution.
-See the [CPU smoke record](results/2026-11-30-cpu-smoke.md) and the
-[WSL2 ROCm smoke record](results/2026-11-30-rocm-smoke.md) for the workflow
-observations.
-
-For the first evidence-bearing pilot, reuse the [small Model Lab policy
-recipe](https://github.com/supernovae/model-lab/tree/main/examples/policy-synthesis)
-and the [Workshop source-access protocol](../post-training/policy-synthesis/README.md).
-Use the scripted teacher only for rehearsal. Pin a local teacher, an
-instruction parent and independent task families for the substantive run.
-Run the linked matched sweep at three seeds before attempting a larger model.
-The [paper](https://arxiv.org/abs/2611.34656) studies agents synthesizing
-executable policies from readable environments. The student-transfer
-comparison tests a separate question about supervised learning.
-
-On a local Ubuntu or WSL2 ROCm host, rehearse the small policy recipe with a
-registered interpreter. From a working copy of that recipe, derive and
-inspect the shared ~1M instruction parent before composing its matched
-continuations. Keep the recipe's tokenizer and chat format.
-
-```sh
-klab runtime env doctor "$ROCM_RUNTIME" --json
-klab architecture derive dense --params 1M --vocab-size 512 --max-seq-len 4096 \
-  --base parent.yaml --output parent-1m.yaml
-klab inspect parent-1m.yaml
-```
-
-Use `--backend rocm --runtime "$ROCM_RUNTIME"` on the linked training, sweep,
-and evaluation commands. Budget the larger pilot from observed local
-throughput and keep the CPU fixture for repeatable workflow checks.
-
-## Comparisons to run
-
-| Study | Matched arms | Primary endpoint and falsifier |
+| Decision | What the pilots have covered | What still needs a matched test |
 | --- | --- | --- |
-| Data selection | Static stratified mixture, seeded random ordering as placebo, development-gap-directed selection, gradient-directed selection | Improvement per million supervised targets on new task families. A gain that disappears at matched cost or comes with a retention drop fails promotion. |
-| Supervision | Raw prose, compiled observations, compiled mechanisms, and mechanism plus verified execution feedback. First compare observation and mechanism with the same worlds and target count. | Joint accuracy on held-out interventions and counterfactuals. Seen-item recall without joint transfer fails. |
-| Objective | Ordinary next-token loss, assistant-only loss on the same chat examples, then verified policy traces under assistant-only loss. Match supervised targets and report forward-token differences. | End-to-end success on fresh simulator families with stable instruction following and general text loss. |
-| Memory | Dense backbone and same-backbone Engram training. Within the hybrid checkpoint pair ordinary inference with Engram bypass when supported. Run a capacity-matched dense arm separately. | Frequent and rare fact retention, unseen associations, compositional reasoning and explicit context override. Report trade-offs against latency and bytes. |
-| Tool and world access | Weights only, tools with public interface, and tools with a readable simulator. Use the same student, tool caps, layouts and generation budget. Cross source access with feedback for teacher collection. | Completion verified from resulting state, alongside selection, schema validity, no-tool restraint, error recovery, uncertainty, and multi-step state tracking. |
+| **How to select training data** | The program has a development evaluation path and checkpoint comparisons. Adaptive selection is open. | Compare a fixed stratified mixture, a seeded random order, a development-gap policy, and a gradient-directed policy at equal exposure. Reserve replay and exploration, log each decision, and test transfer and old-capability retention at equal cost. |
+| **What to feed the model** | The source-access and feedback pilots measured teacher execution and output errors. They yielded no paired revised student traces from the local teacher. | Compare raw prose, compiled observations, compiled mechanisms, and mechanisms with verified execution feedback on the same source worlds. Evaluate combinations, interventions, and counterfactuals in unseen families. |
+| **What the objective teaches** | Whole-transcript, assistant-only, and label-only pilots exposed failures to learn actions or generalize. The small two-choice control learned under a lower learning rate with focused state. | Compare ordinary next-token learning and assistant-only supervision on matched conversations. Compare verified action labels with whole-policy generation, and test learning gain, retention, and generation or action cost at matched budgets. |
+| **Where Engram helps** | A dense versus lexical Engram ROCm pilot measured recall, retrieval, and override with the hybrid enabled and bypassed. The capability panel stayed near floor. | Use a panel the controls can learn. Separate frequent and rare recall, novel associations, composition, and context overrides. Add a parameter-matched dense arm and distinguish training-time benefit from same-checkpoint inference contribution. |
+| **How to represent state and choose tools** | Tool-like simulator choices have been measured from full state, focused state, wider candidate lists, and an item-first hierarchy. | Compare weights-only, tool-assisted, and readable-world conditions at matched task and tool budgets. Measure actual execution, state tracking across turns, choice and schema validity, abstention, and recovery. Confirm on another simulator family and realistic chat/tool tasks. |
+| **When to increase scale** | CPU and ROCm smoke checks validated the workflow. The capability results are single-seed screens. | Confirm a useful effect over paired seeds and a second domain and scale. Measure throughput, learning per token and GPU-hour, peak memory, and data and teacher costs before sizing a longer run. |
 
-Use the [Corpus work-area implementation](https://github.com/supernovae/model-lab/issues/459)
-and the [relational knowledge recipe](../../../examples/relational-knowledge-microlab/README.md)
-for raw and compiled comparisons. Pin source and compiler revisions, view and
-mixture digests, prepared token manifests, target masks and tokenizer. Begin
-with matched whole-pass counts and controls. Use the existing fixed-panel
-gradient comparison to check whether gradients predict the next interval's
-learning or interference. Positive alignment alone does not establish
-retention. The adaptive arms need a [controller](https://github.com/supernovae/model-lab/issues/810)
-that persists each interval's
-eligible inputs, selection probabilities, seed and chosen schedule. Reserve
-replay and exploration quotas across all arms, and replay the recorded
-decisions before interpreting gains. Development data can inform selection.
-Keep final task families and their scores outside that path.
+Reusable capability panels should cover language and context, knowledge,
+reasoning, math and computation, causality, planning, uncertainty, chat, and
+tool use. Use those labels to describe what a panel measures. Attribute
+changes to the backbone, Engram, or an external tool through matched
+interventions.
 
-For Engram, record table capacity, occupied rows when measurable, duplicate
-addresses and measured collision definition, read/write/update counts,
-cache hits/misses and evictions where supported, gating or residual
-contribution, host/device/storage bytes and latency. Keep cache reuse separate
-from fact recall. Use the ordinary [Engram dashboard](https://github.com/supernovae/model-lab/blob/main/docs/engram.md)
-for supported telemetry and record unavailable fields as missing. Treat a
-capability label as a measurement target. Attribute a change to a subsystem
-only after a matched intervention.
-Expanded [telemetry and evidence export](https://github.com/supernovae/model-lab/issues/811)
-build on the first checkpoint comparison.
+For raw and compiled data, use the [Corpus work area](https://github.com/supernovae/model-lab/issues/459)
+and [relational knowledge recipe](../../../examples/relational-knowledge-microlab/README.md).
+Pin source and compiler revisions, view and mixture digests, tokenizer,
+prepared manifests, and target masks. Keep final-task scores outside the
+[adaptive controller](https://github.com/supernovae/model-lab/issues/810).
 
-## Budget, checkpoints and promotion
+Use the [Engram dashboard](https://github.com/supernovae/model-lab/blob/main/docs/engram.md)
+to record supported coverage, use, gating, footprint, and latency. Record
+missing metrics explicitly, including occupancy, collisions, cache events,
+and reads or writes when unavailable. Measure cache reuse and fact recall
+separately. [Expanded telemetry and evidence export](https://github.com/supernovae/model-lab/issues/811)
 
-- Use the CPU fixture for wiring. Pilot around 1M parameters, then 10M for
-  confirmation, using one local accelerator and up to 2 GPU-hours per arm and
-  seed as a planning allocation. Size the dataset and step limit from measured
-  throughput. Try 50M, then 100–150M only if paired runs support the same
-  conclusion. Plan up to 8 GPU-hours per arm and seed for a promoted 50M
-  comparison and re-estimate later tiers from measured costs.
-- Match initialization, seed, tokenizer, train/validation families, run
-  schedule, backbone, optimizer, target budget, decoding and evaluation across
-  pairs except for the declared treatment. Measure consumed and supervised
-  tokens, updates, estimated FLOPs with method, elapsed and accelerator
-  hours, measured joules and meter coverage, peak memory and teacher input,
-  output, wall time and costs. Report missing measurements explicitly.
-  Include collection, synthesis and evaluation as distinct cost lines.
-- Pin initialization, mid-training, base endpoint, post-training parent and
-  endpoint, and the generation selected for final evaluation. For each retain
-  the run ID, Lab and Workshop revisions, generation digest, parent and
-  snapshot digests, phase, cumulative tokens and optimizer updates. Rehearse
-  resume and verify the checkpoint before building curves or comparing runs.
-- Use family-disjoint development and held-back final data with source,
-  template and near-duplicate checks. Before confirmation, declare a minimum
-  meaningful gain, maximum tolerable retention loss and evaluation cost cap
-  for that study. Confirm the primary effect on at least three paired seeds
-  and report the paired differences and interval. Escalate only if the lower
-  bound clears the declared minimum and the retention bound stays within the
-  declared tolerance. Check a second domain and a second scale before
-  committing the long run. Open the final evaluation once for the selected
-  checkpoint and controls, and retain failures and inconclusive outcomes.
+## Run the experiments
 
-For a paper table, use one row per study, arm, seed, phase, checkpoint, panel,
-capability and evaluation mode. Include the numerator, denominator, missing
-reason, interval method, cost counters, checkpoint and data pins, and artifact
-digest. Summarize paired differences and learning gain per million targets and
-GPU-hour beside absolute scores. Keep simulation-specific effectiveness,
-weights-only transfer and system-assisted success as separate outcomes. These
-studies cannot establish broad competence, a general substitute for RL, or
-parity with models trained at trillion-token scale.
+- **Check a fresh install.** Copy the [synthetic CPU declarations](../../../examples/synthetic-cpu)
+  into a work directory and set `KLAB_WORK_DIR` to its state directory.
+  Run `klab tokenizer train tokenizer-config.json` and derive the baseline with
+  `klab config derive run.json --set model.max_seq_len=256 --output baseline.yaml`.
+  Run `klab try "$RECIPE/engram-smoke.yaml" --vs baseline.yaml --config no-probes`,
+  where `RECIPE` points to this directory. Score both named generations with
+  `klab eval RUN_ID --runs-dir "$KLAB_WORK_DIR/lab/runs" --checkpoint GENERATION --backend cpu --answers "$RECIPE/development-smoke.json"`.
+  Add `--engram-off` to score the same hybrid generation with lexical Engram
+  bypassed. The Evaluation tab groups observations by panel digest.
+- **Rehearse teacher collection and student tuning.** Use the
+  [small Model Lab policy recipe](https://github.com/supernovae/model-lab/tree/main/examples/policy-synthesis)
+  and the [Workshop source-access protocol](../post-training/policy-synthesis/README.md).
+  Pin the teacher, decoding format, layouts, parent, and budgets. Confirm that
+  both arms have usable traces before training. Score policy validity and
+  executable behavior separately.
+- **Train action choices.** Use the [typed-decision ROCm recipe](typed-decision-rocm/README.md)
+  for the scripted-policy bootstrap and continuations. Keep choice scores
+  separate from successful closed-loop episodes. The findings table identifies
+  the next controls for widening the action set.
+
+On a local ROCm host, run `klab runtime env doctor "$ROCM_RUNTIME" --json`
+and pass `--backend rocm --runtime "$ROCM_RUNTIME"` to accelerator commands.
+Use `klab inspect` and measured throughput to size the run.
+
+## When a result earns more compute
+
+1. Start near 1M parameters for workflow and fit checks. Confirm promising
+   effects near 10M on one local accelerator. Use up to 2 GPU-hours per arm
+   and seed as a planning allocation for these pilots. Consider 50M and
+   then 100–150M only after that evidence. Use up to 8 GPU-hours per arm and
+   seed as a planning allocation at 50M. Size larger allocations from
+   measured throughput and memory.
+2. Match initialization, seed, tokenizer, split, optimizer, decoding,
+   supervised targets, and compute where practical. Record any differences.
+   Keep consumed tokens and supervised targets separate. Record updates,
+   estimated FLOPs and method, elapsed time, GPU-hours, memory, joules where
+   measured, and teacher tokens and cost.
+3. Verify and pin initialization, mid-training and base endpoints,
+   post-training parents and endpoints, and the generation selected for
+   final evaluation. Keep run IDs, parent and snapshot digests, Lab and
+   Workshop revisions, data and panel digests, and costs with each score.
+4. Use disjoint development and final families. Before confirmation,
+   declare the minimum useful gain, tolerable retention loss, and cost
+   ceiling. Confirm over at least three paired seeds, report confidence
+   intervals, and repeat in a second domain and at a second scale. Open
+   the final suite once for the selected checkpoint and matched controls.
+
+Update the [findings tables](results/README.md) after each iteration. Preserve
+failures and inconclusive results alongside the measurements that drive the
+next choice. Keep simulation results, weights-only transfer, and outcomes
+with external tools as separate entries.
