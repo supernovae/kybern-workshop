@@ -38,6 +38,10 @@ run starts with random weights and a tokenizer fitted on public examples.
   and added context retention and failure detection. The evaluation tracks
   both labels and the effect of FP32 option scoring.
   [Binary evidence results](results/2026-11-30-binary.md)
+- **Paired evidence continuation.** A fourth four-B70 run added minimally
+  edited passages and procedural evidence, event and arithmetic decisions.
+  It improved retrieval score ranking, and public JevBench fell to 74 of 231.
+  [Paired evidence results](results/2026-11-30-pairs.md)
 
 ## Train the CPU pilot
 
@@ -344,6 +348,50 @@ klab eval waymark-dense-1p5b-quad-binary-41 --runs-dir "$BINARY/scale-runs" \
   --checkpoint step_00000255_gen_000004 --backend xpu --runtime "$RUNTIME" \
   --decisions "$BINARY/retrieval-ood-truth.decisions.jsonl"
 ```
+
+### Continue the mixed checkpoint on paired evidence
+
+The binary run changed which label Waymark favored. This continuation starts
+from the earlier mixed checkpoint and replays its source decisions. Add a
+set of original and edited passages with opposite labels, plus rule-generated
+shared-state decisions for evidence support, temporal replay and arithmetic.
+Both passages in a pair use the same question and holdout group. Keep all
+option rotations and the 48,000-target budget. Use a peak learning rate of
+0.00002 for this continuation.
+
+Set `PAIRS` to a new working directory. Use a Lab build with the paired
+truth and System One decision layouts.
+
+```sh
+mkdir -p "$PAIRS"
+export KLAB_WORK_DIR="$PAIRS/state"
+for source in counterfactual-hotpotqa procedural-evidence procedural-events procedural-arithmetic; do
+  klab data import-decisions "$RECIPE/$source.yaml" --output "$PAIRS/$source"
+done
+klab data prepare-decisions \
+  --train "$MIX/mixed-sft/train.decisions.jsonl" \
+  --train "$PAIRS/counterfactual-hotpotqa/train.decisions.jsonl" \
+  --train "$PAIRS/procedural-evidence/train.decisions.jsonl" \
+  --train "$PAIRS/procedural-events/train.decisions.jsonl" \
+  --train "$PAIRS/procedural-arithmetic/train.decisions.jsonl" \
+  --validation "$IR/validation.decisions.jsonl" --rotate-train-options \
+  --seed 41 --output "$PAIRS/pair-sft"
+cp "$RECIPE/scale-pairs.overlay.yaml" "$PAIRS/"
+klab config compose "$MIX/quad-rotations.yaml" "$PAIRS/scale-pairs.overlay.yaml" \
+  --output "$PAIRS/quad-pairs.yaml"
+klab inspect "$PAIRS/quad-pairs.yaml" --explain
+klab train "$PAIRS/quad-pairs.yaml" --runtime "$RUNTIME" \
+  --resource-envelope "$RECIPE/scale-quad-b70-resources.yaml" \
+  --promote "$MIX/scale-runs/waymark-dense-1p5b-quad-rotations-41/checkpoints/step_00000251_gen_000004" \
+  --run-id waymark-dense-1p5b-quad-evidence-pairs-41
+```
+
+Use `klab runtime status "$PAIRS/scale-runs/waymark-dense-1p5b-quad-evidence-pairs-41" --json`.
+Use the FP32 option projection for both checkpoints. Score the paired
+HotpotQA holdout at unit temperature using `klab eval` with
+`--decisions "$PAIRS/counterfactual-hotpotqa/validation.decisions.jsonl"`.
+Report each label's recall and the fraction of evidence pairs where both
+answers are right. Keep this holdout out of training and cutoff fitting.
 
 ## JevBench and complexity
 
