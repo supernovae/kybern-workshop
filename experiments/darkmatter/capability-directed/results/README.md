@@ -25,6 +25,7 @@ from the scripted simulator policy. All model comparisons here use one seed.
 | Action widening | Same parent, 32 training and 32 fresh layouts, two visible items in both arms, and 16,384 option-label targets per arm | With two choices, fresh accuracy was 96/128 with 24/32 states correct in every presentation. With four, it was 33/128 with 2/32 states correct in every presentation. | [Matched protocol and calibration curves](2026-11-30-action-width.json) |
 | Item-first action choice | Same widening layouts and parent, with equal label budgets and a second comparison at equal case exposure | Item-first improved fresh accuracy over the flat readout at both comparisons. Confidence and accuracy still diverged. | [Matched protocol and scores](2026-11-30-item-first.json) |
 | Shared item scoring and focused verbs | Four matched readouts on mixed-family development data, plus leave-one-family-out tests under two initializations | Shared scoring alone led fresh-layout accuracy within the mixed split. Focusing the verb view reduced action accuracy with either item readout. | [Mixed and family holdout curves](2026-11-30-shared-item.json) |
+| Paired repeat and inventory transfer | Three paired minibatch-order seeds and a new evaluation-only inventory family | Shared scoring's advantage on familiar layouts averaged 1.3 points and varied by seed. Inventory scores stayed close to chance. Showing the rules did not improve the mean in either arm. | [Paired scores, intervals, and curves](2026-11-30-paired-inventory-transfer.json) |
 
 ## Findings by arm
 
@@ -154,3 +155,41 @@ The family tests change both item scoring and verb context together.
 Confirm these effects with additional seeds and isolate each change on a
 new task family before returning to closed-loop rollouts.
 [All curves and source digests](2026-11-30-shared-item.json)
+
+### Paired seed repeat and inventory transfer
+
+The repeat keeps the same 910,464-parameter bootstrap and tokenizer. Three
+paired seeds change minibatch order. Pair and shared scoring each use the
+full verb state and 16,384 supervised labels per arm. Seed 41 also checks
+reproducibility against the earlier scores.
+
+The new inventory family uses reserve and store actions. Reserving consumes
+shared capacity. Storing requires a scanned item with an existing
+reservation and works even when no unreserved slots remain. A deterministic
+transition supplies the reference action. Each state has exactly one action
+that makes progress. The model trains on the original simulator families.
+The two inventory conditions score the same 32 fresh layouts with four
+option orders each and differ only in whether the rules are shown.
+
+| Training order seed | Familiar layouts, pair | Familiar layouts, shared | Inventory, pair | Inventory, shared | Inventory with rules, pair | Inventory with rules, shared |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 41 | 57/128 | 62/128 | 28/128 | 36/128 | 27/128 | 28/128 |
+| 43 | 52/128 | 48/128 | 31/128 | 32/128 | 25/128 | 36/128 |
+| 47 | 50/128 | 54/128 | 33/128 | 43/128 | 32/128 | 32/128 |
+| Mean accuracy | 41.4% | 42.7% | 24.0% | 28.9% | 21.9% | 25.0% |
+
+| Panel | Mean shared minus pair | 95% paired interval |
+| --- | ---: | ---: |
+| Familiar layouts | +1.3 points | −8.3 to +10.9 points |
+| Inventory | +4.9 points | −4.2 to +14.1 points |
+| Inventory with rules | +3.1 points | −8.7 to +14.9 points |
+
+Four-choice chance is 25%. These intervals describe variation across three
+minibatch orders with a shared parent and fixed panels. Option orders
+within each state are correlated. Even the strongest inventory arm averaged
+28.9% accuracy. Requiring the answer to be correct in every option order
+gave 0/32 for the pair arm across all inventory runs and 0–8/32 for shared
+scoring. The next control should establish that the model can learn the
+shared-capacity rule from verified decisions and transfer to new layouts
+within that family. Closed-loop evaluation and scale-up remain open.
+[Paired curves and panel digests](2026-11-30-paired-inventory-transfer.json)
