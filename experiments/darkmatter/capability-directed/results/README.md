@@ -242,3 +242,55 @@ A useful next control is to pair the same item with zero and positive free
 capacity and require the eligibility answer to change only when the reserve
 precondition changes. Keep those pairs separate from the policy training
 panel. [Curves, panel hashes, and focused-query overlap](2026-11-30-inventory-learnability.json)
+
+### Inventory eligibility across zero capacity
+
+For each layout, the named item's state, the other item, and the question
+stay fixed. Reserve eligibility should flip when a free slot opens.
+Eligibility to store with an existing reservation should stay true, and
+eligibility for a blocked item should stay false. The simulator supplies
+the reference answers. A pair earns credit if both capacities are correct
+in both answer orders.
+
+The 48 training layouts pair zero with one or two. The 24 held-out
+development layouts each appear at zero, one, and three. Every layout is
+exclusive to its split. The exact named-item states are also exclusive for
+reserve and blocked items. The two store controls reuse named-item states
+in different layouts because each item ID has only one eligible store state.
+
+The ROCm run promoted the same dense bootstrap through Model Lab's native
+assistant-only trainer, with 759 updates and 32,768 supervised targets. That
+is about 43 passes over the usable targets from 192 rendered training views.
+The native objective also supervises the reply ending, so its target count uses a
+different unit from the earlier answer-only labels.
+
+| Panel at step 759 | Reserve must flip | Store stays eligible | Blocked stays ineligible |
+| --- | ---: | ---: | ---: |
+| Training, zero to assigned positive count | 0/24 | 0/12 | 0/12 |
+| Held out, zero to one | 0/12 | 0/6 | 0/6 |
+| Held out, zero to unseen three | 0/12 | 0/6 | 0/6 |
+
+The parent and all 13 saved continuation generations scored zero fully
+correct pairs on all three panels. Endpoint isolated view accuracy was
+50% on both splits.
+
+The packed training loss prompted a same-checkpoint context check. Of 189
+supervised choice positions in full training blocks, 122 had their complete
+question inside the same block. The CPU check scored those same 122 labels
+with and without the preceding tokens.
+
+| Continuation step | Original packed context | Isolated question | Different prefix at the same position |
+| --- | ---: | ---: | ---: |
+| 0 | 65/122 | 65/122 | 64/121 |
+| 64 | 57/122 | 57/122 | 57/121 |
+| 759 | 122/122 | 65/122 | 81/121 |
+
+At step 759, all 121 examples with a replaceable prefix were correct with
+their original prefix. Replacing it changed 40 predictions while preserving
+the question, answer options, and position. This run shows that low loss on
+the packed examples can overstate fit on standalone questions. A matched
+run with independent examples isolated is the next control. This is one
+training seed and gives no closed-loop or final-test evidence.
+[Checkpoint curves and panel hashes](2026-11-30-inventory-capacity.json),
+[ROCm recipe](../typed-decision-rocm/README.md#inventory-capacity-pairs),
+[Model Lab context isolation follow-up](https://github.com/supernovae/model-lab/issues/817).
