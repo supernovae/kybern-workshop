@@ -294,3 +294,40 @@ training seed and gives no closed-loop or final-test evidence.
 [Checkpoint curves and panel hashes](2026-11-30-inventory-capacity.json),
 [ROCm recipe](../typed-decision-rocm/README.md#inventory-capacity-pairs),
 [Model Lab context isolation follow-up](https://github.com/supernovae/model-lab/issues/817).
+
+### Match supervised exposure across chat packing modes
+
+Both ROCm arms used the same 910,464-parameter parent, the same rendered
+conversations, both option orders, seed 41, a constant learning rate of
+0.0003, and 32,768 supervised targets. The isolated arm gave each full
+conversation its own 512-position row and masked padding. Model Lab's
+regression also checked that replacing a preceding conversation leaves the
+later row's tokens, targets and logits unchanged.
+[Model Lab isolation change](https://github.com/supernovae/model-lab/pull/818)
+
+| Endpoint metric | Contiguous | Isolated |
+| --- | ---: | ---: |
+| Training answer views correct | 96/192 | 96/192 |
+| Held-out answer views correct | 72/144 | 72/144 |
+| Held-out reserve pairs correct, capacity zero to one | 0/12 | 0/12 |
+| Held-out reserve pairs correct, capacity zero to three | 0/12 | 0/12 |
+| Held-out mean probability change under option rotation | 0.9973 | 0.0444 |
+| Held-out mean negative log likelihood over both orders | 3.3345 | 0.6941 |
+| Optimizer updates | 759 | 2,048 |
+| Optimizer update time on the RX 7900 XTX | 16.6 s | 45.3 s |
+| Prepared train and validation arrays | 249,992 bytes | 676,362 bytes |
+
+Both modes also scored zero on the store and blocked stability controls at
+the endpoint. Reserve accuracy stayed at zero under the full-pair metric
+at every saved checkpoint. Tokenization preserved all 192 capacity and
+answer-order comparisons without identical prompts with conflicting labels.
+Isolation reduced answer-letter sensitivity. Its held-out
+loss was close to the uniform binary loss of 0.6931, and it failed to fit
+the isolated training questions. The comparison matches supervised targets
+and uses one training seed. Update counts and elapsed compute differ, and
+there was no closed-loop or final evaluation.
+
+Keep isolation for the next fit check. Start with a capacity-only decision
+and verify fit in both option orders before composing it with item state.
+[Checkpoint curves, data digests, and costs](2026-11-30-chat-isolation.json),
+[matched ROCm recipe](../typed-decision-rocm/README.md#compare-contiguous-and-isolated-training).

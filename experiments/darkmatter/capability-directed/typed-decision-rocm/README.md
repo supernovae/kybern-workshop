@@ -69,3 +69,25 @@ Use each saved generation in turn, and repeat evaluation with
 credit when both capacities are correct in both answer orders. Report
 capacity 0→1 separately from capacity 0→3 because capacity three was
 absent from training.
+
+### Compare contiguous and isolated training
+
+Build `capacity.yaml` as above using the same rendered train and validation
+files and the same bootstrap. Copy `chat-isolation-exposure.overlay.yaml`
+into that work directory and use the Model Lab revision in the run record.
+Both arms use a constant learning rate and 32,768 supervised targets.
+Isolation masks padding and starts each conversation at the first position
+of its own row. The target count is matched and the number of updates varies.
+
+```sh
+klab config compose capacity.yaml chat-isolation-exposure.overlay.yaml --output matched.yaml
+for arm in contiguous isolated; do
+  klab config derive matched.yaml --set "name=darkmatter-inventory-$arm" --set "dataset.chat_packing=$arm" --set "dataset.cache_dir=prepared/$arm" --output "$arm.yaml"
+  klab train "$arm.yaml" --run-id "inventory-$arm-41" --backend rocm --runtime "$ROCM_RUNTIME" --promote "$BOOTSTRAP_RUNS/typed-bootstrap/checkpoints/step_00000256_gen_000003"
+done
+```
+
+Score each saved checkpoint on `train.decisions.jsonl` and
+`heldout.decisions.jsonl`. Model Lab returns each decision's probabilities
+under both answer orders. Use those probabilities to score the full pairs
+and to measure changes under option rotation.

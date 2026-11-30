@@ -1,0 +1,21 @@
+training:
+  seq_len: 512
+  micro_batch_size: 4
+  max_steps: 2300
+  max_tokens: 32768
+optimizer:
+  peak: 0.0003
+  floor: 0.00003
+  warmup_steps: 0
+  lr_schedule: wsd
+evaluation:
+  every_steps: 512
+  max_batches: 32
+checkpoint:
+  every_steps: null
+  every_tokens: 8192
+  save_on_new_best: false
+  keep_periodic: true
+logging:
+  root_dir: runs
+  every_steps: 64

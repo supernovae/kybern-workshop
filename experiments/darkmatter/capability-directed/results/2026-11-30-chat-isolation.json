@@ -1,0 +1,1173 @@
+{
+  "format": "workshop-darkmatter-chat-isolation-v1",
+  "model_lab_commit": "6d309b0a7b1e237a7c03ea0a736b0c14e6c4e7a9",
+  "model_lab_base": "46551b15b63aa6dacd3c2d101c2112b4fc44301e",
+  "model_lab_code_patch_sha256": "8bfbdc751a6659f15390c3e8f3965cfc0b3175dc4f65b5f68a985d1153ee0435",
+  "workshop_base": "c92f3abce02c203026efc1396e8418ade6c17278",
+  "parent_checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+  "backend": "rocm",
+  "device": "AMD Radeon RX 7900 XTX",
+  "seed": 41,
+  "parameters": 910464,
+  "supervised_targets_per_arm": 32768,
+  "train_and_validation_jsonl_sha256": {
+    "train.jsonl": "fc192597d0832703b4a23b9dbd565c96ffa3100f71b44947941028a4a630a449",
+    "validation.jsonl": "05a4d47df6403fcb8abf7c320d02ede3bec309fc3e6484b55ea7565e3cb86674"
+  },
+  "decision_panel_sha256": {
+    "train": "1948883387901e68cfd3ad081cf1ea1f9a8547f9213e21cf7dbcb74c4f2ac3d4",
+    "heldout": "d17486c6b2768be3f6d0c4e17c0c01a9d65bdae6fafc901935093f14dbd1c867"
+  },
+  "tokenizer_checks": {
+    "capacity_order_views_checked": 192,
+    "contradictory_identical_prompts": 0
+  },
+  "training": {
+    "lr_schedule": "constant at 0.0003 (WSD, zero warmup and no decay)",
+    "micro_batch_size": 4,
+    "seq_len": 512,
+    "teacher_calls": 0,
+    "joules": null,
+    "flops": null
+  },
+  "comparison": "Same parent, rendered SFT inputs, seed, runtime, optimizer learning rate, sequence and microbatch shape, and number of supervised target tokens. The row layout changes usable labels per pass and optimizer update count. This is a one-seed development comparison with no closed-loop or equal-compute result.",
+  "arms": {
+    "contiguous": {
+      "run_id": "inventory-contiguous-41",
+      "status": "completed",
+      "config_sha256": "6033b747976d6a030e1327021cc42d114d3c683e15754829c7f5161854c92180",
+      "packed_manifest_sha256": "a957f5bbe6808e367aec4984ffeff30d4237ae2eedb49fcfa583c44dc8c0abcf",
+      "packed_rows": {
+        "memory": "none",
+        "memory_ngram_size": 0,
+        "memory_table_size": 0
+      },
+      "prepared_array_bytes": 249992,
+      "train_invocation_wall_seconds": 44,
+      "train_invocation_gpu_hours": 0.012222,
+      "optimizer_update_seconds": 16.592747761358623,
+      "training_loop_seconds": 18.374669169003027,
+      "optimizer_targets_per_second": 1974.8386747799834,
+      "endpoint": {
+        "backend": "rocm",
+        "bytes": 10980802,
+        "created_at": "2026-11-30T23:29:10.154214+00:00",
+        "engine": "pytorch",
+        "generation_id": 5,
+        "manifest_sha256": "bb429becbd6457149d224a97f0c484571f13c5f4d578ee91040892276b6f0c98",
+        "relative_path": "step_00000759_gen_000005",
+        "resume_level": "full",
+        "step": 759,
+        "tokens_seen": 32768,
+        "validation_loss": 0.7851322650909424,
+        "verification_status": "verified"
+      },
+      "checkpoints": [
+        {
+          "generation": "step_00000000_gen_000001",
+          "checkpoint_sha256": "ff1e200a291cdde1bca803c6d831914036b70ca24ff86f2cae6e3d5a229b8ad2",
+          "updates": 0,
+          "targets": 0,
+          "effective_passes": 0.0,
+          "target_supply": {
+            "eligible_blocks": 70,
+            "full_blocks": 70,
+            "raw_packed_positions": 36288,
+            "trailing_target_positions": 447,
+            "usable_supervised_targets_per_pass": 756,
+            "zero_target_blocks_skipped": 0
+          },
+          "validation_loss": 1.408173247746059,
+          "train": {
+            "decisions": 96,
+            "views": 192,
+            "correct_views": 96,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.3979759,
+            "mean_nll_both_orders": 0.77987,
+            "pairs": {
+              "assigned_positive": {
+                "blocked_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -7.85e-05
+                },
+                "reserve_switch": {
+                  "pairs": 24,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -7.57e-05
+                },
+                "store_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -7.63e-05
+                }
+              }
+            },
+            "evaluation_sha256": "a2806387b4bb37b0a968b15c6a73b97456e1514323da6f7d19a7167b4d2a7f18"
+          },
+          "heldout": {
+            "decisions": 72,
+            "views": 144,
+            "correct_views": 72,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.350887,
+            "mean_nll_both_orders": 0.7632513,
+            "pairs": {
+              "1": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 5.97e-05
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 6.11e-05
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 6.54e-05
+                }
+              },
+              "3": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0009331
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0009321
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0009383
+                }
+              }
+            },
+            "evaluation_sha256": "bc8e7808f544e27b7a6f1429253c15e4a106ebb4407f2e4d924751b208899ce4"
+          }
+        },
+        {
+          "generation": "step_00000190_gen_000002",
+          "checkpoint_sha256": "969fb0bbdddc8841d65a672ea0053abb3846635e035cb932f8fc908bffb38488",
+          "updates": 190,
+          "targets": 8200,
+          "effective_passes": 10.846560846560847,
+          "target_supply": {
+            "eligible_blocks": 70,
+            "full_blocks": 70,
+            "raw_packed_positions": 36288,
+            "trailing_target_positions": 447,
+            "usable_supervised_targets_per_pass": 756,
+            "zero_target_blocks_skipped": 0
+          },
+          "validation_loss": null,
+          "train": {
+            "decisions": 96,
+            "views": 192,
+            "correct_views": 97,
+            "both_orders_correct": 3,
+            "mean_option_order_tv": 0.0714157,
+            "mean_nll_both_orders": 0.6967714,
+            "pairs": {
+              "assigned_positive": {
+                "blocked_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 2,
+                  "positive_minus_zero_yes_probability": -0.0001615
+                },
+                "reserve_switch": {
+                  "pairs": 24,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 1,
+                  "positive_minus_zero_yes_probability": -0.0001744
+                },
+                "store_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0001311
+                }
+              }
+            },
+            "evaluation_sha256": "0562a5aee38c2d474a8380bc80340ceaed3f55ad605b59a5d75ef816bced95e5"
+          },
+          "heldout": {
+            "decisions": 72,
+            "views": 144,
+            "correct_views": 75,
+            "both_orders_correct": 3,
+            "mean_option_order_tv": 0.0830827,
+            "mean_nll_both_orders": 0.6999624,
+            "pairs": {
+              "1": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.000204
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 3,
+                  "positive_minus_zero_yes_probability": -0.0002175
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0002152
+                }
+              },
+              "3": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 0.000148
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 3,
+                  "positive_minus_zero_yes_probability": 0.0001018
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 0.0001403
+                }
+              }
+            },
+            "evaluation_sha256": "c61b49fc3afce18ab54adadfd94c7e11202b84e4a844be4a8351731cae1467f7"
+          }
+        },
+        {
+          "generation": "step_00000380_gen_000003",
+          "checkpoint_sha256": "ceefb74d24e9e7793c0935602dc219d85aa4a682abbef1d5594d74266848868e",
+          "updates": 380,
+          "targets": 16428,
+          "effective_passes": 21.73015873015873,
+          "target_supply": {
+            "eligible_blocks": 70,
+            "full_blocks": 70,
+            "raw_packed_positions": 36288,
+            "trailing_target_positions": 447,
+            "usable_supervised_targets_per_pass": 756,
+            "zero_target_blocks_skipped": 0
+          },
+          "validation_loss": null,
+          "train": {
+            "decisions": 96,
+            "views": 192,
+            "correct_views": 96,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.3863466,
+            "mean_nll_both_orders": 0.7814169,
+            "pairs": {
+              "assigned_positive": {
+                "blocked_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.000133
+                },
+                "reserve_switch": {
+                  "pairs": 24,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0001919
+                },
+                "store_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0001809
+                }
+              }
+            },
+            "evaluation_sha256": "12898770efd4836ffaebeda18e378aa6ad69f8f93b9fd13fa97b2536f14e51cb"
+          },
+          "heldout": {
+            "decisions": 72,
+            "views": 144,
+            "correct_views": 72,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.4154015,
+            "mean_nll_both_orders": 0.7916614,
+            "pairs": {
+              "1": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -8.18e-05
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0001024
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0001116
+                }
+              },
+              "3": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0003959
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0004027
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.000397
+                }
+              }
+            },
+            "evaluation_sha256": "124a68148574164667e1f0086dee390a474e364e869d667b87b471a00b119a23"
+          }
+        },
+        {
+          "generation": "step_00000570_gen_000004",
+          "checkpoint_sha256": "0b40bcf086ea215cfe57024c72349a1e13c4fee5cb87e14bf017452cd4ed6ad3",
+          "updates": 570,
+          "targets": 24632,
+          "effective_passes": 32.58201058201058,
+          "target_supply": {
+            "eligible_blocks": 70,
+            "full_blocks": 70,
+            "raw_packed_positions": 36288,
+            "trailing_target_positions": 447,
+            "usable_supervised_targets_per_pass": 756,
+            "zero_target_blocks_skipped": 0
+          },
+          "validation_loss": null,
+          "train": {
+            "decisions": 96,
+            "views": 192,
+            "correct_views": 96,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.5407748,
+            "mean_nll_both_orders": 0.9513062,
+            "pairs": {
+              "assigned_positive": {
+                "blocked_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -3.3e-05
+                },
+                "reserve_switch": {
+                  "pairs": 24,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -2.57e-05
+                },
+                "store_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -2.2e-05
+                }
+              }
+            },
+            "evaluation_sha256": "d76f7344c6a839c7d287b6359d4a582175ee10133aace8dc5f0d87cb95727f39"
+          },
+          "heldout": {
+            "decisions": 72,
+            "views": 144,
+            "correct_views": 72,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.5166803,
+            "mean_nll_both_orders": 0.9175444,
+            "pairs": {
+              "1": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0001101
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -3.74e-05
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -7.56e-05
+                }
+              },
+              "3": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 3.45e-05
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 9.8e-06
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 7.42e-05
+                }
+              }
+            },
+            "evaluation_sha256": "34a605f8f97d47bef8cf3597bb91605cf8216084a6e2f6053ae6ca3a444ce588"
+          }
+        },
+        {
+          "generation": "step_00000759_gen_000005",
+          "checkpoint_sha256": "bb429becbd6457149d224a97f0c484571f13c5f4d578ee91040892276b6f0c98",
+          "updates": 759,
+          "targets": 32768,
+          "effective_passes": 43.34391534391534,
+          "target_supply": {
+            "eligible_blocks": 70,
+            "full_blocks": 70,
+            "raw_packed_positions": 36288,
+            "trailing_target_positions": 447,
+            "usable_supervised_targets_per_pass": 756,
+            "zero_target_blocks_skipped": 0
+          },
+          "validation_loss": 0.7851322650909424,
+          "train": {
+            "decisions": 96,
+            "views": 192,
+            "correct_views": 96,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.9967804,
+            "mean_nll_both_orders": 3.2679051,
+            "pairs": {
+              "assigned_positive": {
+                "blocked_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 3e-07
+                },
+                "reserve_switch": {
+                  "pairs": 24,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 4e-07
+                },
+                "store_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -4e-07
+                }
+              }
+            },
+            "evaluation_sha256": "81854ea8c9d4c77e7d827e9034118a2fa227d1addd6e969cde6cfc367463d76c"
+          },
+          "heldout": {
+            "decisions": 72,
+            "views": 144,
+            "correct_views": 72,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.997318,
+            "mean_nll_both_orders": 3.3345282,
+            "pairs": {
+              "1": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -5e-07
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 1e-07
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -3e-07
+                }
+              },
+              "3": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 7e-07
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 1.1e-06
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 1.2e-06
+                }
+              }
+            },
+            "evaluation_sha256": "3736b16c241b91f29ea94866a5ac678a0bdcef52d278df0c97d25ea359356241"
+          }
+        }
+      ]
+    },
+    "isolated": {
+      "run_id": "inventory-isolated-41",
+      "status": "completed",
+      "config_sha256": "9a9f5a3cf961c291353b593c504f2f093cbb2b9ef4b717ebb51b5570ccc3473d",
+      "packed_manifest_sha256": "cc6b4056f581671dee8cfa1847114715c82fb5a4cc464a9f7fb12ab70f28f8d7",
+      "packed_rows": {
+        "chat_row_tokens": 512,
+        "memory": "none",
+        "memory_ngram_size": 0,
+        "memory_table_size": 0
+      },
+      "prepared_array_bytes": 676362,
+      "train_invocation_wall_seconds": 76,
+      "train_invocation_gpu_hours": 0.021111,
+      "optimizer_update_seconds": 45.30590189124632,
+      "training_loop_seconds": 49.034753560990794,
+      "optimizer_targets_per_second": 723.2611786132702,
+      "endpoint": {
+        "backend": "rocm",
+        "bytes": 10980802,
+        "created_at": "2026-11-30T23:30:24.998507+00:00",
+        "engine": "pytorch",
+        "generation_id": 5,
+        "manifest_sha256": "5674bf2d7d5a7bae501c353022a0c846bea5f6da90b692b308d647c7b9c061b0",
+        "relative_path": "step_00002048_gen_000005",
+        "resume_level": "full",
+        "step": 2048,
+        "tokens_seen": 32768,
+        "validation_loss": 0.17446453289853203,
+        "verification_status": "verified"
+      },
+      "checkpoints": [
+        {
+          "generation": "step_00000000_gen_000001",
+          "checkpoint_sha256": "f926eed4fcaee8e8576d6598abc86d061a8ff1e226cff99b1099e4918717bc49",
+          "updates": 0,
+          "targets": 0,
+          "effective_passes": 0.0,
+          "target_supply": {
+            "eligible_blocks": 192,
+            "full_blocks": 192,
+            "raw_packed_positions": 98305,
+            "trailing_target_positions": 0,
+            "usable_supervised_targets_per_pass": 768,
+            "zero_target_blocks_skipped": 0
+          },
+          "validation_loss": 1.7672460211647882,
+          "train": {
+            "decisions": 96,
+            "views": 192,
+            "correct_views": 96,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.3979759,
+            "mean_nll_both_orders": 0.77987,
+            "pairs": {
+              "assigned_positive": {
+                "blocked_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -7.85e-05
+                },
+                "reserve_switch": {
+                  "pairs": 24,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -7.57e-05
+                },
+                "store_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -7.63e-05
+                }
+              }
+            },
+            "evaluation_sha256": "296b5ea2ea2ec8a5d472c47dd5c0124ef969d61171da468c39db9d5279e4ddab"
+          },
+          "heldout": {
+            "decisions": 72,
+            "views": 144,
+            "correct_views": 72,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.350887,
+            "mean_nll_both_orders": 0.7632513,
+            "pairs": {
+              "1": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 5.97e-05
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 6.11e-05
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 6.54e-05
+                }
+              },
+              "3": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0009331
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0009321
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0009383
+                }
+              }
+            },
+            "evaluation_sha256": "b4bde5ef7f0e267c0654a676c23d2c3963d6effa573af923cf928f48038eae25"
+          }
+        },
+        {
+          "generation": "step_00000512_gen_000002",
+          "checkpoint_sha256": "963a8a42eae626ede85c035e04675f3eef8850de3899194fb1f4d13380487847",
+          "updates": 512,
+          "targets": 8192,
+          "effective_passes": 10.666666666666666,
+          "target_supply": {
+            "eligible_blocks": 192,
+            "full_blocks": 192,
+            "raw_packed_positions": 98305,
+            "trailing_target_positions": 0,
+            "usable_supervised_targets_per_pass": 768,
+            "zero_target_blocks_skipped": 0
+          },
+          "validation_loss": 0.1855913396510813,
+          "train": {
+            "decisions": 96,
+            "views": 192,
+            "correct_views": 96,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.235368,
+            "mean_nll_both_orders": 0.7216429,
+            "pairs": {
+              "assigned_positive": {
+                "blocked_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 2e-07
+                },
+                "reserve_switch": {
+                  "pairs": 24,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 4e-07
+                },
+                "store_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 5e-07
+                }
+              }
+            },
+            "evaluation_sha256": "fe85c507785559a803f89ea871ade7a55791bdbf80416fd6e3bbb67fe2e11ecc"
+          },
+          "heldout": {
+            "decisions": 72,
+            "views": 144,
+            "correct_views": 72,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.2359487,
+            "mean_nll_both_orders": 0.7217843,
+            "pairs": {
+              "1": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -1e-07
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 1e-07
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 2e-07
+                }
+              },
+              "3": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 1.9e-06
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 2.1e-06
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 2.2e-06
+                }
+              }
+            },
+            "evaluation_sha256": "a507758f5eff91f18b04dcddd89aca5b3c07f0d54db46db9bd0838fd718d2b54"
+          }
+        },
+        {
+          "generation": "step_00001024_gen_000003",
+          "checkpoint_sha256": "173b44521db28554975fc7e0445dda94d6c0f349494af60c26e7e1e5b7b765c4",
+          "updates": 1024,
+          "targets": 16384,
+          "effective_passes": 21.333333333333332,
+          "target_supply": {
+            "eligible_blocks": 192,
+            "full_blocks": 192,
+            "raw_packed_positions": 98305,
+            "trailing_target_positions": 0,
+            "usable_supervised_targets_per_pass": 768,
+            "zero_target_blocks_skipped": 0
+          },
+          "validation_loss": 0.17355018191867405,
+          "train": {
+            "decisions": 96,
+            "views": 192,
+            "correct_views": 96,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.1766964,
+            "mean_nll_both_orders": 0.7090068,
+            "pairs": {
+              "assigned_positive": {
+                "blocked_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -1e-07
+                },
+                "reserve_switch": {
+                  "pairs": 24,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 0.0
+                },
+                "store_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 1e-07
+                }
+              }
+            },
+            "evaluation_sha256": "80da8c57c0981827738f3cb7d0d750128f65ef11464ef48d208566ab4c770f28"
+          },
+          "heldout": {
+            "decisions": 72,
+            "views": 144,
+            "correct_views": 72,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.1766954,
+            "mean_nll_both_orders": 0.7090068,
+            "pairs": {
+              "1": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -1e-07
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 1e-07
+                }
+              },
+              "3": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -1e-07
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -3e-07
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0
+                }
+              }
+            },
+            "evaluation_sha256": "0abb507a2e5ef4d806de1acf4780dd8d7f15e33d49007c831d763668b2e7cd64"
+          }
+        },
+        {
+          "generation": "step_00001536_gen_000004",
+          "checkpoint_sha256": "c437be51b3241c580960d0d77f6fbd70e3c532a5d0ce4d7cabda1fa38b02110b",
+          "updates": 1536,
+          "targets": 24576,
+          "effective_passes": 32.0,
+          "target_supply": {
+            "eligible_blocks": 192,
+            "full_blocks": 192,
+            "raw_packed_positions": 98305,
+            "trailing_target_positions": 0,
+            "usable_supervised_targets_per_pass": 768,
+            "zero_target_blocks_skipped": 0
+          },
+          "validation_loss": 0.17260116007592943,
+          "train": {
+            "decisions": 96,
+            "views": 192,
+            "correct_views": 96,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.1203906,
+            "mean_nll_both_orders": 0.7004471,
+            "pairs": {
+              "assigned_positive": {
+                "blocked_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 1e-07
+                },
+                "reserve_switch": {
+                  "pairs": 24,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0
+                },
+                "store_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -1e-07
+                }
+              }
+            },
+            "evaluation_sha256": "208edc33c34e142c8a0dd7239c66d1e5d6f005bdee2907a9bd7aea3b929aaaed"
+          },
+          "heldout": {
+            "decisions": 72,
+            "views": 144,
+            "correct_views": 72,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.1203876,
+            "mean_nll_both_orders": 0.7004473,
+            "pairs": {
+              "1": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -4e-07
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 0.0
+                }
+              },
+              "3": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -2e-07
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0
+                }
+              }
+            },
+            "evaluation_sha256": "d6a67ff746c3571f4b409c4c1bd138d7a65695f125bed2a4adea01c3481b4ab6"
+          }
+        },
+        {
+          "generation": "step_00002048_gen_000005",
+          "checkpoint_sha256": "5674bf2d7d5a7bae501c353022a0c846bea5f6da90b692b308d647c7b9c061b0",
+          "updates": 2048,
+          "targets": 32768,
+          "effective_passes": 42.666666666666664,
+          "target_supply": {
+            "eligible_blocks": 192,
+            "full_blocks": 192,
+            "raw_packed_positions": 98305,
+            "trailing_target_positions": 0,
+            "usable_supervised_targets_per_pass": 768,
+            "zero_target_blocks_skipped": 0
+          },
+          "validation_loss": 0.17446453289853203,
+          "train": {
+            "decisions": 96,
+            "views": 192,
+            "correct_views": 96,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.044365,
+            "mean_nll_both_orders": 0.6941322,
+            "pairs": {
+              "assigned_positive": {
+                "blocked_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -1e-07
+                },
+                "reserve_switch": {
+                  "pairs": 24,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 1e-07
+                },
+                "store_stable": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -1e-07
+                }
+              }
+            },
+            "evaluation_sha256": "d9feec298f890c562c4a61b4b103746bea92f0ccb6f2b42d8915a0b993bbeba3"
+          },
+          "heldout": {
+            "decisions": 72,
+            "views": 144,
+            "correct_views": 72,
+            "both_orders_correct": 0,
+            "mean_option_order_tv": 0.044366,
+            "mean_nll_both_orders": 0.6941322,
+            "pairs": {
+              "1": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": 1e-07
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0
+                }
+              },
+              "3": {
+                "blocked_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -1e-07
+                },
+                "reserve_switch": {
+                  "pairs": 12,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -1e-07
+                },
+                "store_stable": {
+                  "pairs": 6,
+                  "both_capacities_both_orders": 0,
+                  "positive_both_orders": 0,
+                  "zero_both_orders": 0,
+                  "positive_minus_zero_yes_probability": -0.0
+                }
+              }
+            },
+            "evaluation_sha256": "e563786eb76348b60f2ee8fe1bdb6ef728f552e72ca7578dc56fb38aa5627ba9"
+          }
+        }
+      ]
+    }
+  }
+}
