@@ -331,3 +331,45 @@ Keep isolation for the next fit check. Start with a capacity-only decision
 and verify fit in both option orders before composing it with item state.
 [Checkpoint curves, data digests, and costs](2026-11-30-chat-isolation.json),
 [matched ROCm recipe](../typed-decision-rocm/README.md#compare-contiguous-and-isolated-training).
+
+### Capacity-only fit and transfer
+
+The prompt supplied only `unreserved_slots`. The answer
+was yes for positive counts and no for zero. Training used twelve wordings,
+each shown at zero and either one or two, and both answer orders. Eight
+new wordings tested zero against both seen counts and two new counts, three
+and seven. A separate test used the training wordings with new positive
+counts and reused the matching zero-count training questions as controls.
+
+All three continuations used the same 910,464-parameter bootstrap, isolated
+128-position rows, 2,048 updates, and 32,768 supervised targets per seed.
+Optimizer update time ranged from 43.8 to 46.6 seconds on the RX 7900 XTX.
+The bootstrap scored zero on every full-pair panel. A pair earns credit if
+both counts are correct under both answer orders.
+
+| Seed | Training pairs | Training wording, count 3 | Training wording, count 7 | New wording, counts 1 and 2 | New wording, counts 3 and 7 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 41 | 12/12 | 12/12 | 12/12 | 16/16 | 16/16 |
+| 43 | 0/12 | 0/12 | 0/12 | 0/16 | 0/16 |
+| 47 | 12/12 | 12/12 | 12/12 | 16/16 | 16/16 |
+
+Two seeds transferred the same binary rule to every combination tested.
+Seed 43 scored zero training pairs at every saved checkpoint. At its
+endpoint, mean yes probability was about 0.5 for both zero and positive
+counts on training wordings. The runs share data, parent and hardware.
+The score spread measures sensitivity to the training seed
+on this fixture. Wording and count pairs share questions, so their scores
+do not supply independent samples for uncertainty estimates.
+
+Training fit also hid changes in transfer. Seed 41 scored 12/12 on
+training pairs at every scored checkpoint from 8,192 targets onward.
+Its new-wording score at count seven went from 6/8 to 2/8 to 0/8 before
+reaching 8/8 at the endpoint. Seed 47 first passed every pair at 16,384
+targets, then missed one pair for each unseen count on training wording
+at 24,576 targets. Track the held-out curves alongside fit.
+
+Check the failed seed under a matched optimizer change before combining
+capacity with item eligibility. The experiment covers one schema field and
+one synthetic rule. Item binding, execution, and sealed final tasks remain
+open. [Per-seed checkpoint curves and costs](2026-11-30-capacity-only.json),
+[ROCm recipe](../typed-decision-rocm/README.md#capacity-only-fit-check).
