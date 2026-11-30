@@ -1,0 +1,18 @@
+description: Grouped-query attention and four routed SwiGLU experts, one selected per token, plus an always-on shared expert.
+model:
+  vocab_size: 16384
+  hidden_dim: 768
+  num_layers: 12
+  num_heads: 12
+  num_kv_heads: 4
+  ffn_dim: 1536
+  max_seq_len: 8192
+  tie_embeddings: true
+  ffn: moe
+  num_experts: 4
+  experts_per_token: 1
+  shared_expert: true
+  router_aux_loss_coefficient: 0.01
+attention:
+  kind: dense
+  implementation: sdpa
