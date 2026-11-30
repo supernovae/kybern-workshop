@@ -1,0 +1,253 @@
+{
+  "format": "workshop-darkmatter-policy-rehearsal-v1",
+  "runtime": "RX 7900 XTX, WSL2 ROCm, PyTorch FP32",
+  "lab_patch_commit": "8cbf24c35490aaa4388812563023c7f1ea11fb41",
+  "training": {
+    "try_id": "try-20261130T210427Z-ee14f04a",
+    "status": "completed",
+    "code": {
+      "git_commit": "187f8d6a5874c9629390a7cf6c0670cae14432f6",
+      "git_dirty": true,
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d"
+    },
+    "seed": {
+      "baseline": 1,
+      "candidate": 1,
+      "changed_by_delta": false,
+      "override": null
+    },
+    "comparison": {
+      "checks": {
+        "finite_losses": true,
+        "same_eval_protocol": true,
+        "same_scored_targets": true,
+        "same_tokenizer": true,
+        "same_training_data": true,
+        "same_validation_data": true,
+        "validation_distinct_from_train": true
+      },
+      "comparable": true,
+      "failed": [],
+      "heldout_delta": -0.22012874584843,
+      "heldout_relative": -0.03663438864041688,
+      "metric": "loss",
+      "verdict": "CANDIDATE_LOWER_LOSS"
+    },
+    "record_sha256": "88552ec7fb79665c1d01d941d6e5994ed66d3c8edf3cb973a0a053fdaefe3627",
+    "arms": {
+      "baseline": {
+        "run_id": "lab-base-2990cfefeeffb251-try-20261130T210427Z-ee14f04a",
+        "checkpoint_sha256": "4607e3d61a68c05b10c9fb0b3a2bbc6c2736d2e6130b0ca3cb62b6c9be487862",
+        "status": "completed",
+        "parameters": 984000,
+        "step": 2,
+        "tokens_seen": 1024,
+        "training_targets_applied": 1024,
+        "train_seconds": 17.413,
+        "heldout": {
+          "batches": 1,
+          "loss": 6.0088008567330915,
+          "ms_per_token": 0.04671707568348893,
+          "perplexity": 406.9949822461634,
+          "split": "validation",
+          "valid_targets": 414,
+          "window_counts": [
+            414
+          ],
+          "window_sums": [
+            2487.6435546875
+          ]
+        }
+      },
+      "candidate": {
+        "run_id": "lab-try-20261130T210427Z-ee14f04a",
+        "checkpoint_sha256": "b634523f8b4c6c6f05a8f309b66cc86dd8868026901ab60d416d2755fd8e3cc8",
+        "status": "completed",
+        "parameters": 984000,
+        "step": 2,
+        "tokens_seen": 1024,
+        "training_targets_applied": 1024,
+        "train_seconds": 15.219,
+        "heldout": {
+          "batches": 1,
+          "loss": 5.7886721108846615,
+          "ms_per_token": 0.005129095214329027,
+          "perplexity": 326.5790755220729,
+          "split": "validation",
+          "valid_targets": 414,
+          "window_counts": [
+            414
+          ],
+          "window_sums": [
+            2396.51025390625
+          ]
+        }
+      }
+    }
+  },
+  "collection": {
+    "receipt_sha256": "b10c5bb78c894269ca000f08d9c948edeea2217e3e9cd0f70b752488e791d2f0",
+    "trace_pairs": 2,
+    "changed_program_pairs": 0,
+    "validation_traces": 1,
+    "training_inputs_ready": true
+  },
+  "evaluations": [
+    {
+      "run_id": "lab-base-2990cfefeeffb251-try-20261130T210427Z-ee14f04a",
+      "step": 2,
+      "tokens_seen": 1024,
+      "checkpoint_sha256": "4607e3d61a68c05b10c9fb0b3a2bbc6c2736d2e6130b0ca3cb62b6c9be487862",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "5356a120553ee88d25159ece22c4473eb46e304531c808cc93369e856e53d130",
+      "data_sha256": {
+        "train": "b5436e5e3ef13979ce27c31de789332964c5edf542608faa8cea6eb6aec5ae85",
+        "validation": "5e65e33f430f9a342a8e5848f91a9a9f1d495f206e9bf6c545653a9a879ad992"
+      },
+      "suite_sha256": "047579f71982c2e1ffa8c83f54b8685725ddaa79e422d771bde5d5db8fe1d78d",
+      "collection_sha256": "b10c5bb78c894269ca000f08d9c948edeea2217e3e9cd0f70b752488e791d2f0",
+      "metrics": {
+        "attempts": [
+          {
+            "programs": 2,
+            "episodes": 4,
+            "completion_rate": 0.0,
+            "invalid_program_rate": 1.0,
+            "heldout_steps": 0,
+            "development_steps": 0,
+            "input_tokens": 2337,
+            "output_tokens": 0,
+            "wall_seconds": 0.37691596399236005
+          },
+          {
+            "programs": 2,
+            "episodes": 4,
+            "completion_rate": 0.0,
+            "invalid_program_rate": 1.0,
+            "heldout_steps": 0,
+            "development_steps": 0,
+            "input_tokens": 2565,
+            "output_tokens": 0,
+            "wall_seconds": 0.010797073016874492
+          }
+        ],
+        "selected": {
+          "programs": 2,
+          "episodes": 4,
+          "completion_rate": 0.0,
+          "invalid_program_rate": 1.0,
+          "heldout_steps": 0,
+          "development_steps": 0,
+          "input_tokens": 4902,
+          "output_tokens": 0,
+          "wall_seconds": 0.38771303700923454
+        }
+      },
+      "evaluation_sha256": "848863bf5d9fc315526efbde59bf6ba50559d7bfcb66e665b784bcb37b065e71"
+    },
+    {
+      "run_id": "lab-try-20261130T210427Z-ee14f04a",
+      "step": 2,
+      "tokens_seen": 1024,
+      "checkpoint_sha256": "b634523f8b4c6c6f05a8f309b66cc86dd8868026901ab60d416d2755fd8e3cc8",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "5356a120553ee88d25159ece22c4473eb46e304531c808cc93369e856e53d130",
+      "data_sha256": {
+        "train": "8ebe39f8dad90166e490758a0c3ac21ba50899582f5343429ac99607e587fc1d",
+        "validation": "5e65e33f430f9a342a8e5848f91a9a9f1d495f206e9bf6c545653a9a879ad992"
+      },
+      "suite_sha256": "047579f71982c2e1ffa8c83f54b8685725ddaa79e422d771bde5d5db8fe1d78d",
+      "collection_sha256": "b10c5bb78c894269ca000f08d9c948edeea2217e3e9cd0f70b752488e791d2f0",
+      "metrics": {
+        "attempts": [
+          {
+            "programs": 2,
+            "episodes": 4,
+            "completion_rate": 0.0,
+            "invalid_program_rate": 1.0,
+            "heldout_steps": 0,
+            "development_steps": 0,
+            "input_tokens": 2337,
+            "output_tokens": 0,
+            "wall_seconds": 0.37009571997623425
+          },
+          {
+            "programs": 2,
+            "episodes": 4,
+            "completion_rate": 0.0,
+            "invalid_program_rate": 1.0,
+            "heldout_steps": 0,
+            "development_steps": 0,
+            "input_tokens": 2565,
+            "output_tokens": 0,
+            "wall_seconds": 0.0142361169855576
+          }
+        ],
+        "selected": {
+          "programs": 2,
+          "episodes": 4,
+          "completion_rate": 0.0,
+          "invalid_program_rate": 1.0,
+          "heldout_steps": 0,
+          "development_steps": 0,
+          "input_tokens": 4902,
+          "output_tokens": 0,
+          "wall_seconds": 0.38433183696179185
+        }
+      },
+      "evaluation_sha256": "8113f9f4840fb1eb9ff6075fffde433efa77851da76febb37b951481bf5a814d"
+    },
+    {
+      "run_id": "policy-parent",
+      "step": 20,
+      "tokens_seen": 870,
+      "checkpoint_sha256": "4dac5cf136e0c78d890f7f7832c5e2b97b47633d72f1f3d164d41d51670ed5c8",
+      "source_identity_sha256": "3b45e9007b0c595ee4542c5d26730615f51b63cbee133bf8ce05d96cfdca5a9d",
+      "tokenizer_sha256": "5356a120553ee88d25159ece22c4473eb46e304531c808cc93369e856e53d130",
+      "data_sha256": {
+        "train": "640e91eb12ec0811e0e0232140734018e88bc2ff4ad7fe12e1dfcb5d998d911a",
+        "validation": "757e662f7a7aff316c0a9d15c45536efce9d20290dc8c8c49f55c29f360b0bc2"
+      },
+      "suite_sha256": "047579f71982c2e1ffa8c83f54b8685725ddaa79e422d771bde5d5db8fe1d78d",
+      "collection_sha256": "b10c5bb78c894269ca000f08d9c948edeea2217e3e9cd0f70b752488e791d2f0",
+      "metrics": {
+        "attempts": [
+          {
+            "programs": 2,
+            "episodes": 4,
+            "completion_rate": 0.0,
+            "invalid_program_rate": 1.0,
+            "heldout_steps": 0,
+            "development_steps": 0,
+            "input_tokens": 2337,
+            "output_tokens": 2,
+            "wall_seconds": 0.45992892600770574
+          },
+          {
+            "programs": 2,
+            "episodes": 4,
+            "completion_rate": 0.0,
+            "invalid_program_rate": 1.0,
+            "heldout_steps": 0,
+            "development_steps": 0,
+            "input_tokens": 2567,
+            "output_tokens": 2,
+            "wall_seconds": 0.01557474299625028
+          }
+        ],
+        "selected": {
+          "programs": 2,
+          "episodes": 4,
+          "completion_rate": 0.0,
+          "invalid_program_rate": 1.0,
+          "heldout_steps": 0,
+          "development_steps": 0,
+          "input_tokens": 4904,
+          "output_tokens": 4,
+          "wall_seconds": 0.475503669003956
+        }
+      },
+      "evaluation_sha256": "062f603efaec2ac47f4f237f351867bc258d0fd139806aca43b1b585b5bbfb95"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+teacher:
+  endpoint: http://127.0.0.1:8719/v1/chat/completions
+  model: scripted-policy-fixture
+  revision: ba7e6363f82a62f53f5e0c7e4146350bffde63f7ec20b23c2d5c31c6c137e651
+  temperature: 0
+seeds:
+- 41
+revisions: 1
+max_new_tokens: 256
+validation_tasks:
+- build_test-8
+- targeted_rerun-8
+tasks:
+- id: build_test-4
+  family: build_test
+  size: 4
+  step_limit: 8
+  development:
+  - 104000
+  - 104001
+  heldout:
+  - 104002
+  - 104003
+  - 104004
+  - 104005
+- id: build_test-6
+  family: build_test
+  size: 6
+  step_limit: 12
+  development:
+  - 106000
+  - 106001
+  heldout:
+  - 106002
+  - 106003
+  - 106004
+  - 106005
+- id: build_test-8
+  family: build_test
+  size: 8
+  step_limit: 16
+  development:
+  - 108000
+  - 108001
+  heldout:
+  - 108002
+  - 108003
+  - 108004
+  - 108005
+- id: targeted_rerun-4
+  family: targeted_rerun
+  size: 4
+  step_limit: 8
+  development:
+  - 204000
+  - 204001
+  heldout:
+  - 204002
+  - 204003
+  - 204004
+  - 204005
+- id: targeted_rerun-6
+  family: targeted_rerun
+  size: 6
+  step_limit: 12
+  development:
+  - 206000
+  - 206001
+  heldout:
+  - 206002
+  - 206003
+  - 206004
+  - 206005
+- id: targeted_rerun-8
+  family: targeted_rerun
+  size: 8
+  step_limit: 16
+  development:
+  - 208000
+  - 208001
+  heldout:
+  - 208002
+  - 208003
+  - 208004
+  - 208005

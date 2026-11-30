@@ -8,6 +8,10 @@ tokenizer and evaluation settings are available. The current [DevMind recipe](..
 does not supply that older checkpoint. Record it as unavailable until verified.
 Use same-size, same-seed DarkMatter controls for treatment effects.
 
+The [results index](results/README.md) follows the ROCm experiments from
+policy rehearsal and Engram through typed decisions and action widening.
+It links each run to its checkpoint scores or collection receipts.
+
 ## First run
 
 Copy the Workshop synthetic recipe to a fresh work directory. Use an activated

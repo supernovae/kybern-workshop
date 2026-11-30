@@ -1,0 +1,13 @@
+name: darkmatter-typed-single-view
+dataset:
+  train_path: single-view/train.jsonl
+  validation_path: single-view/validation.jsonl
+  cache_dir: prepared/single-view
+  train_max_documents: 40000
+  train_max_tokens: 16000000
+training:
+  max_steps: 384
+  max_tokens: 4096
+optimizer:
+  peak: 0.0006
+  floor: 6.0e-05

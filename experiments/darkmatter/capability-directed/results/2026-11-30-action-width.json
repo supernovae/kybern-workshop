@@ -1,0 +1,322 @@
+{
+  "format": "workshop-darkmatter-action-width-v1",
+  "protocol": {
+    "purpose": "Single-seed controlled widening. Decision scoring only.",
+    "seed": 41,
+    "learning_rate": 0.0003,
+    "updates": 2048,
+    "batch": 8,
+    "fit_threshold": 0.9,
+    "fresh_screen_threshold": 0.75,
+    "device": "AMD Radeon RX 7900 XTX",
+    "torch": "2.15.0+rocm10.0",
+    "action_sources_sha256": {
+      "train": "c604e9e4d49b344c1c56d616812e98e17c172fbb941db078c2c9e0aaa87d6103",
+      "fresh": "54e8441389f2dd62f8ec5fbbf48ddf2ecb76d66890c63cd8cdbed8311ef82ea5"
+    },
+    "source_action_receipt_sha256": "c3ce5d5cd78aba87db0c09c749adbfdd5a33d1f8951a6880e52419eeb7a86026",
+    "script_sha256": "664ca4e24af3b9dc7ba260f1d1a8fbde74368d0d8ddd08fec24a036b84ca0c24",
+    "helper_sha256": "7dd63e211efb054da7c0de6bd3b0831395c07a23b449f6f1aed51da99cb25f89",
+    "control": "Both arms see the same two items. Four-choice adds both nonprogressing actions for the other item. Four views per case keep targets and updates matched.",
+    "parent": {
+      "generation": "step_00000256_gen_000003",
+      "run_id": "typed-bootstrap",
+      "checkpoint_sha256": "b3cfc4278bf9e8eb074ca48a5b019626eca9f3f10d89701f8ff930855752da3d",
+      "parameters": 910464
+    },
+    "outputs": {
+      "2-curve.jsonl": "830a76353413dd544412f02f010ac4bc9a7029d81dd65ac9621c7f6d6c5a8ad5",
+      "2-fit.jsonl": "02ed9dc2b313c75eeb6ef70a33955fbbe6ff4d46d23b4803e235322277c9ee49",
+      "2-fresh.jsonl": "7cda5046c5d1cc53ef7cda76a90c924c59c4912648eaf141cbe4da9c74628021",
+      "4-curve.jsonl": "5771f300ab025d86d8b9ec4bc88e797f7c4cd96a8e0b2ff863f1e7a0c1cdd31e",
+      "4-fit.jsonl": "5d91196cb2210853ab5b63ed969c54aa1130b82c26735ce444d7f0d167fe601b",
+      "4-fresh.jsonl": "5b7ad4d6392f95e28e04dcff601b51ec6ef1b27a49f0b8c21c909f39a7f62eac"
+    }
+  },
+  "curves": {
+    "2": [
+      {
+        "choices": 2,
+        "step": 0,
+        "targets": 0,
+        "unpadded_prompt_tokens": 0,
+        "fit": {
+          "correct": 64,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 0.6955076456069946,
+          "brier": 0.5023490786552429,
+          "mean_confidence": 0.5291860103607178,
+          "ece_10": 0.029186056926846504,
+          "mean_true_prob_order_range": 0.0583723783493042
+        },
+        "fresh": {
+          "correct": 64,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 0.6960582137107849,
+          "brier": 0.5028928518295288,
+          "mean_confidence": 0.5321758389472961,
+          "ece_10": 0.03217589482665062,
+          "mean_true_prob_order_range": 0.06435203552246094
+        }
+      },
+      {
+        "choices": 2,
+        "step": 256,
+        "targets": 2048,
+        "unpadded_prompt_tokens": 224640,
+        "fit": {
+          "correct": 68,
+          "views": 128,
+          "all_orders_correct": 2,
+          "cases": 32,
+          "nll": 0.7499607801437378,
+          "brier": 0.551206648349762,
+          "mean_confidence": 0.6996631026268005,
+          "ece_10": 0.16841311752796173,
+          "mean_true_prob_order_range": 0.3705713450908661
+        },
+        "fresh": {
+          "correct": 72,
+          "views": 128,
+          "all_orders_correct": 4,
+          "cases": 32,
+          "nll": 0.7197310328483582,
+          "brier": 0.5231999158859253,
+          "mean_confidence": 0.6993579864501953,
+          "ece_10": 0.1368580311536789,
+          "mean_true_prob_order_range": 0.34129297733306885
+        }
+      },
+      {
+        "choices": 2,
+        "step": 512,
+        "targets": 4096,
+        "unpadded_prompt_tokens": 449280,
+        "fit": {
+          "correct": 64,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 0.7922481298446655,
+          "brier": 0.5884599685668945,
+          "mean_confidence": 0.7296459674835205,
+          "ece_10": 0.22964596934616566,
+          "mean_true_prob_order_range": 0.45929211378097534
+        },
+        "fresh": {
+          "correct": 64,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 0.796417236328125,
+          "brier": 0.5908169746398926,
+          "mean_confidence": 0.7201337814331055,
+          "ece_10": 0.24573152139782906,
+          "mean_true_prob_order_range": 0.4402676820755005
+        }
+      },
+      {
+        "choices": 2,
+        "step": 1024,
+        "targets": 8192,
+        "unpadded_prompt_tokens": 898560,
+        "fit": {
+          "correct": 126,
+          "views": 128,
+          "all_orders_correct": 31,
+          "cases": 32,
+          "nll": 0.04550858214497566,
+          "brier": 0.027693113312125206,
+          "mean_confidence": 0.9950786232948303,
+          "ece_10": 0.01469305856153369,
+          "mean_true_prob_order_range": 0.027826176956295967
+        },
+        "fresh": {
+          "correct": 94,
+          "views": 128,
+          "all_orders_correct": 23,
+          "cases": 32,
+          "nll": 2.314390182495117,
+          "brier": 0.5137205719947815,
+          "mean_confidence": 0.9922626614570618,
+          "ece_10": 0.25788765028119087,
+          "mean_true_prob_order_range": 0.036048807203769684
+        }
+      },
+      {
+        "choices": 2,
+        "step": 2048,
+        "targets": 16384,
+        "unpadded_prompt_tokens": 1797120,
+        "fit": {
+          "correct": 124,
+          "views": 128,
+          "all_orders_correct": 31,
+          "cases": 32,
+          "nll": 0.043331630527973175,
+          "brier": 0.031252745538949966,
+          "mean_confidence": 0.9690637588500977,
+          "ece_10": 0.0003281664103269577,
+          "mean_true_prob_order_range": 6.46514818072319e-05
+        },
+        "fresh": {
+          "correct": 96,
+          "views": 128,
+          "all_orders_correct": 24,
+          "cases": 32,
+          "nll": 2.880382537841797,
+          "brier": 0.5300757884979248,
+          "mean_confidence": 0.9685126543045044,
+          "ece_10": 0.28037045523524284,
+          "mean_true_prob_order_range": 0.001164443208836019
+        }
+      }
+    ],
+    "4": [
+      {
+        "choices": 4,
+        "step": 0,
+        "targets": 0,
+        "unpadded_prompt_tokens": 0,
+        "fit": {
+          "correct": 32,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.41745924949646,
+          "brier": 0.7648648023605347,
+          "mean_confidence": 0.3207848072052002,
+          "ece_10": 0.07078480068594217,
+          "mean_true_prob_order_range": 0.14645740389823914
+        },
+        "fresh": {
+          "correct": 31,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.4173455238342285,
+          "brier": 0.7649250030517578,
+          "mean_confidence": 0.3217264711856842,
+          "ece_10": 0.0795389711856842,
+          "mean_true_prob_order_range": 0.14601753652095795
+        }
+      },
+      {
+        "choices": 4,
+        "step": 256,
+        "targets": 2048,
+        "unpadded_prompt_tokens": 249216,
+        "fit": {
+          "correct": 32,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.384827733039856,
+          "brier": 0.7492992877960205,
+          "mean_confidence": 0.26971152424812317,
+          "ece_10": 0.01971152424812317,
+          "mean_true_prob_order_range": 0.03494223207235336
+        },
+        "fresh": {
+          "correct": 32,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.389083981513977,
+          "brier": 0.7513840198516846,
+          "mean_confidence": 0.27000218629837036,
+          "ece_10": 0.02000218629837036,
+          "mean_true_prob_order_range": 0.03594803437590599
+        }
+      },
+      {
+        "choices": 4,
+        "step": 512,
+        "targets": 4096,
+        "unpadded_prompt_tokens": 498432,
+        "fit": {
+          "correct": 54,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.2117714881896973,
+          "brier": 0.6638742685317993,
+          "mean_confidence": 0.42338138818740845,
+          "ece_10": 0.06557963136583567,
+          "mean_true_prob_order_range": 0.2763489782810211
+        },
+        "fresh": {
+          "correct": 31,
+          "views": 128,
+          "all_orders_correct": 0,
+          "cases": 32,
+          "nll": 1.6365292072296143,
+          "brier": 0.8300129175186157,
+          "mean_confidence": 0.4382409155368805,
+          "ece_10": 0.20050293626263738,
+          "mean_true_prob_order_range": 0.2857893705368042
+        }
+      },
+      {
+        "choices": 4,
+        "step": 1024,
+        "targets": 8192,
+        "unpadded_prompt_tokens": 996864,
+        "fit": {
+          "correct": 124,
+          "views": 128,
+          "all_orders_correct": 28,
+          "cases": 32,
+          "nll": 0.11009984463453293,
+          "brier": 0.04348115622997284,
+          "mean_confidence": 0.9696389436721802,
+          "ece_10": 0.007187863579019904,
+          "mean_true_prob_order_range": 0.15103837847709656
+        },
+        "fresh": {
+          "correct": 35,
+          "views": 128,
+          "all_orders_correct": 1,
+          "cases": 32,
+          "nll": 4.837131023406982,
+          "brier": 1.3003408908843994,
+          "mean_confidence": 0.8970433473587036,
+          "ece_10": 0.6236058580689132,
+          "mean_true_prob_order_range": 0.610221803188324
+        }
+      },
+      {
+        "choices": 4,
+        "step": 2048,
+        "targets": 16384,
+        "unpadded_prompt_tokens": 1993728,
+        "fit": {
+          "correct": 128,
+          "views": 128,
+          "all_orders_correct": 32,
+          "cases": 32,
+          "nll": 9.258927457267419e-05,
+          "brier": 1.954302142337383e-08,
+          "mean_confidence": 0.999907374382019,
+          "ece_10": 9.258836507797241e-05,
+          "mean_true_prob_order_range": 0.00013757497072219849
+        },
+        "fresh": {
+          "correct": 33,
+          "views": 128,
+          "all_orders_correct": 2,
+          "cases": 32,
+          "nll": 6.967654228210449,
+          "brier": 1.4464704990386963,
+          "mean_confidence": 0.974735677242279,
+          "ece_10": 0.7233046949841082,
+          "mean_true_prob_order_range": 0.49402153491973877
+        }
+      }
+    ]
+  }
+}

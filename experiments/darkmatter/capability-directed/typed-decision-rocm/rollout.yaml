@@ -1,0 +1,123 @@
+training_actions: actions
+option_seed: 43
+rollout_tasks:
+- id: build_test-4-rollout
+  family: build_test
+  size: 4
+  step_limit: 8
+  development:
+  - 104500
+  - 104502
+  heldout:
+  - 104503
+  - 104504
+- id: build_test-5-rollout
+  family: build_test
+  size: 5
+  step_limit: 10
+  development:
+  - 105500
+  - 105501
+  heldout:
+  - 105502
+  - 105503
+- id: build_test-6-rollout
+  family: build_test
+  size: 6
+  step_limit: 12
+  development:
+  - 106500
+  - 106501
+  heldout:
+  - 106502
+  - 106503
+- id: build_test-7-rollout
+  family: build_test
+  size: 7
+  step_limit: 14
+  development:
+  - 107500
+  - 107501
+  heldout:
+  - 107502
+  - 107503
+- id: build_test-8-rollout
+  family: build_test
+  size: 8
+  step_limit: 16
+  development:
+  - 108500
+  - 108501
+  heldout:
+  - 108502
+  - 108503
+- id: build_test-9-rollout
+  family: build_test
+  size: 9
+  step_limit: 18
+  development:
+  - 109500
+  - 109501
+  heldout:
+  - 109502
+  - 109503
+- id: targeted_rerun-4-rollout
+  family: targeted_rerun
+  size: 4
+  step_limit: 8
+  development:
+  - 204500
+  - 204508
+  heldout:
+  - 204509
+  - 204515
+- id: targeted_rerun-5-rollout
+  family: targeted_rerun
+  size: 5
+  step_limit: 10
+  development:
+  - 205500
+  - 205501
+  heldout:
+  - 205502
+  - 205504
+- id: targeted_rerun-6-rollout
+  family: targeted_rerun
+  size: 6
+  step_limit: 12
+  development:
+  - 206500
+  - 206501
+  heldout:
+  - 206502
+  - 206503
+- id: targeted_rerun-7-rollout
+  family: targeted_rerun
+  size: 7
+  step_limit: 14
+  development:
+  - 207500
+  - 207501
+  heldout:
+  - 207502
+  - 207503
+- id: targeted_rerun-8-rollout
+  family: targeted_rerun
+  size: 8
+  step_limit: 16
+  development:
+  - 208500
+  - 208501
+  heldout:
+  - 208502
+  - 208503
+- id: targeted_rerun-9-rollout
+  family: targeted_rerun
+  size: 9
+  step_limit: 18
+  development:
+  - 209500
+  - 209501
+  heldout:
+  - 209502
+  - 209503
