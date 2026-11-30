@@ -1,9 +1,8 @@
-# Rapid 4x B70 throughput pilot delta: measures exact wall-clock tok/s and peak
-# VRAM of `zero1` + `activation_checkpointing.enabled: false` vs `zero2` +
-# `ffn_only` over a short 200-step Stage 1 window before launching 300B tokens.
+# Rapid 4x B70 throughput pilot delta: measures whether selective every-2nd-layer
+# FFN recomputation (`every_n_layers: 2`) gains wall-clock tok/s over full
+# `every_n_layers: 1` `ffn_only` recomputation while staying within the 28.70 GiB
+# (0.90) per-card VRAM limit on 4x Arc Pro B70 at 4,096 context.
 kind: delta
-question: How much wall-clock tok/s does zero1 without activation recomputation gain over zero2 + ffn_only on 4x Arc Pro B70 at 4,096 context?
+question: Does every_n_layers=2 selective ffn_only recomputation fit within 28.70 GiB per card and improve tok/s over every_n_layers=1 on 4x Arc Pro B70?
 set:
-  runtime.parallel.mode: zero2
-  runtime.memory.activation_checkpointing.enabled: true
-  runtime.memory.activation_checkpointing.strategy: ffn_only
+  runtime.memory.activation_checkpointing.every_n_layers: 2
