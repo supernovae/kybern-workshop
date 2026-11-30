@@ -97,3 +97,30 @@ Score each saved checkpoint on `train.decisions.jsonl` and
 `heldout.decisions.jsonl`. Model Lab returns each decision's probabilities
 under both answer orders. Use those probabilities to score the full pairs
 and to measure changes under option rotation.
+
+### Capacity-only fit check
+
+This pilot shows only the number of unreserved slots. Twelve training
+wordings pair zero with one or two. Eight new wordings pair zero with
+counts one, two, three, and seven. A separate check puts the unseen counts
+three and seven into the training wordings and uses their zero-count
+questions as the paired control.
+
+Use the same bootstrap and the recorded Model Lab revision. Copy
+`capacity.yaml` and the two overlay files into a clean work directory.
+Set `PANEL_DIR` to the extracted evidence bundle and keep the tokenizer
+and parent paths valid when copying the bootstrap configuration.
+
+```sh
+klab data prepare-decisions --train "$PANEL_DIR/train.decisions.jsonl" --validation "$PANEL_DIR/heldout.decisions.jsonl" --seed 41 --rotate-train-options --output prepared
+klab config compose capacity.yaml chat-isolation-exposure.overlay.yaml capacity-only.overlay.yaml --output capacity-only.yaml
+for seed in 41 43 47; do
+  klab config derive capacity-only.yaml --set "seed=$seed" --output "seed-$seed.yaml"
+  klab train "seed-$seed.yaml" --run-id "inventory-capacity-only-$seed" --backend rocm --runtime "$ROCM_RUNTIME" --promote "$BOOTSTRAP_RUNS/typed-bootstrap/checkpoints/step_00000256_gen_000003"
+done
+klab eval "$RUN_ID" --runs-dir runs --checkpoint "$GENERATION" --backend rocm --runtime "$ROCM_RUNTIME" --decisions "$PANEL_DIR/scoring.decisions.jsonl"
+```
+
+Use the combined scoring file only for evaluation. Count a pair as correct
+when zero and the specified positive count are both correct in both answer
+orders. Keep the training-wording and held-out-wording results separate.

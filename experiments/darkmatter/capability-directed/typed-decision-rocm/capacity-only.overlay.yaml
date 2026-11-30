@@ -1,0 +1,12 @@
+dataset:
+  source: local_chat
+  chat_template: chatml
+  chat_packing: isolated
+  train_path: prepared/train.jsonl
+  validation_path: prepared/validation.jsonl
+  cache_dir: prepared/tokenized
+  train_max_documents: 1000
+  validation_max_documents: 1000
+  license: MIT (synthetic simulator fixture)
+training:
+  seq_len: 128
