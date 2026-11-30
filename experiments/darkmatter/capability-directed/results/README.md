@@ -24,6 +24,7 @@ from the scripted simulator policy. All model comparisons here use one seed.
 | Two-choice positive control | Same bootstrap, label-only loss, two state views and two learning rates | At `0.0003`, both views fit 64/64. On fresh views, full state scored 19/64 and named-item state 53/64. Both views stayed at chance at `0.002`. | [Panels, protocol digests, and learning curves](2026-11-30-two-choice-control.json) |
 | Action widening | Same parent, 32 training and 32 fresh layouts, two visible items in both arms, and 16,384 option-label targets per arm | With two choices, fresh accuracy was 96/128 with 24/32 states correct in every presentation. With four, it was 33/128 with 2/32 states correct in every presentation. | [Matched protocol and calibration curves](2026-11-30-action-width.json) |
 | Item-first action choice | Same widening layouts and parent, with equal label budgets and a second comparison at equal case exposure | Item-first improved fresh accuracy over the flat readout at both comparisons. Confidence and accuracy still diverged. | [Matched protocol and scores](2026-11-30-item-first.json) |
+| Shared item scoring and focused verbs | Four matched readouts on mixed-family development data, plus leave-one-family-out tests under two initializations | Shared scoring alone led fresh-layout accuracy within the mixed split. Focusing the verb view reduced action accuracy with either item readout. | [Mixed and family holdout curves](2026-11-30-shared-item.json) |
 
 ## Findings by arm
 
@@ -101,3 +102,55 @@ split, and it exercised no closed-loop episodes. Next, compare shared
 per-item scoring and a focused verb view on fresh families, then test
 closed-loop success if choice transfer and confidence improve.
 [Widening curves](2026-11-30-action-width.json) · [Item-first curves](2026-11-30-item-first.json)
+
+### Shared item scores and focused verb state
+
+Each arm used the same 910,464-parameter backbone, seed 41, and 16,384
+choice labels over 8,192 case presentations. Shared scoring used one
+balanced yes-or-no item label per training presentation and scored both
+items at inference. The focused verb prompt kept the goal and candidate
+item's state. A greedy action uses two forwards with the pair readout and
+three with shared item scoring.
+
+| Mixed-family readout | Training views correct | Fresh views correct | Fresh states correct in every order | Mean fresh confidence | Fresh NLL |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pair of items, full verb state | 100/128 | 57/128 | 9/32 | 78.0% | 2.46 |
+| Shared item scoring, full verb state | 112/128 | 62/128 | 11/32 | 81.1% | 2.27 |
+| Pair of items, focused verb state | 35/128 | 30/128 | 0/32 | 27.8% | 1.40 |
+| Shared item scoring, focused verb state | 87/128 | 40/128 | 7/32 | 53.9% | 1.28 |
+
+The pair baseline reproduced the prior item-first curves. Shared scoring
+alone gained five fresh views in one seed and added a forward per action.
+It selected the right item on 80/128 fresh views versus 86/128 for the pair
+baseline. With the true item supplied, verb accuracy was 92/128 versus
+74/128. The shared model updates both stages of the same backbone, so the
+whole-action difference includes learning effects in both stages.
+
+### Family holdout
+
+The continuation checks fit on one family and score the other on fresh
+layouts. The parent for these rows had already seen both simulator families.
+The stricter check starts from random weights and uses the same fixed
+tokenizer, which was fitted on both families.
+
+| Family held out from the continuation | Readout | Fresh views correct | Fresh states correct in every order | Mean fresh confidence |
+| --- | --- | ---: | ---: | ---: |
+| Build and test | Pair, full verb state | 12/64 | 0/16 | 97.9% |
+| Build and test | Shared scoring, focused verb state | 26/64 | 0/16 | 91.9% |
+| Targeted rerun | Pair, full verb state | 8/64 | 0/16 | 94.3% |
+| Targeted rerun | Shared scoring, focused verb state | 19/64 | 0/16 | 85.5% |
+
+| Family held out from training from random weights | Readout | Fresh views correct | Fresh states correct in every order | Mean fresh confidence |
+| --- | --- | ---: | ---: | ---: |
+| Build and test | Pair, full verb state | 15/64 | 0/16 | 98.3% |
+| Build and test | Shared scoring, focused verb state | 26/64 | 0/16 | 50.3% |
+| Targeted rerun | Pair, full verb state | 19/64 | 0/16 | 96.9% |
+| Targeted rerun | Shared scoring, focused verb state | 14/64 | 0/16 | 78.7% |
+
+The combined variant improved build-and-test transfer from random weights
+and lost ground on targeted rerun. Four-choice chance is 16/64. Each
+family has 16 underlying layouts with four option presentations each.
+The family tests change both item scoring and verb context together.
+Confirm these effects with additional seeds and isolate each change on a
+new task family before returning to closed-loop rollouts.
+[All curves and source digests](2026-11-30-shared-item.json)
