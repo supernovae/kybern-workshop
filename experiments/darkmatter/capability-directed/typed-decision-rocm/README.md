@@ -82,7 +82,13 @@ of its own row. The target count is matched and the number of updates varies.
 ```sh
 klab config compose capacity.yaml chat-isolation-exposure.overlay.yaml --output matched.yaml
 for arm in contiguous isolated; do
-  klab config derive matched.yaml --set "name=darkmatter-inventory-$arm" --set "dataset.chat_packing=$arm" --set "dataset.cache_dir=prepared/$arm" --output "$arm.yaml"
+  cat > "$arm.overlay.yaml" <<YAML
+name: darkmatter-inventory-$arm
+dataset:
+  chat_packing: $arm
+  cache_dir: prepared/$arm
+YAML
+  klab config compose matched.yaml "$arm.overlay.yaml" --output "$arm.yaml"
   klab train "$arm.yaml" --run-id "inventory-$arm-41" --backend rocm --runtime "$ROCM_RUNTIME" --promote "$BOOTSTRAP_RUNS/typed-bootstrap/checkpoints/step_00000256_gen_000003"
 done
 ```
