@@ -26,6 +26,7 @@ from the scripted simulator policy. All model comparisons here use one seed.
 | Item-first action choice | Same widening layouts and parent, with equal label budgets and a second comparison at equal case exposure | Item-first improved fresh accuracy over the flat readout at both comparisons. Confidence and accuracy still diverged. | [Matched protocol and scores](2026-11-30-item-first.json) |
 | Shared item scoring and focused verbs | Four matched readouts on mixed-family development data, plus leave-one-family-out tests under two initializations | Shared scoring alone led fresh-layout accuracy within the mixed split. Focusing the verb view reduced action accuracy with either item readout. | [Mixed and family holdout curves](2026-11-30-shared-item.json) |
 | Paired repeat and inventory transfer | Three paired minibatch-order seeds and a new evaluation-only inventory family | Shared scoring's advantage on familiar layouts averaged 1.3 points and varied by seed. Inventory scores stayed close to chance. Showing the rules did not improve the mean in either arm. | [Paired scores, intervals, and curves](2026-11-30-paired-inventory-transfer.json) |
+| Inventory learnability | Verified inventory supervision and independent controls for item eligibility and verb choice | The four-way policy and item eligibility stayed near chance. The conditional verb control fit and transferred with the correct item supplied. | [Learning curves and controls](2026-11-30-inventory-learnability.json) |
 
 ## Findings by arm
 
@@ -193,3 +194,51 @@ scoring. The next control should establish that the model can learn the
 shared-capacity rule from verified decisions and transfer to new layouts
 within that family. Closed-loop evaluation and scale-up remain open.
 [Paired curves and panel digests](2026-11-30-paired-inventory-transfer.json)
+
+### Inventory learnability
+
+Both readouts started at the same 910,464-parameter bootstrap and used seed
+41 and 16,384 supervised labels. Training used 32 verified layouts with 22
+distinct item-state combinations. It included 7 layouts at capacity zero,
+13 at one, and 12 at two. The reference action was balanced across the two
+items and two verbs. The original 32 inventory layouts had already been
+evaluated in the zero-shot pilot and stayed out of training. Their item states
+also stayed out of training.
+
+The capacity probe uses a separate set of 16 item states. Each version has
+the same correct action and option orders. Only the free-slot value changes
+from two to three. Value three was absent from training. This probe measures
+stability across positive capacities. Whether the model responds when
+capacity crosses zero remains open.
+
+| Four-way readout | Training views correct | Original inventory views correct | Capacity two | Capacity three |
+| --- | ---: | ---: | ---: | ---: |
+| Pair, before training | 32/128 | 32/128 | 16/64 | 16/64 |
+| Pair, after training | 39/128 | 27/128 | 15/64 | 15/64 |
+| Shared, before training | 27/128 | 33/128 | 17/64 | 17/64 |
+| Shared, after training | 34/128 | 28/128 | 16/64 | 16/64 |
+
+Four-way chance is 25%. All endpoint scores were 0/32 on the original
+panel when an action had to be correct in every option order. This result
+shows a failure to fit the training choices, so the near-chance capacity
+scores provide little evidence about extrapolation.
+
+| Two-choice control after training | Training views correct | Original inventory views correct | Capacity two | Capacity three |
+| --- | ---: | ---: | ---: | ---: |
+| Can the candidate item make progress? | 64/128 | 64/128 | 32/64 | 32/64 |
+| Reserve or store, given the correct item | 128/128 | 128/128 | 64/64 | 64/64 |
+
+Each binary arm used 16,384 labels from the same parent. Both query formats
+show the named item's state and the shared slot count. Binary chance is
+50%. The eligibility control stayed at chance even on the training views.
+The verb control got both answer orders right throughout the test panels.
+The oracle item supplies eligibility, and its reservation status
+distinguishes the two valid verbs for these cases. The verb result therefore
+leaves the precondition check unproven. Focused queries can repeat across
+disjoint two-item layouts. All 32 original test verb queries match training
+inputs after focusing. Capacity-three queries have a new capacity value.
+
+A useful next control is to pair the same item with zero and positive free
+capacity and require the eligibility answer to change only when the reserve
+precondition changes. Keep those pairs separate from the policy training
+panel. [Curves, panel hashes, and focused-query overlap](2026-11-30-inventory-learnability.json)
