@@ -373,3 +373,28 @@ capacity with item eligibility. The experiment covers one schema field and
 one synthetic rule. Item binding, execution, and sealed final tasks remain
 open. [Per-seed checkpoint curves and costs](2026-11-30-capacity-only.json),
 [ROCm recipe](../typed-decision-rocm/README.md#capacity-only-fit-check).
+
+### Recover seed 43 with a short warmup
+
+The candidate ramps the learning rate over 32 updates, then uses the
+original 0.0003 rate. The archived seed-43 run supplies the zero-warmup
+control. Both runs use the same 910,464-parameter parent, exact prepared
+data, scoring panel, and 32,768 supervised targets. The effective run
+configurations differ only in `optimizer.warmup_steps`.
+
+| Endpoint metric | Zero warmup | 32-update warmup |
+| --- | ---: | ---: |
+| Training pairs | 0/12 | 12/12 |
+| Training wording, unseen counts 3 and 7 | 0/24 | 24/24 |
+| New wording, seen counts 1 and 2 | 0/16 | 16/16 |
+| New wording, unseen counts 3 and 7 | 0/16 | 16/16 |
+| Optimizer update time on the RX 7900 XTX | 46.6 s | 43.1 s |
+
+Both answers in each pair had to be correct in both option orders.
+The warmup run passed every pair at 8,192 targets, its first measured
+checkpoint after training started, and at all three subsequent checkpoints.
+Warmup recovered fit and transfer for the seed selected after its earlier
+failure. Carry the fixed schedule into a replication across seeds before
+composing the capacity rule with item eligibility. Item binding and
+execution remain open. [Matched curves and costs](2026-11-30-capacity-warmup32.json),
+[ROCm recipe](../typed-decision-rocm/README.md#warm-up-the-seed-43-capacity-only-run).
