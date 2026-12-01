@@ -1,0 +1,866 @@
+[
+  {
+    "pair_id": "new_instances-000",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-001",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-002",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-003",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-004",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-005",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-006",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-007",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-008",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-009",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-010",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-011",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-012",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-013",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-014",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-015",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-016",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-017",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-018",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-019",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-020",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-021",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-022",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-023",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-024",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-025",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-026",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-027",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-028",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-029",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-030",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-031",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-032",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-033",
+    "split": "new_instances",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-034",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-035",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-036",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-037",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-038",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-039",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-040",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-041",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-042",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-043",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-044",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_instances-045",
+    "split": "new_instances",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_instances-046",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_instances-047",
+    "split": "new_instances",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-000",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-001",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-002",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-003",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-004",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-005",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-006",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-007",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-008",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-009",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-010",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-011",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-012",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-013",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-014",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-015",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-016",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-017",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-018",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-019",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-020",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-021",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-022",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-023",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-024",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-025",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-026",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-027",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-028",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-029",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-030",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-031",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-032",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-033",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-034",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-035",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-036",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-037",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-038",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-039",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-040",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-041",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-042",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-043",
+    "split": "new_forms",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "new_forms-044",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-045",
+    "split": "new_forms",
+    "semantic_failure": "1",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "new_forms-046",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "new_forms-047",
+    "split": "new_forms",
+    "semantic_failure": "2",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-000",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-001",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-002",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-003",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-004",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-005",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-006",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-007",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-008",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-009",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-010",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-011",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-012",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-013",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-014",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-015",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-016",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-017",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-018",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-019",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-020",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-021",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-022",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-023",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-024",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-025",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-026",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-027",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-028",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-029",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-030",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-031",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-032",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-033",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-034",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-035",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-036",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-037",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-038",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-039",
+    "split": "composition",
+    "semantic_failure": "2",
+    "original_failure_position": "second"
+  },
+  {
+    "pair_id": "composition-040",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-041",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-042",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-043",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-044",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-045",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  },
+  {
+    "pair_id": "composition-046",
+    "split": "composition",
+    "semantic_failure": "1+2",
+    "original_failure_position": "both"
+  },
+  {
+    "pair_id": "composition-047",
+    "split": "composition",
+    "semantic_failure": "1",
+    "original_failure_position": "first"
+  }
+]

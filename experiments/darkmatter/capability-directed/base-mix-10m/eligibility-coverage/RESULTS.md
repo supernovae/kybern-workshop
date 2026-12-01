@@ -36,3 +36,5 @@ future readout. A useful next experiment would randomize which predicate
 comes first in the declared rule while holding facts and labels fixed,
 then repeat on a second seed before scaling. Do not extrapolate these
 fixture gains to broader language competence or a production token budget.
+
+The [predicate-order crossover](predicate-order/RESULTS.md) tests the later-position hypothesis at two matched continuation seeds; it separates relative ranking from the raw yes/no decision.

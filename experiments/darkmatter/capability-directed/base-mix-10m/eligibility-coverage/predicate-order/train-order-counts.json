@@ -1,0 +1,17 @@
+{
+  "1": {
+    "changed": 2404,
+    "canonical_identity_1_original_clause_first": 1617,
+    "canonical_identity_2_original_clause_first": 787
+  },
+  "2": {
+    "changed": 2413,
+    "canonical_identity_1_original_clause_first": 1627,
+    "canonical_identity_2_original_clause_first": 786
+  },
+  "3": {
+    "changed": 2411,
+    "canonical_identity_1_original_clause_first": 1618,
+    "canonical_identity_2_original_clause_first": 793
+  }
+}
