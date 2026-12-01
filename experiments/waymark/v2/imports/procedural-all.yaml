@@ -1,0 +1,42 @@
+decision_source:
+  kind: huggingface
+  repo_id: tasksource/procedural-typed-decisions
+  revision: 05ca1d0388f57461a634a7caed67145d28e2eca7
+  config: all
+license: Apache-2.0
+attribution: tasksource and reasoning-core contributors, Procedural Typed Decisions (18 families)
+decision_columns:
+  layout: system_one
+  category: task
+kinds:
+  noul: truth
+  choice: choice
+  score: ordinal
+allowed_categories:
+  - arithmetic
+  - entity_belief_tracking
+  - event_state_reconstruction
+  - event_triggered_execution
+  - evidence_sufficiency
+  - goal_directed_planning
+  - graph_navigation
+  - instruction_execution
+  - multi_view_adjudication
+  - needle_retrieval
+  - partial_observation_calibration
+  - policy_applicability
+  - policy_under_uncertainty
+  - record_aggregation
+  - record_eligibility
+  - state_perturbation
+  - table_lookup
+  - taxonomy_routing
+splits:
+  train: train
+  validation: validation
+  test: test
+max_source_rows: 300000
+max_selected_rows: 200000
+max_input_bytes: 24576
+loss_mode: decision_kl
+sampling_seed: 41
