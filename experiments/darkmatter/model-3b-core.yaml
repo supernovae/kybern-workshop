@@ -8,11 +8,10 @@
 # 100% aligned to Intel Arc Pro B70 Xe2 XMX systolic tiles and compiled flex
 # attention:
 # - hidden_dim: 2560 (10 x 256) and ffn_dim: 6912 (27 x 256)
-# - 32 layers (+6 circuit depth over model.yaml for multi-step agentic tool
+# - 32 layers (+16 circuit depth over 1B `model.yaml` for multi-step agentic tool
 #   loops and Cynefin Complex/Complicated decomposition)
 # - 40 query heads / 8 KV heads (head_dim = 64 for 44 TFLOPS compiled flex
-#   attention; 5:1 GQA yields an 11% narrower per-layer KV projection than 9 KV
-#   heads, keeping 32K inference KV cache compact)
+#   attention; 5:1 GQA keeps 32K inference KV cache compact at 2560 width)
 # - value_dim: 768 (3 x 256 XMX-aligned) across blocks [5, 10, 15, 20, 25, 30]
 #
 # Per-card B70 VRAM (4x 32 GiB, bf16_sr): ~6.11 GiB dense core + 9.00 GiB

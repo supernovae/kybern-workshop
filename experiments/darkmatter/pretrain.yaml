@@ -45,19 +45,21 @@ runtime:
   output_head_chunk_tokens: 2048
   parallel:
     # Verified on 4x Arc Pro B70 (32 GiB GDDR6) + Threadripper PRO 9965WX at
-    # ga=128 (524,288 tok/step): zero1 holds +4.15 GiB of unsharded bf16 grads
-    # past the 28.70 GiB (0.9) device cap, whereas zero2 + compiled Triton PKM
-    # sustains 11,440 tok/s at 21.97 GiB allocated / 28.18 GiB reserved VRAM.
+    # ga=128 (524,288 tok/step): DarkMatter-1B-MaxMem (`zero2` + `AC=False` +
+    # compiled Triton PKM across 2 shared 8.05B pools) sustains 16,243 tok/s at
+    # 24.24 GiB allocated / 26.98 GiB reserved VRAM and 58.8 / 91 GiB DDR5 RAM.
     mode: zero2
   memory:
     policy: balanced
     estimate_policy: observe
     max_device_memory_fraction: 0.9
     activation_checkpointing:
-      # Pairing attention.implementation: flex with strategy: ffn_only keeps
-      # compiled flex attention outside checkpointing (2.71 GiB saved across 27
-      # blocks) while bounding 26-layer + 6-PKM peak VRAM to 21.97 GiB/card.
-      enabled: true
+      # With the 1.00B-active DarkMatter-1B-MaxMem trunk (`model.yaml`), each B70
+      # holds raw 4,096-token activations directly in GDDR6 without recomputing
+      # SwiGLU blocks (`enabled: false`). Flip `enabled: true` (`strategy: ffn_only`)
+      # when promoting to 32,768 context in Stage 2 (`cooldown-32k.yaml`) or when
+      # scaling up to `model-2.5b-core.yaml` / `model-3b-core.yaml` on 32 GiB cards.
+      enabled: false
       strategy: ffn_only
     activation_offload:
       enabled: false

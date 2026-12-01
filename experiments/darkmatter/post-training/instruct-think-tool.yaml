@@ -15,8 +15,8 @@
 #
 # Sparse memory protection:
 # - 40.00B tiered_nvme Engram values damped to 0.05x LR (`memory_table_lr_multiplier: 0.05`).
-# - 18.12B ultramem_v2 PKM value shards damped to 0.10x LR (`model-sft-damped.yaml`).
-# - 2.23B trunk, Layer-0 role_embeddings, Engram W_K/W_V/conv, PKM q1/q2/subkeys/
+# - 16.11B ultramem_v2 PKM shared value pools damped to 0.10x LR (`model-sft-damped.yaml`).
+# - Dense gravity core, Layer-0 role_embeddings, Engram W_K/W_V/conv, PKM q1/q2/subkeys/
 #   Tucker core/W_gate, and 1-block MTP head (`mtp_loss_weight: 0.15`) stay at 1.0x LR.
 schema_version: 2
 name: darkmatter-instruct-think-tool

@@ -1,8 +1,9 @@
-# Rapid 4x B70 throughput pilot delta: measures whether selective every-2nd-layer
-# FFN recomputation (`every_n_layers: 2`) gains wall-clock tok/s over full
-# `every_n_layers: 1` `ffn_only` recomputation while staying within the 28.70 GiB
-# (0.90) per-card VRAM limit on 4x Arc Pro B70 at 4,096 context.
+# Rapid 4x B70 throughput pilot delta: measures the exact wall-clock tok/s and
+# per-card VRAM tradeoff of enabling `ffn_only` activation checkpointing against
+# `pretrain.yaml`'s default `enabled: false` (no SwiGLU recomputation) on the
+# 16-layer DarkMatter-1B-MaxMem baseline at 4,096 context.
 kind: delta
-question: Does every_n_layers=2 selective ffn_only recomputation fit within 28.70 GiB per card and improve tok/s over every_n_layers=1 on 4x Arc Pro B70?
+question: How much wall-clock tok/s does keeping raw 4,096-token activations in GDDR6 (`enabled: false`) gain over `ffn_only` recomputation on 4x Arc Pro B70?
 set:
-  runtime.memory.activation_checkpointing.every_n_layers: 2
+  runtime.memory.activation_checkpointing.enabled: true
+  runtime.memory.activation_checkpointing.strategy: ffn_only
