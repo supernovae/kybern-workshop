@@ -1,0 +1,29 @@
+{
+  "1": {
+    "changed_eligibility_rows": 2404,
+    "total_rows": 14114,
+    "original_sha256": "daca3ea1a1493b16925d54d372afae65561796308b1e891eecff038c2916022a",
+    "reversed_sha256": "1f77f6ffed01476425e1ce7b30b6f7f147d6a98160ab841c3f8ed7182d406403",
+    "original_packed_positions": 1048582,
+    "ordered_replay_sha256": "2abd75b60fb5a6b4b83489461e519032ba373a67b9ff702ac9c1854e45a531be",
+    "per_row_token_multiset_equal": true
+  },
+  "2": {
+    "changed_eligibility_rows": 2413,
+    "total_rows": 13929,
+    "original_sha256": "99103e2a24319dc02e6811a950712cdd40fd13c15e10e0d601681119dcf15880",
+    "reversed_sha256": "9bb86d573e415918bd9dbcb85cb6cc12b2aff49815f7b0895d81dbafe3f59563",
+    "original_packed_positions": 1048586,
+    "ordered_replay_sha256": "16b815398cb2be5c724526d217d604c9765d59d974eea4f1260a6c509621e439",
+    "per_row_token_multiset_equal": true
+  },
+  "3": {
+    "changed_eligibility_rows": 2411,
+    "total_rows": 14038,
+    "original_sha256": "7b0c2a4fc629a985ff41231bf47d980b60bff47291d272792c2321060b7c9f86",
+    "reversed_sha256": "1882b8ade50f0cfa6fd56370e6b4acd56bb30083c33f08bbb748f5ce3bed5595",
+    "original_packed_positions": 1048582,
+    "ordered_replay_sha256": "78332351b14b2b8fe15292bd8783260c2a0d4b65291d7a84cb511843415832ce",
+    "per_row_token_multiset_equal": true
+  }
+}
