@@ -1,0 +1,52 @@
+# Waymark v2 Stage 1b: 8,192-token long-context WSD decay cooldown
+name: waymark-v2-hybrid-stage1b-8k
+dataset:
+  source: local_text
+  train_path: /mnt/sparselab/waymark/2026-11-30-v2/corpus/stage1b-long8k/train.jsonl
+  validation_path: /mnt/sparselab/waymark/2026-11-30-v2/corpus/stage1b-long8k/validation.jsonl
+  cache_dir: /mnt/sparselab/waymark/2026-11-30-v2/prepared/stage1b-8k
+  train_max_documents: 53100
+  validation_max_documents: 2070
+  train_max_tokens: 200000000
+  validation_max_tokens: 16000000
+  license: CC0-1.0; Apache-2.0; CC-BY-SA-4.0; ODC-By-1.0
+training:
+  # 2 rows x 8,192 tokens x 8 microbatches = 131,072 targets per update (2 microbatches/card).
+  seq_len: 8192
+  micro_batch_size: 2
+  gradient_accumulation: 8
+  max_steps: 200
+  max_tokens: 26214400
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: muon_adamw
+  lr_schedule: wsd
+  peak: 0.0008
+  floor: 8.0e-05
+  warmup_steps: 10
+  wsd_decay_steps: 190
+  weight_decay: 0.1
+  momentum: 0.95
+  nesterov: true
+  ns_steps: 5
+  rms_scale: 0.2
+  adamw_lr: 0.00025
+  adamw_weight_decay: 0.1
+  betas: [0.9, 0.95]
+  eps: 1.0e-08
+  state_offload: false
+  state_dtype: bf16
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 2.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 100
+  max_batches: 24
+checkpoint:
+  every_steps: 200
+  keep_periodic: false
+  save_on_new_best: true
+  background: true
+logging:
+  every_steps: 10

@@ -1,0 +1,49 @@
+# Waymark v2 Stage 2b: Long-context isolated soft-target decision_kl + Brier polish (4,096-token rows)
+name: waymark-v2-hybrid-stage2b-decisions-4k
+dataset:
+  source: local_chat
+  chat_template: chatml
+  chat_packing: isolated
+  train_path: /mnt/sparselab/waymark/2026-11-30-v2/prepared/decisions-2b-chat/train.jsonl
+  validation_path: /mnt/sparselab/waymark/2026-11-30-v2/prepared/decisions-2b-chat/validation.jsonl
+  cache_dir: /mnt/sparselab/waymark/2026-11-30-v2/prepared/stage2b-isolated-4k
+  train_max_documents: 35000
+  validation_max_documents: 1500
+  train_max_tokens: 140000000
+  validation_max_tokens: 8388608
+  license: CC0-1.0; Apache-2.0; CC-BY-SA-4.0
+training:
+  # 4 isolated long decisions x 8 microbatches = 32 decisions per update (8 decisions/card across 4 cards).
+  # 480 updates x 32 = 15,360 long-context + anchor decisions.
+  seq_len: 4096
+  micro_batch_size: 4
+  gradient_accumulation: 8
+  max_steps: 480
+  max_tokens: 15360
+  grad_clip_norm: 1.0
+  deterministic: false
+  decision_brier_weight: 0.25
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 5.0e-05
+  floor: 5.0e-06
+  warmup_steps: 24
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  eps: 1.0e-08
+  state_offload: false
+  state_dtype: bf16
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 0.02
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 160
+  max_batches: 64
+checkpoint:
+  every_steps: 240
+  keep_periodic: false
+  save_on_new_best: true
+  background: true
+logging:
+  every_steps: 16
