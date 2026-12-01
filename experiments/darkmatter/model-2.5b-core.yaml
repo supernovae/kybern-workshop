@@ -1,0 +1,95 @@
+# DarkMatter 2.5B Growth Core ("DarkMatter-2.5B-MaxMem"): 58,616,443,072 total
+# parameters, 2,242,446,272 active per token (2,510,146,496 = 2.51B dense trunk
+# + 1-block MTP head + instruction-hierarchy role embeddings + sparse adapters,
+# 16,106,127,360 = 16.11B UltraMemV2 Product-Key Memory across 2 shared 8.05B
+# value pools spanning 6 layers, 40,000,169,216 = 40.00B tiered_nvme Engram
+# lexical memory at Block 2).
+#
+# Width-matched scale-up companion to `model.yaml` (`DarkMatter-1B-MaxMem`):
+# - Keeps `hidden_dim: 2048` (8 x 256) and `vocab_size: 131072` identical to
+#   `model.yaml` while scaling depth `16 -> 36` layers and FFN `4608 -> 6656`
+#   (26 x 256) for multi-hop reasoning and agentic tool decomposition.
+# - 100% compatible with `klab weights memory-export` + `klab weights memory-attach`:
+#   all 56.11B trained orbital memory parameters (16.11B `pool_a`/`pool_b` PKM
+#   values + routers + 40.00B NVMe Engram + W_K/W_V) from a Stage-1 `model.yaml`
+#   run attach directly onto a 36-layer 2.5B checkpoint (with `--reset-routers`
+#   for zero-shock warmstart), or train fresh with evenly spaced pools below.
+# - Enable `runtime.memory.activation_checkpointing: {enabled: true, strategy: ffn_only}`
+#   when training the 36-layer 2.5B core on 4x 32 GiB Arc Pro B70 cards.
+vocab_size: 131072
+hidden_dim: 2048
+num_layers: 36
+num_heads: 32
+num_kv_heads: 8
+ffn_dim: 6656
+max_seq_len: 4096
+rms_norm_eps: 1.0e-06
+tie_embeddings: false
+role_embeddings: true
+mtp_heads: 1
+mtp_loss_weight: 0.15
+ffn: dense
+layers:
+  - blocks: [4, 10, 16]
+    ffn:
+      kind: ultramem_v2
+      params:
+        num_heads: 2
+        key_dim: 64
+        num_subkeys: 2048
+        top_m: 32
+        top_k: 32
+        tucker_rank: 4
+        value_dim: 1920
+        sparse_lr_multiplier: 5.0
+        shared_pool_group: pool_a
+  - blocks: [22, 28, 34]
+    ffn:
+      kind: ultramem_v2
+      params:
+        num_heads: 2
+        key_dim: 64
+        num_subkeys: 2048
+        top_m: 32
+        top_k: 32
+        tucker_rank: 4
+        value_dim: 1920
+        sparse_lr_multiplier: 5.0
+        shared_pool_group: pool_b
+memory: ngram
+memory_injection: after_block
+memory_block_index: 2
+memory_ngram_size: 3
+memory_ngram_orders: [2, 3]
+memory_hash_heads: 8
+memory_dim: 128
+memory_conv_kernel_size: 4
+memory_hash_seed: 42
+memory_table_size: 13020853
+memory_table_sizes:
+  - 13020853
+  - 13020857
+  - 13020883
+  - 13020893
+  - 13020901
+  - 13020907
+  - 13020911
+  - 13020977
+  - 26041699
+  - 26041733
+  - 26041753
+  - 26041759
+  - 26041781
+  - 26041787
+  - 26041811
+  - 26041817
+memory_independent_init: true
+memory_boundary_token_ids: [3, 5, 13]
+memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]
+memory_storage: tiered_nvme
+memory_storage_dtype: fp8_e4m3_rowscale
+memory_nvme_dir: ../work/darkmatter/engram_nvme_2p5b
+memory_hot_cache_gib: 16.0
+memory_io_mode: o_direct
+memory_prefetch_lookahead: true
+memory_prefetch_workers: 8

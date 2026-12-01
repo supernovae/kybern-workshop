@@ -4,9 +4,9 @@
 
 This document is a candid, first-principles systems and ML engineering review of DarkMatter on commodity workstation hardware (**AMD Ryzen Threadripper PRO 9965WX 24c/48t Zen 5 AVX-512**, **96 GB DDR5 host RAM** under `MemoryMax=84G`, **4× Intel Arc Pro B70 = 128 GB GDDR6 across PCIe Gen5 x16**, **PCIe Gen5 NVMe**), covering:
 1. How we broke out of H100/NVLink megacluster assumptions to keep 4× B70s hot over PCIe.
-2. `2.23B` vs `3.28B` ("3B Gravity Core") dense trunk tradeoffs.
+2. Why **DarkMatter-1B-MaxMem** (`model.yaml`, `1.00B` active / `57.37B` total) saturates `56.11B` sparse tables fast—and how it grows cleanly to **`2.51B`** (`model-2.5b-core.yaml`) and **`3.02B`** (`model-3b-core.yaml`).
 3. Critical failure modes ("Toy Model Traps") that sink small hybrid models—and the exact `model-lab` safeguards built to prevent them.
-4. How to detach, inspect, upgrade, and re-attach Engram and PKM independently of the dense core.
+4. How to detach, inspect, upgrade, and transplant the trained `56.11B` PKM + Engram orbital memory onto a `2.5B+` Gravity Core.
 5. How to scale training and inference beyond 4× B70 (additional B70 boxes or rented cloud GPUs) **without InfiniBand**.
 
 ---
@@ -20,12 +20,12 @@ Classical LLM recipes assume `8× H100` connected by `900 GB/s` NVLink with weak
 | Bottleneck | H100-Style Default | Hypertuned B70 + Threadripper Path | Measured / Expected Impact |
 | --- | --- | --- | --- |
 | **Attention kernel (`head_dim: 64`)** | Stock SDPA flash (`21 TFLOPS` fwd+bwd on B70) | `attention.implementation: flex` + `compile_transformer_blocks: true` (`44 TFLOPS` on B70) | **~2.0× attention TFLOPS (`+27%` step tok/s)** |
-| **Activation recomputation at 4K** | Full-block recomputation (incompatible with compiled `flex` attention) or `enabled: false` (overflows 26-layer + 6-PKM 32 GiB VRAM) | `enabled: true, strategy: ffn_only` (`2.71 GiB` saved across 27 blocks while keeping compiled `flex` outside checkpointing) | **Caps per-card VRAM at `21.97 GiB` allocated / `28.18 GiB` reserved (`<28.70 GiB` cap)** |
-| **Dense gradient & weight collectives** | Dynamic per-microbatch `torch.zeros` allocs + 36 serial `dist.broadcast` calls + missing `oneCCL` `ALLGATHERV_TMP_BUF` | `parallel.mode: zero2` with persistent `128 MiB` `reduce_scatter` / `all_gather_into_tensor` buffers + full `CCL_SYCL_*_TMP_BUF=1` (`model-lab` PR #803) | **`11,440 tok/s` verified at `ga=128`; eliminates `xe` `bcs` IPC handle-eviction stalls** |
-| **`ultramem_v2` PKM kernels & collectives** | Eager PyTorch `embedding` gather + `index_add_` + uncompilable `topk` (`5,264 tok/s`) | `@torch.library.custom_op` `router_topk` (`fullgraph=True`) + 3 fused Triton XPU kernels (`_pkm_fwd`, `_pkm_bwd_gw`, `_segment_sum_grad`) + hybrid GPU/Zen 5 DDR5 FP16 grad accumulator (`model-lab` PR #803) | **`5.8–9.1×` faster PKM kernels; `2.17×` end-to-end step speedup (`5,264 -> 11,440 tok/s`)** |
+| **Activation recomputation at 4K** | Full-block recomputation (incompatible with compiled `flex` attention) | **`enabled: false`** on `1B-MaxMem` at 4K (zero SwiGLU recomputation!), switching to `enabled: true, strategy: ffn_only` at 32K Stage 2 and on `2.5B`/`3B` cores | **`24.24 GiB` allocated / `26.98 GiB` reserved (`<28.70 GiB` cap) at `16,243 tok/s`** |
+| **Dense gradient & weight collectives** | Dynamic per-microbatch `torch.zeros` allocs + 36 serial `dist.broadcast` calls + missing `oneCCL` `ALLGATHERV_TMP_BUF` | `parallel.mode: zero2` with persistent `128 MiB` `reduce_scatter` / `all_gather_into_tensor` buffers + full `CCL_SYCL_*_TMP_BUF=1` (`model-lab` PR #803) | **`16,243 tok/s` verified at `ga=128`; eliminates `xe` `bcs` IPC handle-eviction stalls** |
+| **`ultramem_v2` PKM kernels & shared pools** | Eager PyTorch `embedding` gather + `index_add_` + 6 unshared pools (`5,264 tok/s`) | 2 shared `8.05B` pools (`3×` updates/slot) + `@torch.library.custom_op` `router_topk` (`fullgraph=True`) + 3 fused Triton XPU kernels + chunked BF16 SR & streaming DDR5 FP16 overflow | **`5.8–9.1×` faster PKM kernels; `3.09×` step speedup (`5,264 -> 16,243 tok/s`)** |
 | **CPU Engram prefetch (`tiered_nvme`)** | Rank 0 ran 1 single thread sequentially per rank before GPU launch | Parallel multi-worker Threadripper pool (`memory_prefetch_workers: 8` in `model-lab` PR #799) across all 4 ranks' microbatches + AVX-512 popcount bitmap scan | **6–8× faster CPU n-gram hashing, `np.unique`, and `O_DIRECT` Gen5 NVMe gather** |
 | **Checkpoint writes (`~45 GiB`)** | Synchronous safetensor serialization + SHA-256 hashing stalled all 4 GPUs for 30–45s | `checkpoint.background: true` + quiescent NVMe staging (`model-lab` PR #799) | **GPUs resume Step `N+1` immediately while Zen 5 cores hash & flush safetensors in background** |
-| **Microbatch size vs XMX tiles** | Blindly raising `micro_batch_size: 2..4` (exceeds `28.70 GiB` B70 cap) | Keep `micro_batch_size: 1` (`4,096` tokens/launch saturates Xe2 XMX DPAS systolic tiles) with `zero2` + `ffn_only` + compiled Triton PKM | **`11,440 tok/s` steady-state at `21.97 GiB` allocated VRAM & `73.7 / 91 GiB` DDR5 RAM** |
+| **Microbatch size vs XMX tiles** | Blindly raising `micro_batch_size: 2..4` (exceeds `28.70 GiB` B70 cap) | Keep `micro_batch_size: 1` (`4,096` tokens/launch saturates Xe2 XMX DPAS systolic tiles) with `zero2` + `AC=False` + compiled Triton PKM | **`16,243 tok/s` steady-state at `24.24 GiB` allocated VRAM & `58.8 / 91 GiB` DDR5 RAM** |
 
 ### Profiling with Intel VTune & Level Zero (`ze_tracer`)
 
@@ -48,26 +48,31 @@ vtune -collect hotspots -knob sampling-mode=hw -- \
 
 ---
 
-## 2. Sizing the "Gravity Core": `2.23B` (`model.yaml`) vs `3.02B` (`model-3b-core.yaml`)
+## 2. Sizing & Growing the Gravity Core: `1B-MaxMem` (`model.yaml`) -> `2.5B` (`model-2.5b-core.yaml`) -> `3.0B` (`model-3b-core.yaml`)
 
-Why do `~3B`-active models (e.g., `Qwen3-30B-A3B` with `~3.0B` active parameters, `SmolLM3-3B`) exhibit a noticeable qualitative jump over `1.7B–2.2B` models on multi-step tool calling, premise verification, and post-training resilience?
+Starting Stage 1 with **`DarkMatter-1B-MaxMem`** (`model.yaml`, `1.00B` active / `1.27B` core + `56.11B` sparse memory = `57.37B` total) unlocks ~2× faster token velocity on four Arc Pro B70s while keeping all `56.11B` of sparse memory (`16.11B` PKM + `40.00B` Engram) richly trained rather than gradient-starved:
 
-1. **Circuit depth (`32` vs `26` layers):** Compositional tool loops (`user -> effort_high think -> tool_call -> untrusted tool_response -> think -> second tool_call -> synthesis`) require sequential induction and state-tracking heads stacked in depth. Sparse tables (`ultramem_v2` PKM and `tiered_nvme` Engram) add massive **associative width** (key-value lookup capacity), **not sequential reasoning depth**. If the dense trunk is too shallow, it retrieves the right facts from PKM/Engram yet fails to compose 4-hop constraints.
-2. **Residual rank & post-training plasticity (`hidden_dim: 2560` vs `2304`):** A wider residual stream gives SFT, APO, and GRPO orthogonal subspace room to align tool formatting and Cynefin reasoning without overwriting pretraining circuits ("alignment tax").
+1. **Two Shared 8.05B PKM Value Pools Across 6 Layers (`3×` Gradient Density per Slot):**
+   - Instead of 6 separate `4.19M`-slot PKM tables (`25.1M` total slots, each touched once per 6 layers), `model.yaml` defines two shared value pools (`num_subkeys: 2048` = `4.19M` slots/pool × `2` pools = `8.39M` total slots, `value_dim: 1920` = `2 × 960` across `2` heads = `8.05B + 8.05B = 16.11B` PKM, `7.50 GiB/card` across 4 B70s).
+   - Blocks `[2, 5, 7]` share `shared_pool_group: pool_a` and blocks `[10, 12, 14]` share `shared_pool_group: pool_b`, while each layer retains its own dedicated router projections, sub-keys `(K_1, K_2)`, Tucker core, gate, and `val_expand` projection. Every PKM slot receives **3× more gradient updates** during a 100B–300B run while still packing `16.11B` of semantic memory in GDDR6.
+2. **Narrow `memory_dim: 128` Streams on the `40.00B` Engram Table (`< 25 MB` H2D DMA / Microbatch):**
+   - Keeping each hash head narrow (`128 × 8` heads = `1024`, projected via `W_K / W_V` into `hidden_dim: 2048`) puts the parameter budget into prime row count (`~500M` rows across `[2, 3]`-gram tables), driving hash collisions down on the 300B corpus while keeping per-microbatch PCIe H2D row gathers tiny (`< 25 MB`).
+3. **Zero Activation Recomputation at 4K (`enabled: false`), Selective `ffn_only` at 32K:**
+   - With a `1.27B` trunk (`2.36 GiB` BF16) + `7.50 GiB/card` sharded PKM + `0.87 GiB/card` `zero2` optimizer state (`10.7 GiB` static), each 32 GiB B70 holds raw 4,096-token activations in GDDR6 without recomputing a single SwiGLU block during Stage 1 (`pretrain.yaml`), then enables `strategy: ffn_only` when promoting to `32,768` context in Stage 2 (`cooldown-32k.yaml`) or scaling up to `2.5B`/`3.0B` cores.
+4. **Width-Matched `2048d` Growth to `2.51B` (`model-2.5b-core.yaml`) Without Losing `56.11B` Trained Memory:**
+   - In `klab`, `klab weights memory-attach` verifies matching `vocab_size` (`131072`) and `hidden_dim` (`2048`) while allowing `num_layers` and `ffn_dim` to scale freely. Because `model.yaml` (`16` layers, `ffn_dim: 4608`) and `model-2.5b-core.yaml` (`36` layers, `ffn_dim: 6656`) share `hidden_dim: 2048` (`8×256`) and `head_dim: 64` (`32` Q / `8` KV), you can train `1B-MaxMem` first and later transplant **all `56.11B` of trained PKM + NVMe Engram memory** directly onto a `2.51B` Gravity Core whenever more compute arrives!
 
-| Dimension / Metric | `model.yaml` (`2.23B` Core) | `model-3b-core.yaml` (`3.02B` Gravity Core) |
-| --- | --- | --- |
-| `num_layers` | `26` | **`32`** (`+23%` sequential circuit depth) |
-| `hidden_dim` / `ffn_dim` (XMX `256×`) | `2304` (`9×256`) / `6400` (`25×256`) | **`2560` (`10×256`) / `6912` (`27×256`)** |
-| `num_heads` / `num_kv_heads` (`head_dim=64`) | `36` Q / `9` KV (`4:1` GQA) | **`40` Q / `8` KV (`5:1` GQA — 11% smaller KV per layer!)** |
-| `ultramem_v2` PKM (`6` layers) | `18.12B` (`value_dim: 720`, `8.44 GiB`/card) | **`19.33B` (`value_dim: 768 = 3×256`, `9.00 GiB`/card)** |
-| `tiered_nvme` Engram (Block 2) | `40.00B` (`0 GiB` VRAM, `16 GiB` host cache) | **`40.00B` (`0 GiB` VRAM, `16 GiB` host cache)** |
-| Total / Active Parameters | **`60.35B` / `1.92B` active** | **`62.35B` (`62,351,626,944`) / `2.69B` active** |
-| Static VRAM / B70 (`bf16_sr` weights + opt) | **`13.95 GiB` / `32 GiB`** | **`~16.5 GiB` / `32 GiB`** |
-| Recommended Stage-1 Recompute | `enabled: true, strategy: ffn_only` (`21.97 GiB` alloc) | `enabled: true, strategy: ffn_only, every_n_layers: 1` |
-| Relative Dense FLOPs / Token | `1.00×` (reaches `300B` ~32% sooner) | `~1.47×` (higher ceiling per token & stronger cloud scale-up) |
-
-**How to decide empirically before spending weeks of electricity:** Run [`pilots/try-3b-gravity-core.yaml`](pilots/try-3b-gravity-core.yaml) on a 1B-token slice of your prepared mixture and compare **validation loss per wall-clock hour** (not just loss per step!). If `model-3b-core.yaml` beats `model.yaml` at equal wall-clock hours—or if you plan to continue pretraining on additional B70s / cloud GPUs later—pick **`model-3b-core.yaml`** from Day 0, because you can always swap/grow orbital memory later (`klab weights memory-attach`), whereas changing `hidden_dim` requires retraining from scratch.
+| Dimension / Metric | `model.yaml` (`1B-MaxMem`, Primary) | `model-2.5b-core.yaml` (`2.5B` Width-Matched Growth) | `model-3b-core.yaml` (`3.0B` Wide Gravity Core) |
+| --- | --- | --- | --- |
+| `num_layers` | **`16`** | **`36`** (`+20` sequential circuit depth) | **`32`** (`+16` sequential circuit depth) |
+| `hidden_dim` / `ffn_dim` (XMX `256×`) | **`2048` (`8×256`) / `4608` (`18×256`)** | **`2048` (`8×256`) / `6656` (`26×256`)** | `2560` (`10×256`) / `6912` (`27×256`) |
+| `num_heads` / `num_kv_heads` (`head_dim=64`) | `32` Q / `8` KV (`4:1` GQA) | `32` Q / `8` KV (`4:1` GQA) | `40` Q / `8` KV (`5:1` GQA) |
+| `ultramem_v2` PKM | **`16.11B`** (2 shared 8.05B pools, `value_dim: 1920`, `7.50 GiB`/card) | **`16.11B`** (2 shared 8.05B pools, `100%` `memory-attach` compatible!) | `19.33B` (6 pools, `value_dim: 768`, `9.00 GiB`/card) |
+| `tiered_nvme` Engram (Block 2) | **`40.00B`** (`memory_dim: 128`, `0 GiB` VRAM) | **`40.00B`** (`100%` `memory-attach` compatible!) | **`40.00B`** (`memory_dim: 128`, `0 GiB` VRAM) |
+| Total / Active Parameters | **`57.37B` / `1.00B` active (`1.27B` core)** | **`58.62B` / `2.24B` active (`2.51B` core)** | **`62.35B` / `2.69B` active (`3.02B` core)** |
+| Static VRAM / B70 (`bf16_sr` weights + opt) | **`10.73 GiB` / `32 GiB`** | **`13.62 GiB` / `32 GiB`** | **`~16.5 GiB` / `32 GiB`** |
+| Recommended 4K Stage-1 Recompute | **`enabled: false`** (zero SwiGLU recompute!) | `enabled: true, strategy: ffn_only` | `enabled: true, strategy: ffn_only` |
+| `56.11B` Orbital Memory Transplant from `1B` | Source checkpoint (`memory-export`) | **Direct `klab weights memory-attach` (`2048 == 2048`)** | Fresh pretrain (`2560` width; compare via [`pilots/try-3b-gravity-core.yaml`](pilots/try-3b-gravity-core.yaml)) |
 
 ---
 
@@ -102,24 +107,24 @@ If we are brutally honest, four failure modes turn ambitious small-lab hybrid mo
 
 ---
 
-## 4. Modular Orbital Memory Lifecycle (Extract, Upgrade, Re-Attach)
+## 4. Modular Orbital Memory Lifecycle & `1B -> 2.5B+` Transplant (`klab weights memory-attach`)
 
-With `supernovae/model-lab` PR #799, DarkMatter's dense Gravity Core and sparse Orbital Memory are decoupled artifacts:
+With `supernovae/model-lab` PR #799, DarkMatter's dense Gravity Core and sparse Orbital Memory are decoupled artifacts—so training `DarkMatter-1B-MaxMem` (`model.yaml`) first produces a reusable `56.11B` orbital memory bank (`16.11B` `pool_a`/`pool_b` PKM + `40.00B` NVMe Engram) that attaches directly onto a width-matched `2.51B` Gravity Core (`model-2.5b-core.yaml`, `hidden_dim: 2048, num_layers: 36`):
 
 ```sh
-# 1. Seal standalone 18B-19B PKM + 40B Engram orbital memory bundle:
-klab weights memory-export "$WORK/runs/darkmatter-pretrain" "$WORK/bundles/orbital-v1"
+# 1. Seal standalone 16.11B shared PKM + 40.00B NVMe Engram orbital memory bundle from 1B-MaxMem:
+klab weights memory-export "$WORK/runs/darkmatter-1b-pretrain" "$WORK/bundles/orbital-56b-v1"
 
-# 2. Export pure dense Gravity Core for standalone benchmarking or edge deployment:
-klab weights export "$WORK/runs/darkmatter-pretrain" "$WORK/exports/gravity-core" \
+# 2. Export pure dense 1B Gravity Core for standalone benchmarking or edge deployment:
+klab weights export "$WORK/runs/darkmatter-1b-pretrain" "$WORK/exports/gravity-core-1b" \
   --strip-sparse-memory \
   --default-system-prompt "You are DarkMatter, a hybrid language model built around a dense gravity core and sparse orbital memory, designed and built by Byron Miller at kybern.dev labs."
 
-# 3. Attach or transplant an orbital memory bundle onto an upgraded compatible core
+# 3. Transplant the trained 56.11B orbital memory onto an upgraded 2.51B (2048d, 36L) core
 #    (--reset-routers zeroes val_expand & memory.output for zero-shock warmstart):
-klab weights memory-attach "$WORK/runs/upgraded-core" \
-  "$WORK/bundles/orbital-v1" \
-  "$WORK/runs/darkmatter-reattached" \
+klab weights memory-attach "$WORK/runs/darkmatter-2.5b-core" \
+  "$WORK/bundles/orbital-56b-v1" \
+  "$WORK/runs/darkmatter-2.5b-reattached" \
   --reset-routers
 ```
 

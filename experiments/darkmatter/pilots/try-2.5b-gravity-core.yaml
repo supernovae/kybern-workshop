@@ -1,0 +1,38 @@
+# Rapid 4x B70 Gravity Core scaling pilot delta: compares the width-matched
+# 36-layer, 2048-dim 2.51B Growth Core (`model-2.5b-core.yaml`) against the
+# 16-layer, 2048-dim 1.00B-active baseline (`model.yaml`) on identical held-out
+# tokens to measure loss-per-wall-hour and peak VRAM on 4x B70.
+kind: delta
+question: Does the width-matched 36-layer 2048-dim 2.5B Growth Core improve held-out loss per wall-clock hour on 4x Arc Pro B70 compared to the 16-layer 1B-MaxMem core?
+set:
+  model.num_layers: 36
+  model.ffn_dim: 6656
+  model.layers:
+    - blocks: [4, 10, 16]
+      ffn:
+        kind: ultramem_v2
+        params:
+          num_heads: 2
+          key_dim: 64
+          num_subkeys: 2048
+          top_m: 32
+          top_k: 32
+          tucker_rank: 4
+          value_dim: 1920
+          sparse_lr_multiplier: 5.0
+          shared_pool_group: pool_a
+    - blocks: [22, 28, 34]
+      ffn:
+        kind: ultramem_v2
+        params:
+          num_heads: 2
+          key_dim: 64
+          num_subkeys: 2048
+          top_m: 32
+          top_k: 32
+          tucker_rank: 4
+          value_dim: 1920
+          sparse_lr_multiplier: 5.0
+          shared_pool_group: pool_b
+  runtime.memory.activation_checkpointing.enabled: true
+  runtime.memory.activation_checkpointing.strategy: ffn_only

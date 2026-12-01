@@ -1,6 +1,6 @@
 # DarkMatter Post-Training: Long Context, RSD, SFT, Preference & RLVR
 
-This guide covers every stage after Stage 1 WSD pretraining for DarkMatter (`60.35B` total: `2.23B` dense trunk + 1-block MTP + `18.12B` `ultramem_v2` PKM + `40.00B` `tiered_nvme` Engram). Each stage promotes from the previous verified checkpoint (`--promote`) while preserving the Day-0 `agentic_v1` tokenizer (`vocab_size: 131072`, atomic control IDs `4..19`).
+This guide covers every stage after Stage 1 WSD pretraining for DarkMatter (`57.37B` total in `model.yaml`: `1.27B` dense trunk + 1-block MTP + `16.11B` 2-pool shared `ultramem_v2` PKM + `40.00B` `tiered_nvme` Engram; scales seamlessly to `58.62B` `model-2.5b-core.yaml` and `62.35B` `model-3b-core.yaml`). Each stage promotes from the previous verified checkpoint (`--promote`) while preserving the Day-0 `agentic_v1` tokenizer (`vocab_size: 131072`, atomic control IDs `4..19`).
 
 `$R` is `experiments/darkmatter` and `$WORK` is a directory on fast NVMe storage outside Git.
 
@@ -112,8 +112,8 @@ All teachers below carry permissive Apache-2.0 or MIT licenses suitable for synt
 [`instruct-think-tool.yaml`](instruct-think-tool.yaml) combined with [`model-sft-damped.yaml`](model-sft-damped.yaml) damps sparse value updates while keeping routers, projections, `role_embeddings`, and the MTP head at full dense learning rate:
 
 - **`40.00B` Engram values (`tiered_nvme`):** `optimizer.memory_table_lr_multiplier: 0.05` (`0.05×`).
-- **`18.12B` `ultramem_v2` PKM value shards:** `sparse_lr_multiplier: 0.10` (`0.10×`) via `model-sft-damped.yaml`.
-- **Full `1.0×` LR:** `2.23B` dense trunk, Layer-0 `role_embeddings`, Engram `W_K / W_V / conv`, PKM `q1, q2 / subkeys / Tucker core / W_gate`, and 1-block MTP (`model.mtp_loss_weight: 0.15`).
+- **`16.11B` `ultramem_v2` PKM shared value pools (`pool_a`, `pool_b`):** `sparse_lr_multiplier: 0.10` (`0.10×`) via `model-sft-damped.yaml`.
+- **Full `1.0×` LR:** `1.27B` dense trunk (`1.00B` active), Layer-0 `role_embeddings`, Engram `W_K / W_V / conv`, PKM `q1, q2 / subkeys / Tucker core / W_gate`, and 1-block MTP (`model.mtp_loss_weight: 0.15`).
 
 ```sh
 klab config compose "$R/post-training/instruct-think-tool.yaml" \
@@ -151,7 +151,7 @@ transfer suite and promotion gate.
 It uses Lab's built-in `preference` objective (DPO with `beta: 0.5` against the frozen Stage 3A reference) and freezes both sparse value tables completely:
 
 - `optimizer.memory_table_lr_multiplier: 0.0` leaves the `40.00B` `tiered_nvme` Engram store 100% read-only.
-- [`model-memory-frozen.yaml`](model-memory-frozen.yaml) sets `sparse_lr_multiplier: 0.0` on all six `ultramem_v2` layers so `18.12B` PKM value shards accumulate zero sparse gradients.
+- [`model-memory-frozen.yaml`](model-memory-frozen.yaml) sets `sparse_lr_multiplier: 0.0` on both shared `ultramem_v2` pools (`pool_a`, `pool_b`) so `16.11B` PKM value shards accumulate zero sparse gradients.
 
 ```sh
 klab config compose "$R/post-training/prefer-apo.yaml" \
@@ -173,7 +173,7 @@ klab train "$WORK/prefer-apo.yaml" --runtime intel-arc
 
 - **`G = 8` rollouts per prompt** accelerated by lossless `MTPSpeculation` (`use_mtp_speculation: true`, `--mtp-draft`).
 - **Precision & checkpointing:** `bf16_sr` master weights with `activation_checkpointing: {enabled: true, strategy: ffn_only}` so compiled `flex` attention stays active.
-- **100% read-only sparse memory:** `optimizer.freeze_memory_tables: true` and `memory_table_lr_scale: 0.0` freeze both the `40.00B` `tiered_nvme` Engram store (zero NVMe writes during rollouts) and all `18.12B` `ultramem_v2` PKM value shards. RLVR optimizes only the `2.23B` dense trunk (`muon_adamw`), `role_embeddings`, PKM/Engram routers and gates, and the MTP head.
+- **100% read-only sparse memory:** `optimizer.freeze_memory_tables: true` and `memory_table_lr_scale: 0.0` freeze both the `40.00B` `tiered_nvme` Engram store (zero NVMe writes during rollouts) and all `16.11B` `ultramem_v2` PKM value pools. RLVR optimizes only the dense gravity core (`muon_adamw`), `role_embeddings`, PKM/Engram routers and gates, and the MTP head.
 - **Budgeted reasoning:** `constrain_tools: true` enforces finite-state tool schemas and hard `<|effort_*|>` caps (force-closing `\n<|think_end|>\n` on cap), while `overthinking_penalty_weight: 0.05` (with `overthinking_grace_tokens: 16`) applies the decoupled post-completion DECS penalty solely to redundant thinking tokens emitted after the verified answer or tool call already appears.
 
 ```sh

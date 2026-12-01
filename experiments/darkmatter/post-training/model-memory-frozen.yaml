@@ -1,15 +1,16 @@
 # Composable sparse-memory freeze overlay for Stage 3B (`prefer-apo.yaml`).
 #
-# Sets `sparse_lr_multiplier: 0.0` on all six ultramem_v2 PKM layers (18.12B
-# value shards completely frozen, zero sparse gradient accumulation or Adagrad
-# writes) while keeping PKM routers/gates, Engram W_K/W_V/conv, role_embeddings,
-# the 2.23B trunk, and MTP head trainable.
+# Sets `sparse_lr_multiplier: 0.0` on both shared ultramem_v2 PKM pools (`pool_a`
+# across [2, 5, 7] and `pool_b` across [10, 12, 14], 16.11B value shards
+# completely frozen, zero sparse gradient accumulation or Adagrad writes) while
+# keeping PKM routers/gates, Engram W_K/W_V/conv, role_embeddings, the 1.27B
+# trunk, and MTP head trainable.
 #
 # Pair with `prefer-apo.yaml` (`memory_table_lr_multiplier: 0.0`, leaving the
 # 40.00B tiered_nvme Engram store 100% read-only). Compose after `model-mapped.yaml`.
 model:
   layers:
-    - blocks: [4, 8, 12, 16, 20, 24]
+    - blocks: [2, 5, 7]
       ffn:
         kind: ultramem_v2
         params:
@@ -19,5 +20,19 @@ model:
           top_m: 32
           top_k: 32
           tucker_rank: 4
-          value_dim: 720
+          value_dim: 1920
           sparse_lr_multiplier: 0.0
+          shared_pool_group: pool_a
+    - blocks: [10, 12, 14]
+      ffn:
+        kind: ultramem_v2
+        params:
+          num_heads: 2
+          key_dim: 64
+          num_subkeys: 2048
+          top_m: 32
+          top_k: 32
+          tucker_rank: 4
+          value_dim: 1920
+          sparse_lr_multiplier: 0.0
+          shared_pool_group: pool_b

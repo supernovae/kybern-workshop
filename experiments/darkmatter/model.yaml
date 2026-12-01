@@ -1,19 +1,30 @@
-# DarkMatter ("Dark Matter 2.25B"): 60,345,152,960 total parameters,
-# 1,923,874,496 active per token (~2.23B dense trunk + 1-block MTP head +
-# instruction-hierarchy role embeddings + adapters, ~18.12B UltraMemV2
-# Product-Key Memory across 6 layers, ~40.00B tiered_nvme Engram lexical memory
-# at Block 2).
+# DarkMatter ("DarkMatter-1B-MaxMem"): 57,374,847,168 total parameters,
+# 1,000,850,368 active per token (1,268,550,592 = 1.27B dense trunk + 1-block
+# MTP head + instruction-hierarchy role embeddings + sparse adapters,
+# 16,106,127,360 = 16.11B UltraMemV2 Product-Key Memory across 2 shared 8.05B
+# value pools spanning 6 layers, 40,000,169,216 = 40.00B tiered_nvme Engram
+# lexical memory at Block 2).
 #
-# Hidden width (2304) and FFN width (6400) are multiples of 256 for Intel Xe2
-# XMX tiles; 36 query heads / 9 KV heads keep head_dim=64 for compiled flex
-# attention on Arc Pro B70. Pretrained at 4,096 tokens; branchable WSD
-# cooldowns promote context to 32,768 with YaRN and local_selected attention.
+# Sized for high-velocity Stage-1 pretraining on 4x Intel Arc Pro B70 (32 GiB)
+# while preserving seamless growth to 2.5B+ (`model-2.5b-core.yaml` shares
+# `hidden_dim: 2048` and `vocab_size: 131072` so `klab weights memory-export` +
+# `klab weights memory-attach` transplants all 56.11B trained PKM + Engram
+# parameters directly onto a deeper 2.5B+ Gravity Core without re-initializing
+# orbital memory):
+# - hidden_dim: 2048 (8 x 256) and ffn_dim: 4608 (18 x 256) for Xe2 XMX tiles
+# - 16 layers, 32 query heads / 8 KV heads (head_dim=64 compiled flex attention)
+# - 2 shared PKM pools (`pool_a` across [2, 5, 7], `pool_b` across [10, 12, 14],
+#   4.19M slots/pool = 8.39M total slots, value_dim=1920 = 2 x 960 across 2
+#   heads = 8.05B + 8.05B = 16.11B PKM, 7.50 GiB/card BF16 across 4 B70s) so
+#   every PKM slot receives 3x more gradient updates per step during 100B-300B runs
+# - Narrow Engram rows (`memory_dim: 128` x 8 hash heads = 1024 projected via
+#   W_K/W_V into 2048 across ~500M prime rows) keep H2D PCIe DMA < 25 MB/microbatch
 vocab_size: 131072
-hidden_dim: 2304
-num_layers: 26
-num_heads: 36
-num_kv_heads: 9
-ffn_dim: 6400
+hidden_dim: 2048
+num_layers: 16
+num_heads: 32
+num_kv_heads: 8
+ffn_dim: 4608
 max_seq_len: 4096
 rms_norm_eps: 1.0e-06
 tie_embeddings: false
@@ -22,7 +33,7 @@ mtp_heads: 1
 mtp_loss_weight: 0.15
 ffn: dense
 layers:
-  - blocks: [4, 8, 12, 16, 20, 24]
+  - blocks: [2, 5, 7]
     ffn:
       kind: ultramem_v2
       params:
@@ -32,8 +43,22 @@ layers:
         top_m: 32
         top_k: 32
         tucker_rank: 4
-        value_dim: 720
+        value_dim: 1920
         sparse_lr_multiplier: 5.0
+        shared_pool_group: pool_a
+  - blocks: [10, 12, 14]
+    ffn:
+      kind: ultramem_v2
+      params:
+        num_heads: 2
+        key_dim: 64
+        num_subkeys: 2048
+        top_m: 32
+        top_k: 32
+        tucker_rank: 4
+        value_dim: 1920
+        sparse_lr_multiplier: 5.0
+        shared_pool_group: pool_b
 # 40.00B tiered_nvme Engram at Block 2 (orders 2 and 3, 8 hash heads = 16
 # distinct prime tables, memory_dim 128). Stored in fp8_e4m3_rowscale on NVMe
 # (~39.0 GiB on disk, O_DIRECT, zero page-cache bloat) with a single Rank-0

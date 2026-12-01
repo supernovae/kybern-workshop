@@ -7,7 +7,7 @@
 # Uses Lab's built-in `preference` objective (DPO against a frozen Stage 3A
 # reference) while FREEZING both sparse memory tables completely:
 # - 40.00B tiered_nvme Engram values: `memory_table_lr_multiplier: 0.0` (100% read-only NVMe)
-# - 18.12B ultramem_v2 PKM value shards: `sparse_lr_multiplier: 0.0` via `model-memory-frozen.yaml`
+# - 16.11B ultramem_v2 PKM shared value pools: `sparse_lr_multiplier: 0.0` via `model-memory-frozen.yaml`
 #
 # Compose with:
 #   klab config compose "$R/post-training/prefer-apo.yaml" \
@@ -73,7 +73,7 @@ runtime:
   backend: xpu
   # Lab runs the `preference` objective on one device with a frozen reference
   # copy; keep `memory_table_lr_multiplier: 0.0` and `model-memory-frozen.yaml`
-  # so all 58.12B sparse values stay frozen (Engram remains read-only on NVMe).
+  # so all 56.11B sparse values stay frozen (Engram remains read-only on NVMe).
   device_index: 0
   precision: bf16
   master_weight_dtype: bf16_sr

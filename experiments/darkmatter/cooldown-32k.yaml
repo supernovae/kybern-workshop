@@ -68,7 +68,7 @@ runtime:
     max_device_memory_fraction: 0.9
     activation_checkpointing:
       enabled: true
-      strategy: transformer_block_and_attention
+      strategy: ffn_only
     activation_offload:
       enabled: false
 staging:

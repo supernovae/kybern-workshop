@@ -10,8 +10,8 @@
 # - BF16 + stochastic rounding (`bf16_sr`) with `ffn_only` activation checkpointing
 #   so compiled `flex` attention stays enabled
 # - Both the 40.00B tiered_nvme Engram table (O_DIRECT NVMe 100% read-only) and
-#   18.12B ultramem_v2 PKM value shards are FROZEN (`freeze_memory_tables: true`,
-#   `memory_table_lr_scale: 0.0`); RLVR optimizes ONLY the 2.23B dense trunk
+#   16.11B ultramem_v2 PKM shared value pools are FROZEN (`freeze_memory_tables: true`,
+#   `memory_table_lr_scale: 0.0`); RLVR optimizes ONLY the dense gravity core
 #   (`muon_adamw`), Layer-0 role_embeddings, Engram/PKM routers & gates, and MTP head
 # - Decoupled post-completion overthinking penalty (DECS) penalizes redundant
 #   thinking tokens only AFTER the verified solution/tool call appears, paired
