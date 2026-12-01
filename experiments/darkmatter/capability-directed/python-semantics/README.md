@@ -42,6 +42,23 @@ rendering, and compare normalized AST shapes as well as text when screening
 duplicates. Do not count renamed identifiers or changed constants as novel
 semantic coverage.
 
+### Executable lesson qualification
+
+Copy `lessons-qualification.json` next to the verified `assertions.jsonl`,
+then run `klab corpus relations python-lessons "$WORK/lessons-qualification.json" --output "$WORK/lesson-pairs.jsonl"`.
+The compiler executes only its own bounded Python operations. It verifies the
+evidence digest, requires an operation-specific reviewed assertion, and
+rejects a mutation that leaves the result unchanged. Each record has both
+renderings, one evidence trail and a structural shape label. The nine
+templates qualify code paths, not corpus-scale diversity. Do not count
+literal substitutions or synonyms as independent program shapes.
+
+`sources-qualification.json` pins five actual CPython files and the upstream
+license by digest; it is not either arm's release inventory. The Python web
+stratum and production token quotas are still unfilled. The public dev
+fixture remains excluded from training and does not substitute for sealed
+independent program families for the final eval.
+
 ## Model and data
 
 The two run files declare the same DarkMatter Micro (114,342,144 parameters, 97,574,464 active per token): a 12-layer 768-wide

@@ -1,0 +1,46 @@
+{
+  "status": "qualification-only",
+  "sources": [
+    {
+      "repository": "https://github.com/python/cpython",
+      "commit": "df793163d5821791d4e7caf88885a2c11a107986",
+      "rights": {
+        "basis": "PSF upstream license and notices; review additional file notices before admitting new paths",
+        "path": "LICENSE",
+        "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+      },
+      "members": [
+        {
+          "stratum": "code",
+          "path": "Lib/collections/__init__.py",
+          "sha256": "dbd563752a57c6633b7566b1e9c95bc8ea81df1a1d213b23f61c5335424e5af5"
+        },
+        {
+          "stratum": "docs",
+          "path": "Doc/tutorial/datastructures.rst",
+          "sha256": "d5979131f53b4f51fd78bba244f378556cfb1d35a3436f87f50911fe6b4cfcc7"
+        },
+        {
+          "stratum": "docs",
+          "path": "Doc/howto/functional.rst",
+          "sha256": "c7c5c88199e0675e21c6ba4fbad2f2344c1a51ba21b7bcac39be3b45fbd17d69"
+        },
+        {
+          "stratum": "reference",
+          "path": "Doc/library/collections.rst",
+          "sha256": "bc9fc65ad959f756ad0a5ba72ab0f834deb201c3e8ea19e1a206f9bd4d05eb10"
+        },
+        {
+          "stratum": "reference",
+          "path": "Doc/reference/datamodel.rst",
+          "sha256": "b152d93c3206c3399d11cfd70fdc36d668a852375c40c17d805ebd5b1c6fc974"
+        }
+      ]
+    }
+  ],
+  "unfilled": [
+    "Python web",
+    "production code/docs/reference quotas",
+    "full verified paired lessons"
+  ]
+}
