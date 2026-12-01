@@ -11,6 +11,8 @@ recipe](typed-decision-rocm/README.md) reproduces the most developed simulator
 pilot through Model Lab. The [10M base-mix pilot](base-mix-10m/README.md)
 compares fixed to checkpoint-directed sampling using plain next-token
 training, with [held-out curves](base-mix-10m/RESULTS.md) and no RL.
+The [Python semantics study](python-semantics/README.md) asks whether
+teacher-free Corpus enrichment improves executable transfer in base training.
 
 ## What we need to learn before the full run
 
