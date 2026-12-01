@@ -163,6 +163,10 @@ same rule for both arms, with no checkpoint selection for the endpoint.
 
 ### Reserve preconditions at fixed capacity
 
+**Archived diagnostic.** Historical reproduction only. See the
+[archive summary](../results/archive/reserve-diagnostics.md) for the scope
+and limits; this is not an active training recommendation.
+
 Use the same 910,464-parameter bootstrap, tokenizer, and isolated packing
 as the capacity-only warmup. Give the model one named item and one free
 slot. Ask whether the simulator would accept `reserve`. Test whether it
@@ -248,6 +252,10 @@ length and nesting together, so it screens the representation change, not
 an isolated property of JSON depth.
 
 ### Matched reserve objective comparison
+
+**Archived diagnostic.** Historical reproduction only. See the
+[archive summary](../results/archive/reserve-diagnostics.md) for the scope
+and limits; this is not an active training recommendation.
 
 Test whether changing the training objective helps the small model learn
 the reserve rule. Keep the nested state, the 910,464-parameter bootstrap,
