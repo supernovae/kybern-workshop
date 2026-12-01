@@ -1,0 +1,205 @@
+{
+  "documents": [
+    {
+      "path": "Doc/library/functions.rst",
+      "sha256": "f796ed9c449128a55025ba5d2f96de50bd62d041cce06ba6faa4c28caa3dcbd7",
+      "claims": [
+        {
+          "quote": "Return an iterator that applies *function* to every item of *iterable*,",
+          "assertion": {
+            "subject": "python:map",
+            "predicate": "python:returns",
+            "value": {
+              "kind": "entity",
+              "id": "python:iterator"
+            }
+          }
+        },
+        {
+          "quote": "Return an iterator that applies *function* to every item of *iterable*,",
+          "assertion": {
+            "subject": "python:map",
+            "predicate": "python:transforms-items-with",
+            "value": {
+              "kind": "entity",
+              "id": "python:function"
+            }
+          }
+        },
+        {
+          "quote": "Construct an iterator from those elements of *iterable* for which *function*",
+          "assertion": {
+            "subject": "python:filter",
+            "predicate": "python:returns",
+            "value": {
+              "kind": "entity",
+              "id": "python:iterator"
+            }
+          }
+        },
+        {
+          "quote": "is true.  *iterable* may be either a sequence, a container which",
+          "assertion": {
+            "subject": "python:filter",
+            "predicate": "python:selects-by-truth-of",
+            "value": {
+              "kind": "entity",
+              "id": "python:function"
+            }
+          }
+        },
+        {
+          "quote": "They are used to quickly compare dictionary keys during a",
+          "assertion": {
+            "subject": "python:dict",
+            "predicate": "python:uses-for-key-lookup",
+            "value": {
+              "kind": "entity",
+              "id": "python:hashing"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "Doc/reference/expressions.rst",
+      "sha256": "d9ab9cc670e41bfac3b4160225bd63737b50e0db1d16fc06a058ab13bff7657d",
+      "claims": [
+        {
+          "quote": "expression in a function's body causes that function to be a generator function,",
+          "assertion": {
+            "subject": "python:yield-in-function-body",
+            "predicate": "python:defines",
+            "value": {
+              "kind": "entity",
+              "id": "python:generator-function"
+            }
+          }
+        },
+        {
+          "quote": "When a generator function is called, it returns an iterator known as a\ngenerator.",
+          "assertion": {
+            "subject": "python:generator-function",
+            "predicate": "python:returns",
+            "value": {
+              "kind": "entity",
+              "id": "python:generator"
+            }
+          }
+        },
+        {
+          "quote": "When a generator function is called, it returns an iterator known as a\ngenerator.",
+          "assertion": {
+            "subject": "python:generator",
+            "predicate": "python:implements",
+            "value": {
+              "kind": "entity",
+              "id": "python:iterator"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "Doc/reference/compound_stmts.rst",
+      "sha256": "f05cbde910fc3fd125ce438e4c96c5a3d2bce317a29e6d7acd10621d6d598e8d",
+      "claims": [
+        {
+          "quote": "function name in the current local namespace to a function object",
+          "assertion": {
+            "subject": "python:function-definition",
+            "predicate": "python:binds-name-to",
+            "value": {
+              "kind": "entity",
+              "id": "python:function"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "Doc/glossary.rst",
+      "sha256": "0eb6578da61091708c399581a4d25860f841db51f7cfc92a6f4134d499262095",
+      "claims": [
+        {
+          "quote": "point, the iterator object is exhausted",
+          "assertion": {
+            "subject": "python:iterator",
+            "predicate": "python:can-reach-state",
+            "value": {
+              "kind": "entity",
+              "id": "python:exhausted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "Doc/library/sys.rst",
+      "sha256": "a13bbc65b5a1f70266266b31af4d044aea24692423cf1decc8147c9f7a95905a",
+      "claims": [
+        {
+          "quote": "prevents infinite recursion from causing an overflow of the C stack",
+          "assertion": {
+            "subject": "python:recursion-limit",
+            "predicate": "python:bounds",
+            "value": {
+              "kind": "entity",
+              "id": "python:recursion"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "Doc/tutorial/datastructures.rst",
+      "sha256": "d5979131f53b4f51fd78bba244f378556cfb1d35a3436f87f50911fe6b4cfcc7",
+      "claims": [
+        {
+          "quote": "The list methods make it very easy to use a list as a stack",
+          "assertion": {
+            "subject": "python:list",
+            "predicate": "python:can-implement",
+            "value": {
+              "kind": "entity",
+              "id": "python:stack"
+            }
+          }
+        },
+        {
+          "quote": "element added is the first element retrieved (\"last-in, first-out\")",
+          "assertion": {
+            "subject": "python:stack",
+            "predicate": "python:retrieval-order",
+            "value": {
+              "kind": "entity",
+              "id": "python:lifo"
+            }
+          }
+        },
+        {
+          "quote": "the first element retrieved (\"first-in, first-out\")",
+          "assertion": {
+            "subject": "python:queue",
+            "predicate": "python:retrieval-order",
+            "value": {
+              "kind": "entity",
+              "id": "python:fifo"
+            }
+          }
+        },
+        {
+          "quote": "To implement a queue, use :class:`collections.deque`",
+          "assertion": {
+            "subject": "python:collections.deque",
+            "predicate": "python:can-implement",
+            "value": {
+              "kind": "entity",
+              "id": "python:queue"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+name: darkmatter-python-semantics-dev-fixture
+repo_id: null
+revision: null
+data_file: bench-dev.jsonl
+data_sha256: 7966d0bd8fdc8b41a1fdce0458b75e60dd73bbdc3fe2d18e1f7f540b19c7e661
+id_field: id
+prompt: "{prompt}"
+program: "{prompt}{completion}\n\n{test}\n"
+stop: ["\ndef ", "\nclass ", "\nassert ", "\n```"]
+max_new_tokens: 256
+source: Authored Kybern development fixtures, for harness verification only

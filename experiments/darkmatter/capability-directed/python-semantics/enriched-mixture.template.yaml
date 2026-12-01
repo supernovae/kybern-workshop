@@ -1,0 +1,23 @@
+schema_version: 1
+release_path: ${RELEASE_PATH}
+tokenizer_config: ${TOKENIZER_CONFIG}
+family_inventory: ${FAMILY_INVENTORY}
+source_strata:
+  python-code: code
+  python-docs: docs
+  python-reference: reference
+  python-web: web
+  python-lessons: enrichment
+target_quotas:
+  code: 140800000
+  docs: 51200000
+  reference: 33280000
+  web: 25600000
+  enrichment: 5120000
+seed: 42
+max_exposures: 2
+tokenizer_origin_release_id: ${TOKENIZER_RELEASE_ID}
+packing: contiguous
+token_cache: sealed
+segment_dtype: uint16
+token_output: references

@@ -1,0 +1,18 @@
+schema_version: 1
+vocab_size: 16384
+min_frequency: 2
+max_documents: 150000
+control_protocol: agentic_v1
+chat_template: agentic_v1
+output_dir: work/tokenizer
+dataset:
+  source: local_text
+  license: Mixed; see Corpus release rights report
+  train_path: work/tokenizer-sample/train.jsonl
+  validation_path: work/tokenizer-sample/validation.jsonl
+  cache_dir: work/tokenizer-cache
+  train_max_documents: 150000
+  validation_max_documents: 1000
+
+  train_max_tokens: 50000000
+  validation_max_tokens: 1000000

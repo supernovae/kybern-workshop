@@ -1,0 +1,90 @@
+schema_version: 2
+name: darkmatter-micro-python-enriched
+seed: 41
+model:
+  vocab_size: 16384
+  hidden_dim: 768
+  num_layers: 12
+  num_heads: 12
+  num_kv_heads: 4
+  ffn_dim: 2048
+  max_seq_len: 1024
+  tie_embeddings: false
+  role_embeddings: true
+  mtp_heads: 1
+  mtp_loss_weight: 0.15
+  ffn: dense
+  layers:
+    - blocks: [3, 8]
+      ffn:
+        kind: ultramem_v2
+        params:
+          num_heads: 2
+          key_dim: 32
+          num_subkeys: 64
+          top_m: 8
+          top_k: 8
+          tucker_rank: 4
+          value_dim: 256
+          shared_pool_group: python-core
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_index: 2
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 2
+  memory_dim: 32
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 16381
+  memory_table_sizes: [16381, 16369, 32749, 32719]
+  memory_independent_init: true
+  memory_boundary_token_ids: [3, 5, 13]
+  memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]
+attention:
+  kind: dense
+  implementation: sdpa
+tokenizer:
+  path: work/tokenizer/tokenizer.json
+dataset:
+  source: local_token_mixture
+  license: Mixed; see Corpus release rights report
+  train_path: work/enriched/train.schedule.bin
+  validation_path: work/eval/validation.jsonl
+  mixture_declaration_path: work/enriched.yaml
+  mixture_output_path: work/enriched
+  cache_dir: work/prepared/enriched
+  train_max_documents: 2000000
+  validation_max_documents: 5000
+  train_max_tokens: 256000000
+  validation_max_tokens: 1000000
+training:
+  seq_len: 1024
+  micro_batch_size: 4
+  gradient_accumulation: 4
+  max_steps: 15625
+  max_tokens: 256000000
+  grad_clip_norm: 1.0
+optimizer:
+  name: adamw
+  lr_schedule: wsd
+  peak: 0.0004
+  floor: 0.00004
+  warmup_steps: 128
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+evaluation:
+  every_steps: 1953
+  max_batches: 32
+checkpoint:
+  every_steps: 1953
+  keep_periodic: true
+  save_on_new_best: false
+logging:
+  root_dir: work/runs
+  every_steps: 64
+runtime:
+  engine: pytorch
+  backend: rocm
+  precision: bf16

@@ -1,0 +1,21 @@
+{
+  "scope": {
+    "path": "scope.jsonl",
+    "sha256": "08e06231aaacf97a6f997627da2972735707b69485fe25642266d78d02a37c7d",
+    "max_rows": 19
+  },
+  "sources": [
+    {
+      "path": "assertions.jsonl",
+      "sha256": "2a09b23d979e7ffa334020e09e71d712f361ef1c329968a3d2926d051ab20b9a",
+      "max_rows": 15,
+      "id": "python-docs",
+      "format": "records",
+      "uri": "https://github.com/python/cpython/tree/df793163d5821791d4e7caf88885a2c11a107986/Doc",
+      "license": "PSF-2.0; preserve upstream license and notices",
+      "origin": "structured"
+    }
+  ],
+  "max_index_bytes": 4194304,
+  "max_shard_output_bytes": 1048576
+}
