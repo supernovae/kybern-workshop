@@ -1,4 +1,4 @@
-# Example multi-seed confirmation sweep (seeds 41, 43, 47) for Waymark v2 Stage 2a
+# Multi-seed confirmation sweep (seeds 41, 43, 47) for Waymark Stage 2a
 # Run locally with `klab sweep` or dispatch individual seeds to registered workers:
 #
 #   klab worker register b70-host --backend xpu --runtime b70-xpu --store "$WORK/runs"
@@ -8,7 +8,7 @@
 #   done
 #   klab controller run --store "$WORK/runs"
 schema_version: 1
-baseline: /mnt/sparselab/waymark/2026-11-30-v2/stage2a.yaml
+baseline: stage2a.yaml
 seeds: [41, 43, 47]
 points:
   - name: brier-0p00

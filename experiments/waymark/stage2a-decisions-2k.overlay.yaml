@@ -1,12 +1,12 @@
-# Waymark v2 Stage 2a: Isolated soft-target decision_kl + Brier SFT (2,048-token rows)
-name: waymark-v2-hybrid-stage2a-decisions-2k
+# Waymark Stage 2a: Isolated soft-target decision_kl + Brier SFT (2,048-token rows)
+name: waymark-stage2a-decisions-2k
 dataset:
   source: local_chat
   chat_template: chatml
   chat_packing: isolated
-  train_path: /mnt/sparselab/waymark/2026-11-30-v2/prepared/decisions-2a-chat/train.jsonl
-  validation_path: /mnt/sparselab/waymark/2026-11-30-v2/prepared/decisions-2a-chat/validation.jsonl
-  cache_dir: /mnt/sparselab/waymark/2026-11-30-v2/prepared/stage2a-isolated-2k
+  train_path: prepared/decisions-2a-chat/train.jsonl
+  validation_path: prepared/decisions-2a-chat/validation.jsonl
+  cache_dir: prepared/stage2a-isolated-2k
   train_max_documents: 80000
   validation_max_documents: 1500
   train_max_tokens: 180000000
