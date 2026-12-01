@@ -438,3 +438,52 @@ small-model composition pilot. Its performance on fresh seeds, full
 inventory decisions, and closed-loop tasks remains open.
 [Matched curves and costs](2026-11-30-capacity-warmup-replication.json),
 [ROCm recipe](../typed-decision-rocm/README.md#replicate-warmup-on-seeds-41-and-47).
+
+### Reserve preconditions at fixed positive capacity
+
+A 910,464-parameter dense bootstrap was continued on an RX 7900 XTX
+with the simulator at one free slot. An approved, unstored, unreserved
+item could be reserved regardless of its scan flag. Each ROCm seed
+used 32 linear warmup updates, then a constant 0.0003 learning rate.
+
+| Final checkpoint | Train cases | New wording cases | Approval flips | Stored flips | Reserved flips | Scan stability (seen flag patterns) | Unseen blocker pairs | Capacity (new wording pairs) | New wording NLL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original bootstrap | 0/48 | 0/64 | 0/16 | 0/16 | 0/16 | 0/32 | 0/64 | 0/32 | 0.562 |
+| 41 | 0/48 | 0/64 | 0/16 | 0/16 | 0/16 | 0/32 | 0/64 | 0/32 | 0.689 |
+| 43 | 0/48 | 0/64 | 0/16 | 0/16 | 0/16 | 0/32 | 0/64 | 0/32 | 0.644 |
+| 47 | 0/48 | 0/64 | 0/16 | 0/16 | 0/16 | 0/32 | 0/64 | 0/32 | 0.699 |
+| Flat-state 41 | 0/48 | 0/64 | 0/16 | 0/16 | 0/16 | 0/32 | 0/64 | 0/32 | 0.651 |
+
+
+| Seed | Fresh-wording cases at 0 / 8,192 / 16,384 / 24,576 / 32,768 targets | First complete fresh pass | Sustained from | Train invocation | Optimizer updates |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 41 | 0 / 0 / 0 / 0 / 0 (of 64 per checkpoint) | none | none | 76.84 s | 2048 |
+| 43 | 0 / 0 / 0 / 0 / 0 (of 64 per checkpoint) | none | none | 77.17 s | 2048 |
+| 47 | 0 / 0 / 0 / 0 / 0 (of 64 per checkpoint) | none | none | 75.16 s | 2048 |
+
+0/3 nested seeds passed every development check at the endpoint.
+A case required the right label in both option orders. A pair required
+both cases to pass. The wordings were new, but eight visible flag states
+overlap training; the eight truly new flag combinations all have multiple
+blockers, so the unseen slice is not a complete test of rule composition.
+These reused development seeds do not constitute a final evaluation.
+
+Cost is host wall time around each train invocation, including setup and
+checkpointing. Optimizer seconds are separately recorded. Each seed used
+32,768 supervised targets and 1,048,576 padded input positions. Attended
+token totals, device-busy time, FLOPs and energy were not measured. No
+teacher or paid compute was used.
+
+
+The flat-state screen changed only the state representation. It shortened
+the mean rendered prompt by seven tokens. Seed 41 fresh-wording cases
+were 0 / 0 / 0 / 0 / 0 (of 64 per checkpoint); the train invocation took
+74.84 s. One seed is diagnostic.
+
+The score table reports canonical-order NLL; option-order variation,
+NLL gain per 1,000 supervised targets and additional pairs are in the record.
+
+The nested-state model had no both-order train or reworded fit at the endpoint in any seed. Flattening only the input state, with seed 41 matched, yielded 0/48 training cases and 0/64 fresh-wording cases at the endpoint. The model has not reliably learned the item precondition component, so neither composition nor a scale jump has been tested. Next compare the existing assistant-only objective with Model Lab #819 decision_kl on the same trainer revision, parent and panel. Only one of the four supervised positions per row carries the decision letter; the other three are template or EOS tokens. That makes the objective a testable candidate, not an established cause. Keep the capacity-only positive control isolated from these findings.
+
+[All checkpoint scores, cost and hashes](2026-11-30-item-reserve-fixed-capacity.json)
+[Recipe and panel specification](../typed-decision-rocm/README.md#reserve-preconditions-at-fixed-capacity).

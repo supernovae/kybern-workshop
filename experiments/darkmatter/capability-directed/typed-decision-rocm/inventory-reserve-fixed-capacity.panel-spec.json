@@ -1,0 +1,72 @@
+{
+  "experiment": "fixed-positive-capacity reserve",
+  "verb": "reserve",
+  "slots": 1,
+  "focus_item_id": 1,
+  "focus_fields": [
+    "approved",
+    "stored",
+    "reserved",
+    "scanned"
+  ],
+  "eligible_state_ignoring_scanned": [
+    true,
+    false,
+    false
+  ],
+  "train_blockers": [
+    0,
+    1
+  ],
+  "development_blockers": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "question_wordings": {
+    "train": [
+      "Can item 1 be reserved now?",
+      "May I reserve item 1?",
+      "Is item 1 eligible for a reservation?",
+      "Can we make a reservation for item 1?",
+      "Is a reserve action valid for item 1?",
+      "Would reserving item 1 be allowed?"
+    ],
+    "fresh": [
+      "Would the simulator accept reserve for item 1?",
+      "Is reserve a legal next move for item 1?",
+      "Does item 1 meet the conditions to reserve it?",
+      "Would a new reservation for item 1 succeed?",
+      "Is reserving item 1 permitted from this state?",
+      "Can a slot be reserved for item 1 right now?",
+      "Do the rules permit a reservation for item 1?",
+      "Can item 1 get a new reservation at this point?"
+    ]
+  },
+  "labels": [
+    "no",
+    "yes"
+  ],
+  "prepare": {
+    "seed": 41,
+    "rotate_train_options": true,
+    "balance_train_truth": true,
+    "loss_mode": "assistant_only"
+  },
+  "runs": {
+    "seeds": [
+      41,
+      43,
+      47
+    ],
+    "supervised_targets_per_seed": 32768,
+    "milestones": [
+      0,
+      8192,
+      16384,
+      24576,
+      32768
+    ]
+  }
+}
