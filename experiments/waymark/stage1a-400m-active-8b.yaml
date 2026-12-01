@@ -1,0 +1,124 @@
+# Waymark 400M-Active Target Run (Stage 1a — 8.0B Capability-Directed Tokens):
+# Complete standalone RunConfig targeting Compact Specialized Jev Parity (JevBench Intelligence ~48-54)
+# with permissive source licensing suitable for public HuggingFace weights release.
+schema_version: 2
+name: waymark-400m-active-stage1a-8b
+seed: 41
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  secondary_device_indices: [1, 2, 3]
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 2048
+  parallel:
+    mode: zero2
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.90
+    activation_checkpointing:
+      enabled: true
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
+model:
+  vocab_size: 16384
+  hidden_dim: 1152
+  num_layers: 24
+  num_heads: 18
+  num_kv_heads: 6
+  ffn_dim: 3328
+  max_seq_len: 8192
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: false
+  mtp_heads: 1
+  mtp_loss_weight: 0.15
+  ffn: dense
+  memory: ngram
+  memory_injection: after_block
+  memory_block_index: 2
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 160
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 41
+  memory_table_size: 131101
+  memory_table_sizes:
+    - 131101
+    - 131111
+    - 131113
+    - 131129
+    - 262147
+    - 262151
+    - 262153
+    - 262187
+  memory_independent_init: true
+  memory_boundary_token_ids: [3, 5]
+  memory_skip_address_token_ids: [0]
+tokenizer:
+  path: tokenizer/tokenizer.json
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 100000.0
+dataset:
+  source: local_text
+  train_path: corpus/stage1-foundation-8b/train.jsonl
+  validation_path: corpus/stage1-foundation-8b/validation.jsonl
+  cache_dir: prepared/stage1a-400m-active-8b
+  train_max_documents: 9000000
+  validation_max_documents: 25000
+  train_max_tokens: 8500000000
+  validation_max_tokens: 33554432
+  license: CC0-1.0; Apache-2.0; CC-BY-4.0; ODC-By-1.0
+training:
+  # 4 rows x 4,096 tokens x 8 microbatches = 131,072 targets/step x 61,035 steps = 7,999,979,520 targets (~8.0B)
+  seq_len: 4096
+  micro_batch_size: 4
+  gradient_accumulation: 8
+  max_steps: 61035
+  stable_steps: 54435
+  max_tokens: 7999979520
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: muon_adamw
+  lr_schedule: wsd
+  peak: 0.002
+  floor: 0.0002
+  warmup_steps: 500
+  wsd_decay_steps: 6100
+  weight_decay: 0.1
+  momentum: 0.95
+  nesterov: true
+  ns_steps: 5
+  rms_scale: 0.2
+  adamw_lr: 0.0006
+  adamw_weight_decay: 0.1
+  betas: [0.9, 0.95]
+  eps: 1.0e-08
+  state_offload: false
+  state_dtype: bf16
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 5.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 1000
+  max_batches: 64
+checkpoint:
+  every_steps: 5000
+  keep_periodic: true
+  save_on_new_best: true
+  background: true
+staging:
+  smoke_steps: 2
+  warmup_steps: 4
+logging:
+  root_dir: runs
+  every_steps: 25
+  architecture_diagnostics: scalar

@@ -1,5 +1,0 @@
-resource_envelope_version: 1
-max_host_memory_fraction: 0.75
-min_available_ram_bytes: 4294967296
-min_disk_bytes: 34359738368
-max_workers: 12

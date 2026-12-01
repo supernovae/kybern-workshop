@@ -1,7 +1,8 @@
-# Waymark v2 Backbone: Hybrid Xe2-aligned GQA trunk + 1-block MTP + 8-prime [2, 3]-gram Engram
-# Total parameters: 400,360,960 (257,743,872 active per token)
+# Waymark 400M-Active Target Backbone (Next Run & HuggingFace Open-Release Candidate):
+# 24-layer Xe2-aligned 3:1 GQA trunk + 1-block MTP + 160d 8-prime [2, 3]-gram Engram
+# Total parameters: 671,129,856 (400,563,200 active per token)
 schema_version: 2
-name: waymark-v2-hybrid-backbone
+name: waymark-400m-active
 seed: 41
 runtime:
   engine: pytorch
@@ -26,11 +27,11 @@ runtime:
       enabled: false
 model:
   vocab_size: 16384
-  hidden_dim: 1024
-  num_layers: 20
-  num_heads: 16
-  num_kv_heads: 4
-  ffn_dim: 2816
+  hidden_dim: 1152
+  num_layers: 24
+  num_heads: 18
+  num_kv_heads: 6
+  ffn_dim: 3328
   max_seq_len: 8192
   rms_norm_eps: 1.0e-06
   tie_embeddings: false
@@ -43,24 +44,24 @@ model:
   memory_ngram_size: 3
   memory_ngram_orders: [2, 3]
   memory_hash_heads: 4
-  memory_dim: 128
+  memory_dim: 160
   memory_conv_kernel_size: 4
   memory_hash_seed: 41
-  memory_table_size: 81929
+  memory_table_size: 131101
   memory_table_sizes:
-    - 81929
-    - 81931
-    - 81937
-    - 81943
-    - 163841
-    - 163847
-    - 163853
-    - 163859
+    - 131101
+    - 131111
+    - 131113
+    - 131129
+    - 262147
+    - 262151
+    - 262153
+    - 262187
   memory_independent_init: true
   memory_boundary_token_ids: [3, 5]
   memory_skip_address_token_ids: [0]
 tokenizer:
-  path: /mnt/sparselab/waymark/scale-plan/scale-tokenizer/tokenizer.json
+  path: tokenizer/tokenizer.json
 attention:
   kind: dense
   implementation: flex
@@ -69,6 +70,6 @@ staging:
   smoke_steps: 2
   warmup_steps: 4
 logging:
-  root_dir: /mnt/sparselab/waymark/2026-11-30-v2/runs
-  every_steps: 20
+  root_dir: runs
+  every_steps: 25
   architecture_diagnostics: scalar

@@ -1,458 +1,121 @@
 # Waymark
 
-Waymark is a small typed decision model for deciding which evidence to trust,
-where a request should go, and which action moves a workflow forward. The
-caller supplies the state, question and options. The model returns a
-distribution over a choice, a yes/no proposition, or an ordered rubric in
-one forward pass per question. Software can use that distribution to route
-confident cases and defer uncertain ones.
+Waymark is a pure from-scratch, capability-directed **Hybrid Engram-GQA-MTP** typed decision model for System-One workflows: deciding which evidence to trust (`truth` / `noul`), where a request should route (`choice`), and where an item sits on an ordered rubric (`ordinal` / `score`) in **one forward pass per question**. Given `(state, question, options)`, Waymark returns a calibrated probability distribution over the legal options so downstream software can execute confident decisions immediately and defer uncertain ones.
 
-TypeSafe describes a purpose-built architecture and a method it calls
-Reinforcement Learning for Calibrated Decisions. Its launch announcement
-does not identify a Qwen base. Together AI's Tev1 documents a different route
-using a dense Qwen checkpoint and answer-letter supervision. The first Waymark
-run starts with random weights and a tokenizer fitted on public examples.
-[TypeSafe's Jev announcement](https://typesafe.ai/blog/introducing-system-one-models-and-jev)
-· [Together AI's Tev1 recipe](https://github.com/togethercomputer/tev1)
+Unlike recipes that fine-tune a multi-trillion-token external base checkpoint or distill logits from a proprietary teacher LLM, Waymark trains **100% from random initialization** using high-representation-density operational/world corpora, multi-worker procedural world simulation (`klab corpus mechanisms`), conditional `[2, 3]`-gram lexical memory (`Engram`), Multi-Token Prediction (`MTP`), isolated conversation packing (`chat_packing: isolated`), and exact FP32 soft-distribution supervision (`decision_kl + Brier`).
 
-## Completed runs
+[Baseline Run Record (`258M` active)](results/2026-11-30-baseline.md) · [TypeSafe System-One / Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) · [JevBench Protocol](https://github.com/fstandhartinger/jevbench)
 
-- **CPU pilot.** The 951K dense decoder started from random weights and ran
-  through answer-only fine-tuning and simulator policy fine-tuning. The scratch
-  checkpoint led retrieval validation at 36.26% and got 45 of 231 public
-  JevBench items right. [CPU results and checkpoint IDs](results/2026-11-30.md#cpu-pilot)
-- **Intel XPU canary.** The 302M dense decoder trained from scratch in BF16 on
-  **one Intel Arc Pro B70**, configured as device 1 on the four-card host.
-  It completed 64 updates and 1,048,576 FineWeb-Edu targets in 184 seconds.
-  Its verified final checkpoint had a held-out text loss of 7.425 nats per target.
-  [Intel run settings and checkpoint](results/2026-11-30.md#300m-dense-training-canary)
-- **Intel quad-B70 run.** The 1.49B dense decoder pretrained from scratch for
-  16.78M targets in 23 minutes, then fine-tuned on 12,000 supervised retrieval
-  targets. Both stages ran in BF16 with four-card ZeRO-2.
-  [Quad-B70 run record](results/2026-11-30-quad-b70.md)
-- **Mixed decision fine-tune.** A second four-B70 run added citation choices,
-  entity grades and option rotations. Held-out retrieval accuracy reached
-  49.62%. It answered all 231 public JevBench items and got 77 right.
-  [Mixed training and evaluation record](results/2026-11-30-rotations.md)
-- **Binary evidence fine-tune.** A third four-B70 run balanced yes/no labels
-  and added context retention and failure detection. The evaluation tracks
-  both labels and the effect of FP32 option scoring.
-  [Binary evidence results](results/2026-11-30-binary.md)
-- **Paired evidence continuation.** A fourth four-B70 run added minimally
-  edited passages and procedural evidence, event and arithmetic decisions.
-  It improved retrieval score ranking, and public JevBench fell to 74 of 231.
-  [Paired evidence results](results/2026-11-30-pairs.md)
-- **Capability-directed 400M hybrid (Waymark v2).** A pure from-scratch
-  400.36M-parameter (`257.74M` active per token) Hybrid Engram-GQA-MTP model
-  trained on a 7-stratum operational/world/procedural foundation (`157.3M`
-  targets across 4K + 8K WSD stages) followed by isolated soft-target
-  `decision_kl` + Brier SFT across 30 task families (`74,496` rotated views).
-  At `3.7x` fewer total parameters (`5.8x` fewer active) and `3.2x` lower
-  median latency (`18.0 ms` vs `56.8–63.1 ms`), it set new Waymark records on
-  986-item retrieval test (`51.96%` acc, `0.547` Brier, `0.037` ECE),
-  552-item citation + entity donor test (`38.59%` acc, `42.86%` entity
-  alignment), 642-item binary donor test (`65.58%` acc, `65.82%` balanced),
-  160 Counterfactual HotpotQA pairs (`12/160` both right vs `0/160`), and
-  public JevBench calibration (`0.689` Brier, `0.057` ECE, `35/36` paraphrase
-  agreement, `75/231` uncalibrated / `74/231` calibrated accuracy).
-  [Waymark v2 recipe](v2/README.md) · [Waymark v2 results](results/2026-11-30-v2-hybrid.md)
+---
 
-## Train the CPU pilot
+## Training Goals & Jev-Parity Scale Roadmap
 
-Use a Model Lab checkout with the typed decision changes in
-[Model Lab PR #805](https://github.com/supernovae/model-lab/pull/805) and its
-activated environment. Set `LAB` and `WORK` to the Lab checkout and a fresh work
-directory outside Git. Run these commands from the Workshop root.
+JevBench's composite score (`25%` Intelligence above chance, `25%` Calibration, `25%` Speed, `25%` Cost) applies a quadratic `(Intelligence / 50)^2` penalty whenever `Intelligence < 50` (`~65.5%` raw accuracy). On our completed `157.3M`-token baseline proof (`backbone-258m-active.yaml`), Waymark **already reaches elite Calibration (`88.6` score at `ECE = 0.057`) and Speed (`92.9` score at `18.0 ms` raw / `0.186 s` adjusted p50)**—meaning parity with published Jev-style models is governed directly by scaling capability-directed tokens and active trunk capacity along the ladder below:
+
+| Rung & Declaration | Params (Active / Total) | Capability-Directed Token & Post-Training Target | Reference Jev-Model Parity Target | Target JevBench Intelligence / Raw Acc | Est. 4× Arc Pro B70 Time | Est. 8× H100 / B200 Worker Time | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **0. Baseline Proof** ([`backbone-258m-active.yaml`](backbone-258m-active.yaml)) | `257.7M` / `400.4M` (`20L`, `1024d`, `128d` Engram) | `157.3M` Stage-1 (`4K` + `8K` WSD) + `74.5K` isolated soft `decision_kl` SFT | Recipe & calibration proof (`0.689` Brier, `0.057` ECE, `18.0 ms` p50, `97.2%` paraphrase agree) | `32.5%` raw acc (`52.9%` `judge_hard`, `52.6%` `long_policy`) | `1.1 hrs` *(measured)* | `< 10 min` | **Completed** ([record](results/2026-11-30-baseline.md)) |
+| **1. Next Run Target — Open-Release Candidate** ([`backbone-400m-active.yaml`](backbone-400m-active.yaml) · [`stage1a-400m-active-8b.yaml`](stage1a-400m-active-8b.yaml)) | **`400.6M` / `671.1M`** (`24L`, `1152d`, `18Q:6KV`, `160d` Engram) | **`6B – 10B` Stage-1** (`8.0B` configured) + `300K` soft `decision_kl` SFT + finite-action Brier-RL | **Compact Specialized Jev Parity** (`jeff 400M`, `Laya 421M`, `kev 0.6B`) — clears `(I/50)^2` cliff (`~65–72` composite) | **`46 – 54`** (`~63% – 68%` raw acc) | **`~30 – 45 hrs`** *(~55K tok/s)* | **`~3.5 – 6 hrs`** | **Next Run Target** *(HuggingFace release candidate)* |
+| **2. Confirmation Scale-Up** ([`backbone-1p2b.yaml`](backbone-1p2b.yaml)) | **`798.7M` / `1,201.4M`** (`28L`, `1536d`, `24Q:8KV`, `192d` Engram) | **`25B – 40B` Stage-1** (with Rho-1 excess-loss weighting) + `500K` soft SFT + policy rollouts + Brier-RL | **2B–4B Open Jev Parity** (`Open-Jev 2B`, `decider-2b`, `decision-machine-1`, `open-alternative-jev 4B`; `~72–75` composite) | **`61 – 66`** (`~73% – 77%` raw acc) | **`~9 – 14 days`** *(WSD-resumable)* | **`~14 – 24 hrs`** | **Queued after `400M-active` confirmation** |
+| **3. Frontier Scale-Up** ([`backbone-2p4b.yaml`](backbone-2p4b.yaml)) | **`1,538.4M` / `2,377.3M`** (`32L`, `2048d`, `32Q:8KV`, `256d` Engram) | **`100B – 200B` Stage-1** + `1M+` SFT + simulator RL | **Frontier System-One Intelligence Parity** (`Open-Jev 9B`, `SemIf 4B`, `TypeSafe Jev 1.13`) | **`75 – 85`** (`~83% – 90%` raw acc) | **`~35 – 65 days`** | **`~2.5 – 4.5 days`** | **Optional post-`1.20B` rung** |
+
+---
+
+## Architecture & Capability-Directed Design
+
+1. **Xe2-Aligned Hybrid Engram-GQA-MTP Trunk**:
+   - All Waymark rungs use `head_dim: 64` GQA, `rope_base: 100000.0`, `max_seq_len: 8192`, `attention.implementation: flex` (training) / fused `SDPA` (variable-length evaluation & serving), untied `16,384`-vocab ChatML output heads, and `bf16_sr` stochastic-rounded master weights.
+   - **Conditional Lexical Memory (`memory: ngram`, `[2, 3]`-grams, 4 hash heads = 8 distinct primes after Block 2)**: offloads surface entity/API/phrase associations into sparse lookup tables updated via `sparse_row_adagrad` (`5.0x` LR in Stage 1a, `2.0x` in Stage 1b, damped to `0.05x`/`0.02x` in Stage 2 SFT) with ChatML turn/EOS resets (`[3, 5]`) and `<pad>` address skipping (`[0]`).
+   - **Multi-Token Prediction (`mtp_heads: 1`, `mtp_loss_weight: 0.15`)**: densifies multi-step state lookahead during `all_tokens` pretraining and automatically zero-masks on single-position `decision_kl` SFT targets.
+   - **Kimi-K2-Scaled `Muon+AdamW` WSD (`peak: 0.002, weight_decay: 0.1, rms_scale: 0.2`)** in Stage 1, transitioning to cosine `AdamW` in Stage 2 so the untied 26-option readout columns calibrate freely without orthogonalization constraints.
+
+2. **Capability-Directed Multi-Stratum Data & Multi-Worker Procedural Worlds**:
+   - **Multi-worker procedural simulation (`klab corpus mechanisms simulate/compile --workers 16`)**: simulates, oracle-audits, and compiles quota/reserve/capacity state worlds into verified trajectories, derivations, constraints, and boundary counterfactual foils.
+   - **7-stratum Stage-1 foundation**: operational GitHub issue/PR threads, FineWiki entity/world prose, FineMath quantitative derivations, engineering/code-review/OWASP playbooks & Kubernetes/Python specs, FineWeb-Edu expositions, compiled procedural worlds, and `all_tokens` ChatML decision schemas.
+   - **12 pinned Hub decision imports (`imports/*.yaml`)**: the 6 operational workflow/reasoning families of `ZefanCai/Open-Jev` `release-v2-redistributable` (video-game/ASCII-grid families excluded), 9 `Open-Jev` controls (`ir`, `citation`, `entity-alignment`, `context-retention`, `silent-failure`, `mailroom`, `email-selection`, `amount-extraction`, `phone-extraction`), all 18 deterministic rule-verified families of `tasksource/procedural-typed-decisions`, and `prajaktakini/counterfactual-hotpotqa` minimal-edit pairs (zero external LLM teacher logits).
+
+3. **Isolated Soft-Target `decision_kl` + Brier Supervision & Per-Kind Calibration**:
+   - `dataset.chat_packing: isolated` prevents cross-example RoPE/attention shortcuts.
+   - `klab data prepare-decisions --loss-mode decision_kl --rotate-train-options --balance-rotations` + `training.decision_brier_weight: 0.25` supervises the exact FP32 probability distribution over the `2..26` legal options with inverse-option-count rotation weighting.
+   - Held-out `--decision-calibration` fits convex per-kind temperatures (`choice`, `truth`, `ordinal`) plus an additive `truth_yes_bias` logit offset served natively by `klab serve --decisions --decision-calibration`.
+
+---
+
+## HuggingFace Release Gate for `waymark-400m-active`
+
+The `400M-active` (`671M` total) run is designated as our open-weights release candidate if it clears the Tier-1 parity bar:
+
+1. **Permissive license closure**: `stage1a-400m-active-8b.yaml` restricts Stage-1 sources to permissive redistributable licenses (`CC0-1.0; Apache-2.0; CC-BY-4.0; ODC-By-1.0`). For Stage-2 SFT on a public Apache-2.0 release build, train on the `CC0-1.0` (`Open-Jev`) + `Apache-2.0` (`procedural-typed-decisions`) imports and keep `counterfactual-hotpotqa-long.yaml` (`CC-BY-SA-4.0`) strictly as a held-out evaluation suite so ShareAlike obligations never attach to the weights.
+2. **Sealed decontamination receipt**: verify `0` exact or normalized `state` and `(state, question)` overlaps against all public JevBench items across every training shard.
+3. **Promotion gate**: confirm `Intelligence >= 48` (`>= 64%` raw accuracy), `ECE <= 0.065`, and `p50 <= 25 ms` across paired seeds (`41, 43, 47`) on untouched held-out splits before publishing weights.
+
+---
+
+## Run the Recipe
+
+Set `WORK` to a directory outside Git and `KLAB_WORK_DIR="$WORK/state"`. Copy `experiments/waymark/` declarations into `$WORK/`:
 
 ```sh
-mkdir -p "$WORK"
-cp experiments/waymark/*.yaml "$WORK/"
+export WORK=/mnt/sparselab/waymark/run
 export KLAB_WORK_DIR="$WORK/state"
+mkdir -p "$WORK"
+cp -R experiments/waymark/* "$WORK/"
 
-klab data import-decisions "$WORK/retrieval.yaml" --output "$WORK/retrieval"
+# 1. Fit or verify the shared 16K ChatML tokenizer & import decision shards
 klab tokenizer train "$WORK/tokenizer.yaml"
-klab train "$WORK/pilot.yaml" --run-id waymark-scratch-41
-klab runtime status "$WORK/runs/waymark-scratch-41" --json
-
-klab data prepare-decisions --train "$WORK/retrieval/train.decisions.jsonl" \\
-  --validation "$WORK/retrieval/validation.decisions.jsonl" \\
-  --output "$WORK/retrieval-sft" --seed 41
-klab config compose "$WORK/pilot.yaml" "$WORK/retrieval-sft.overlay.yaml" \\
-  --output "$WORK/retrieval-sft.yaml"
-klab train "$WORK/retrieval-sft.yaml" --run-id waymark-retrieval-sft-41 \\
-  --promote "$WORK/runs/waymark-scratch-41/checkpoints/latest.json"
-```
-
-The pinned Open-Jev retrieval control is original CC0 synthetic data. It
-covers relevance, applicability, and passage selection in fictional technical
-systems. Lab checks that states grouped by system family stay within a split.
-The scratch stage learns the complete typed transcript. The next stage
-freezes the vocabulary and supervises the answer token and reply ending using
-the same training families. Both use one reproducible draw per reference
-distribution, with randomized option positions. The original reference
-distributions remain available for scoring. [Dataset card and source terms](https://huggingface.co/datasets/ZefanCai/Open-Jev)
-
-Set `RUN` to each run name and `GENERATION` to a retained checkpoint path.
-Score validation on both stages. Fit temperature on the calibration split
-before scoring the selected checkpoint on test or out-of-domain families.
-Keep selection on validation and retain the full report with the run. The
-[first pilot record](results/2026-11-30.md) lists the selected checkpoint
-and its measured outcomes.
-
-```sh
-klab eval "$RUN" --runs-dir "$WORK/runs" --checkpoint "$GENERATION" \\
-  --decisions "$WORK/retrieval/validation.decisions.jsonl" \\
-  --decision-calibration "$WORK/retrieval/calibration.decisions.jsonl"
-```
-
-## Learn actions from readable world models
-
-The Lab example ships two deterministic simulators. Their readable source shows
-how build dependencies, cached tests, transient failures and repairs change
-the world. Policy synthesis asks a fixed teacher to write and revise a small
-rule program from simulator feedback. Lab checks that program on development
-and held-out layouts. The exported training rows show the observation and
-the action chosen by the successful program on a fresh layout.
-
-To reproduce the wiring check, start the [Lab fixture teacher](https://github.com/supernovae/model-lab/tree/main/examples/policy-synthesis)
-in a second terminal using the Lab environment.
-
-```sh
-python "$LAB/examples/policy-synthesis/fixture_teacher.py"
-```
-
-For a capability run, copy the example collection declaration outside Git
-with its replay files, set the teacher to a served local coding model, and
-record the revision or weight digest. Keep the teacher fixed for the source
-and interface-only conditions. Use a fresh collection ID for each experiment.
-The CPU pilot uses the original fixture declaration.
-
-```sh
-klab data synthesize-policies "$LAB/examples/policy-synthesis/collection.yaml" \\
-  --id waymark-source
-klab data synthesize-policies --verify "$KLAB_WORK_DIR/policy-synthesis/waymark-source"
-klab data policy-decisions "$WORK/policy-decisions.yaml" --output "$WORK/policy"
-klab config compose "$WORK/pilot.yaml" "$WORK/policy.overlay.yaml" --output "$WORK/policy.yaml"
-klab train "$WORK/policy.yaml" --run-id waymark-policy-sft-41 \\
-  --promote "$WORK/runs/waymark-retrieval-sft-41/checkpoints/latest.json"
-```
-
-Score teacher agreement on `policy/validation.decisions.jsonl`. Then evaluate
-the retrieval parent and the new checkpoint on the same fresh workflow layouts.
-Keep the retrieval validation check to measure forgetting.
-
-```sh
-klab eval "$RUN" --runs-dir "$WORK/runs" --checkpoint "$GENERATION" \\
-  --decision-rollouts "$WORK/policy-rollout.yaml"
-```
-
-For a source-access or revision comparison, keep the teacher, simulator
-layouts, optimizer budget and three student seeds fixed across arms. Advance
-an arm only if its receipt covers the same layout set with comparable targets.
-Report teacher failures and student completion together. Figure out where a
-decision policy fails before adding reinforcement learning. For verifiable,
-single-step decisions, supervised distributions and held-out calibration give
-a strong baseline. For coupled decisions, a finite-action RL arm should sample
-directly from legal options, give credit for verified episode completion,
-penalize excess simulator steps and compare against the same SFT parent at a
-matched environment-step budget. Lab's text GRPO serves generated continuations. The finite-action objective
-and its supervised control are tracked in
-[Model Lab #806](https://github.com/supernovae/model-lab/issues/806).
-
-## Scale and compare dense with micro-MoE
-
-Start with dense grouped-query attention. At a fixed total size, the four-expert
-model spends fewer parameters on each token, while the dense model uses shared
-capacity on every decision. The micro-MoE routes to one expert and always runs
-a shared expert. Both presets use the same attention family. Run comparisons
-at matched total parameters first, then measure an active-parameter or
-accelerator-time match. Record total and active counts, executed tokens,
-GPU memory and p50/p95 latency on the same device and input lengths.
-Keep random initialization, corpus, tokenizer, update targets, held-out
-cases and checkpoint intervals fixed in the parameter-matched comparison.
-Use paired seeds 41, 43 and 47 to confirm a candidate. One seed screens options.
-
-The scale declarations fit a shared 16K ChatML-capable tokenizer from a pinned
-FineWeb-Edu sample and screen the first 51.2M targets of pretraining, retaining
-a checkpoint roughly every 10.24M targets. This short budget is a comparison
-point. Competitive broad-domain claims need a larger, deduplicated corpus and
-decision supervision across many unrelated task families. FineWeb-Edu is a
-web corpus. Screen the pretraining and post-training data against the chosen
-benchmark before using scores to claim generalization. Hold the 8192-token
-inference window fixed and measure a longer training-context arm separately.
-[FineWeb-Edu source](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu)
-
-Set `RUNTIME` to the registered XPU runtime for the host. The range is open
-ended. Change `SIZE` to `600M`, `900M`, `1.2B`, `1.5B` or another target.
-Repeat the inspection and warmup for each shape. Lab records the exact sizes.
-
-```sh
-klab tokenizer train "$WORK/scale-tokenizer.yaml"
-SIZE=300M
-FAMILY=dense
-klab architecture derive "$WORK/$FAMILY.preset.yaml" --params "$SIZE" \\
-  --base "$WORK/scale-base.yaml" --name "waymark-$FAMILY-$SIZE" \\
-  --output "$WORK/$FAMILY-$SIZE.yaml"
-klab inspect "$WORK/$FAMILY-$SIZE.yaml" --explain
-klab runtime attention "$WORK/$FAMILY-$SIZE.yaml" --runtime "$RUNTIME" --json
-klab runtime tune "$WORK/$FAMILY-$SIZE.yaml" --runtime "$RUNTIME"
-klab stage "$WORK/$FAMILY-$SIZE.yaml" --through warmup --runtime "$RUNTIME" \\
-  --resource-envelope "$WORK/resource-envelope.yaml" --output "$WORK/staged-$FAMILY-$SIZE"
-klab train "$WORK/$FAMILY-$SIZE.yaml" --runtime "$RUNTIME" --require-prepared \\
-  --stage-bundle "$WORK/staged-$FAMILY-$SIZE" --run-id "waymark-$FAMILY-$SIZE-s41" \\
-  --resource-envelope "$WORK/resource-envelope.yaml"
-```
-
-Use `scale-canary.overlay.yaml` to rehearse the same shape for 64 updates
-and 1,048,576 targets. Compose it before preparing data or running warmup.
-The sized text cap keeps this first throughput and checkpoint exercise small.
-Set `FAMILY=micro-moe` for the routed arm. Use `klab runtime status` during
-training. Fine-tune each retained checkpoint with `scale-retrieval.overlay.yaml`
-using the promotion commands above, followed by `scale-policy.overlay.yaml`
-for the simulator arm. Set unique run IDs and keep the same evaluation files
-and target budgets for every checkpoint. Prepare a larger mixed decision
-bundle for confirmation, using the shared finite decision schema and
-preserving upstream license and task-family identifiers. The
-[DecisionBank](https://huggingface.co/datasets/jgeuter/DecisionBank) research
-mix and [Tev1's GitHub dataset builders](https://github.com/togethercomputer/tev1)
-are candidates for breadth. Keep separately licensed components distinct.
-Use the synthetic teacher only for task families with verifiable outcomes.
-
-### Run the 1.5B model on four Arc Pro B70s
-
-`scale-quad-b70.overlay.yaml` sets four XPU ranks with ZeRO-2, compiled
-FlexAttention, and 32,768 training targets per update. The first run starts
-from random weights and retains checkpoints at 8.39M and 16.78M targets.
-Use the shared scale tokenizer and pinned FineWeb-Edu source.
-
-```sh
-klab architecture derive "$WORK/dense.preset.yaml" --params 1.5B \
-  --base "$WORK/scale-base.yaml" --name waymark-dense-1.5b-quad \
-  --output "$WORK/dense-1.5b.yaml"
-klab config compose "$WORK/dense-1.5b.yaml" "$WORK/scale-quad-b70.overlay.yaml" \
-  --output "$WORK/quad.yaml"
-klab inspect "$WORK/quad.yaml" --explain
-klab runtime attention "$WORK/quad.yaml" --runtime "$RUNTIME" --json
-klab stage "$WORK/quad.yaml" --through warmup --runtime "$RUNTIME" \
-  --resource-envelope "$WORK/scale-quad-b70-resources.yaml" --output "$WORK/quad-stage"
-klab train "$WORK/quad.yaml" --runtime "$RUNTIME" --require-prepared \
-  --stage-bundle "$WORK/quad-stage" --resource-envelope "$WORK/scale-quad-b70-resources.yaml" \
-  --run-id waymark-dense-1p5b-quad-pretrain-41
-```
-
-Use the assistant-only retrieval bundle from the CPU recipe. Promote the final
-pretraining checkpoint so Lab checks the fine-tune's tokenizer against the
-parent and prepares the chat data during startup.
-
-```sh
-klab config compose "$WORK/quad.yaml" "$WORK/scale-retrieval.overlay.yaml" \
-  --output "$WORK/quad-retrieval-base.yaml"
-klab config derive "$WORK/quad-retrieval-base.yaml" \
-  --set 'name="waymark-dense-1.5b-quad-retrieval"' --output "$WORK/quad-retrieval.yaml"
-klab train "$WORK/quad-retrieval.yaml" --runtime "$RUNTIME" \
-  --resource-envelope "$WORK/scale-quad-b70-resources.yaml" \
-  --promote "$WORK/scale-runs/waymark-dense-1p5b-quad-pretrain-41/checkpoints/latest.json" \
-  --run-id waymark-dense-1p5b-quad-retrieval-41
-```
-
-### Fine-tune on citation, entity grades and option rotations
-
-The first quad run improved yes/no answers and struggled with ordinal grades
-and option order. This variant starts from the same final pretrained
-checkpoint. It adds citation-support choices and entity-alignment grades
-from the pinned Open-Jev configs. Lab renders each training decision with
-its answer under every legal option letter, then shuffles the rendered views
-before training. The retrieval validation set keeps its original rendering.
-
-Set `RECIPE` to this directory, `QUAD` to the completed quad work directory,
-and `IR` to the original retrieval import directory. Use a new work directory
-`MIX` and Model Lab with `--rotate-train-options`.
-
-```sh
-mkdir -p "$MIX"
-export KLAB_WORK_DIR="$MIX/state"
-klab data import-decisions "$RECIPE/citation.yaml" --output "$MIX/citation"
-klab data import-decisions "$RECIPE/entity-grade.yaml" --output "$MIX/entity-grade"
-klab data prepare-decisions \
-  --train "$IR/train.decisions.jsonl" \
-  --train "$MIX/citation/train.decisions.jsonl" \
-  --train "$MIX/entity-grade/train.decisions.jsonl" \
-  --validation "$IR/validation.decisions.jsonl" --rotate-train-options \
-  --seed 41 --output "$MIX/mixed-sft"
-cp "$RECIPE/scale-rotations.overlay.yaml" "$MIX/"
-klab config compose "$QUAD/quad-retrieval.yaml" "$MIX/scale-rotations.overlay.yaml" \
-  --output "$MIX/quad-rotations.yaml"
-klab inspect "$MIX/quad-rotations.yaml" --explain
-klab train "$MIX/quad-rotations.yaml" --runtime "$RUNTIME" \
-  --resource-envelope "$RECIPE/scale-quad-b70-resources.yaml" \
-  --promote "$QUAD/scale-runs/waymark-dense-1p5b-quad-pretrain-41/checkpoints/step_00000512_gen_000003" \
-  --run-id waymark-dense-1p5b-quad-rotations-41
-```
-
-The variant keeps the four-card training layout. It caps supervised targets
-at 48,000 and uses a peak learning rate of 0.00005 with 12 warmup updates.
-During training, use `klab runtime status "$MIX/scale-runs/waymark-dense-1p5b-quad-rotations-41" --json`.
-For retrieval, compare the final checkpoints at unit temperature and
-score the same 986 test decisions from `$IR`. The donor test sets measure
-transfer within the newly added families.
-
-```sh
-klab eval waymark-dense-1p5b-quad-retrieval-41 --runs-dir "$QUAD/scale-runs" \
-  --checkpoint step_00000047_gen_000002 --backend xpu --runtime "$RUNTIME" \
-  --decisions "$IR/test.decisions.jsonl"
-klab eval waymark-dense-1p5b-quad-rotations-41 --runs-dir "$MIX/scale-runs" \
-  --checkpoint step_00000251_gen_000004 --backend xpu --runtime "$RUNTIME" \
-  --decisions "$IR/test.decisions.jsonl"
-```
-
-For the donor test, concatenate `$MIX/citation/test.decisions.jsonl` and
-`$MIX/entity-grade/test.decisions.jsonl` outside Git. Pass that file in place
-of the retrieval test file and read the category slices in each report.
-
-### Train on balanced binary evidence
-
-Both prior 1.49B fine-tunes answered “no” on every retrieval yes/no test
-item. This variant keeps the pretrained parent, 48,000 supervised targets,
-learning rate and hardware from the mixed experiment. It makes “yes” and
-“no” equally frequent among hard labels within each training category.
-It also adds two rule-labeled Open-Jev sources. Context retention asks what
-past records a workflow still needs. Silent failure asks whether an operation
-actually delivered the requested result, including bodies whose visible
-content disagrees with the transport status.
-
-Set `RECIPE`, `IR`, `QUAD` and `MIX` as above, and `BINARY` to a new work
-directory. Use a Lab build with `--balance-train-truth`.
-
-```sh
-mkdir -p "$BINARY"
-export KLAB_WORK_DIR="$BINARY/state"
-for family in context-retention silent-failure; do
-  klab data import-decisions "$RECIPE/$family-truth.yaml" --output "$BINARY/$family"
+for f in "$WORK"/imports/*.yaml; do
+  name=$(basename "$f" .yaml)
+  klab data import-decisions "$f" --output "$WORK/imports/$name" > "$WORK/imports/$name.receipt.json"
 done
+
+# 2. Simulate & compile procedural worlds across 16 workers
+klab corpus mechanisms simulate "$WORK/corpus/mechanisms-shards" --workers 16
+klab corpus mechanisms compile "$WORK/corpus/mechanisms-shards" \
+  --worlds-path "$KLAB_WORK_DIR/cache/corpus/mechanisms/procedural-worlds/<RECEIPT_KEY>/worlds.sqlite" \
+  --workers 16 --output-dir "$WORK/corpus/mechanisms-compiled"
+
+# 3. Prepare balanced isolated soft-decision SFT bundles
 klab data prepare-decisions \
-  --train "$IR/train.decisions.jsonl" \
-  --train "$MIX/citation/train.decisions.jsonl" \
-  --train "$MIX/entity-grade/train.decisions.jsonl" \
-  --train "$BINARY/context-retention/train.decisions.jsonl" \
-  --train "$BINARY/silent-failure/train.decisions.jsonl" \
-  --validation "$IR/validation.decisions.jsonl" --seed 41 \
-  --balance-train-truth --rotate-train-options --output "$BINARY/binary-sft"
-cp "$RECIPE/scale-binary.overlay.yaml" "$BINARY/"
-klab config compose "$MIX/quad-rotations.yaml" "$BINARY/scale-binary.overlay.yaml" \
-  --output "$BINARY/quad-binary.yaml"
-klab inspect "$BINARY/quad-binary.yaml" --explain
-klab train "$BINARY/quad-binary.yaml" --runtime "$RUNTIME" \
-  --resource-envelope "$RECIPE/scale-quad-b70-resources.yaml" \
-  --promote "$QUAD/scale-runs/waymark-dense-1p5b-quad-pretrain-41/checkpoints/step_00000512_gen_000003" \
-  --run-id waymark-dense-1p5b-quad-binary-41
-```
+  --train "$WORK/corpus/decision-shards/stage2a.train.decisions.jsonl" \
+  --validation "$WORK/corpus/decision-shards/multi.validation.decisions.jsonl" \
+  --loss-mode decision_kl --rotate-train-options --balance-rotations \
+  --seed 41 --output "$WORK/prepared/decisions-2a-chat"
 
-Poll the run with `klab runtime status "$BINARY/scale-runs/waymark-dense-1p5b-quad-binary-41" --json`.
-Compare the final checkpoint to the mixed run at unit temperature on the
-640 retrieval OOD yes/no items. Use both per-label recalls and their mean.
-Score the full retrieval test again to measure the effect on choice and
-ordinal answers. Keep both added sources' test rows out of training.
-
-```sh
-jq -c 'select(.kind=="truth")' "$IR/ood.decisions.jsonl" > "$BINARY/retrieval-ood-truth.decisions.jsonl"
-klab eval waymark-dense-1p5b-quad-rotations-41 --runs-dir "$MIX/scale-runs" \
-  --checkpoint step_00000251_gen_000004 --backend xpu --runtime "$RUNTIME" \
-  --decisions "$BINARY/retrieval-ood-truth.decisions.jsonl"
-klab eval waymark-dense-1p5b-quad-binary-41 --runs-dir "$BINARY/scale-runs" \
-  --checkpoint step_00000255_gen_000004 --backend xpu --runtime "$RUNTIME" \
-  --decisions "$BINARY/retrieval-ood-truth.decisions.jsonl"
-```
-
-### Continue the mixed checkpoint on paired evidence
-
-The binary run changed which label Waymark favored. This continuation starts
-from the earlier mixed checkpoint and replays its source decisions. Add a
-set of original and edited passages with opposite labels, plus rule-generated
-shared-state decisions for evidence support, temporal replay and arithmetic.
-Both passages in a pair use the same question and holdout group. Keep all
-option rotations and the 48,000-target budget. Use a peak learning rate of
-0.00002 for this continuation.
-
-Set `PAIRS` to a new working directory. Use a Lab build with the paired
-truth and System One decision layouts.
-
-```sh
-mkdir -p "$PAIRS"
-export KLAB_WORK_DIR="$PAIRS/state"
-for source in counterfactual-hotpotqa procedural-evidence procedural-events procedural-arithmetic; do
-  klab data import-decisions "$RECIPE/$source.yaml" --output "$PAIRS/$source"
-done
 klab data prepare-decisions \
-  --train "$MIX/mixed-sft/train.decisions.jsonl" \
-  --train "$PAIRS/counterfactual-hotpotqa/train.decisions.jsonl" \
-  --train "$PAIRS/procedural-evidence/train.decisions.jsonl" \
-  --train "$PAIRS/procedural-events/train.decisions.jsonl" \
-  --train "$PAIRS/procedural-arithmetic/train.decisions.jsonl" \
-  --validation "$IR/validation.decisions.jsonl" --rotate-train-options \
-  --seed 41 --output "$PAIRS/pair-sft"
-cp "$RECIPE/scale-pairs.overlay.yaml" "$PAIRS/"
-klab config compose "$MIX/quad-rotations.yaml" "$PAIRS/scale-pairs.overlay.yaml" \
-  --output "$PAIRS/quad-pairs.yaml"
-klab inspect "$PAIRS/quad-pairs.yaml" --explain
-klab train "$PAIRS/quad-pairs.yaml" --runtime "$RUNTIME" \
-  --resource-envelope "$RECIPE/scale-quad-b70-resources.yaml" \
-  --promote "$MIX/scale-runs/waymark-dense-1p5b-quad-rotations-41/checkpoints/step_00000251_gen_000004" \
-  --run-id waymark-dense-1p5b-quad-evidence-pairs-41
+  --train "$WORK/corpus/decision-shards/stage2b.train.decisions.jsonl" \
+  --validation "$WORK/corpus/decision-shards/multi.validation.decisions.jsonl" \
+  --loss-mode decision_kl --rotate-train-options --balance-rotations \
+  --seed 41 --output "$WORK/prepared/decisions-2b-chat"
+
+# 4. Train Next Target: Waymark 400M-Active (8.0B Stage 1a -> 8K Stage 1b -> Soft Decision Stage 2)
+klab inspect "$WORK/stage1a-400m-active-8b.yaml" --explain
+klab train "$WORK/stage1a-400m-active-8b.yaml" --runtime b70-xpu \
+  --resource-envelope "$WORK/resources.yaml" --run-id waymark-400m-active-stage1a-41
+
+klab config compose "$WORK/backbone-400m-active.yaml" "$WORK/stage1b-cooldown-8k.overlay.yaml" \
+  --output "$WORK/stage1b-400m-active.yaml"
+klab train "$WORK/stage1b-400m-active.yaml" --runtime b70-xpu \
+  --resource-envelope "$WORK/resources.yaml" \
+  --promote "$WORK/runs/waymark-400m-active-stage1a-41/checkpoints/latest.json" \
+  --run-id waymark-400m-active-stage1b-41
+
+klab config compose "$WORK/backbone-400m-active.yaml" "$WORK/stage2a-decisions-2k.overlay.yaml" \
+  --output "$WORK/stage2a-400m-active.yaml"
+klab train "$WORK/stage2a-400m-active.yaml" --runtime b70-xpu \
+  --resource-envelope "$WORK/resources.yaml" \
+  --promote "$WORK/runs/waymark-400m-active-stage1b-41/checkpoints/latest.json" \
+  --run-id waymark-400m-active-stage2a-41
+
+# 5. Evaluate on held-out suites & serve for JevBench
+klab eval waymark-400m-active-stage2a-41 --runs-dir "$WORK/runs" \
+  --checkpoint best.json --backend xpu --runtime b70-xpu \
+  --decisions "$WORK/corpus/decision-shards/multi.validation.decisions.jsonl" \
+  --decision-calibration "$WORK/corpus/decision-shards/multi.calibration.decisions.jsonl"
+
+klab serve waymark-400m-active-stage2a-41 --runs-dir "$WORK/runs" \
+  --checkpoint <SELECTED_GENERATION> --backend xpu --runtime b70-xpu \
+  --port 8329 --model-id waymark --decisions \
+  --decision-calibration "$WORK/runs/waymark-400m-active-stage2a-41/evaluations/<CALIBRATED_EVAL>.json"
 ```
 
-Use `klab runtime status "$PAIRS/scale-runs/waymark-dense-1p5b-quad-evidence-pairs-41" --json`.
-Use the FP32 option projection for both checkpoints. Score the paired
-HotpotQA holdout at unit temperature using `klab eval` with
-`--decisions "$PAIRS/counterfactual-hotpotqa/validation.decisions.jsonl"`.
-Report each label's recall and the fraction of evidence pairs where both
-answers are right. Keep this holdout out of training and cutoff fitting.
-
-## JevBench and complexity
-
-Use the upstream evaluator on a pinned checkout. This recipe pins
-`609a664e81f46e03731600bd7bd9f1b7a61257c5`. Set `BENCH` to the checkout.
-Start the Waymark server in its own terminal and let it load before timing.
-Use the selected checkpoint's measured temperature when available.
-
-```sh
-klab serve "$RUN" --runs-dir "$WORK/runs" --checkpoint "$GENERATION" \
-  --backend cpu --port 8327 --model-id waymark --decisions
-```
-
-For a B70 run, set `--runs-dir` to the relevant `scale-runs` directory and use
-`--backend xpu --runtime "$RUNTIME"`. Score both checkpoints at the same
-temperature for the comparison in the mixed run record.
-
-```sh
-cat "$BENCH/datasets/public/"{easy,original,hard}.jsonl > "$WORK/jevbench-public.jsonl"
-PYTHONPATH="$BENCH" python -m jevbench.cli run --adapter typesafe \
-  --endpoint http://127.0.0.1:8327 --model waymark --key-env '' \
-  --tasks "$WORK/jevbench-public.jsonl" --results "$WORK/jevbench-results.jsonl" \
-  --raw-dir "$WORK/jevbench-raw" --ledger "$WORK/jevbench-ledger.jsonl" \
-  --cap-usd 0 --reserve-usd 0 --price-in-per-m 0 --price-out-per-m 0 \
-  --cost-basis local_no_provider_fee_compute_excluded
-PYTHONPATH="$BENCH" python -m jevbench.cli summarize \
-  --tasks "$WORK/jevbench-public.jsonl" --results "$WORK/jevbench-results.jsonl"
-```
-
-The public harness result measures transfer and local performance. Keep it
-marked public and report failures on the full denominator. To claim
-competitiveness, compare with deployed open checkpoints such as the 0.8B Tev1
-and a strong 2B–4B decision model on the same pinned protocol. A working
-study target is a paired capability difference within two percentage points
-of that open reference on untouched tasks, plus comparable Brier score and
-equal or lower median latency. Report uncertainty over task groups and training
-seeds, and compare full official ranks only on the same official benchmark
-edition and input coverage.
-[JevBench protocol and public data](https://github.com/fstandhartinger/jevbench)
-
-Complexity is useful when it lets an operator decide when to defer. Start with
-observable task structure. The policy action report groups decisions by
-unfinished items, and the rollout report records minimum legal steps and
-excess actions. For policy and retrieval cases, annotate independent measures
-such as rule depth, number of evidence items, distractor count and the number
-of plausible options. Report accuracy, calibration and coverage across these
-slices, with controlled swaps that change the answer. Compare a deferral
-policy that uses the complexity measures plus confidence against confidence
-alone at matched coverage. A single complexity score earns a place only if it
-predicts errors or improves deferral on new families.
+To scale to `1.20B` (`backbone-1p2b.yaml`) or `2.40B` (`backbone-2p4b.yaml`) after confirming `400M-active`, compose the target backbone with the same stage overlays. For paired-seed confirmation (`41, 43, 47`) across local or remote workers, see [`worker.example.yaml`](worker.example.yaml).
