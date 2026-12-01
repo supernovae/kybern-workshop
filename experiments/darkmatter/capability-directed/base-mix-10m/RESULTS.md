@@ -77,3 +77,5 @@ treating the controller's rankings as a useful steering signal. Measure
 seen fit, new forms and new compositions separately; use a fresh transfer
 panel for the next comparison. This is a data intervention, not an
 argument to scale the same mix or to switch to RL.
+
+The [eligibility coverage follow-up](eligibility-coverage/RESULTS.md) holds the 10M parent and budget fixed and changes the actual examples rather than the stratum weights.
