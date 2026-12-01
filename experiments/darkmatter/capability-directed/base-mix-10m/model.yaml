@@ -1,0 +1,56 @@
+schema_version: 2
+name: darkmatter-10m-base-adaptive-mix
+seed: 41
+model:
+  vocab_size: 4096
+  hidden_dim: 384
+  num_layers: 5
+  num_heads: 6
+  ffn_dim: 1024
+  max_seq_len: 256
+  tie_embeddings: true
+tokenizer:
+  path: work/tokenizer/tokenizer.json
+dataset:
+  source: local_text
+  license: TinyStories CDLA-Sharing-1.0 and synthetic research fixtures
+  train_path: work/corpus/bootstrap.jsonl
+  validation_path: work/corpus/language-validation.jsonl
+  cache_dir: work/cache
+  train_max_documents: 49282
+  validation_max_documents: 1024
+  train_max_tokens: 4194432
+  validation_max_tokens: 300000
+training:
+  seq_len: 128
+  max_steps: 2048
+  max_tokens: 4194304
+  deterministic: true
+  micro_batch_size: 16
+  gradient_accumulation: 1
+  grad_clip_norm: 1.0
+optimizer:
+  name: adamw
+  lr_schedule: wsd
+  peak: 0.0005
+  floor: 0.00005
+  warmup_steps: 64
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+attention:
+  kind: dense
+  implementation: sdpa
+runtime:
+  engine: pytorch
+  backend: rocm
+  precision: bf16
+evaluation:
+  every_steps: 512
+  max_batches: 32
+checkpoint:
+  every_steps: 1024
+  keep_periodic: true
+  save_on_new_best: false
+logging:
+  root_dir: work/runs
+  every_steps: 64
