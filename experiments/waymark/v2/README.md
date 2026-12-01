@@ -82,6 +82,9 @@ klab serve waymark-v2-stage2a-41 --runs-dir "$WORK/runs" \
   --decision-calibration "$WORK/runs/waymark-v2-stage2a-41/evaluations/<CALIBRATED_EVAL>.json"
 ```
 
-## Results & Scaling with Workers
+## Results & Scaling Up (`1.2B` Hybrid + Workers)
 
-See [`../results/2026-11-30-v2-hybrid.md`](../results/2026-11-30-v2-hybrid.md) for the complete training, held-out suite, and public JevBench record. To confirm candidate hyperparameters across paired seeds (`41, 43, 47`) via local or remote `klab` workers, see [`worker.example.yaml`](worker.example.yaml) (`klab sweep` or `klab worker register` + `klab experiment submit` + `klab controller run`).
+See [`../results/2026-11-30-v2-hybrid.md`](../results/2026-11-30-v2-hybrid.md) for the complete training, held-out suite, and public JevBench record.
+
+- **1.20B Hybrid scale-up (`backbone-1p2b.yaml`)**: `1,201,414,272` total parameters (`798,730,752` active per token: `28L` GQA `1536d / 4352 FFN / 24Q:8KV / 8192 RoPE` + `mtp_heads: 1` + `192d` 8-prime `[2, 3]`-gram Engram). Composes directly with the same stage overlays (set `micro_batch_size: 2, gradient_accumulation: 16` or `strategy: full_block` for comfortable 4× B70 `zero2` headroom).
+- **Worker-dispatched sweeps (`worker.example.yaml`)**: confirm candidate hyperparameters across paired seeds (`41, 43, 47`) via `klab sweep` or `klab worker register` + `klab experiment submit` + `klab controller run`.

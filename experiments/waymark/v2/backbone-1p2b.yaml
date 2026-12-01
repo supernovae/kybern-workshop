@@ -1,0 +1,74 @@
+# Waymark v2 1.2B Scale-Up Backbone: Hybrid Xe2-aligned GQA trunk + 1-block MTP + 8-prime [2, 3]-gram Engram
+# Ready to compose with stage1a-pretrain-4k.yaml / stage1b / stage2a / stage2b once GPUs are free.
+schema_version: 2
+name: waymark-v2-hybrid-1p2b-backbone
+seed: 41
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  secondary_device_indices: [1, 2, 3]
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 2048
+  parallel:
+    mode: zero2
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.90
+    activation_checkpointing:
+      enabled: true
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
+model:
+  vocab_size: 16384
+  hidden_dim: 1536
+  num_layers: 28
+  num_heads: 24
+  num_kv_heads: 8
+  ffn_dim: 4352
+  max_seq_len: 8192
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: false
+  mtp_heads: 1
+  mtp_loss_weight: 0.15
+  ffn: dense
+  memory: ngram
+  memory_injection: after_block
+  memory_block_index: 2
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 192
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 41
+  memory_table_size: 163841
+  memory_table_sizes:
+    - 163841
+    - 163847
+    - 163853
+    - 163859
+    - 327689
+    - 327707
+    - 327721
+    - 327737
+  memory_independent_init: true
+  memory_boundary_token_ids: [3, 5]
+  memory_skip_address_token_ids: [0]
+tokenizer:
+  path: /mnt/sparselab/waymark/scale-plan/scale-tokenizer/tokenizer.json
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 100000.0
+staging:
+  smoke_steps: 2
+  warmup_steps: 4
+logging:
+  root_dir: /mnt/sparselab/waymark/2026-11-30-v2/runs
+  every_steps: 20
+  architecture_diagnostics: scalar

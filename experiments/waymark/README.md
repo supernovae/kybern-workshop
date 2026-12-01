@@ -43,18 +43,17 @@ run starts with random weights and a tokenizer fitted on public examples.
   It improved retrieval score ranking, and public JevBench fell to 74 of 231.
   [Paired evidence results](results/2026-11-30-pairs.md)
 - **Capability-directed 400M hybrid (Waymark v2).** A pure from-scratch
-  400.36M-parameter (`257.74M` active per token) Hybrid Engram-GQA-MTP model
+  400.36M-parameter (`257.74M` active per token) Hybrid Engram-GQA-MTP pilot
   trained on a 7-stratum operational/world/procedural foundation (`157.3M`
   targets across 4K + 8K WSD stages) followed by isolated soft-target
-  `decision_kl` + Brier SFT across 30 task families (`74,496` rotated views).
-  At `3.7x` fewer total parameters (`5.8x` fewer active) and `3.2x` lower
-  median latency (`18.0 ms` vs `56.8–63.1 ms`), it set new Waymark records on
-  986-item retrieval test (`51.96%` acc, `0.547` Brier, `0.037` ECE),
-  552-item citation + entity donor test (`38.59%` acc, `42.86%` entity
-  alignment), 642-item binary donor test (`65.58%` acc, `65.82%` balanced),
-  160 Counterfactual HotpotQA pairs (`12/160` both right vs `0/160`), and
-  public JevBench calibration (`0.689` Brier, `0.057` ECE, `35/36` paraphrase
-  agreement, `75/231` uncalibrated / `74/231` calibrated accuracy).
+  `decision_kl` + Brier SFT across 30 task families (`74,496` rotated views),
+  plus a validated `1.20B` (`798.7M` active) scale-up backbone declaration
+  (`v2/backbone-1p2b.yaml`). Reached `51.96%` on 986-item retrieval test
+  (`0.547` Brier, `0.037` ECE), `38.59%` on 552-item citation + entity donor
+  test (`42.86%` entity alignment), `65.58%` (`65.82%` balanced) on 642-item
+  binary donor test, `12/160` Counterfactual HotpotQA pairs both right, and
+  `0.689` Brier / `0.057` ECE / `18.0 ms` p50 latency (`75/231` uncalibrated,
+  `74/231` calibrated) on public JevBench.
   [Waymark v2 recipe](v2/README.md) · [Waymark v2 results](results/2026-11-30-v2-hybrid.md)
 
 ## Train the CPU pilot
