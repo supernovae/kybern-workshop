@@ -140,3 +140,23 @@ klab eval inventory-capacity-only-warmup32-43 --runs-dir runs --checkpoint "$GEN
 
 Compare corresponding checkpoints by committed supervised targets. Use the
 same full-pair rule for the control and warmup run.
+
+### Replicate warmup on seeds 41 and 47
+
+Use the same overlay with the saved seed-41 and seed-47 configs. Both seeds
+had passed the capacity-only endpoint with zero warmup. This checks their
+endpoint scores and the timing of transfer under the warmup that recovered
+seed 43. Use the five fixed checkpoints at 0, 8,192, 16,384, 24,576, and
+32,768 supervised targets.
+
+```sh
+for seed in 41 47; do
+  klab config compose "seed-$seed.yaml" capacity-only-warmup32.overlay.yaml --output "seed-$seed-warmup32.yaml"
+  klab train "seed-$seed-warmup32.yaml" --run-id "inventory-capacity-only-warmup32-$seed" --backend rocm --runtime "$ROCM_RUNTIME" --promote "$BOOTSTRAP_RUNS/typed-bootstrap/checkpoints/step_00000256_gen_000003"
+done
+klab eval "$RUN_ID" --runs-dir runs --checkpoint "$GENERATION" --backend rocm --runtime "$ROCM_RUNTIME" --decisions "$PANEL_DIR/scoring.decisions.jsonl"
+```
+
+Record the first saved checkpoint that passes every pair and the first
+saved checkpoint from which every later measurement also passes. Use the
+same rule for both arms, with no checkpoint selection for the endpoint.

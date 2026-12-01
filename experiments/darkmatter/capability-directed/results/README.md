@@ -398,3 +398,43 @@ failure. Carry the fixed schedule into a replication across seeds before
 composing the capacity rule with item eligibility. Item binding and
 execution remain open. [Matched curves and costs](2026-11-30-capacity-warmup32.json),
 [ROCm recipe](../typed-decision-rocm/README.md#warm-up-the-seed-43-capacity-only-run).
+
+### Replicate the 32-update warmup
+
+Seeds 41 and 47 kept the same parent, prepared arrays, optimizer after
+warmup, seed, and 32,768-target budget as their archived controls. Seed 43
+comes from the earlier recovery run. The comparison pins the same capacity
+panel and checks both answer orders at each count.
+
+| Seed | Training pairs, zero warmup | Training pairs, warmup | New-wording pairs, zero warmup | New-wording pairs, warmup |
+| --- | ---: | ---: | ---: | ---: |
+| 41 | 12/12 | 12/12 | 32/32 | 32/32 |
+| 43 | 0/12 | 12/12 | 0/32 | 32/32 |
+| 47 | 12/12 | 12/12 | 32/32 | 32/32 |
+
+The next table counts supervised targets at the first saved checkpoint
+that passed every pair, then at the first checkpoint that kept passing
+every pair through the fixed endpoint.
+
+| Seed | First full pass, zero warmup | First full pass, warmup | Sustained full pass, zero warmup | Sustained full pass, warmup |
+| --- | ---: | ---: | ---: | ---: |
+| 41 | 32,768 | 16,384 | 32,768 | 16,384 |
+| 43 | None observed | 8,192 | None observed | 8,192 |
+| 47 | 16,384 | 8,192 | 32,768 | 32,768 |
+
+Seed 41's earliest full pass moved earlier even though it had scored zero
+training pairs at 8,192 targets under warmup. Seed 47 passed every pair at
+8,192, then kept 12/12 training pairs while its new-wording score at count
+seven dropped to 0/8 at both intermediate checkpoints. It recovered to 8/8
+at the endpoint. The earliest passing checkpoint can therefore overstate
+how long transfer holds.
+
+Three of three warmup runs passed every endpoint pair, compared with two
+of three zero-warmup runs. The same three seeds and development questions
+were used for both arms. Seed 43 was selected after its earlier failure.
+Seeds 41 and 47 verify retention of the endpoint on the two earlier
+successes. The experiment supports using this warmup for the next
+small-model composition pilot. Its performance on fresh seeds, full
+inventory decisions, and closed-loop tasks remains open.
+[Matched curves and costs](2026-11-30-capacity-warmup-replication.json),
+[ROCm recipe](../typed-decision-rocm/README.md#replicate-warmup-on-seeds-41-and-47).
