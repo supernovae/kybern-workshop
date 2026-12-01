@@ -246,3 +246,65 @@ and repeat the five checkpoint evaluations on that representation.
 Evaluate the unchanged capacity-only panel as before. This changes prompt
 length and nesting together, so it screens the representation change, not
 an isolated property of JSON depth.
+
+### Matched reserve objective comparison
+
+Test whether changing the training objective helps the small model learn
+the reserve rule. Keep the nested state, the 910,464-parameter bootstrap,
+the tokenizer, the three seeds (41, 43, 47), and the reserve fixtures from
+[the fixed-capacity study](#reserve-preconditions-at-fixed-capacity).
+Pin Model Lab to
+[24a27304](https://github.com/supernovae/model-lab/commit/24a273040abd3f3d011b185f53e4c0717e6c548b)
+for **both** arms. Input JSONL digests and rendered bundle digests are in
+the result record.
+
+In a fresh work directory, set the paths to the prior nested reserve
+config and fixtures, the verified bootstrap generation, this recipe
+directory, and the registered ROCm runtime. The base config supplies
+isolated 128-position rows, batch size four, and 32 updates of learning-rate
+warmup to 0.0003. All 144 rendered training prompts and labels, including
+their row order, must match across arms. The one-hot target follows the
+rotation of the answer choices. Do not add rotation weights or a Brier
+term in the decision-only arm.
+
+```sh
+export KLAB_WORK_DIR="$PWD/state"
+klab checkpoint verify "$BOOTSTRAP" --json
+for mode in assistant_only decision_kl; do
+  klab data prepare-decisions --train "$PANELS/train.decisions.jsonl" \
+    --validation "$PANELS/heldout.decisions.jsonl" --seed 41 \
+    --rotate-train-options --balance-train-truth --loss-mode "$mode" \
+    --output "$PWD/$mode"
+  cat > "$mode-bindings.yaml" <<YAML
+dataset:
+  train_path: $PWD/$mode/train.jsonl
+  validation_path: $PWD/$mode/validation.jsonl
+  cache_dir: $PWD/$mode/tokenized
+logging:
+  root_dir: $PWD/runs
+YAML
+  klab config compose "$RESERVE_BASE" \
+    "$RECIPE/reserve-matched-decision-loss.overlay.yaml" \
+    "$mode-bindings.yaml" --output "$mode.yaml"
+done
+for seed in 41 43 47; do
+  for mode in assistant_only decision_kl; do
+    klab config derive "$mode.yaml" --set "seed=$seed" \
+      --output "$mode-$seed.yaml"
+    klab train "$mode-$seed.yaml" --run-id "reserve-loss-$mode-$seed" \
+      --backend rocm --runtime "$ROCM_RUNTIME" --promote "$BOOTSTRAP"
+  done
+done
+klab eval "$RUN_ID" --runs-dir runs --checkpoint "$GENERATION" \
+  --backend rocm --runtime "$ROCM_RUNTIME" --decisions "$SCORING_PANEL"
+```
+
+Score bootstrap and all five saved checkpoints using the combined reserve
+panel and the original capacity-only panel separately. Verify the endpoint
+is 2,048 updates / 8,192 decision presentations in either arm. The ordinary
+loss supervises 32,768 targets (four per row); decision-only supervises
+8,192. The YAML token ceiling is non-binding for both. Do not compare
+their internal validation losses as if they had the same denominator or
+probability space. Compare external option-projected NLL instead.
+Report fixed canonical order, swapped order, both-order accuracy, and the
+three relevant-flag flip checks separately.

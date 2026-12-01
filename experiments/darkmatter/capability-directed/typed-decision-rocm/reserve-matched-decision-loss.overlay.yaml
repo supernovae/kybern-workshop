@@ -1,0 +1,7 @@
+# Match optimizer updates and decision presentations, not target tokens.
+training:
+  max_steps: 2048
+  max_tokens: 32769
+checkpoint:
+  every_steps: 512
+  every_tokens: null

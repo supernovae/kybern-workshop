@@ -20,8 +20,8 @@ training, with [held-out curves](base-mix-10m/RESULTS.md) and no RL.
 | **What to feed the model** | The source-access and feedback pilots measured teacher execution and output errors. They yielded no paired revised student traces from the local teacher. | Compare raw prose, compiled observations, compiled mechanisms, and mechanisms with verified execution feedback on the same source worlds. Evaluate combinations, interventions, and counterfactuals in unseen families. |
 | **What the objective teaches** | Whole-transcript, assistant-only, and label-only pilots exposed failures to learn actions or generalize. The small two-choice control learned under a lower learning rate with focused state. | Compare ordinary next-token learning and assistant-only supervision on matched conversations. Compare verified action labels with whole-policy generation, and test learning gain, retention, and generation or action cost at matched budgets. |
 | **Where Engram helps** | A dense versus lexical Engram ROCm pilot measured recall, retrieval, and override with the hybrid enabled and bypassed. The capability panel stayed near floor. | Use a panel the controls can learn. Separate frequent and rare recall, novel associations, composition, and context overrides. Add a parameter-matched dense arm and distinguish training-time benefit from same-checkpoint inference contribution. |
-| **How to represent state and choose tools** | Simulator pilots measured state views, action selection, and transfer between families. All three capacity-only seeds passed with warmup. The fixed-capacity reserve control did not reach both-order fit. | Compare decision-only and assistant-only supervision for item eligibility, then vary capacity and item state together after the components work. Compare weights-only, tool-assisted, and readable-world conditions at matched budgets. Measure execution, state tracking, schema validity, abstention, and recovery. |
-| **When to increase scale** | CPU and ROCm smoke checks validated the workflow. The capability results are single-seed screens. | Confirm a useful effect over paired seeds and a second domain and scale. Measure throughput, learning per token and GPU-hour, peak memory, and data and teacher costs before sizing a longer run. |
+| **How to represent state and choose tools** | Simulator pilots measured state views, action selection, and transfer between families. All three capacity-only seeds passed with warmup. In the [matched reserve comparison](results/README.md#matched-reserve-objective-assistant-only-versus-decision-only), neither loss learned the three item preconditions even in fixed answer order. | Do not scale that chat objective on this evidence. If needed, test the item rule with a fixed structured interface and a deterministic reference before composing it with capacity. Compare weights-only, tool-assisted, and readable-world conditions at matched budgets. Measure execution, state tracking, schema validity, abstention, and recovery. |
+| **When to increase scale** | CPU and ROCm smoke checks validated the workflow. The first capability screens used single seeds; selected capacity and reserve comparisons have paired results. | Confirm a useful effect over paired seeds and a second domain and scale. Measure throughput, learning per token and GPU-hour, peak memory, and data and teacher costs before sizing a longer run. |
 
 Reusable capability panels should cover language and context, knowledge,
 reasoning, math and computation, causality, planning, uncertainty, chat, and
@@ -66,6 +66,35 @@ separately. [Expanded telemetry and evidence export](https://github.com/supernov
 On a local ROCm host, run `klab runtime env doctor "$ROCM_RUNTIME" --json`
 and pass `--backend rocm --runtime "$ROCM_RUNTIME"` to accelerator commands.
 Use `klab inspect` and measured throughput to size the run.
+
+## Two budgets, two comparisons
+
+- **Base training:** Use a shared initialization, architecture, tokenizer and
+  compute allocation. Compare ordinary text with mechanism-derived examples
+  and counterexamples from the same worlds, keeping a common language replay
+  mix. Score transfer to unseen rule families, retention on the shared
+  language panel, and capability per training token and GPU-hour. A small
+  learnable domain is a control, not a substitute for a larger-scale check.
+  At larger checkpoints, score against a frozen external reference such as
+  OLMicro on exactly the same panels. Report the remaining capability gap at
+  each affordable budget, not whether DarkMatter matches the reference's
+  training recipe or inherits its capabilities. Start the adaptive-data pilot
+  with two branches sharing the same candidate pool and budget: fixed mix
+  versus a mix adjusted using development-only failure rates. Give both the
+  same replay allocation. Measure whether the adaptive branch reaches a
+  transfer threshold earlier on families that never guide sampling.
+- **Post-training:** Start from the same instruction checkpoint. Compare
+  ordinary supervised examples with verified policy and revision traces at
+  matched supervised exposure, then apply the same RL recipe to both.
+  Measure before RL and along both learning curves on fresh workflows.
+  Compare interactions and total cost (including teacher and verification)
+  at the same held-out reliability. Keep executable-policy performance
+  separate from student behavior. See the
+  [policy-synthesis track](../post-training/policy-synthesis/README.md).
+
+Advance each promising intervention independently. A failed weights-only
+microtask does not block testing a better data source or an executable tool,
+and a post-training saving does not establish a shorter base-training run.
 
 ## When a result earns more compute
 

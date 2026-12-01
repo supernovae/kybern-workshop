@@ -487,3 +487,97 @@ The nested-state model had no both-order train or reworded fit at the endpoint i
 
 [All checkpoint scores, cost and hashes](2026-11-30-item-reserve-fixed-capacity.json)
 [Recipe and panel specification](../typed-decision-rocm/README.md#reserve-preconditions-at-fixed-capacity).
+
+### Matched reserve objective: assistant-only versus decision-only
+
+The same 910,464-parameter parent and nested-state data ran on ROCm for
+2,048 updates (8,192 decision presentations) per arm and seed. The six
+arms used the same Model Lab revision, 32 linear warmup updates and
+four rows per update. Packed inputs matched byte for byte. Preparation
+retained identical prompts, labels, order and oversampling across modes.
+Assistant-only supervises a four-token reply over the full vocabulary;
+the decision-only arm supervises only the answer letter and normalizes
+over the two legal options. This is a test of the combined objective
+change, not an isolation of masking from normalization.
+
+The table reports the endpoint. Canonical order is fixed at A=no, B=yes.
+Balanced accuracy weights eligible and ineligible cases equally on the
+64-case fresh-wording slice; always-no scores 50% balanced accuracy
+and zero valid flag flips. Each flag-flip pair requires both the
+eligible and the corresponding blocked case to be correct. Those
+three columns use the canonical interface only. Strict both-order
+correctness is an extra test of how the model binds labels, not a
+requirement on a deployment that never swaps them.
+
+| Arm | Seed | Both orders: train | Both orders: fresh | Canonical balanced | Swapped balanced | Approval flips | Stored flips | Reserved flips | Canonical NLL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bootstrap | - | 0/48 | 0/64 | 50.0% | 50.0% | 0/16 | 0/16 | 0/16 | 0.562 |
+| assistant_only | 41 | 0/48 | 0/64 | 50.0% | 50.0% | 0/16 | 0/16 | 0/16 | 0.689 |
+| decision_kl | 41 | 0/48 | 0/64 | 50.0% | 50.0% | 0/16 | 0/16 | 0/16 | 0.645 |
+| assistant_only | 43 | 0/48 | 0/64 | 50.0% | 50.0% | 0/16 | 0/16 | 0/16 | 0.644 |
+| decision_kl | 43 | 0/48 | 0/64 | 50.0% | 50.0% | 0/16 | 0/16 | 0/16 | 0.690 |
+| assistant_only | 47 | 0/48 | 0/64 | 50.0% | 50.0% | 0/16 | 0/16 | 0/16 | 0.699 |
+| decision_kl | 47 | 0/48 | 0/64 | 50.0% | 50.0% | 0/16 | 0/16 | 0/16 | 0.669 |
+
+Both-order fresh-wording cases at the five fixed updates (0 / 512 /
+1,024 / 1,536 / 2,048; out of 64 per checkpoint):
+
+- assistant_only seed 41: 0 / 0 / 0 / 0 / 0; 76.6 s train invocation.
+- decision_kl seed 41: 0 / 0 / 0 / 0 / 0; 84.6 s train invocation.
+- assistant_only seed 43: 0 / 0 / 0 / 0 / 0; 76.3 s train invocation.
+- decision_kl seed 43: 0 / 0 / 0 / 0 / 0; 83.6 s train invocation.
+- assistant_only seed 47: 0 / 0 / 0 / 0 / 0; 76.6 s train invocation.
+- decision_kl seed 47: 0 / 0 / 0 / 0 / 0; 85.0 s train invocation.
+
+- assistant_only: 0/3 endpoints and 0/3 seeds at any saved update passed all fresh both-order checks. 0/3 passed the full canonical fresh panel at the endpoint.
+- decision_kl: 0/3 endpoints and 0/3 seeds at any saved update passed all fresh both-order checks. 0/3 passed the full canonical fresh panel at the endpoint.
+
+Decision-only minus assistant-only canonical NLL by seed: 41: -0.044, 43: +0.047, 47: -0.030 nats per case. A lower value is better. These are descriptive paired measures, not evidence of reliable efficacy.
+
+These are development fixtures, with eight fresh visible flag states that
+overlap training and eight unseen visible states with multiple blockers.
+The capacity-only retention scores, scan-invariance pairs, unseen
+combinations, order variation, and checkpoints are in the machine-readable
+record. Invocation timing includes setup and writes; device energy and
+GPU-busy time were not measured. No teacher or paid compute was used.
+
+A separate fixed-interface diagnostic would expose only the four typed
+flags and two fixed semantic outputs. Compare directly to
+`approved and not stored and not reserved` at positive capacity. Verify
+that changing a relevant bit flips the output where it should, while
+changing scan state does not. Hold out flag combinations, including some
+where the decision changes; do not treat a collection of negatives as
+an answer-changing test. The deterministic reference passed all 176 labeled reserve rows, without
+using a model or reading the question wording. This is an oracle with
+access to the schema, not a benchmark of language understanding. The model needs to justify itself on a task for which that
+reference is not sufficient. Do not conflate this diagnostic with
+wording generalization or arbitrary option binding.
+
+This is not a test of [Zhang et al., arXiv:2611.34656](https://arxiv.org/html/2611.34656#S4).
+Their coding agent has source access during development and produces a
+frozen executable policy. Here the 910K decoder has only labeled
+examples and executes no synthesized program. A source-visible versus
+interface-only authoring comparison with frozen-policy rollouts belongs
+in the separate [policy-synthesis track](../../post-training/policy-synthesis/README.md).
+The null result here identifies neither a minimum model size nor a
+failure of policy synthesis. The existing
+[local 7B source-access pilot](2026-11-30-teacher-output.json) measured
+16/32 successful episodes per condition with constrained output on
+developer workflows, with no qualifying student pairs. It did not test
+the reserve policy, nor did it reproduce the paper's author or benchmarks.
+The same tiny bootstrap learned a simpler
+[two-choice named-item control](2026-11-30-two-choice-control.json);
+its best fresh-view result was 53/64 in that one-seed control.
+
+Keep the broader scaling question open. This 2,048-update continuation
+does not compare **base-training efficiency**. That requires a shared
+start and architecture, matched compute, ordinary text versus
+mechanism-derived examples and counterexamples, and transfer to unseen
+rule families. Separately, to test **post-training interaction savings**,
+compare ordinary supervised examples against verified policy/revision
+traces, then give both branches the same RL recipe. Compare rollouts,
+accelerator time, and teacher/verification cost at matched held-out
+quality. Neither test is answered by repeating the reserve objective at
+a larger parameter count.
+
+[Full result](2026-12-01-item-reserve-matched-decision-loss.json) and [recipe](../typed-decision-rocm/README.md#matched-reserve-objective-comparison).
