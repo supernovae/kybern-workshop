@@ -1,0 +1,24 @@
+name: darkmatter-item-reserve-fixed-capacity
+dataset:
+  chat_packing: isolated
+training:
+  micro_batch_size: 4
+  gradient_accumulation: 1
+  seq_len: 128
+  max_steps: 2300
+  max_tokens: 32768
+  grad_clip_norm: 1.0
+  deterministic: true
+optimizer:
+  peak: 0.0003
+  warmup_steps: 32
+  lr_schedule: wsd
+evaluation:
+  every_steps: 512
+  max_batches: 32
+checkpoint:
+  every_steps: null
+  every_tokens: 8192
+  every_minutes: null
+  keep_periodic: true
+  save_on_new_best: false

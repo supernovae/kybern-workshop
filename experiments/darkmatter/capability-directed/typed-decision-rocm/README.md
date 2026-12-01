@@ -160,3 +160,89 @@ klab eval "$RUN_ID" --runs-dir runs --checkpoint "$GENERATION" --backend rocm --
 Record the first saved checkpoint that passes every pair and the first
 saved checkpoint from which every later measurement also passes. Use the
 same rule for both arms, with no checkpoint selection for the endpoint.
+
+### Reserve preconditions at fixed capacity
+
+Use the same 910,464-parameter bootstrap, tokenizer, and isolated packing
+as the capacity-only warmup. Give the model one named item and one free
+slot. Ask whether the simulator would accept `reserve`. Test whether it
+learns all three item preconditions, and whether changing `scanned` leaves
+the answer alone.
+
+[Panel specification](inventory-reserve-fixed-capacity.panel-spec.json)
+gives the exact field values, question sets, and checkpoint schedule.
+Materialize typed decision JSONL from it outside Git. Enumerate the four
+flags as binary tuples in the listed order, with false before true, and
+put the named item inside `items` with `unreserved_slots: 1`. Store this
+state as a compact, key-sorted JSON string. For each group of questions,
+iterate in the listed order and label a row yes only if the simulator's
+reserve transition changes the state. It must require approved, unstored,
+unreserved, and positive capacity; it does not test scanned. Use the
+question index (zero-based, two decimal digits) and flag bits for row IDs
+(`train-00-1000` or `fresh-00-1000`), and omit the bits for the group ID.
+Set category to `reserve_fit` for training, `fresh_wording` for zero or
+one blocker in development, and `unseen_flag_combinations` otherwise.
+Use kind `truth` and leave complexity null. Keep the original orders as `[no, yes]` with one-hot targets.
+
+The six training wordings cover eligible and single-blocked states with
+both scan settings. The eight development wordings cover the full table.
+Of 16 visible flag states, eight overlap with training by design, and eight
+have combinations of blockers absent from training. Keep these slices
+separate. Check the rendered token IDs in both answer orders before
+training; no view should collide or exceed the 128-token row. Keep the
+capacity-only scoring panel separate, including its bootstrap baseline.
+
+Use the pinned Model Lab revision from the result record, a verified
+`BOOTSTRAP` generation, and the prior capacity-only `seed-41.yaml` as
+`CAPACITY_BASE`. Set `PANEL_DIR`, `RECIPE`, and `ROCM_RUNTIME` before
+running these commands from a new work directory:
+
+```sh
+export KLAB_WORK_DIR="$PWD/state"
+klab runtime env doctor "$ROCM_RUNTIME" --json
+klab checkpoint verify "$BOOTSTRAP" --json
+klab data prepare-decisions --train "$PANEL_DIR/train.decisions.jsonl" \
+  --validation "$PANEL_DIR/heldout.decisions.jsonl" --seed 41 \
+  --rotate-train-options --balance-train-truth --output prepared
+klab config compose "$CAPACITY_BASE" \
+  "$RECIPE/inventory-reserve-fixed-capacity.overlay.yaml" --output reserve.yaml
+cat > local-bindings.yaml <<YAML
+dataset:
+  train_path: $PWD/prepared/train.jsonl
+  validation_path: $PWD/prepared/validation.jsonl
+  cache_dir: $PWD/prepared/tokenized
+logging:
+  root_dir: $PWD/runs
+YAML
+klab config compose reserve.yaml local-bindings.yaml --output reserve-local.yaml
+for seed in 41 43 47; do
+  klab config derive reserve-local.yaml --set "seed=$seed" --output "seed-$seed.yaml"
+  klab train "seed-$seed.yaml" --run-id "inventory-reserve-fixed-$seed" \
+    --backend rocm --runtime "$ROCM_RUNTIME" --promote "$BOOTSTRAP"
+done
+klab eval "$RUN_ID" --runs-dir "$RUNS_DIR" --checkpoint "$GENERATION" \
+  --backend rocm --runtime "$ROCM_RUNTIME" --decisions "$SCORING_PANEL"
+```
+
+Score the bootstrap and all five saved checkpoints on the combined reserve
+scoring file (training rows followed by development rows) and independently
+on the capacity-only file. For both-order correctness require a strict
+correct-label preference in both option orders. For a flip pair compare
+eligible to one blocked state at fixed wording and scan value. For a
+stability pair compare both scan values at fixed wording and other flags.
+For the unseen blocker combination slice, pair each negative with the
+eligible state at the same wording and scan setting.
+
+#### Flat-state follow-up
+
+For the matched seed-41 screen, make a copy of the decision fixtures and
+flatten only the content of the state string: move the four booleans from
+the sole item object to the top level with `unreserved_slots`. The question
+still names item 1. Use the same compact key-sorted JSON serialization,
+questions, row IDs, labels, split, ordering, preparation seed, parent,
+training seed, and resolved settings. Point the local bindings at new
+prepared and run directories, name the run `inventory-reserve-compact-41`,
+and repeat the five checkpoint evaluations on that representation.
+Evaluate the unchanged capacity-only panel as before. This changes prompt
+length and nesting together, so it screens the representation change, not
+an isolated property of JSON depth.
