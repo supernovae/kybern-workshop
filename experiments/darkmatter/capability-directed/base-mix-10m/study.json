@@ -1,0 +1,15 @@
+{
+  "research_question": "Does checkpoint-informed selection from a fixed data pool improve held-out capability at the same base-training budget?",
+  "model_parameters": 10424448,
+  "train_seed": 41,
+  "lab_revision": "24a273040abd3f3d011b185f53e4c0717e6c548b",
+  "shared_bootstrap": {"targets": 4194304, "updates": 2048, "replay_fraction": 0.7},
+  "branches": {"intervals": 3, "updates_per_interval": 512, "targets_per_interval": 1048576, "replay_fraction": 0.6, "optimizer_moments_reset_equally_each_interval": true},
+  "strata": ["state_update", "eligibility", "reference"],
+  "fixed": {"equal_mechanism_shares": true},
+  "adaptive": {"priority_share": 0.24, "other_mechanism_share_each": 0.08, "priority": ["lowest development pair accuracy", "highest development conditional NLL", "alphabetical stratum id"]},
+  "selection_reads_transfer": false,
+  "no_rl": true,
+  "replay": {"dataset": "roneneldan/TinyStories", "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64", "license": "CDLA-Sharing-1.0", "local_receipt_binds_original_row_order": true},
+  "diagnostic": {"method": "native single-token binary ranking", "pairs_per_category_per_panel": 24, "paired_success_chance": 0.25, "development_and_transfer_disjoint": true}
+}

@@ -1,0 +1,15 @@
+schema_version: 1
+vocab_size: 4096
+min_frequency: 2
+max_documents: 6200
+output_dir: work/tokenizer
+dataset:
+  source: local_text
+  license: TinyStories CDLA-Sharing-1.0 and synthetic research fixtures
+  train_path: work/corpus/tokenizer-fit.jsonl
+  validation_path: work/corpus/language-validation.jsonl
+  cache_dir: work/cache
+  train_max_documents: 6200
+  validation_max_documents: 1024
+  train_max_tokens: 4000000
+  validation_max_tokens: 400000

@@ -8,7 +8,9 @@ data, objectives, memory, and tool interfaces earn a place in the proposed
 Start with the [findings tables](results/README.md). They cover the completed
 runs, their controls, and the limits of each result. The [typed-decision
 recipe](typed-decision-rocm/README.md) reproduces the most developed simulator
-pilot through Model Lab.
+pilot through Model Lab. The [10M base-mix pilot](base-mix-10m/README.md)
+compares fixed to checkpoint-directed sampling using plain next-token
+training, with [held-out curves](base-mix-10m/RESULTS.md) and no RL.
 
 ## What we need to learn before the full run
 
