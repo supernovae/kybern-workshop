@@ -9,7 +9,7 @@ This recipe tests each architectural pillar of DarkMatter at `D = 1024` (`seq_le
 | `A0` | [`A0_dense_matched_flops.yaml`](A0_dense_matched_flops.yaml) | `2,003,828,736` | `-1.06%` | `283.67M` (`283.67M` / `0`) | 12-layer pure dense Transformer baseline (`R=1`) |
 | `A1` | [`A1_hybrid_static_mem.yaml`](A1_hybrid_static_mem.yaml) | `2,016,562,176` | `-0.44%` | `436.82M` (`285.75M` / `151.07M`) | Static additive PKM (`operator_mode: additive`) + `[2, 3, 4]` Engram (`R=1`) |
 | `A2` | [`A2_hybrid_fast_weights.yaml`](A2_hybrid_fast_weights.yaml) | `2,013,583,872` | `-0.58%` | `338.62M` (`187.55M` / `151.07M`) | Shared-KV looped trunk (`4 × R=3`, 64-tok local window) + rank-8 PKM fast-weight operators (`abstain_gate: true`) |
-| `A3` | [`A3_hybrid_grmc.yaml`](A3_hybrid_grmc.yaml) | `2,013,583,872` | `-0.58%` | `338.62M` (`187.55M` / `151.07M`) | `GradientValve` (`mode: sidecar`, `trunk_min_scale: 0.05`, `memory_max_scale: 2.0`) + PKM abstention regularizer |
+| `A3` | [`A3_hybrid_grmc.yaml`](A3_hybrid_grmc.yaml) | `2,013,583,872` | `-0.58%` | `338.62M` (`187.55M` / `151.07M`) | `GradientValve` (`mode: sidecar`, `trunk_min_scale: 0.05`, `memory_max_scale: 2.0`, `abstain_reg_weight: 0.002`) |
 | `A4` | [`A4_darkmatter_full.yaml`](A4_darkmatter_full.yaml) | `2,025,386,496` | `0.00%` | `339.42M` (`188.35M` / `151.07M`) | Subspace-partitioned residual bus (`d_work=768, d_mem=256`, Gate-Zero) + CPLM pointer-copy head + 3-step latent JEPA head |
 
 Every rung logs step metrics and `probe_interval: 500` GRMC probes (`ssi`, `erank_working_bus`, `erank_memory_bus`, `eta_head`, `pkm_top1pct_share`, `pkm_dead_slot_frac`, `pkm_abstain_rate`, `gsnr_trunk`, `gsnr_pkm`) into `../../work/ledger/darkmatter-grmc-ablation/`.

@@ -18,7 +18,7 @@ These three composable `model` sections share the Day-0 `agentic_v1` vocabulary 
 
 ## Compose & Inspect
 
-Compose any tier with [`../pretrain.yaml`](../pretrain.yaml), [`../attention-flex.yaml`](../attention-flex.yaml), [`../optimizer.yaml`](../optimizer.yaml), and your local `paths.yaml`:
+Compose any tier with [`pretrain-grmc.yaml`](pretrain-grmc.yaml) (`gradient_routing.abstain_reg_weight: 0.002`), [`../attention-flex.yaml`](../attention-flex.yaml), [`../optimizer.yaml`](../optimizer.yaml), and your local `paths.yaml`:
 
 ```sh
 R=experiments/darkmatter
@@ -30,7 +30,7 @@ klab tokenizer memory-map "$WORK/tokenizer/tokenizer.json" \
   --bind-config "$R/tiers/model-tier3-60b-flagship.yaml" \
   --config-output "$WORK/model-tier3-mapped.yaml"
 
-klab config compose "$R/pretrain.yaml" \
+klab config compose "$R/tiers/pretrain-grmc.yaml" \
   model="$WORK/model-tier3-mapped.yaml" \
   attention="$R/attention-flex.yaml" \
   optimizer="$R/optimizer.yaml" \
