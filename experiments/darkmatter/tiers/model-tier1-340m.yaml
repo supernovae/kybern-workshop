@@ -1,0 +1,80 @@
+# DarkMatter Tier 1 (~340M Ablation Tier, D=1024):
+# - 339,419,983 total parameters (188,350,031 looped trunk + adapters + heads,
+#   151,069,952 sparse PKM + Engram tables)
+# - 2,025,386,496 training active FLOPs/token at seq_len=4096
+# - Subspace-partitioned residual stream: d_work=768 (75%), d_mem=256 (25%)
+# - Shared-KV looped trunk: 4 physical blocks x R=3 passes (local_window_size=64)
+# - Shared rank-8 PKM fast-weight operator pool across blocks [1, 3]
+# - Multi-order [2, 3, 4] Engram lexical tables (4 hash heads = 12 prime tables)
+# - CPLM pointer-copy head + 3-step latent JEPA hidden predictor
+vocab_size: 131072
+hidden_dim: 1024
+num_layers: 4
+num_heads: 16
+num_kv_heads: 4
+ffn_dim: 2816
+max_seq_len: 4096
+rms_norm_eps: 1.0e-06
+tie_embeddings: true
+role_embeddings: true
+subspace_bus:
+  enabled: true
+  memory_fraction: 0.25
+trunk_loop:
+  num_loops: 3
+  local_window_size: 64
+pointer_head:
+  enabled: true
+  proj_dim: 128
+  max_window: 1024
+  max_copy_prob: 0.50
+jepa_head:
+  enabled: true
+  num_steps: 3
+  hidden_multiplier: 1.0
+  loss_weight: 0.10
+ffn: dense
+layers:
+  - blocks: [1, 3]
+    ffn:
+      kind: ultramem_v2
+      params:
+        num_heads: 2
+        key_dim: 32
+        num_subkeys: 256
+        top_m: 16
+        top_k: 16
+        tucker_rank: 4
+        value_dim: 512
+        operator_mode: fast_weight
+        operator_rank: 8
+        abstain_gate: true
+        sparse_lr_multiplier: 5.0
+        shared_pool_group: pool_a
+memory: ngram
+memory_storage: device
+memory_injection: after_block
+memory_block_index: 1
+memory_ngram_size: 4
+memory_ngram_orders: [2, 3, 4]
+memory_hash_heads: 4
+memory_dim: 64
+memory_conv_kernel_size: 4
+memory_hash_seed: 42
+memory_table_size: 96001
+memory_table_sizes:
+  - 96001
+  - 96013
+  - 96017
+  - 96043
+  - 155003
+  - 155009
+  - 155017
+  - 155027
+  - 208001
+  - 208003
+  - 208009
+  - 208037
+memory_independent_init: true
+memory_boundary_token_ids: [3, 5, 13]
+memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]

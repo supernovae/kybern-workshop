@@ -11,6 +11,10 @@ explains what a component has to provide.
 | Kind | Slot | What it is |
 | --- | --- | --- |
 | `cosine` | attention | Scores are scaled cosine similarities of rotary-encoded queries and keys, and each head learns one scale. Supports incremental decoding. |
+| `darkmatter_shared_kv` | attention | Multi-pass looped attention block where Pass 1 computes full-context causal K/V and Passes `2..R` attend over Pass-1 shared KV plus a local sliding window with pass-specific query/norm embeddings. |
+| `darkmatter_fast_pkm` | ffn | Product-Key Memory fast-weight operator synthesizer returning low-rank `(U, V)` factors of rank `r` and scalar abstain gate `g_abstain`, contracted via `(B, S, D) -> (B, S, r) -> (B, S, D)`. |
+
+`workshop_components.darkmatter` also exposes modular Python helpers wrapping Lab's DarkMatter primitives (`subspace_bus`, `gradient_valve`, and `readout_heads` for CPLM pointer-copy and latent multi-step JEPA readout).
 
 ## Install
 

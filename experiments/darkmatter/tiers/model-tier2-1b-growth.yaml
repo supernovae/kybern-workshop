@@ -1,0 +1,87 @@
+# DarkMatter Tier 2 (1.03B Growth-Ready Tier, D=1536):
+# - 1,032,356,827 total parameters (655,132,123 looped trunk + MTP + readout
+#   heads, 377,224,704 sparse PKM + tiered Engram tables)
+# - 6,106,441,728 training active FLOPs/token at seq_len=4096 (~1.02B dense-equiv)
+# - Subspace-partitioned residual stream: d_work=1152 (75%), d_mem=384 (25%)
+# - Shared-KV looped trunk: 8 physical blocks x R=3 passes (local_window_size=64)
+# - Shared rank-16 PKM fast-weight operator pool across blocks [2, 6]
+# - Host/NVMe MADV_RANDOM tiered Engram ([2, 3, 4]-grams, 4 hash heads = 12 primes)
+vocab_size: 131072
+hidden_dim: 1536
+num_layers: 8
+num_heads: 24
+num_kv_heads: 8
+ffn_dim: 3840
+max_seq_len: 4096
+rms_norm_eps: 1.0e-06
+tie_embeddings: false
+role_embeddings: true
+mtp_heads: 1
+mtp_loss_weight: 0.15
+subspace_bus:
+  enabled: true
+  memory_fraction: 0.25
+trunk_loop:
+  num_loops: 3
+  local_window_size: 64
+pointer_head:
+  enabled: true
+  proj_dim: 128
+  max_window: 1024
+  max_copy_prob: 0.50
+jepa_head:
+  enabled: true
+  num_steps: 3
+  hidden_multiplier: 1.0
+  loss_weight: 0.10
+ffn: dense
+layers:
+  - blocks: [2, 6]
+    ffn:
+      kind: ultramem_v2
+      params:
+        num_heads: 2
+        key_dim: 64
+        num_subkeys: 512
+        top_m: 32
+        top_k: 32
+        tucker_rank: 4
+        value_dim: 768
+        operator_mode: fast_weight
+        operator_rank: 16
+        abstain_gate: true
+        sparse_lr_multiplier: 5.0
+        shared_pool_group: pool_a
+memory: ngram
+memory_storage: tiered_nvme
+memory_storage_dtype: fp8_e4m3_rowscale
+memory_nvme_dir: ../../work/darkmatter/tier2_engram_nvme
+memory_hot_cache_gib: 4.0
+memory_io_mode: madvise
+memory_prefetch_lookahead: true
+memory_prefetch_workers: 4
+memory_injection: after_block
+memory_block_index: 2
+memory_ngram_size: 4
+memory_ngram_orders: [2, 3, 4]
+memory_hash_heads: 4
+memory_dim: 96
+memory_conv_kernel_size: 4
+memory_hash_seed: 42
+memory_table_size: 85009
+memory_table_sizes:
+  - 85009
+  - 85021
+  - 85027
+  - 85037
+  - 150001
+  - 150011
+  - 150041
+  - 150053
+  - 223007
+  - 223009
+  - 223019
+  - 223037
+memory_independent_init: true
+memory_boundary_token_ids: [3, 5, 13]
+memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]

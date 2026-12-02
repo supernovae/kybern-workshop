@@ -1,0 +1,153 @@
+# Rung A3 — Gradient-Routed Memory Compartmentalization (`A3_hybrid_grmc`):
+# - 338,623,042 total parameters (identical parameter inventory & FLOPs to A2!)
+# - 2,013,583,872 training active FLOPs/token at seq_len=4096 (-0.58% vs A4)
+# - Adds GradientValve (`mode: sidecar`, `trunk_min_scale: 0.05`,
+#   `memory_min_scale: 0.15`, `memory_max_scale: 2.0`) + PKM abstention regularizer
+schema_version: 2
+name: darkmatter-ablation-a3-hybrid-grmc
+seed: 42
+model:
+  vocab_size: 131072
+  hidden_dim: 1024
+  num_layers: 4
+  num_heads: 16
+  num_kv_heads: 4
+  ffn_dim: 3072
+  max_seq_len: 4096
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  role_embeddings: true
+  trunk_loop:
+    num_loops: 3
+    local_window_size: 64
+  ffn: dense
+  layers:
+    - blocks: [1, 3]
+      ffn:
+        kind: ultramem_v2
+        params:
+          num_heads: 2
+          key_dim: 32
+          num_subkeys: 256
+          top_m: 16
+          top_k: 16
+          tucker_rank: 4
+          value_dim: 512
+          operator_mode: fast_weight
+          operator_rank: 8
+          abstain_gate: true
+          sparse_lr_multiplier: 5.0
+          shared_pool_group: pool_a
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_index: 1
+  memory_ngram_size: 4
+  memory_ngram_orders: [2, 3, 4]
+  memory_hash_heads: 4
+  memory_dim: 64
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 96001
+  memory_table_sizes:
+    - 96001
+    - 96013
+    - 96017
+    - 96043
+    - 155003
+    - 155009
+    - 155017
+    - 155027
+    - 208001
+    - 208003
+    - 208009
+    - 208037
+  memory_independent_init: true
+  memory_boundary_token_ids: [3, 5, 13]
+  memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]
+attention:
+  kind: dense
+  implementation: flex
+tokenizer:
+  path: ../../work/tokenizer/tokenizer.json
+dataset:
+  source: local_token_mixture
+  license: Mixed; see Corpus release rights report
+  train_path: ../../work/mixture/train.schedule.bin
+  validation_path: ../../work/eval/validation.jsonl
+  mixture_declaration_path: ../../work/mixture.yaml
+  mixture_output_path: ../../work/mixture
+  cache_dir: ../../work/prepared/ablation
+  train_max_documents: 2000000
+  validation_max_documents: 5000
+  train_max_tokens: 300154880
+  validation_max_tokens: 2097152
+training:
+  seq_len: 4096
+  micro_batch_size: 1
+  gradient_accumulation: 32
+  max_steps: 2290
+  max_tokens: 300154880
+  grad_clip_norm: 1.0
+  deterministic: false
+  gradient_routing:
+    enabled: true
+    mode: sidecar
+    trunk_min_scale: 0.05
+    memory_min_scale: 0.15
+    memory_max_scale: 2.0
+    abstain_reg_weight: 0.02
+optimizer:
+  name: muon_adamw
+  lr_schedule: wsd
+  peak: 0.02
+  floor: 0.002
+  adamw_lr: 0.0004
+  warmup_steps: 200
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  state_dtype: bf16
+evaluation:
+  every_steps: 500
+  max_batches: 16
+  grmc:
+    enabled: true
+    probe_interval: 500
+    algorithmic_probe_path: ../../work/probes/algorithmic_binding.jsonl
+    factual_probe_path: ../../work/probes/factual_cloze.jsonl
+    factual_probe_in_corpus: true
+checkpoint:
+  every_steps: 1000
+  keep_periodic: true
+  save_on_new_best: false
+  background: true
+logging:
+  root_dir: ../../work/runs
+  every_steps: 10
+  paper_ledger:
+    enabled: true
+    experiment_id: darkmatter-grmc-ablation
+    ledger_root: ../../work/ledger
+    write_parquet: true
+    ablation_tier: A3_hybrid_grmc
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  secondary_device_indices: [1, 2, 3]
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 2048
+  parallel:
+    mode: zero2
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false

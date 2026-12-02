@@ -12,6 +12,11 @@ The [capability-directed training program](capability-directed/README.md)
 defines the small-model comparisons and evidence needed before the long
 DarkMatter 1.0 run.
 
+The **Gradient-Routed Memory Compartmentalization (GRMC) & Fast-Weight Operator** architecture tracks live in:
+- [`tiers/`](tiers/README.md): composable `D=1024` (`339.42M` ablation tier), `D=1536` (`1.03B` growth-ready tier), and `D=2048` (`60.24B` flagship: `2.26B` looped trunk + `17.99B` rank-16 fast-weight PKM + `40.00B` `[2, 3, 4]`-gram Engram) model sections with subspace-partitioned residual buses (`d_work=75%`, `d_mem=25%`), Shared-KV `R=3` looping, CPLM pointer-copy readout, and 3-step latent JEPA readout.
+- [`ablations/`](ablations/README.md): controlled 5-rung Iso-FLOP ablation ladder (`A0_dense_matched_flops` through `A4_darkmatter_full`, matched within `1.06%` active FLOPs/token at `D=1024`) wired to `klab data score-routing`, `klab grmc advise`, and `klab grmc plots`.
+- [`../../components/src/workshop_components/darkmatter/`](../../components/README.md): modular Workshop component entry points (`attention.darkmatter_shared_kv`, `ffn.darkmatter_fast_pkm`) and helpers (`subspace_bus`, `gradient_valve`, `readout_heads`).
+
 ## Model Card
 
 | Field | Specification |
@@ -46,6 +51,7 @@ DarkMatter uses explicit token-emitting thinking blocks (`<|think_start|>...<|th
 - [`corpus/`](corpus/README.md): 300B-token corpus release (`corpus.yaml`, `release.yaml`, `splits.yaml`, 71 pinned sources across 20 strata with isolated Share-Alike strata, early Stage-1 `reasoning_tools` priming, Cynefin/complexity & Kybern self-architecture sources, `mixture-base.template.yaml`, `mixture-semantic-knn.template.yaml`, `gold-ref-300m.yaml` + `gold-ref-mixture.template.yaml`).
 - [`tokenizer.yaml`](tokenizer.yaml): Day-0 Byte-Level BPE tokenizer (`vocab_size: 131072`, `control_protocol: agentic_v1`, `chat_template: agentic_v1`, atomic control IDs `4..19` including `14..17` `<|effort_none|low|med|high|>`).
 - [`model.yaml`](model.yaml), [`model-2.5b-core.yaml`](model-2.5b-core.yaml), & [`model-3b-core.yaml`](model-3b-core.yaml): composable `57.37B` (`1.00B` active `1B-MaxMem`), width-matched `58.62B` (`2.51B` Growth Core), and `62.35B` (`3.02B` Gravity Core) hybrid model sections.
+- [`tiers/`](tiers/README.md) & [`ablations/`](ablations/README.md): GRMC & fast-weight operator scale tiers (`model-tier1-340m.yaml`, `model-tier2-1b-growth.yaml`, `model-tier3-60b-flagship.yaml`) and the 5-rung matched-FLOP ablation ladder (`A0..A4`).
 - [`pilots/`](pilots/): rapid 4× B70 `klab try` deltas (`try-zero2-recompute-baseline.yaml`, `try-2.5b-gravity-core.yaml`, `try-3b-gravity-core.yaml`) to benchmark throughput, VRAM, and loss-per-wall-hour before committing to `100B–300B` tokens.
 - [`attention-flex.yaml`](attention-flex.yaml): Stage 1 compiled GQA `flex` attention (`4,096` context).
 - [`attention-local-selected.yaml`](attention-local-selected.yaml): Stage 2 & 3 GQA `local_selected` sparse attention (`32,768` context).
