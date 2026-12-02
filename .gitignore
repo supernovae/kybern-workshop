@@ -1,5 +1,7 @@
 __pycache__/
 *.pyc
+*.egg-info/
+components/build/
 .venv/
 .local/
 # Keep bindings, admissions, receipts and generated payloads outside Git.

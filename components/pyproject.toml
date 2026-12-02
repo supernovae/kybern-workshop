@@ -1,6 +1,6 @@
 [project]
 name = "kybern-workshop-components"
-version = "0.1.0"
+version = "0.2.0"
 description = "Model components that Kybern Workshop projects add to Kybern Model Lab."
 requires-python = ">=3.14"
 # Lab and Torch come from the Lab environment this package is installed into.
@@ -10,6 +10,8 @@ dependencies = ["pydantic>=2"]
 # names that kind.
 [project.entry-points."klab.components"]
 "attention.cosine" = "workshop_components.cosine:COMPONENT"
+"attention.darkmatter_shared_kv" = "workshop_components.darkmatter.shared_kv_attention:COMPONENT"
+"ffn.darkmatter_fast_pkm" = "workshop_components.darkmatter.fast_weight_pkm:COMPONENT"
 
 [build-system]
 requires = ["setuptools>=77"]
