@@ -56,5 +56,5 @@ done
 
 ```sh
 klab grmc advise --exp darkmatter-grmc-ablation --ledger-root "$WORK/ledger"
-klab grmc plots --exp darkmatter-grmc-ablation --ledger-root "$WORK/ledger" --out "$WORK/figures"
+klab grmc plots --exp darkmatter-grmc-ablation --ledger-root "$WORK/ledger" --output "$WORK/figures"
 ```
