@@ -54,6 +54,7 @@ the primary outcome; binary candidate ranking was recorded separately.
 | 50,069,504 | 60 | 30 | 25 | 31 | 4 |
 | 100,007,936 | 64 | 32 | 28 | 51 | 9 |
 | 150,077,440 | 64 | 39 | 31 | 51 | 15 |
+| 200,015,872 | 64 | 50 | 10 | 31 | 40 |
 
 At 100M every greedy answer was a valid binary label. The Python equality
 deficit remained in candidate ranking (9/64 pairs), so formatting alone does
@@ -88,3 +89,24 @@ binary answers. Strict ranking also moved from 9 to 15/64 on Python equality.
 The all-cells 48/64 gate still failed. This is enough to score the prepared
 200M endpoint, not enough to revisit packing or open the original final split.
 See the [150M result](results/positive-controls-150m.json).
+
+## 200M endpoint
+
+A second full-state resume, `a2-positive-controls-s43-r200`, consumed the rest
+of the original prepared stream without changing the recipe or optimizer
+schedule. Its verified endpoint was step 1526. On the same development panel,
+plain unequal improved from 39 to 50/64 and Python equality from 15 to 40/64.
+Plain equality fell from 31 to 10/64, and Python unequal from 51 to 31/64.
+Copying stayed at 64/64. The four comparison cells combined fell from 136 to
+131/256; the 48/64 per-cell gate still failed. All answers were binary, and
+strict ranking moved in the same direction in each comparison cell.
+
+This is a redistribution of errors in one seed, not a general comparison
+gain. The 150M-to-200M interval also includes the scheduled end of training,
+so the change cannot be attributed to token count alone. Do not extend this
+recipe or revisit packing on this evidence. A cheaper next discriminator is
+to rescore both checkpoints on a new development panel, matching integer sign
+and token length, crossing plain and Python rendering with equality and signed
+distances (including one apart). The original unequal panel omitted gaps 1
+through 10 by construction. The original one-shot final stays unopened.
+See the [200M result](results/positive-controls-200m.json).

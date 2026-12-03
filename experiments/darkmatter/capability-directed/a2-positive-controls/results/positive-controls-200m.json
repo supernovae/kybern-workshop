@@ -1,0 +1,87 @@
+{
+  "development_primary": "greedy both-right exact pairs",
+  "eval_receipt_sha256": {
+    "answers": "ed7224c033543b0a9521a1b3d02741d4093d06a61b4ed7d0dea148b5ee91e6ab",
+    "ranking": "7b4bb41b93ad92015df0ecbb32f467c20bd13c83d7f3bee566aa6768a553730b"
+  },
+  "lab_commit": "d657c71b26bb56faaa07818dce408e63b470c68d",
+  "pair_transitions_from_150m": {
+    "copy": {
+      "both_correct": 64,
+      "both_wrong": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "plain-away": {
+      "both_correct": 37,
+      "both_wrong": 12,
+      "gained": 13,
+      "lost": 2
+    },
+    "plain-equal": {
+      "both_correct": 7,
+      "both_wrong": 30,
+      "gained": 3,
+      "lost": 24
+    },
+    "python-away": {
+      "both_correct": 29,
+      "both_wrong": 11,
+      "gained": 2,
+      "lost": 22
+    },
+    "python-equal": {
+      "both_correct": 9,
+      "both_wrong": 18,
+      "gained": 31,
+      "lost": 6
+    }
+  },
+  "result": {
+    "added_targets": 200015872,
+    "checkpoint_sha256": "251c3cc54433fff140d4e6312ffd8e62d3fa56852838c83d56113cf7ea62b1af",
+    "greedy_gate": false,
+    "metrics": {
+      "copy": {
+        "greedy_pair": 64,
+        "greedy_rows": 128,
+        "pairs": 64,
+        "rank_strict_pair": 64,
+        "valid_binary": 128
+      },
+      "plain-away": {
+        "greedy_pair": 50,
+        "greedy_rows": 107,
+        "pairs": 64,
+        "rank_strict_pair": 50,
+        "valid_binary": 128
+      },
+      "plain-equal": {
+        "greedy_pair": 10,
+        "greedy_rows": 74,
+        "pairs": 64,
+        "rank_strict_pair": 8,
+        "valid_binary": 128
+      },
+      "python-away": {
+        "greedy_pair": 31,
+        "greedy_rows": 94,
+        "pairs": 64,
+        "rank_strict_pair": 29,
+        "valid_binary": 128
+      },
+      "python-equal": {
+        "greedy_pair": 40,
+        "greedy_rows": 104,
+        "pairs": 64,
+        "rank_strict_pair": 37,
+        "valid_binary": 128
+      }
+    }
+  },
+  "resume_from": "0881c1a3461981c18ec00df8d63ec5acd6722895b644b10d61daa94b62419acd",
+  "resume_from_run_id": "a2-positive-controls-s43-r150",
+  "resume_level": "full",
+  "run_id": "a2-positive-controls-s43-r200",
+  "step": 1526
+}
