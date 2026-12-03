@@ -1,0 +1,49 @@
+{
+  "directory": "experiments/darkmatter/capability-directed/a2-boundary-diversity",
+  "name": "DarkMatter A2 Boundary Pair Proximity Study (20M Targets, Quad B70)",
+  "recipe": {
+    "path": "configs/a2_copacked_s43.yaml",
+    "sha256": "5aeb243e5a4d743470b29a9f8f9457b6e7681fc901897235c59e7bea3fe067c2"
+  },
+  "repository": "https://github.com/supernovae/kybern-workshop",
+  "results": [
+    {
+      "evaluation": "answers",
+      "id": "a2-boundary-dev-answers",
+      "path": "results/development-answers-result.json",
+      "sha256": "83bc3585d2a8ee432d0e91a922e77d065b840142c161dae432afa98a45b7345c",
+      "split": "development",
+      "store": "runs",
+      "title": "Held-out program families (standalone greedy_first_line_v1)"
+    },
+    {
+      "evaluation": "answers",
+      "id": "a2-boundary-known-control",
+      "path": "results/known-control-answers-result.json",
+      "sha256": "87e289a0d1a4d27dafc4abfc70cadc58f3b3c060a8246135bfe547ec1cd09177",
+      "split": "development",
+      "store": "runs",
+      "title": "In-distribution training templates on fresh integer states (control)"
+    },
+    {
+      "evaluation": "answers",
+      "id": "a2-boundary-dev-incontext",
+      "path": "results/development-incontext-answers-result.json",
+      "sha256": "04f7fee111d1efee9f44a51a266ee50fe60774bd0587876da38ccc8919a44c25",
+      "split": "development",
+      "store": "runs",
+      "title": "Held-out program families with two in-context sibling demonstrations"
+    },
+    {
+      "evaluation": "ranking",
+      "id": "a2-boundary-dev-ranking",
+      "path": "results/development-ranking-result.json",
+      "sha256": "555ba199f7ac8e6b750515a581cd20e0b58fd519c5763a26f08978803d90b36f",
+      "split": "development",
+      "store": "runs",
+      "title": "Held-out program families binary log-likelihood ranking diagnostic"
+    }
+  ],
+  "revision": "491c451e539f0312ab521dd7b7e267e11fb68e70",
+  "schema_version": 1
+}

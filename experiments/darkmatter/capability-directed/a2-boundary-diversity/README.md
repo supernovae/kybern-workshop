@@ -33,6 +33,7 @@ Recorded data-only pilot testing whether co-packing `<` vs `<=` pure-integer bou
 - [`configs/`](configs/) — Validated DarkMatter A2 declarations (`a2_{separated,copacked}_s{43,47}.yaml`).
 - [`receipts/`](receipts/) — Fixture, pack-build, physical block-audit, B70 runtime doctor, canonical A2 inspect, execution, and step-0 weight-parity receipts.
 - [`results/`](results/) — Development `StudyResult` manifests (`development-answers-result.json`, `known-control-answers-result.json`, `development-incontext-answers-result.json`, `development-ranking-result.json`), per-seed paired summaries (`paired/`), and isolated one-shot terminal confirmation summaries (`final-oneshot/`, excluded from `study.json`).
+- [`study.json`](study.json) is the development-only Model Lab Studies index.
 - [`RESULTS.md`](RESULTS.md) — Complete experimental ledger, statistical tables, prior-art pins, evidence classification, and bounded next-step recommendation.
 
 ## Inspect the record
