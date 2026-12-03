@@ -110,3 +110,37 @@ and token length, crossing plain and Python rendering with equality and signed
 distances (including one apart). The original unequal panel omitted gaps 1
 through 10 by construction. The original one-shot final stays unopened.
 See the [200M result](results/positive-controls-200m.json).
+
+## Forward-only operator diagnostic
+
+The original panel's Python equality gain was accompanied by exactly as many
+new net false flips: correct flips increased from 15 to 40/64 and false flips
+on unequal operands from 7 to 32/64. The difference stayed at 8/64. The
+operator-induced change in log odds for label 1 separated equal from unequal
+pairs less well (AUROC 0.577 to 0.516, where 0.5 is chance).
+
+The fresh development panel evaluated the same 150M and 200M checkpoints,
+without optimizing any weights. It holds the format fixed around 32 signed
+integer anchors (16 per sign). For each anchor, renderer and operator, the
+prompts have equal tokenizer lengths across signed gaps 0, +/-1 and +/-12.
+Nonzero pairs each contain one withheld and one lesson-eligible operand, not a
+claim about exposure in the background corpus. Exact original prompts are
+excluded. The 640 prompts and aggregate-only readout are digest-bound in the
+[gap receipt](results/operator-gap-probe.json). No original final prompts were
+used.
+
+| Format | Correct flips at equality /32 | False flips at gap 1 /64 | False flips at gap 12 /64 |
+| --- | ---: | ---: | ---: |
+| Plain | 14 to 6 | 27 to 11 | 29 to 10 |
+| Python | 8 to 22 | 10 to 48 | 11 to 45 |
+
+All predictions were binary and there were no reverse flips. On Python the
+operator log-odds shift was close to chance for distinguishing equality from
+inequality at either distance (near: 0.504 to 0.479 AUROC; wide: 0.502 to 0.493).
+The new panel reproduces the opposite behavior by rendering, and the Python
+false-flip jump is not confined to near misses. This is evidence of an
+operator response that depends on rendering, not improved equality
+discrimination. It is one checkpoint lineage, not a causal attribution to the
+optimizer, the token budget, or the lesson mix. If testing another curriculum,
+make false flips on unequal examples a separate outcome, not a cost hidden by
+a higher equality score.
