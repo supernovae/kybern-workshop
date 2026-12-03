@@ -111,7 +111,7 @@ training:
     trunk_min_scale: 0.05
     memory_min_scale: 0.15
     memory_max_scale: 2.0
-    abstain_reg_weight: 0.02
+    abstain_reg_weight: 0.002
 optimizer:
   name: muon_adamw
   lr_schedule: wsd

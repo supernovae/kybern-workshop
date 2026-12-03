@@ -1,0 +1,67 @@
+# Stage-1 GRMC pretraining base for DarkMatter Tier 1 (340M), Tier 2 (1.03B),
+# and Tier 3 (~60.25B) declarations in `tiers/model-tier*.yaml`.
+# Compose with `model=tiers/model-tier*.yaml`, `attention=../attention-flex.yaml`,
+# `optimizer=../optimizer.yaml`, and a local `paths.yaml`.
+schema_version: 2
+name: darkmatter-tier-pretrain-grmc
+seed: 42
+training:
+  seq_len: 4096
+  micro_batch_size: 1
+  gradient_accumulation: 128
+  max_steps: 572205
+  max_tokens: 300000000000
+  grad_clip_norm: 1.0
+  deterministic: false
+  gradient_routing:
+    enabled: true
+    mode: sidecar
+    trunk_min_scale: 0.05
+    memory_min_scale: 0.15
+    memory_max_scale: 2.0
+    abstain_reg_weight: 0.002
+evaluation:
+  every_steps: null
+  every_tokens: 500000000
+  max_batches: 32
+  grmc:
+    enabled: true
+    probe_interval: 500
+    factual_probe_in_corpus: true
+checkpoint:
+  every_steps: null
+  every_tokens: 2000000000
+  every_minutes: 120
+  save_on_new_best: false
+  keep_periodic: true
+  background: true
+logging:
+  every_steps: 10
+  paper_ledger:
+    enabled: true
+    experiment_id: darkmatter-grmc-scale
+    write_parquet: true
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  secondary_device_indices: [1, 2, 3]
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 2048
+  parallel:
+    mode: zero2
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
+staging:
+  smoke_steps: 2
+  warmup_steps: 8
