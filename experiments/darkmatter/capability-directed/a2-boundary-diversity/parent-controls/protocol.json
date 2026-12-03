@@ -1,0 +1,1470 @@
+{
+  "checkpoint": "871e9b62bd5853755a66507d421c14a74f89b5e906d5187ff8ee2299cf458c01",
+  "families": 32,
+  "gate": "At least 24/32 exact pairs on both equality and away, for both supplied and one-step. Rank pairs reported independently. Composed is exploratory; do not reuse it as blind final.",
+  "groups": {
+    "dev/composed/00/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/00/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/01/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/01/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/02/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/02/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/03/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/03/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/04/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/04/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/05/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/05/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/06/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/06/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/07/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/07/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/08/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/08/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/09/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/09/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/10/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/10/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/11/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/11/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/12/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/12/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/13/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/13/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/14/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/14/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/15/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/15/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/16/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/16/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/17/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/17/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/18/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/18/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/19/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/19/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/20/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/20/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/21/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/21/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/22/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/22/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/23/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/23/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/24/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/24/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/25/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/25/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/26/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/26/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/27/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/27/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/28/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/28/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/29/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/29/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/30/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/30/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/composed/31/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "composed-away"
+    },
+    "dev/composed/31/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "composed-equality"
+    },
+    "dev/literal/00": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/01": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/02": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/03": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/04": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/05": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/06": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/07": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/08": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/09": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/10": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/11": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/12": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/13": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/14": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/literal/15": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "literal"
+    },
+    "dev/one-step/00/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/00/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/01/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/01/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/02/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/02/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/03/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/03/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/04/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/04/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/05/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/05/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/06/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/06/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/07/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/07/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/08/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/08/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/09/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/09/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/10/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/10/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/11/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/11/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/12/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/12/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/13/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/13/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/14/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/14/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/15/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/15/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/16/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/16/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/17/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/17/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/18/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/18/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/19/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/19/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/20/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/20/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/21/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/21/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/22/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/22/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/23/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/23/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/24/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/24/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/25/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/25/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/26/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/26/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/27/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/27/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/28/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/28/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/29/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/29/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/30/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/30/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/one-step/31/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "one-step-away"
+    },
+    "dev/one-step/31/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "one-step-equality"
+    },
+    "dev/supplied/00/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/00/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/01/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/01/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/02/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/02/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/03/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/03/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/04/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/04/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/05/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/05/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/06/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/06/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/07/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/07/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/08/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/08/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/09/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/09/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/10/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/10/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/11/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/11/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/12/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/12/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/13/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/13/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/14/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/14/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/15/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/15/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/16/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/16/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/17/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/17/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/18/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/18/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/19/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/19/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/20/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/20/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/21/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/21/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/22/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/22/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/23/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/23/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/24/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/24/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/25/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/25/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/26/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/26/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/27/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/27/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/28/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/28/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/29/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/29/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/30/away": {
+      "answers": [
+        1,
+        1
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/30/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    },
+    "dev/supplied/31/away": {
+      "answers": [
+        0,
+        0
+      ],
+      "category": "supplied-away"
+    },
+    "dev/supplied/31/equality": {
+      "answers": [
+        0,
+        1
+      ],
+      "category": "supplied-equality"
+    }
+  },
+  "hashes": {
+    "answers": "15410feea13af73782b88c17d478bb89c525938fbfe1ce8e3bccf18267596945",
+    "ranking": "d4f432ec548bdfb857241fe9c59cc80c421f39998d22ce07ed3c8eb628768365"
+  },
+  "schema_version": 1,
+  "seed": 4372026,
+  "split": "development"
+}

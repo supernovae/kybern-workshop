@@ -1,0 +1,3752 @@
+{
+  "items": [
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/00/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1009)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/00/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1009)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/01/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1026)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/01/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1026)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/02/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1043)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/02/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1043)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/03/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1060)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/03/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1060)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/04/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1077)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/04/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1077)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/05/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1094)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/05/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1094)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/06/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1111)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/06/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1111)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/07/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1128)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/07/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1128)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/08/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1145)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/08/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1145)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/09/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1162)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/09/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1162)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/10/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1179)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/10/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1179)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/11/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1196)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/11/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1196)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/12/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1213)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/12/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1213)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/13/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1230)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/13/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1230)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/14/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1247)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/14/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1247)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "literal",
+      "id": "dev/literal/15/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 0\nCall: probe(1264)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "literal",
+      "id": "dev/literal/15/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    return 1\nCall: probe(1264)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/00/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 86\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/00/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 86\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/00/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 87\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/00/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 87\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/00/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 14\n    outcome = observed < 100\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/00/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 14\n    outcome = observed <= 100\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/00/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 14\n    outcome = observed < 101\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/00/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 14\n    outcome = observed <= 101\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/00/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 14) * 5 + 19\n    outcome = observed < 379\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/00/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 14) * 5 + 19\n    outcome = observed <= 379\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/00/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 14) * 5 + 19\n    outcome = observed < 380\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/00/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 14) * 5 + 19\n    outcome = observed <= 380\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(86)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/01/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 112\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/01/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 112\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/01/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 111\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/01/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 111\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/01/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 41\n    outcome = observed < 153\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/01/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 41\n    outcome = observed <= 153\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/01/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 41\n    outcome = observed < 152\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/01/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 41\n    outcome = observed <= 152\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/01/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 41) * 5 + 46\n    outcome = observed < 401\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/01/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 41) * 5 + 46\n    outcome = observed <= 401\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/01/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 41) * 5 + 46\n    outcome = observed < 400\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/01/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 41) * 5 + 46\n    outcome = observed <= 400\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(112)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/02/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 115\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/02/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 115\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/02/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 116\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/02/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 116\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/02/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 31\n    outcome = observed < 146\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/02/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 31\n    outcome = observed <= 146\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/02/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 31\n    outcome = observed < 147\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/02/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 31\n    outcome = observed <= 147\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/02/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 31) * 3 + 36\n    outcome = observed < 288\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/02/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 31) * 3 + 36\n    outcome = observed <= 288\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/02/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 31) * 3 + 36\n    outcome = observed < 289\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/02/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 31) * 3 + 36\n    outcome = observed <= 289\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(115)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/03/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 88\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/03/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 88\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/03/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 87\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/03/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 87\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/03/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 22\n    outcome = observed < 110\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/03/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 22\n    outcome = observed <= 110\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/03/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 22\n    outcome = observed < 109\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/03/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 22\n    outcome = observed <= 109\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/03/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 22) * 6 + 27\n    outcome = observed < 423\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/03/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 22) * 6 + 27\n    outcome = observed <= 423\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/03/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 22) * 6 + 27\n    outcome = observed < 422\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/03/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 22) * 6 + 27\n    outcome = observed <= 422\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(88)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/04/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 196\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/04/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 196\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/04/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 197\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/04/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 197\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/04/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 16\n    outcome = observed < 212\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/04/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 16\n    outcome = observed <= 212\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/04/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 16\n    outcome = observed < 213\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/04/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 16\n    outcome = observed <= 213\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/04/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 16) * 2 + 21\n    outcome = observed < 381\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/04/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 16) * 2 + 21\n    outcome = observed <= 381\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/04/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 16) * 2 + 21\n    outcome = observed < 382\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/04/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 16) * 2 + 21\n    outcome = observed <= 382\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(196)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/05/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 221\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/05/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 221\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/05/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 220\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/05/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 220\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/05/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 40\n    outcome = observed < 261\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/05/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 40\n    outcome = observed <= 261\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/05/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 40\n    outcome = observed < 260\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/05/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 40\n    outcome = observed <= 260\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/05/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 40) * 2 + 45\n    outcome = observed < 407\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/05/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 40) * 2 + 45\n    outcome = observed <= 407\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/05/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 40) * 2 + 45\n    outcome = observed < 406\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/05/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 40) * 2 + 45\n    outcome = observed <= 406\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(221)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/06/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 142\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/06/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 142\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/06/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 143\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/06/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 143\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/06/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 38\n    outcome = observed < 180\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/06/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 38\n    outcome = observed <= 180\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/06/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 38\n    outcome = observed < 181\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/06/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 38\n    outcome = observed <= 181\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/06/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 38) * 4 + 43\n    outcome = observed < 459\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/06/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 38) * 4 + 43\n    outcome = observed <= 459\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/06/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 38) * 4 + 43\n    outcome = observed < 460\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/06/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 38) * 4 + 43\n    outcome = observed <= 460\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(142)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/07/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 296\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/07/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 296\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/07/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 295\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/07/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 295\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/07/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 16\n    outcome = observed < 312\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/07/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 16\n    outcome = observed <= 312\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/07/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 16\n    outcome = observed < 311\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/07/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 16\n    outcome = observed <= 311\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/07/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 16) * 7 + 21\n    outcome = observed < 1981\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/07/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 16) * 7 + 21\n    outcome = observed <= 1981\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/07/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 16) * 7 + 21\n    outcome = observed < 1980\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/07/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 16) * 7 + 21\n    outcome = observed <= 1980\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(296)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/08/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 90\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/08/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 90\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/08/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 91\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/08/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 91\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/08/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 28\n    outcome = observed < 118\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/08/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 28\n    outcome = observed <= 118\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/08/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 28\n    outcome = observed < 119\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/08/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 28\n    outcome = observed <= 119\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/08/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 28) * 5 + 33\n    outcome = observed < 343\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/08/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 28) * 5 + 33\n    outcome = observed <= 343\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/08/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 28) * 5 + 33\n    outcome = observed < 344\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/08/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 28) * 5 + 33\n    outcome = observed <= 344\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(90)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/09/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 190\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/09/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 190\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/09/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 189\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/09/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 189\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/09/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 41\n    outcome = observed < 231\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/09/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 41\n    outcome = observed <= 231\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/09/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 41\n    outcome = observed < 230\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/09/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 41\n    outcome = observed <= 230\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/09/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 41) * 6 + 46\n    outcome = observed < 940\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/09/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 41) * 6 + 46\n    outcome = observed <= 940\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/09/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 41) * 6 + 46\n    outcome = observed < 939\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/09/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 41) * 6 + 46\n    outcome = observed <= 939\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(190)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/10/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 156\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/10/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 156\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/10/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 157\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/10/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 157\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/10/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 53\n    outcome = observed < 209\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/10/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 53\n    outcome = observed <= 209\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/10/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 53\n    outcome = observed < 210\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/10/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 53\n    outcome = observed <= 210\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/10/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 53) * 7 + 58\n    outcome = observed < 779\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/10/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 53) * 7 + 58\n    outcome = observed <= 779\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/10/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 53) * 7 + 58\n    outcome = observed < 780\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/10/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 53) * 7 + 58\n    outcome = observed <= 780\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(156)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/11/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 107\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/11/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 107\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/11/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 106\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/11/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 106\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/11/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 8\n    outcome = observed < 115\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/11/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 8\n    outcome = observed <= 115\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/11/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 8\n    outcome = observed < 114\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/11/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 8\n    outcome = observed <= 114\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/11/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 8) * 2 + 13\n    outcome = observed < 211\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/11/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 8) * 2 + 13\n    outcome = observed <= 211\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/11/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 8) * 2 + 13\n    outcome = observed < 210\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/11/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 8) * 2 + 13\n    outcome = observed <= 210\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(107)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/12/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 125\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/12/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 125\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/12/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 126\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/12/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 126\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/12/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 32\n    outcome = observed < 157\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/12/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 32\n    outcome = observed <= 157\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/12/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 32\n    outcome = observed < 158\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/12/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 32\n    outcome = observed <= 158\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/12/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 32) * 4 + 37\n    outcome = observed < 409\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/12/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 32) * 4 + 37\n    outcome = observed <= 409\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/12/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 32) * 4 + 37\n    outcome = observed < 410\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/12/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 32) * 4 + 37\n    outcome = observed <= 410\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(125)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/13/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 250\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/13/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 250\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/13/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 249\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/13/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 249\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/13/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 53\n    outcome = observed < 303\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/13/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 53\n    outcome = observed <= 303\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/13/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 53\n    outcome = observed < 302\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/13/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 53\n    outcome = observed <= 302\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/13/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 53) * 7 + 58\n    outcome = observed < 1437\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/13/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 53) * 7 + 58\n    outcome = observed <= 1437\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/13/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 53) * 7 + 58\n    outcome = observed < 1436\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/13/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 53) * 7 + 58\n    outcome = observed <= 1436\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(250)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/14/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 161\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/14/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 161\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/14/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 162\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/14/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 162\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/14/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 47\n    outcome = observed < 208\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/14/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 47\n    outcome = observed <= 208\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/14/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 47\n    outcome = observed < 209\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/14/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 47\n    outcome = observed <= 209\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/14/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 47) * 4 + 52\n    outcome = observed < 508\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/14/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 47) * 4 + 52\n    outcome = observed <= 508\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/14/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 47) * 4 + 52\n    outcome = observed < 509\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/14/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 47) * 4 + 52\n    outcome = observed <= 509\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(161)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/15/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 260\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/15/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 260\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/15/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 259\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/15/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 259\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/15/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 13\n    outcome = observed < 273\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/15/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 13\n    outcome = observed <= 273\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/15/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 13\n    outcome = observed < 272\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/15/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 13\n    outcome = observed <= 272\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/15/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 13) * 7 + 18\n    outcome = observed < 1747\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/15/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 13) * 7 + 18\n    outcome = observed <= 1747\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/15/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 13) * 7 + 18\n    outcome = observed < 1746\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/15/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 13) * 7 + 18\n    outcome = observed <= 1746\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(260)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/16/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 225\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/16/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 225\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/16/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 226\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/16/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 226\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/16/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 35\n    outcome = observed < 260\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/16/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 35\n    outcome = observed <= 260\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/16/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 35\n    outcome = observed < 261\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/16/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 35\n    outcome = observed <= 261\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/16/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 35) * 3 + 40\n    outcome = observed < 610\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/16/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 35) * 3 + 40\n    outcome = observed <= 610\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/16/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 35) * 3 + 40\n    outcome = observed < 611\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/16/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 35) * 3 + 40\n    outcome = observed <= 611\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(225)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/17/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 151\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/17/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 151\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/17/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 150\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/17/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 150\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/17/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 26\n    outcome = observed < 177\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/17/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 26\n    outcome = observed <= 177\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/17/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 26\n    outcome = observed < 176\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/17/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 26\n    outcome = observed <= 176\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/17/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 26) * 7 + 31\n    outcome = observed < 906\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/17/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 26) * 7 + 31\n    outcome = observed <= 906\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/17/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 26) * 7 + 31\n    outcome = observed < 905\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/17/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 26) * 7 + 31\n    outcome = observed <= 905\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(151)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/18/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 160\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/18/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 160\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/18/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 161\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/18/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 161\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/18/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 37\n    outcome = observed < 197\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/18/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 37\n    outcome = observed <= 197\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/18/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 37\n    outcome = observed < 198\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/18/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 37\n    outcome = observed <= 198\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/18/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 37) * 7 + 42\n    outcome = observed < 903\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/18/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 37) * 7 + 42\n    outcome = observed <= 903\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/18/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 37) * 7 + 42\n    outcome = observed < 904\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/18/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 37) * 7 + 42\n    outcome = observed <= 904\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(160)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/19/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 179\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/19/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 179\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/19/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 178\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/19/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 178\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/19/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 32\n    outcome = observed < 211\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/19/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 32\n    outcome = observed <= 211\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/19/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 32\n    outcome = observed < 210\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/19/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 32\n    outcome = observed <= 210\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/19/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 32) * 3 + 37\n    outcome = observed < 478\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/19/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 32) * 3 + 37\n    outcome = observed <= 478\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/19/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 32) * 3 + 37\n    outcome = observed < 477\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/19/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 32) * 3 + 37\n    outcome = observed <= 477\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(179)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/20/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 144\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/20/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 144\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/20/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 145\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/20/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 145\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/20/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 47\n    outcome = observed < 191\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/20/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 47\n    outcome = observed <= 191\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/20/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 47\n    outcome = observed < 192\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/20/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 47\n    outcome = observed <= 192\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/20/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 47) * 2 + 52\n    outcome = observed < 246\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/20/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 47) * 2 + 52\n    outcome = observed <= 246\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/20/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 47) * 2 + 52\n    outcome = observed < 247\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/20/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 47) * 2 + 52\n    outcome = observed <= 247\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(144)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/21/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 89\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/21/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 89\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/21/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 88\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/21/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 88\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/21/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 24\n    outcome = observed < 113\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/21/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 24\n    outcome = observed <= 113\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/21/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 24\n    outcome = observed < 112\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/21/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 24\n    outcome = observed <= 112\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/21/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 24) * 4 + 29\n    outcome = observed < 289\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/21/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 24) * 4 + 29\n    outcome = observed <= 289\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/21/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 24) * 4 + 29\n    outcome = observed < 288\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/21/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 24) * 4 + 29\n    outcome = observed <= 288\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(89)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/22/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 126\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/22/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 126\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/22/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 127\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/22/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 127\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/22/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 38\n    outcome = observed < 164\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/22/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 38\n    outcome = observed <= 164\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/22/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 38\n    outcome = observed < 165\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/22/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 38\n    outcome = observed <= 165\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/22/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 38) * 5 + 43\n    outcome = observed < 483\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/22/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 38) * 5 + 43\n    outcome = observed <= 483\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/22/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 38) * 5 + 43\n    outcome = observed < 484\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/22/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 38) * 5 + 43\n    outcome = observed <= 484\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(126)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/23/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 272\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/23/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 272\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/23/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 271\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/23/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 271\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/23/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 10\n    outcome = observed < 282\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/23/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 10\n    outcome = observed <= 282\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/23/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 10\n    outcome = observed < 281\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/23/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 10\n    outcome = observed <= 281\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/23/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 10) * 2 + 15\n    outcome = observed < 539\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/23/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 10) * 2 + 15\n    outcome = observed <= 539\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/23/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 10) * 2 + 15\n    outcome = observed < 538\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/23/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 10) * 2 + 15\n    outcome = observed <= 538\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(272)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/24/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 132\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/24/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 132\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/24/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 133\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/24/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 133\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/24/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 51\n    outcome = observed < 183\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/24/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 51\n    outcome = observed <= 183\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/24/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 51\n    outcome = observed < 184\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/24/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 51\n    outcome = observed <= 184\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/24/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 51) * 6 + 56\n    outcome = observed < 542\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/24/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 51) * 6 + 56\n    outcome = observed <= 542\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/24/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 51) * 6 + 56\n    outcome = observed < 543\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/24/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 51) * 6 + 56\n    outcome = observed <= 543\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(132)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/25/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 100\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/25/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 100\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/25/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 99\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/25/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 99\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/25/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 14\n    outcome = observed < 114\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/25/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 14\n    outcome = observed <= 114\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/25/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 14\n    outcome = observed < 113\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/25/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 14\n    outcome = observed <= 113\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/25/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 14) * 6 + 19\n    outcome = observed < 535\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/25/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 14) * 6 + 19\n    outcome = observed <= 535\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/25/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 14) * 6 + 19\n    outcome = observed < 534\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/25/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 14) * 6 + 19\n    outcome = observed <= 534\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(100)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/26/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 155\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/26/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 155\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/26/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 156\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/26/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 156\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/26/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 21\n    outcome = observed < 176\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/26/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 21\n    outcome = observed <= 176\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/26/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 21\n    outcome = observed < 177\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/26/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 21\n    outcome = observed <= 177\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/26/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 21) * 3 + 26\n    outcome = observed < 428\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/26/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 21) * 3 + 26\n    outcome = observed <= 428\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/26/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 21) * 3 + 26\n    outcome = observed < 429\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/26/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 21) * 3 + 26\n    outcome = observed <= 429\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(155)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/27/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 204\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/27/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 204\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/27/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 203\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/27/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 203\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/27/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 20\n    outcome = observed < 224\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/27/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 20\n    outcome = observed <= 224\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/27/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 20\n    outcome = observed < 223\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/27/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 20\n    outcome = observed <= 223\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/27/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 20) * 2 + 25\n    outcome = observed < 393\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/27/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 20) * 2 + 25\n    outcome = observed <= 393\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/27/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 20) * 2 + 25\n    outcome = observed < 392\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/27/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 20) * 2 + 25\n    outcome = observed <= 392\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(204)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/28/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 205\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/28/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 205\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/28/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 206\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/28/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 206\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/28/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 19\n    outcome = observed < 224\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/28/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 19\n    outcome = observed <= 224\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/28/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 19\n    outcome = observed < 225\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/28/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 19\n    outcome = observed <= 225\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/28/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 19) * 5 + 24\n    outcome = observed < 954\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/28/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 19) * 5 + 24\n    outcome = observed <= 954\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/28/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 19) * 5 + 24\n    outcome = observed < 955\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/28/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 19) * 5 + 24\n    outcome = observed <= 955\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(205)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/29/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 239\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/29/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 239\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/29/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 238\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/29/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 238\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/29/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 37\n    outcome = observed < 276\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/29/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 37\n    outcome = observed <= 276\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/29/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 37\n    outcome = observed < 275\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/29/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 37\n    outcome = observed <= 275\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/29/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 37) * 7 + 42\n    outcome = observed < 1456\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/29/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 37) * 7 + 42\n    outcome = observed <= 1456\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/29/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 37) * 7 + 42\n    outcome = observed < 1455\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/29/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 37) * 7 + 42\n    outcome = observed <= 1455\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(239)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/30/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 154\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/30/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 154\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/30/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 155\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/30/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 155\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/30/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 42\n    outcome = observed < 196\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/30/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 42\n    outcome = observed <= 196\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/30/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 42\n    outcome = observed < 197\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/30/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 42\n    outcome = observed <= 197\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/30/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 42) * 5 + 47\n    outcome = observed < 607\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/30/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 42) * 5 + 47\n    outcome = observed <= 607\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/30/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 42) * 5 + 47\n    outcome = observed < 608\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/30/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 42) * 5 + 47\n    outcome = observed <= 608\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(154)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/31/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 197\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "supplied-equality",
+      "id": "dev/supplied/31/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 197\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/31/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed < 196\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "supplied-away",
+      "id": "dev/supplied/31/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x\n    outcome = observed <= 196\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/31/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 46\n    outcome = observed < 243\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "one-step-equality",
+      "id": "dev/one-step/31/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 46\n    outcome = observed <= 243\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/31/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 46\n    outcome = observed < 242\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "one-step-away",
+      "id": "dev/one-step/31/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = x + 46\n    outcome = observed <= 242\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/31/equality/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 46) * 2 + 51\n    outcome = observed < 353\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "composed-equality",
+      "id": "dev/composed/31/equality/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 46) * 2 + 51\n    outcome = observed <= 353\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/31/away/a",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 46) * 2 + 51\n    outcome = observed < 352\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "composed-away",
+      "id": "dev/composed/31/away/b",
+      "kind": "integer",
+      "prompt": "Python:\ndef probe(x):\n    observed = (x - 46) * 2 + 51\n    outcome = observed <= 352\n    marker = 0\n    return 1 if outcome else 0\nCall: probe(197)\nResult:"
+    }
+  ],
+  "max_new_tokens": 6,
+  "name": "A2 parent boundary controls",
+  "schema_version": 1,
+  "split": "development"
+}

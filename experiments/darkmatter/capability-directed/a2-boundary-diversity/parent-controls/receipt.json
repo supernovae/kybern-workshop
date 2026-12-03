@@ -1,0 +1,138 @@
+{
+  "exploratory_two_shot": {
+    "metrics": {
+      "computed-boundary": {
+        "greedy_both": 0,
+        "pairs": 12,
+        "rank_strict_both": 0,
+        "valid_binary_rows": 0
+      },
+      "direct-boundary": {
+        "greedy_both": 0,
+        "pairs": 12,
+        "rank_strict_both": 0,
+        "valid_binary_rows": 0
+      },
+      "direct-copy": {
+        "greedy_both": 0,
+        "pairs": 12,
+        "rank_strict_both": 0,
+        "valid_binary_rows": 1
+      }
+    },
+    "output_hashes": {
+      "answers": "e6c0a196dbdd0bba9838c2182dc1c26300f86bd10fa01fda95cf17eb54dade40",
+      "ranking": "cb16ace7e22d6c01f79c4fe9fe31877d9de7da39ed0129bb3c1a6fb2cd40c240"
+    },
+    "panel_hashes": {
+      "answers": "e7d70d28031f98ac5e1ab5385ffed42f99ca716974c6d406ec670c1c714a26c4",
+      "ranking": "245cdca425ec7fa1b27a35773941ac0565455d278ca00ca95ded54f088421cc9"
+    }
+  },
+  "primary": {
+    "checkpoint_sha256": "871e9b62bd5853755a66507d421c14a74f89b5e906d5187ff8ee2299cf458c01",
+    "controls": {
+      "composed-away": {
+        "greedy_both": 0,
+        "greedy_changed": 0,
+        "greedy_correct_rows": 0,
+        "pairs": 32,
+        "rank_mean_answer_margin": 0.009521484375,
+        "rank_strict_both": 12,
+        "rank_winner_changed": 4,
+        "valid_binary_rows": 0
+      },
+      "composed-equality": {
+        "greedy_both": 0,
+        "greedy_changed": 0,
+        "greedy_correct_rows": 0,
+        "pairs": 32,
+        "rank_mean_answer_margin": -0.007568359375,
+        "rank_strict_both": 0,
+        "rank_winner_changed": 1,
+        "valid_binary_rows": 0
+      },
+      "literal": {
+        "greedy_both": 0,
+        "greedy_changed": 0,
+        "greedy_correct_rows": 0,
+        "pairs": 16,
+        "rank_mean_answer_margin": 0.017578110098838806,
+        "rank_strict_both": 0,
+        "rank_winner_changed": 0,
+        "valid_binary_rows": 0
+      },
+      "one-step-away": {
+        "greedy_both": 0,
+        "greedy_changed": 0,
+        "greedy_correct_rows": 0,
+        "pairs": 32,
+        "rank_mean_answer_margin": 0.047119155526161194,
+        "rank_strict_both": 14,
+        "rank_winner_changed": 4,
+        "valid_binary_rows": 0
+      },
+      "one-step-equality": {
+        "greedy_both": 0,
+        "greedy_changed": 0,
+        "greedy_correct_rows": 0,
+        "pairs": 32,
+        "rank_mean_answer_margin": 0.03369143605232239,
+        "rank_strict_both": 6,
+        "rank_winner_changed": 8,
+        "valid_binary_rows": 0
+      },
+      "supplied-away": {
+        "greedy_both": 0,
+        "greedy_changed": 0,
+        "greedy_correct_rows": 0,
+        "pairs": 32,
+        "rank_mean_answer_margin": 0.011108383536338806,
+        "rank_strict_both": 15,
+        "rank_winner_changed": 0,
+        "valid_binary_rows": 0
+      },
+      "supplied-equality": {
+        "greedy_both": 0,
+        "greedy_changed": 0,
+        "greedy_correct_rows": 0,
+        "pairs": 32,
+        "rank_mean_answer_margin": 0.010742172598838806,
+        "rank_strict_both": 0,
+        "rank_winner_changed": 0,
+        "valid_binary_rows": 0
+      }
+    },
+    "evaluator_git_revision": "d657c71b26bb56faaa07818dce408e63b470c68d",
+    "exact_prompt_overlap": {
+      "parent_train": {
+        "candidate_rows": 0,
+        "exact_rendered_code_and_call_occurrences": 0
+      },
+      "pilot_copacked": {
+        "candidate_rows": 18432,
+        "exact_rendered_code_and_call_occurrences": 2
+      },
+      "pilot_separated": {
+        "candidate_rows": 18432,
+        "exact_rendered_code_and_call_occurrences": 2
+      }
+    },
+    "gate": "At least 24/32 exact pairs on both equality and away, for both supplied and one-step. Rank pairs reported independently. Composed is exploratory; do not reuse it as blind final.",
+    "gate_cleared": false,
+    "model": "darkmatter-ablation-a2-hybrid-fast-weights",
+    "panel_hashes": {
+      "answers": "15410feea13af73782b88c17d478bb89c525938fbfe1ce8e3bccf18267596945",
+      "ranking": "d4f432ec548bdfb857241fe9c59cc80c421f39998d22ce07ed3c8eb628768365"
+    },
+    "report_hashes": {
+      "answers": "c6ed1728f4ce5000ff298d23b57ad8ce3213f0891ea8217c3710cc9d87e74cd0",
+      "ranking": "89c73bdc8a88681245a2bfab508e0611a4445d221b3e1056c132ee31eff764bc"
+    },
+    "run": "g1-300m-a2-fast-weights",
+    "step": 2290,
+    "tokenizer_sha256": "c745e8c768cb2ec0b1a08975bd34904e3d11b4f2b992e08f85b250c998d599bc",
+    "tokens_seen": 300154880
+  },
+  "schema_version": 1
+}
