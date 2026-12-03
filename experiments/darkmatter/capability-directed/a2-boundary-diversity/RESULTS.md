@@ -106,3 +106,16 @@
   2. Behavior under the production `local_token_mixture` role-segmented pipeline (`klab corpus materialize-mixture` / `verify-mixture --audit` / `klab preflight`).
   3. Zero-shot `State:/Condition:` table transfer when non-boundary table formatting examples are present in shared background data.
   4. Mid-run preemption/resume dynamics (`--resume`), as all 4 quad-B70 runs completed continuously in ~8.5 minutes each (`resume_level: "full"` verified statically via `klab checkpoint verify`).
+
+## 7. Wider held-out loss check (forward only)
+
+The pilot evaluated 16 blocks (65,536 targets). On one B70, we reloaded the same four step-153 checkpoints and scored every complete block in their identical validation pack: **537 blocks, 2,199,552 targets** each. The first 16 blocks reproduce the original training-time evaluation within 0.002 nats per run. The tail adds 521 previously unscored blocks from this same split; this is broader coverage, not a second independent corpus. No training or behavioral-panel rerun.
+
+| Seed | First 16: separated | First 16: co-packed | Full: separated | Full: co-packed | Full co-packed minus separated (nats) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 43 | 5.58543 | 5.58461 | 5.98566 | 5.96412 | -0.02155 |
+| 47 | 5.56211 | 5.57862 | 5.95635 | 5.98567 | +0.02933 |
+
+On the previously unscored tail alone, co-packed minus separated was **-0.02218** nats at seed 43 and **+0.02972** at seed 47. Seed 47's separated-arm gain is not confined to the original short slice. These are two seeds and a single validation pack; this diagnostic does not establish a general preference for either packing recipe or change the boundary-transfer result.
+
+[Checkpoint-linked evaluation and per-block score receipt](results/wider-validation-loss.json).
