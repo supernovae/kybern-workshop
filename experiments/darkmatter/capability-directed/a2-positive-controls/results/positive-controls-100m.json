@@ -1,0 +1,278 @@
+{
+  "backend": "xpu",
+  "curve": {
+    "0": {
+      "added_targets": 0,
+      "checkpoint_sha256": "871e9b62bd5853755a66507d421c14a74f89b5e906d5187ff8ee2299cf458c01",
+      "greedy_gate": false,
+      "metrics": {
+        "copy": {
+          "greedy_pair": 0,
+          "greedy_rows": 0,
+          "pairs": 64,
+          "rank_strict_pair": 0,
+          "valid_binary": 2
+        },
+        "plain-away": {
+          "greedy_pair": 0,
+          "greedy_rows": 0,
+          "pairs": 64,
+          "rank_strict_pair": 31,
+          "valid_binary": 0
+        },
+        "plain-equal": {
+          "greedy_pair": 0,
+          "greedy_rows": 0,
+          "pairs": 64,
+          "rank_strict_pair": 0,
+          "valid_binary": 0
+        },
+        "python-away": {
+          "greedy_pair": 0,
+          "greedy_rows": 0,
+          "pairs": 64,
+          "rank_strict_pair": 32,
+          "valid_binary": 0
+        },
+        "python-equal": {
+          "greedy_pair": 0,
+          "greedy_rows": 0,
+          "pairs": 64,
+          "rank_strict_pair": 0,
+          "valid_binary": 0
+        }
+      }
+    },
+    "153": {
+      "added_targets": 20054016,
+      "checkpoint_sha256": "5fbe06d5fc59fa43b674afeaee298e40fe5d9d92e9a1e16a1e7cc364b9ba9b8f",
+      "greedy_gate": false,
+      "metrics": {
+        "copy": {
+          "greedy_pair": 10,
+          "greedy_rows": 55,
+          "pairs": 64,
+          "rank_strict_pair": 9,
+          "valid_binary": 109
+        },
+        "plain-away": {
+          "greedy_pair": 29,
+          "greedy_rows": 61,
+          "pairs": 64,
+          "rank_strict_pair": 27,
+          "valid_binary": 128
+        },
+        "plain-equal": {
+          "greedy_pair": 0,
+          "greedy_rows": 60,
+          "pairs": 64,
+          "rank_strict_pair": 0,
+          "valid_binary": 128
+        },
+        "python-away": {
+          "greedy_pair": 33,
+          "greedy_rows": 67,
+          "pairs": 64,
+          "rank_strict_pair": 32,
+          "valid_binary": 127
+        },
+        "python-equal": {
+          "greedy_pair": 2,
+          "greedy_rows": 64,
+          "pairs": 64,
+          "rank_strict_pair": 1,
+          "valid_binary": 123
+        }
+      }
+    },
+    "382": {
+      "added_targets": 50069504,
+      "checkpoint_sha256": "bccfcb98f02ec2f7bb7ddc049842dd19acedf34808b9b9cd68b7be1bef27103c",
+      "greedy_gate": false,
+      "metrics": {
+        "copy": {
+          "greedy_pair": 60,
+          "greedy_rows": 124,
+          "pairs": 64,
+          "rank_strict_pair": 60,
+          "valid_binary": 128
+        },
+        "plain-away": {
+          "greedy_pair": 30,
+          "greedy_rows": 86,
+          "pairs": 64,
+          "rank_strict_pair": 26,
+          "valid_binary": 128
+        },
+        "plain-equal": {
+          "greedy_pair": 25,
+          "greedy_rows": 89,
+          "pairs": 64,
+          "rank_strict_pair": 23,
+          "valid_binary": 128
+        },
+        "python-away": {
+          "greedy_pair": 31,
+          "greedy_rows": 68,
+          "pairs": 64,
+          "rank_strict_pair": 31,
+          "valid_binary": 128
+        },
+        "python-equal": {
+          "greedy_pair": 4,
+          "greedy_rows": 68,
+          "pairs": 64,
+          "rank_strict_pair": 2,
+          "valid_binary": 128
+        }
+      }
+    },
+    "763": {
+      "added_targets": 100007936,
+      "checkpoint_sha256": "be257d9d7393a674ea0f6b1eae0c18d9626310593463d3f95fb3e7789f9b66b2",
+      "greedy_gate": false,
+      "metrics": {
+        "copy": {
+          "greedy_pair": 64,
+          "greedy_rows": 128,
+          "pairs": 64,
+          "rank_strict_pair": 64,
+          "valid_binary": 128
+        },
+        "plain-away": {
+          "greedy_pair": 32,
+          "greedy_rows": 87,
+          "pairs": 64,
+          "rank_strict_pair": 33,
+          "valid_binary": 128
+        },
+        "plain-equal": {
+          "greedy_pair": 28,
+          "greedy_rows": 92,
+          "pairs": 64,
+          "rank_strict_pair": 24,
+          "valid_binary": 128
+        },
+        "python-away": {
+          "greedy_pair": 51,
+          "greedy_rows": 108,
+          "pairs": 64,
+          "rank_strict_pair": 49,
+          "valid_binary": 128
+        },
+        "python-equal": {
+          "greedy_pair": 9,
+          "greedy_rows": 72,
+          "pairs": 64,
+          "rank_strict_pair": 9,
+          "valid_binary": 128
+        }
+      }
+    }
+  },
+  "curve_sha256": "d9adf6aa443e387d2b7c295a30817901eddb4dab92aa08e58476e0382a7c5273",
+  "development_primary": "greedy_exact_both_right",
+  "eval_receipt_sha256": {
+    "0.answers.json": "ac870bd6c1dec6c4bfdb441cefc788844a5242d5f09b0e35474ac3b03e07c49d",
+    "0.ranking.json": "9fbe980f47ce5f6649e9e9ff820d8024f7884683fdc01162a6e4737d0a5870e4",
+    "153.answers.json": "3ffe216fffb4e36dffb3635ae0299dd5769cdd8bafa3b430fd986b53c8a38bd4",
+    "153.ranking.json": "46763cf67e69d96225c40804ce33043b2f377e5ac103116f2b97e3d2edde043f",
+    "382.answers.json": "f8723cd1523e92fbece2855d402044dc6e203cd3822eb34e9bd7b69db97419d8",
+    "382.ranking.json": "b03b161dae79a049d0f86ad21668bc64496b9a51657e863fd5a3f01799344fe4",
+    "763.answers.json": "2120bf52b2150dcaf8e7958f27ffec47b91404e4aba7f79890a2ccf06413d92f",
+    "763.ranking.json": "d67768904c2a2a5cefb32864cb362263e842c94accd8bba017b4324b3fd48748"
+  },
+  "lab_commit": "d657c71b26bb56faaa07818dce408e63b470c68d",
+  "parent_run_id": "g1-300m-a2-fast-weights",
+  "parent_targets": 300154880,
+  "protocol": {
+    "artifacts": {
+      "heldout.answers.json": "f22f68dac481f9e8118524fe6b16e9c3b95eba4e7311c1b43156c517e2db4ef0",
+      "heldout.ranking.json": "9bbce5cb775477c98a79c8ab0b4202658dde33332879d4be4f5fcddaa52d2f1f",
+      "train.jsonl": "6da240cffdb846fc82aa828730b180ad767c66a8a04c530b7a6ba36bfe185142"
+    },
+    "criterion": "Greedy exact pair at least 48/64 on copy, plain equal/away and Python equal/away before any transfer comparison. Tail checkpoints are learning-curve probes, not independent seeds.",
+    "development_value_rule": "multiples of 11, never authored in training; source background may contain numerals",
+    "first_stop_step": 763,
+    "full_targets": 200015872,
+    "lesson_fraction": 0.24999985876120945,
+    "native_corpus_cap_includes_last_whole_document": 200018851,
+    "natural_background": "same source as parent; acknowledged background replay",
+    "parent_checkpoint_sha256": "871e9b62bd5853755a66507d421c14a74f89b5e906d5187ff8ee2299cf458c01",
+    "prepared_trailing_nonblock_positions": 2978,
+    "schema_version": 1,
+    "source_document_counts": {
+      "away": 1222817,
+      "background": 153732,
+      "copy": 611412,
+      "equal": 611412
+    },
+    "steps": [
+      0,
+      153,
+      382,
+      763,
+      1145,
+      1526
+    ],
+    "stream_prefix_counters": {
+      "1145": {
+        "nominal_tokens_by_kind": {
+          "away": 20885776,
+          "background": 112558536,
+          "copy": 6194212,
+          "equal": 10439268
+        },
+        "stream_positions": 150077792
+      },
+      "1526": {
+        "nominal_tokens_by_kind": {
+          "away": 27835814,
+          "background": 150011933,
+          "copy": 8255696,
+          "equal": 13912430
+        },
+        "stream_positions": 200015873
+      },
+      "153": {
+        "nominal_tokens_by_kind": {
+          "away": 2790854,
+          "background": 15040702,
+          "copy": 827724,
+          "equal": 1394737
+        },
+        "stream_positions": 20054017
+      },
+      "382": {
+        "nominal_tokens_by_kind": {
+          "away": 6967965,
+          "background": 37555053,
+          "copy": 2066662,
+          "equal": 3482704
+        },
+        "stream_positions": 50072384
+      },
+      "763": {
+        "nominal_tokens_by_kind": {
+          "away": 13917400,
+          "background": 75008745,
+          "copy": 4127655,
+          "equal": 6956667
+        },
+        "stream_positions": 100010467
+      }
+    },
+    "stream_token_counts": {
+      "away": 27835814,
+      "background": 150011933,
+      "copy": 8255696,
+      "equal": 13912430
+    },
+    "targets_per_update": 131072,
+    "training_value_rule": "integer -1023 to 1023, excludes multiples of 11"
+  },
+  "resume_level": "full",
+  "run_id": "a2-positive-controls-s43",
+  "seed": 43,
+  "status": "intentional_step_stop"
+}
