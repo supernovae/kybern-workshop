@@ -1,0 +1,165 @@
+schema_version: 2
+name: darkmatter-ablation-a2-hybrid-fast-weights
+seed: 47
+model:
+  vocab_size: 131072
+  hidden_dim: 1024
+  num_layers: 4
+  num_heads: 16
+  num_kv_heads: 4
+  ffn_dim: 3072
+  max_seq_len: 4096
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  role_embeddings: true
+  trunk_loop:
+    num_loops: 3
+    local_window_size: 64
+  ffn: dense
+  layers:
+  - blocks:
+    - 1
+    - 3
+    ffn:
+      kind: ultramem_v2
+      params:
+        num_heads: 2
+        key_dim: 32
+        num_subkeys: 256
+        top_m: 16
+        top_k: 16
+        tucker_rank: 4
+        value_dim: 512
+        operator_mode: fast_weight
+        operator_rank: 8
+        abstain_gate: true
+        sparse_lr_multiplier: 5.0
+        shared_pool_group: pool_a
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_index: 1
+  memory_ngram_size: 4
+  memory_ngram_orders:
+  - 2
+  - 3
+  - 4
+  memory_hash_heads: 4
+  memory_dim: 64
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 96001
+  memory_table_sizes:
+  - 96001
+  - 96013
+  - 96017
+  - 96043
+  - 155003
+  - 155009
+  - 155017
+  - 155027
+  - 208001
+  - 208003
+  - 208009
+  - 208037
+  memory_independent_init: true
+  memory_boundary_token_ids:
+  - 3
+  - 5
+  - 13
+  memory_skip_address_token_ids:
+  - 8
+  - 9
+  - 14
+  - 15
+  - 16
+  - 17
+attention:
+  kind: dense
+  implementation: flex
+tokenizer:
+  path: ../../../work/a2-boundary-diversity/inputs/tokenizer/tokenizer.json
+dataset:
+  source: local_text
+  license: Mixed permissive non-SA (stackv2_edu_filtered, FineMath ODC-By-1.0, FineWeb-Edu
+    ODC-By-1.0, CPython PSF-2.0) + authored pure-integer Python boundary templates
+  train_path: ../../../work/a2-boundary-diversity/study-data/packs/copacked.train.jsonl
+  validation_path: ../../../work/a2-boundary-diversity/study-data/packs/validation.jsonl
+  cache_dir: ../../../work/a2-boundary-diversity/w/prepared/study
+  train_max_documents: 41760
+  validation_max_documents: 3446
+  train_max_tokens: 20054017
+  validation_max_tokens: 2200146
+training:
+  seq_len: 4096
+  micro_batch_size: 1
+  gradient_accumulation: 32
+  max_steps: 153
+  max_tokens: 20054016
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: muon_adamw
+  lr_schedule: wsd
+  peak: 0.02
+  floor: 0.002
+  adamw_lr: 0.0004
+  warmup_steps: 16
+  weight_decay: 0.1
+  betas:
+  - 0.9
+  - 0.95
+  state_dtype: bf16
+evaluation:
+  every_steps: 38
+  max_batches: 16
+  grmc:
+    enabled: true
+    probe_interval: 153
+    algorithmic_probe_path: ../../../work/a2-boundary-diversity/inputs/probes/algorithmic_binding.jsonl
+    factual_probe_path: ../../../work/a2-boundary-diversity/inputs/probes/factual_cloze.jsonl
+    factual_probe_in_corpus: false
+checkpoint:
+  every_steps: null
+  keep_periodic: true
+  save_on_new_best: false
+  background: true
+  steps:
+  - 0
+  - 38
+  - 76
+  - 114
+  - 153
+logging:
+  root_dir: ../../../work/a2-boundary-diversity/w/runs
+  every_steps: 5
+  paper_ledger:
+    enabled: true
+    experiment_id: darkmatter-a2-boundary-diversity
+    ledger_root: ../../../work/a2-boundary-diversity/w/ledger
+    write_parquet: true
+    ablation_tier: A2_copacked
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  secondary_device_indices:
+  - 1
+  - 2
+  - 3
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 2048
+  parallel:
+    mode: zero2
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false

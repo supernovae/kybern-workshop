@@ -1,0 +1,61 @@
+{
+  "archive_note": "Machine-local fields omitted; measurements and artifact fingerprints retained.",
+  "probe": {
+    "backend": "xpu",
+    "device_count": 4,
+    "device_names": [
+      "Intel(R) Arc(TM) Pro B70 Graphics",
+      "Intel(R) Arc(TM) Pro B70 Graphics",
+      "Intel(R) Arc(TM) Pro B70 Graphics",
+      "Intel(R) Arc(TM) Pro B70 Graphics"
+    ],
+    "engine": "pytorch",
+    "host_architecture": "x86_64",
+    "source_sha256": "9523fcdc901eaa8ce2f31b5f2d070d6d01c13ebaf55dba1ca71f0c33f258c112",
+    "torch_version": "2.15.0+xpu",
+    "xpu_runtime_version": "20260101"
+  },
+  "reason": null,
+  "runtime_env_doctor_version": 1,
+  "status": "READY",
+  "tested_runtime": {
+    "backend": "xpu",
+    "device_driver_allocated_bytes": null,
+    "device_free_bytes": 33894539264,
+    "device_index": 0,
+    "device_name": "Intel(R) Arc(TM) Pro B70 Graphics",
+    "device_recommended_bytes": null,
+    "device_total_bytes": 34242297856,
+    "driver_version": null,
+    "engine": "pytorch",
+    "format_version": 1,
+    "framework_version": "2.15.0+xpu",
+    "host_architecture": "x86_64",
+    "host_environment": "native",
+    "host_os": "linux",
+    "limitations": [
+      "driver version unavailable through safe PyTorch APIs"
+    ],
+    "measured_at": "2026-12-03T18:43:54.501409+00:00",
+    "measurement_source": "torch.xpu.mem_get_info",
+    "os": "Linux-7.3.0-11-generic-x86_64-with-glibc2.44",
+    "physical_device_id": "868023e2-0000-0000-0300-000000000000",
+    "precision_capabilities": [
+      "fp32",
+      "bf16",
+      "fp16"
+    ],
+    "runtime_version": "20260101",
+    "system_available_bytes": 82534838272,
+    "system_total_bytes": 98115850240,
+    "tested_features": [
+      "forward_backward_optimizer",
+      "optimizer:adamw"
+    ],
+    "tested_precisions": [
+      "bf16"
+    ],
+    "torch_device": "xpu:0",
+    "validated_at": "2026-12-03T18:43:54.501558+00:00"
+  }
+}

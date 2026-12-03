@@ -1,0 +1,161 @@
+{
+  "artifacts": {
+    "copacked.train.jsonl": "82f84ea90094ad29f4b0971b1e402539720a82c0f9e773971b72e1f698020e2e",
+    "development.answers.json": "e7483c5d2118c6fbe8655abb9493ed6d6784338d7098f38610938699e07668e4",
+    "development.families.jsonl": "118f2b904f2737151f334c470c3fbe365220972efcdbe5fee5a96587ecf80bba",
+    "development.ranking.json": "9b6d3a3b818b1d6991548ea3cd16af6bff147001fba66ffc919db3e7b62a1c9f",
+    "development_incontext.answers.json": "11a093caa6ff695a2a279c75a8005f58b7348412d40f329ff5fae6ba8738b0b1",
+    "development_incontext.families.jsonl": "118f2b904f2737151f334c470c3fbe365220972efcdbe5fee5a96587ecf80bba",
+    "final.answers.json": "e177039b069217c33b9ce1e88fee0210669e4f5e94b7ebbc8080eab853057d0b",
+    "final.families.jsonl": "ec935c436615e1764269a2d338aaf5c2b0ad1a1eefd5f6f895eb70c11d12dcec",
+    "known_control.answers.json": "841fea3ff24ab442a640ec15774e367ef2d61c73dfb103bc4d604e0dfec502d9",
+    "known_control.families.jsonl": "d4c4959fe98d3239764f1a775060a5790b5d587aa7469085d6d1832f3852ad34",
+    "separated.train.jsonl": "396af35ef2392b1c39705c9d485eb23ed74e18af80b7c96d64902ef1a2a7c8d9",
+    "validation.jsonl": "5421e9b02d6bce50296db44ccbc6ebb6bc43d833d252830726889ce72a1169e1"
+  },
+  "background_sources": [
+    {
+      "id": "code_python",
+      "manifest_sha256": "9e9e7fd66d53d5241059fbae8ab21226aa86c2470dd78434bea9d7444119d289",
+      "provenance": "common-pile/stackv2_edu_filtered@c354dbe88469a1153e97c6a63ac50591849654de (Blue-Oak permissive)",
+      "target_weight": 0.4
+    },
+    {
+      "id": "math_finemath",
+      "manifest_sha256": "9d5cb555fedae0d7e0ebb93e5ed1e9f69efa295de8711dca1156ca747f478285",
+      "provenance": "HuggingFaceTB/finemath@e92b25a616738fe95dc186b64dfb19f9c8525594 (ODC-By-1.0)",
+      "target_weight": 0.2
+    },
+    {
+      "id": "web_fineweb_edu",
+      "manifest_sha256": "6c5d747d179b4000319fd791382ce081b51c2d6d5da12d11e244bc0d6853cb96",
+      "provenance": "HuggingFaceTB/smollm-corpus@3ba9d605774198c5868892d7a8deda78031a781f (ODC-By-1.0)",
+      "target_weight": 0.35
+    },
+    {
+      "id": "ref_python_docs",
+      "manifest_sha256": "f11be61376dd104a5aeacda252619dae67af868c34fdd00480820cfc435831b2",
+      "provenance": "python/cpython@78a70f862e3b7f28c62bd9352af83920678f399a (PSF-2.0)",
+      "target_weight": 0.05
+    }
+  ],
+  "boundary_fixture_receipt_sha256": "7c8bb4c2097da8752799d3ad8b8bcbb89d96e9ef7e2f64170785d2f8e126b8dd",
+  "eval_per_template": 32,
+  "family_split_exclusions_and_non_exclusions": {
+    "excluded_across_splits": [
+      "algebraic expression template family (6 train vs 2 development vs 2 final)",
+      "exact prompt string",
+      "Python function source_sha256"
+    ],
+    "not_excluded_across_splits": [
+      "outer Python function skeleton def probe(x): ... Call: probe(n) Result:",
+      "integer range x in [20, 179] and constants a, b in [2, 17]",
+      "underlying strict (<) vs inclusive (<=) relational semantics and 0/1 output tokens"
+    ]
+  },
+  "natural_background_tokens": 18394385,
+  "num_blocks": 4896,
+  "rejection_counts": {
+    "literal_pad_token_in_source": 22,
+    "train_byte_bounds": 102,
+    "train_token_bounds": 15576,
+    "val_byte_bounds": 4,
+    "val_token_bounds": 431
+  },
+  "sample_blocks": [
+    {
+      "bg_docs": 5,
+      "block_idx": 0,
+      "composites": 4,
+      "tokens_a": 4096,
+      "tokens_b": 4096
+    },
+    {
+      "bg_docs": 5,
+      "block_idx": 1,
+      "composites": 4,
+      "tokens_a": 4096,
+      "tokens_b": 4096
+    },
+    {
+      "bg_docs": 3,
+      "block_idx": 2,
+      "composites": 2,
+      "tokens_a": 4096,
+      "tokens_b": 4096
+    },
+    {
+      "bg_docs": 5,
+      "block_idx": 3,
+      "composites": 4,
+      "tokens_a": 4096,
+      "tokens_b": 4096
+    },
+    {
+      "bg_docs": 5,
+      "block_idx": 4,
+      "composites": 4,
+      "tokens_a": 4096,
+      "tokens_b": 4096
+    },
+    {
+      "bg_docs": 5,
+      "block_idx": 5,
+      "composites": 4,
+      "tokens_a": 4096,
+      "tokens_b": 4096
+    },
+    {
+      "bg_docs": 5,
+      "block_idx": 6,
+      "composites": 4,
+      "tokens_a": 4096,
+      "tokens_b": 4096
+    },
+    {
+      "bg_docs": 5,
+      "block_idx": 7,
+      "composites": 4,
+      "tokens_a": 4096,
+      "tokens_b": 4096
+    },
+    {
+      "bg_docs": 5,
+      "block_idx": 4895,
+      "composites": 4,
+      "tokens_a": 4097,
+      "tokens_b": 4097
+    }
+  ],
+  "schema_version": 1,
+  "seed": 721,
+  "seq_len": 4096,
+  "synthetic_token_fraction": 0.082758,
+  "synthetic_tokens": 1659632,
+  "tokenizer_sha256": "c745e8c768cb2ec0b1a08975bd34904e3d11b4f2b992e08f85b250c998d599bc",
+  "train_documents": 41760,
+  "train_per_template": 1536,
+  "train_real_pairs": 18432,
+  "train_supervised_targets": 20054016,
+  "train_total_tokens": 20054017,
+  "train_worked_examples": 36864,
+  "validation_documents": 3446,
+  "validation_sources": [
+    {
+      "id": "code_python_heldout",
+      "manifest_sha256": "4395ce8a241b3887f2071b4a10977239b53689faa4026fa18e7248dc8d326034",
+      "provenance": "common-pile/stackv2_edu_filtered heldout"
+    },
+    {
+      "id": "math_finemath_heldout",
+      "manifest_sha256": "f92b954456254c8c5c39e02039783ad0eda5e1be10d1b67857d7ad2b199dc42b",
+      "provenance": "HuggingFaceTB/finemath heldout"
+    },
+    {
+      "id": "web_fineweb_edu_heldout",
+      "manifest_sha256": "063605a1e5299f5198b467cb56295bb1b2bac83c73a735721cd7e177dabf519d",
+      "provenance": "HuggingFaceTB/smollm-corpus heldout"
+    }
+  ],
+  "validation_total_tokens": 2200146
+}
