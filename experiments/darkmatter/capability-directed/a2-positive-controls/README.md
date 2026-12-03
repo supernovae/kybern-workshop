@@ -144,3 +144,43 @@ discrimination. It is one checkpoint lineage, not a causal attribution to the
 optimizer, the token budget, or the lesson mix. If testing another curriculum,
 make false flips on unequal examples a separate outcome, not a cost hidden by
 a higher equality score.
+
+## Matched operator-invariance lessons
+
+Two seed-43 B70 runs started from byte-identical promoted 150M weights with
+fresh, matched optimizers. Each trained for 153 steps (20,054,016 targets).
+Only the grouping of the same individual Python comparison prompts changed.
+In the paired arm, both operators appeared on the same unequal operands, so
+the correct label was invariant. The shuffled control paired the first prompt
+with a different operand pair, permuting the second prompts within matching
+length/sign buckets. The control's two gold answers happened to match in
+14,808 of 29,592 pairs. The packed audit verified identical tokens outside
+second prompts, the exact token multiset of second prompts, the same 4,896
+block positions, and no modified lesson split across a block boundary.
+The modified slots totaled 1,006,208 packed positions in each arm.
+
+Same gap development panel as above. Scores are strict exact greedy pairs.
+For unequal items a false flip is any label change when only the operator is
+changed. The historical one-shot final was not used.
+
+| Step | Arm | Python equality both right /32 | Python false flips at gap 1 /64 | Python false flips at gap 12 /64 |
+| ---: | --- | ---: | ---: | ---: |
+| 77 | Shuffled | 14 | 22 | 27 |
+| 77 | Paired | 17 | 23 | 28 |
+| 153 | Shuffled | 15 | 24 | 29 |
+| 153 | Paired | 24 | 38 | 37 |
+
+Pairing failed the endpoint criterion (fewer false flips at both distances,
+no more than 2/32 equality pairs lost, and no unequal accuracy or validity
+regression). All outputs were binary, but both-right Python unequal accuracy
+fell from 38 to 26/128. The operator response was no better at separating
+equality from inequality: at the endpoint, its AUROC was 0.521 vs 0.476
+at gap 1 and 0.543 vs 0.491 at gap 12 (shuffled vs paired). The equality
+gain alone would have selected the arm with more boundary errors.
+
+This measures one grouping intervention, one dose, one checkpoint and seed;
+it does not refute explicit invariance supervision. A different hypothesis
+would encode both cases in the same format: the answer changes for equal
+operands, and holds for unequal operands. Re-run against a matched control
+rather than adding more of this pairing recipe. See the
+[aggregate training and evaluation receipt](results/operator-invariance-20m.json).
