@@ -1,0 +1,55 @@
+{
+  "development_primary": "greedy both-right exact pairs",
+  "eval_receipt_sha256": {
+    "answers": "a5e6f1e90f583122de5ade3f2203c3cb24cf781b974a2b639a6106d781a41859",
+    "ranking": "8d0783810abf3320fb2cba104d176214697363dbce1c31538d79c041d20d1f8a"
+  },
+  "lab_commit": "d657c71b26bb56faaa07818dce408e63b470c68d",
+  "result": {
+    "added_targets": 150077440,
+    "checkpoint_sha256": "0881c1a3461981c18ec00df8d63ec5acd6722895b644b10d61daa94b62419acd",
+    "greedy_gate": false,
+    "metrics": {
+      "copy": {
+        "greedy_pair": 64,
+        "greedy_rows": 128,
+        "pairs": 64,
+        "rank_strict_pair": 64,
+        "valid_binary": 128
+      },
+      "plain-away": {
+        "greedy_pair": 39,
+        "greedy_rows": 101,
+        "pairs": 64,
+        "rank_strict_pair": 38,
+        "valid_binary": 128
+      },
+      "plain-equal": {
+        "greedy_pair": 31,
+        "greedy_rows": 95,
+        "pairs": 64,
+        "rank_strict_pair": 30,
+        "valid_binary": 128
+      },
+      "python-away": {
+        "greedy_pair": 51,
+        "greedy_rows": 109,
+        "pairs": 64,
+        "rank_strict_pair": 49,
+        "valid_binary": 128
+      },
+      "python-equal": {
+        "greedy_pair": 15,
+        "greedy_rows": 79,
+        "pairs": 64,
+        "rank_strict_pair": 15,
+        "valid_binary": 128
+      }
+    }
+  },
+  "resume_from": "be257d9d7393a674ea0f6b1eae0c18d9626310593463d3f95fb3e7789f9b66b2",
+  "resume_from_run_id": "a2-positive-controls-s43",
+  "resume_level": "full",
+  "run_id": "a2-positive-controls-s43-r150",
+  "step": 1145
+}

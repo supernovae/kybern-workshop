@@ -53,6 +53,7 @@ the primary outcome; binary candidate ranking was recorded separately.
 | 20,054,016 | 10 | 29 | 0 | 33 | 2 |
 | 50,069,504 | 60 | 30 | 25 | 31 | 4 |
 | 100,007,936 | 64 | 32 | 28 | 51 | 9 |
+| 150,077,440 | 64 | 39 | 31 | 51 | 15 |
 
 At 100M every greedy answer was a valid binary label. The Python equality
 deficit remained in candidate ranking (9/64 pairs), so formatting alone does
@@ -66,14 +67,24 @@ The preset minimum of 48/64 greedy pairs in **each** cell was not met. The
 curve supports acquisition of copying and partial comparison on this stream.
 It does not isolate lesson dose, background replay or packing effects, and
 does not establish transfer to composed arithmetic or new program families.
-The four points are one trajectory, not four independent seeds.
+These checkpoints are from one trajectory, not independent seeds.
 
-## Decision
+## Full-state continuation to 150M
 
-The verified full-state checkpoint at step 763 followed an intentional stop;
-the declaration still schedules 200,015,872 targets. A bounded 150M readout
-(step 1145) is the next diagnostic if continuing, using the same recipe and
-stream. Resume with the same run ID and `--resume --stop-after-step 1145`
-instead of another promotion. The resume path was available, not exercised
-in this run. Keep the 200M option and the original one-shot final untouched
-until the development comparison supports spending on them.
+The step-763 stop was planned. The declaration still schedules 200,015,872
+targets. The trainer required a fresh run ID, but resumed model, optimizer,
+schedule, RNG and data cursor from the verified full-state checkpoint:
+
+```sh
+klab train run.json --require-prepared --run-id a2-positive-controls-s43-r150 \
+  --runtime b70-dm --resume "$CHECKPOINT_100M" --stop-after-step 1145
+```
+
+At 150M the same development panel showed gains on three of four comparison
+cells; Python unequal stayed at 51/64 and copying stayed at 64/64. Python
+equality moved from 9 to 15/64 correct flips, 54 to 49/64 identical answers
+under both operators, and 1 to 0/64 reversed flips. All labels were valid
+binary answers. Strict ranking also moved from 9 to 15/64 on Python equality.
+The all-cells 48/64 gate still failed. This is enough to score the prepared
+200M endpoint, not enough to revisit packing or open the original final split.
+See the [150M result](results/positive-controls-150m.json).
