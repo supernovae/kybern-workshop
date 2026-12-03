@@ -1,0 +1,84 @@
+{
+  "archive_note": "Machine-local fields omitted; measurements and artifact fingerprints retained.",
+  "copacked_b_answer_to_answer_token_distance": {
+    "max": 46,
+    "median": 44,
+    "min": 43,
+    "within_pass1_global_4096_causal_kv": true,
+    "within_pass2_3_local_64_sliding_window": true,
+    "within_pass2_3_shared_global_4096_causal_kv": true
+  },
+  "exposure_supply": {
+    "eligible_blocks": 4896,
+    "full_blocks": 4896,
+    "raw_packed_positions": 20054017,
+    "trailing_target_positions": 0,
+    "usable_supervised_targets_per_pass": 20054016,
+    "zero_target_blocks_skipped": 0
+  },
+  "local_dose_control_in_arm_a": {
+    "arm_c_redundant": true,
+    "background_mismatch_blocks": 0,
+    "verified_unrelated_template_disjoint_partners_in_same_slots": 18432
+  },
+  "masked_targets": {
+    "copacked_b": 0,
+    "separated_a": 0
+  },
+  "pad_tokens": {
+    "copacked_b": 0,
+    "separated_a": 0
+  },
+  "real_pair_placement": {
+    "copacked_b_eos_or_engram_resets_between_siblings": 0,
+    "copacked_b_same_block": 18432,
+    "separated_a_distinct_blocks": 18432,
+    "separated_a_same_block": 0,
+    "total_real_pairs": 18432
+  },
+  "schema_version": 1,
+  "seed_block_permutations": {
+    "43": {
+      "first_8_blocks": [
+        2308,
+        3284,
+        4487,
+        1492,
+        2837,
+        3993,
+        3996,
+        3825
+      ],
+      "length": 4896,
+      "sha256": "5b5bbb7c4b6f2fe14f1b57a64af5cea94dea500e27d3ab0b99d282c11410df4d",
+      "unique_blocks": 4896
+    },
+    "47": {
+      "first_8_blocks": [
+        3079,
+        2139,
+        4625,
+        3923,
+        4480,
+        1241,
+        4632,
+        1174
+      ],
+      "length": 4896,
+      "sha256": "7d7845a118956bc6c73cbbc1301cb1a291d136a840bdf5e94bfb59bfc5cb8452",
+      "unique_blocks": 4896
+    }
+  },
+  "status": "VERIFIED",
+  "train_npy_sha256": {
+    "copacked_b": "b0f8f78f28a46b3052c545a73d594a20e5f6576505c97a1654958a7ac6b96072",
+    "separated_a": "294e30caefa89a3e17fbb64eae78b4e03f58229bedd26a371b548515da9bdb16"
+  },
+  "validation_npy_sha256": "9ae1e39e98a1ef6737cb6d6ec104df6f15560185257a58fcb2db26a114add880",
+  "worked_examples_intact_in_single_block": {
+    "copacked_b": 36864,
+    "expected": 36864,
+    "separated_a": 36864,
+    "split_across_block_boundaries": 0
+  }
+}

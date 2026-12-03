@@ -1,0 +1,147 @@
+{
+  "active_per_token": 187583554,
+  "advisories": [
+    {
+      "code": "memory_tables_small_for_vocabulary",
+      "message": "The smallest table has 96,001 rows, 0.7 per vocabulary entry (131,072). The Engram paper's smallest (Engram-27B, Table 5) has 2,262,400 rows per hash head for 129,280 tokens, 17.5 per entry. Order 2 can address vocabulary**2 keys and order 3 vocabulary**3, so small tables mix many n-grams into each row."
+    },
+    {
+      "code": "memory_tables_never_measured",
+      "message": "The n-gram tables are 44.6% of parameters (the paper's Engram-27B: 21% of total, Table 1; that model is a mixture of experts, so the figures are not directly comparable). inspect does not know your corpus's distinct n-gram counts or frequencies, so whether these sizes collide on your data is unmeasured. Measure it: klab data engram-sizing PREPARED_ROOT --config CONFIG"
+    }
+  ],
+  "archive_note": "Machine-local fields omitted; measurements and artifact fingerprints retained.",
+  "attention": 12607616,
+  "embedding": 134221824,
+  "engram": 152649984,
+  "engram_adapter": 1580032,
+  "engram_note": "all tables and adapters counted in total; one row per table stream in active_per_token",
+  "engram_table": 151069952,
+  "estimated_checkpoint_bytes": 1335975240,
+  "expert": 0,
+  "expert_note": "not present in dense model",
+  "ffn": 39134402,
+  "frozen": 0,
+  "memory_block_index": 1,
+  "memory_estimate": {
+    "activations_bytes": 3659530240,
+    "assumptions": [
+      "reference-v2: BF16 master parameters (stochastic rounding in FP32 update registers); bf16 optimizer moments (stochastic rounding, one FP32 parameter's temporaries charged to workspace); autocast does not reduce resident model or optimizer state",
+      "categories are disjoint: registered buffers, retained activations, attention working tensors, workspace, and headroom",
+      "fused scaled-dot-product attention on CUDA/XPU is assumed not to retain a [T, T] score matrix; verify with klab runtime attention or a measured warmup",
+      "ultramem_v2 value tables are sharded across devices in bf16 (rows_per_rank * value_dim * 2 bytes/device) with local FP32 sparse row-wise Adagrad (rows_per_rank * 4 bytes/device) and 0 dense gradient or main-optimizer moment bytes",
+      "engram device tables use sparse row-wise Adagrad in bf16 (2 bytes/weight, 4 bytes/row FP32 accumulator, 0 dense gradient or Adam moment bytes)",
+      "runtime.parallel zero2 over 4 devices (muon_adamw): whole matrices are assigned across ranks for the optimizer step and synced via one BF16 all-gather per step",
+      "discrete device total or free memory is unavailable"
+    ],
+    "attention_working_bytes": 100663296,
+    "calibration_sample_count": 0,
+    "capacity_ceiling_bytes": null,
+    "devices": 4,
+    "gather_transient_bytes": 0,
+    "gradients_bytes": 750212360,
+    "headroom_bytes": 1142088208,
+    "host_engram_cache_bytes": 0,
+    "host_optimizer_bytes": 0,
+    "nvme_engram_bytes": 0,
+    "optimizer_bytes": 170190829,
+    "parallel_mode": "zero2",
+    "peak_bytes": 8756009595,
+    "resident_weights_bytes": 626914436,
+    "result": "UNKNOWN",
+    "runtime_buffers_bytes": 4194816,
+    "version": "reference-v2",
+    "workspace_bytes": 2302215410
+  },
+  "memory_injection": "after_block",
+  "memory_storage": "device",
+  "memory_table_optimizer": "sparse_row_adagrad",
+  "model_weight_bytes": 677246084,
+  "norm": 9216,
+  "optimizer_state_bytes": 658729156,
+  "output_head": 0,
+  "parallel_modes": [
+    {
+      "mode": "replicated",
+      "unavailable": "ultramem_v2 multi-device training requires sharded memory parallelism (runtime.parallel.mode: zero1, zero2, or fsdp), not replicated"
+    },
+    {
+      "activations_bytes": 3659530240,
+      "devices": 4,
+      "gather_transient_bytes": 0,
+      "gradients_bytes": 750212360,
+      "mode": "zero1",
+      "optimizer_bytes": 170190829,
+      "peak_bytes": 8756009595,
+      "result": "UNKNOWN",
+      "weights_bytes": 626914436
+    },
+    {
+      "activations_bytes": 3659530240,
+      "devices": 4,
+      "gather_transient_bytes": 0,
+      "gradients_bytes": 750212360,
+      "mode": "zero2",
+      "optimizer_bytes": 170190829,
+      "peak_bytes": 8756009595,
+      "result": "UNKNOWN",
+      "weights_bytes": 626914436
+    },
+    {
+      "mode": "fsdp",
+      "unavailable": "runtime.master_weight_dtype: bf16_sr supports replicated, zero1, and zero2 parallel modes (not fsdp)"
+    }
+  ],
+  "parameter_inventory": {
+    "active_per_token": 187583554,
+    "attention": 12607616,
+    "dense_ffn": 39134402,
+    "embedding": 134221824,
+    "frozen": 0,
+    "memory_adapter": 1580032,
+    "memory_table": 151069952,
+    "norm": 9216,
+    "output_head": 0,
+    "routed_expert": 0,
+    "router": 0,
+    "shared_expert": 0,
+    "total": 338623042,
+    "trainable": 338623042
+  },
+  "routed_expert": 0,
+  "router": 0,
+  "runtime": {
+    "backend": "xpu",
+    "device_driver_allocated_bytes": null,
+    "device_free_bytes": null,
+    "device_index": 0,
+    "device_name": null,
+    "device_recommended_bytes": null,
+    "device_total_bytes": null,
+    "driver_version": null,
+    "engine": "pytorch",
+    "format_version": 1,
+    "framework_version": "2.15.0+cpu",
+    "host_architecture": "x86_64",
+    "host_environment": "native",
+    "host_os": "linux",
+    "limitations": [
+      "runtime unavailable"
+    ],
+    "measured_at": "2026-12-03T18:43:59.179344+00:00",
+    "measurement_source": null,
+    "os": "Linux-7.3.0-11-generic-x86_64-with-glibc2.44",
+    "physical_device_id": null,
+    "precision_capabilities": [],
+    "runtime_version": null,
+    "system_available_bytes": 83938861056,
+    "system_total_bytes": 98115850240,
+    "tested_features": [],
+    "tested_precisions": [],
+    "torch_device": null,
+    "validated_at": null
+  },
+  "shared_expert": 0,
+  "total": 338623042,
+  "trainable": 338623042
+}

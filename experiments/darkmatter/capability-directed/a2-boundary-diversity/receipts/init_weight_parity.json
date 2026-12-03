@@ -1,0 +1,18 @@
+{
+  "43": {
+    "identical": true,
+    "weight_file_sha256": {
+      "weights-00001.safetensors": "e41f00d5943e09b9133df10160aa2768dc6f4965314a481d2a06dec2f47b173a",
+      "weights-00002.safetensors": "439a4dcc9b7becc27c7a3f6b61e6158bffb3a3e5fa5c6c1ef5bd58d9c5cc5f25",
+      "weights-00003.safetensors": "9aff5bb7cf4830b57a6856efb629480832eb7aad4fdf003b378355403253e66a"
+    }
+  },
+  "47": {
+    "identical": true,
+    "weight_file_sha256": {
+      "weights-00001.safetensors": "3b8b84cd09e7f493338d9041f90db5d7e5002427349b32896151c8934f56ad82",
+      "weights-00002.safetensors": "5bd8d7ce3b1440865f74f3d0d4dd04c0b182bf0aed1701d5610f604e0ed86c8d",
+      "weights-00003.safetensors": "b00c3cfddbb00ac7c571a0d9e29c4032634a5820c81234a3b8faa2e1192de72b"
+    }
+  }
+}

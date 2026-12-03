@@ -1,0 +1,44 @@
+{
+  "budgets": {
+    "6": {
+      "sha256": "841fea3ff24ab442a640ec15774e367ef2d61c73dfb103bc4d604e0dfec502d9"
+    }
+  },
+  "runs": [
+    {
+      "arm": "separated",
+      "checkpoint_sha256": "f7fccb186e46ef0dd2f058081682ba85579edaeaa9409bf67d8acf95ebb37c2c",
+      "max_new_tokens": 6,
+      "result_sha256": "947632889084e258df5ae1fbf054a1650cd705f7848c0a4b4d0b24c78c2d7dea",
+      "run_id": "a2-diversity-separated-s43",
+      "seed": 43
+    },
+    {
+      "arm": "copacked",
+      "checkpoint_sha256": "b11d79a31679869a560622e782df08a20f4fbc00ce098d865cb7a1d9d9c71505",
+      "max_new_tokens": 6,
+      "result_sha256": "88c9276c4713eee83f2cb744248767ad57f81897ab0585f8ff238e8407e59377",
+      "run_id": "a2-diversity-copacked-s43",
+      "seed": 43
+    },
+    {
+      "arm": "separated",
+      "checkpoint_sha256": "93755d9cfeb29c5a9cc3d8354e6cf569a6b3300d2d42d9c5de298b5568a3adee",
+      "max_new_tokens": 6,
+      "result_sha256": "581ba301860caa4e803b6f1ddcea870214e3d1ab027bf95ff26c188f9e496ff0",
+      "run_id": "a2-diversity-separated-s47",
+      "seed": 47
+    },
+    {
+      "arm": "copacked",
+      "checkpoint_sha256": "4be8c21100bac7a8ffa1dfee1b29b54bd9d4bcbb295025efa05a005160db2d4f",
+      "max_new_tokens": 6,
+      "result_sha256": "62c665c8d8d9ab03e4c2a5032ccc8a5b92886f33efea7d0f2867de78b06d60c5",
+      "run_id": "a2-diversity-copacked-s47",
+      "seed": 47
+    }
+  ],
+  "schema_version": 1,
+  "split": "development",
+  "tokenizer_sha256": "c745e8c768cb2ec0b1a08975bd34904e3d11b4f2b992e08f85b250c998d599bc"
+}
