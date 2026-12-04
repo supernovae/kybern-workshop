@@ -1,0 +1,656 @@
+{
+  "items": [
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/00/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 23\nprint(0)\nOutput: 0\n\n# Example 23\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/00/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 23\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/01/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 37\nprint(0)\nOutput: 0\n\n# Example 37\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/01/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 37\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/02/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 68\nprint(0)\nOutput: 0\n\n# Example 68\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/02/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 68\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/03/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 79\nprint(0)\nOutput: 0\n\n# Example 79\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/03/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 79\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/04/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 113\nprint(0)\nOutput: 0\n\n# Example 113\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/04/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 113\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/05/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 159\nprint(0)\nOutput: 0\n\n# Example 159\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/05/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 159\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/06/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 201\nprint(0)\nOutput: 0\n\n# Example 201\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/06/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 201\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/07/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 277\nprint(0)\nOutput: 0\n\n# Example 277\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/07/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 277\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/08/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 301\nprint(0)\nOutput: 0\n\n# Example 301\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/08/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 301\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/09/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 357\nprint(0)\nOutput: 0\n\n# Example 357\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/09/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 357\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/10/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 489\nprint(0)\nOutput: 0\n\n# Example 489\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/10/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 489\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/11/0",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\n# Example 558\nprint(0)\nOutput: 0\n\n# Example 558\nprint(0)\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-copy",
+      "id": "diagnostic/direct-copy/11/1",
+      "kind": "integer",
+      "prompt": "print(1)\nOutput: 1\n\nprint(0)\nOutput: 0\n\n# Example 558\nprint(1)\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/00/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(23 < 23))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/00/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(23 <= 23))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/01/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(37 < 37))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/01/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(37 <= 37))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/02/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(68 < 68))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/02/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(68 <= 68))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/03/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(79 < 79))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/03/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(79 <= 79))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/04/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(113 < 113))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/04/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(113 <= 113))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/05/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(159 < 159))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/05/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(159 <= 159))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/06/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(201 < 201))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/06/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(201 <= 201))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/07/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(277 < 277))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/07/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(277 <= 277))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/08/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(301 < 301))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/08/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(301 <= 301))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/09/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(357 < 357))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/09/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(357 <= 357))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/10/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(489 < 489))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/10/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(489 <= 489))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/11/0",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(558 < 558))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "direct-boundary",
+      "id": "diagnostic/direct-boundary/11/1",
+      "kind": "integer",
+      "prompt": "print(int(4 < 4))\nOutput: 0\n\nprint(int(7 <= 7))\nOutput: 1\n\nprint(int(558 <= 558))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/00/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((14 + 9) < 23))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/00/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((14 + 9) <= 23))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/01/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((28 + 9) < 37))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/01/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((28 + 9) <= 37))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/02/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((59 + 9) < 68))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/02/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((59 + 9) <= 68))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/03/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((70 + 9) < 79))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/03/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((70 + 9) <= 79))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/04/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((104 + 9) < 113))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/04/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((104 + 9) <= 113))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/05/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((150 + 9) < 159))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/05/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((150 + 9) <= 159))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/06/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((192 + 9) < 201))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/06/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((192 + 9) <= 201))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/07/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((268 + 9) < 277))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/07/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((268 + 9) <= 277))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/08/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((292 + 9) < 301))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/08/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((292 + 9) <= 301))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/09/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((348 + 9) < 357))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/09/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((348 + 9) <= 357))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/10/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((480 + 9) < 489))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/10/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((480 + 9) <= 489))\nOutput:"
+    },
+    {
+      "accepted": [
+        "0"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/11/0",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((549 + 9) < 558))\nOutput:"
+    },
+    {
+      "accepted": [
+        "1"
+      ],
+      "category": "computed-boundary",
+      "id": "diagnostic/computed-boundary/11/1",
+      "kind": "integer",
+      "prompt": "print(int((2 + 2) < 4))\nOutput: 0\n\nprint(int((3 + 4) <= 7))\nOutput: 1\n\nprint(int((549 + 9) <= 558))\nOutput:"
+    }
+  ],
+  "max_new_tokens": 6,
+  "name": "A2 explicit format diagnostic",
+  "schema_version": 1,
+  "split": "development"
+}
