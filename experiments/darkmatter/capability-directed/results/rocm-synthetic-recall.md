@@ -215,3 +215,62 @@ select a record.
 | 47 | `6a555ccd78c6b91c047635ece3bf62249ef126589d43113f9ec0b8cf0d17ab5f` | `15e9bfde3fd7287a74e987f1d9bdbeb5a97d61f51910f2b3637025db17862d0e` |
 
 Frozen design SHA-256: `8176c3b7b1dcf219ac465304002d75fe1e0638917ed5fd6706acf86ba2d41cc6`.
+
+
+## One-record key matching
+
+Remove the competing record and both values. Predict whether the
+supplied query key equals the record key. Both roles use the same
+raw token ID for a given key. Each run saw 24,576 balanced match and
+mismatch documents at the same 768 updates and 49,152 applied
+targets. The architecture and initial checkpoint payloads matched
+the isolated two-record runs by seed. No background tasks were used.
+
+A pair passes only if both the match and its otherwise identical
+non-match variant are right. The frozen gates were 86/96 seen,
+86/96 new tickets for familiar identities, and 50/56 held-out
+identities, in both seeds. Novel tickets change the ticket, not the
+key relation. The familiar key pairs are not a novel composition.
+
+| Seed | Seen /96 | Novel tickets /96 | Held-out identities /56 |
+| ---: | ---: | ---: | ---: |
+| 43 | 70 | 64 | 0 |
+| 47 | 96 | 96 | 0 |
+
+On the held-out identities seed 43 always said no match and seed 47
+always said match (112/112 each for their respective defaults). The
+easier task is learnable on familiar identities, especially in one
+seed; neither showed key-independent matching on this panel. This
+is not a test of model capacity or memory geometry.
+
+| Seed | Endpoint manifest SHA-256 | Frozen evaluation SHA-256 |
+| ---: | --- | --- |
+| 43 | `e0d84c5b8694a31a2fdb743c29faf92fbcc19607c71fd0aeb1100b27da0705ce` | `81102466874aa7e338a07a64ab4274a1d3a4f53649c50159f0a2132726e0d9f1` |
+| 47 | `00f66af9e018ee74f832e25c4bff25b25316762645443f97eb7ed13fbd5f5e6d` | `d404c92357a3fa98b07098976b226c76a6a01e441bc5007f4915033f51b398be` |
+
+Frozen design SHA-256: `8b231faf36548f5d6db105016d5ee9b15c6a94150dc0ade6343f9486d541e815`.
+
+
+### Post-hoc identity-role check
+
+Cross two keys through both record and query roles on new tickets.
+A quartet passes only if both self-matches and both directed
+mismatches are right. This CPU follow-up uses the same frozen
+checkpoints, not a new training run.
+
+| Seed | Both familiar /28 | One unseen /28 | Both unseen /28 |
+| ---: | ---: | ---: | ---: |
+| 43 | 16 | 0 | 0 |
+| 47 | 28 | 6 | 0 |
+
+For mixed identities, seed 43 missed every unseen self-match
+(0/28); seed 47 got 28/28 unseen self-matches but just 10/28 and
+14/28 on the two cross-direction mismatches. This is not only a
+record-vs-query placement problem: each seed shows a different
+fallback for unfamiliar identities. For exact identifier binding in
+a bounded tool workflow, a deterministic matcher is the appropriate
+reference. Before spending GPU on another selector variant, test
+whether supplying the binding helps on a separate downstream state
+decision, with wrong-binding and irrelevant-record controls.
+
+CPU diagnostic summary SHA-256: `7880d3c0cb8ed379a1b1b6e101f8e31ce54d2d4429041e1382d7fb1e11328ef3`.

@@ -35,6 +35,13 @@ at the same total budget still gave 0/16 exact seen groups in each
 seed. Keep the scale hold. Qualify one-record key matching before
 running another two-record mixture or tuning sparse density.
 
+[One-record matching](results/rocm-synthetic-recall.md#one-record-key-matching)
+reached 64/96 and 96/96 for familiar identities on fresh tickets, but
+0/56 in each seed on held-out identities. Keep it as a narrow
+familiar-key control; require fresh-identity transfer before trying
+to compose it into record selection. Do not scale this as a
+candidate training recipe.
+
 ## Operating order
 
 1. **ROCm behavior lane:** cheaply qualify an existing model on a new panel before spending GPU time. Freeze the train/development/final splits and practical decision bars before any new training. Only advance a result when the same benefit appears in both seeds and the paired negative/retention control does not materially regress.
