@@ -41,3 +41,15 @@ Prepared train tokens SHA-256: 567022f30565786c1c2d6f480fc681a027e03d69fd0f3793d
 Frozen panel SHA-256: 4fdc5ab663fa90a2ff85ddd924811ca77395c687e66799aa92c3a67293bf4990.
 Scored capability-panel SHA-256: abaea2cf36aab128869aba81c92ff70cfb7a11dbb9a485e6f0b09ff2826006b6.
 Model Lab requires capability metadata for inference bypass. The second declaration adds that metadata only; prompts, IDs, order, expected answers and decoding budget match the freeze. The first full evaluation and its registered replay for seed 43 produced the same responses and scores item by item.
+
+## Checkpoint-only follow-up: which value is the model reading?
+
+A separate development panel used fresh prompt instances on the same two endpoints. The training audit also confirmed each of the 32 live-training keys appeared 156 times with each bit, so those keys could not predict a stable label within the override lessons.
+
+Neither seed correctly flipped both greedy answers or both forced choices on any of the 16 single-station pairs in each slice (live-training, unseen, and fact keys). Native ranking verified distinct one-token continuations at the answer boundary. With the live bit changed from 0 to 1, seed 47's log odds favored 1 more often (48/48 shifts, means +0.388 to +0.432 nats by slice), but never switched its preferred bit. Seed 43 did not show the same pattern (12/48 positive shifts, mean negative in every slice). This is not a repeatable hidden success masked by greedy decoding.
+
+The two-station check named which station to answer for. With that station listed first, both seeds copied the **unasked, last-listed** bit on all 64 examples, changed their answer on all 32 distractor flips, and changed no answers when only the requested bit flipped. Reversing only the order made the last bit the requested one. Correct answers then went from 32/64 to 50/64 and 64/64; on the 32 rows where source values differed, correctness went from 0/32 to 25/32 and 32/32. This is evidence of a last-value shortcut in this prompt family, not of generally unusable context or a demonstrated memory conflict.
+
+The next matched training test should vary where the queried record appears while keeping the same records, answers, and token budget. Require target sensitivity **and** distractor invariance. Do not change memory geometry to solve a behavior the models have not yet learned.
+
+Development panel SHA-256: cbf6e212a9f50c4756f8825789661cd1cf414b71aa04cbfe387623b91877e9ea (greedy), e5ca973368bff775162d6532caef909f738aaa5b447839d47362e23e086220ec (ranking), 6bd67c525d8c64b14a3e52adf786bfca836c882ceee9bf804b3f2b51d2fcef76 (reversed order). These checkpoints received no additional training.
