@@ -1,0 +1,507 @@
+{
+  "audit": {
+    "documents": 252450,
+    "lesson_slot_tokens": 1006208,
+    "no_paired_examples_cross_block_boundaries": true,
+    "packed_blocks": 4896,
+    "packed_expected": 20054530,
+    "paired_slots": 29592,
+    "prepared_digests": {
+      "paired": "1f47dddd017a92fbecd434b221b7efee280fa3e4b9945169c6d4ddda2eaf6f9b",
+      "scrambled": "3c78a4974b953fad13a7d6c6b1b2f993e17497916b5e0db09eafd47c17368ebf"
+    },
+    "scrambled_same_label": 14808,
+    "second_prompts_exact_token_multiset": true,
+    "source_digests": {
+      "paired": "aa6921f4cb731850f945ab67e5920b48d93e8596f70706faa4b8558699c711f1",
+      "scrambled": "5f8de651c3c3b6aef4f212ba0a5ff89560c8259b620b9eed8441dde2ced90507"
+    },
+    "train_targets": 20054016,
+    "unchanged_outside_second_prompts": true,
+    "validation_digest": "06d68dbc43e039aaf21be2ee81420a2095b9c3ed4328dacdf387ab7a04ef7ca0"
+  },
+  "panel_sha256": {
+    "answers": "6c0b941b052fe0809dc947db8163ed1fd26bb30dbbd3778bb32f4b8901538722",
+    "ranking": "f59baf330634ca1e6982f8e61fdbd4b6523dd6bc0e4a19131ebab0f5ca99c92f"
+  },
+  "primary_readout": {
+    "clears_directional_gate": false,
+    "paired": {
+      "equal": 24,
+      "near_wrong": 38,
+      "unequal_correct": 26,
+      "valid": 160,
+      "wide_wrong": 37
+    },
+    "scrambled": {
+      "equal": 15,
+      "near_wrong": 24,
+      "unequal_correct": 38,
+      "valid": 160,
+      "wide_wrong": 29
+    }
+  },
+  "runs": {
+    "paired": {
+      "77": {
+        "cells": {
+          "plain-gap+0": {
+            "both_right": 18,
+            "forward_flip": 18,
+            "mean_operator_log_odds_shift": 1.6211,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 14,
+            "valid_pairs": 32
+          },
+          "plain-gap+1": {
+            "both_right": 1,
+            "forward_flip": 18,
+            "mean_operator_log_odds_shift": 1.543,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 14,
+            "valid_pairs": 32
+          },
+          "plain-gap+12": {
+            "both_right": 0,
+            "forward_flip": 17,
+            "mean_operator_log_odds_shift": 1.6484,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 15,
+            "valid_pairs": 32
+          },
+          "plain-gap-1": {
+            "both_right": 15,
+            "forward_flip": 17,
+            "mean_operator_log_odds_shift": 1.748,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 15,
+            "valid_pairs": 32
+          },
+          "plain-gap-12": {
+            "both_right": 15,
+            "forward_flip": 16,
+            "mean_operator_log_odds_shift": 1.5117,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 16,
+            "valid_pairs": 32
+          },
+          "python-gap+0": {
+            "both_right": 17,
+            "forward_flip": 17,
+            "mean_operator_log_odds_shift": 1.0781,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 15,
+            "valid_pairs": 32
+          },
+          "python-gap+1": {
+            "both_right": 7,
+            "forward_flip": 10,
+            "mean_operator_log_odds_shift": 1.0859,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 22,
+            "valid_pairs": 32
+          },
+          "python-gap+12": {
+            "both_right": 4,
+            "forward_flip": 12,
+            "mean_operator_log_odds_shift": 1.0859,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 20,
+            "valid_pairs": 32
+          },
+          "python-gap-1": {
+            "both_right": 15,
+            "forward_flip": 13,
+            "mean_operator_log_odds_shift": 1.0898,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 19,
+            "valid_pairs": 32
+          },
+          "python-gap-12": {
+            "both_right": 12,
+            "forward_flip": 16,
+            "mean_operator_log_odds_shift": 1.0703,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 16,
+            "valid_pairs": 32
+          }
+        },
+        "checkpoint_sha256": "a6276399cfe4bc2270705bb5e6ab7ad663c1a58dfde8eaf6d4a9000ac72af8ed",
+        "eval_receipt_sha256": {
+          "answers": "d33f801d57809b2d8c0e665c92b84079f1457d2fd3982dfe94d176a0d1632627",
+          "ranking": "38edb6a018307cb4075e3939273dbe7be264eeb870ce7006bf58f0249e589299"
+        },
+        "operator_shift_auc": {
+          "plain:-gap+1": 0.562,
+          "plain:-gap+12": 0.499,
+          "plain:-gap-1": 0.457,
+          "plain:-gap-12": 0.5664,
+          "plain:absolute-1": 0.5095,
+          "plain:absolute-12": 0.5327,
+          "python:-gap+1": 0.4858,
+          "python:-gap+12": 0.5068,
+          "python:-gap-1": 0.5039,
+          "python:-gap-12": 0.5049,
+          "python:absolute-1": 0.4949,
+          "python:absolute-12": 0.5059
+        }
+      },
+      "153": {
+        "cells": {
+          "plain-gap+0": {
+            "both_right": 17,
+            "forward_flip": 17,
+            "mean_operator_log_odds_shift": 1.8906,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 15,
+            "valid_pairs": 32
+          },
+          "plain-gap+1": {
+            "both_right": 0,
+            "forward_flip": 15,
+            "mean_operator_log_odds_shift": 1.8184,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 17,
+            "valid_pairs": 32
+          },
+          "plain-gap+12": {
+            "both_right": 0,
+            "forward_flip": 16,
+            "mean_operator_log_odds_shift": 1.9316,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 16,
+            "valid_pairs": 32
+          },
+          "plain-gap-1": {
+            "both_right": 15,
+            "forward_flip": 17,
+            "mean_operator_log_odds_shift": 1.9238,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 15,
+            "valid_pairs": 32
+          },
+          "plain-gap-12": {
+            "both_right": 14,
+            "forward_flip": 18,
+            "mean_operator_log_odds_shift": 1.9141,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 14,
+            "valid_pairs": 32
+          },
+          "python-gap+0": {
+            "both_right": 24,
+            "forward_flip": 24,
+            "mean_operator_log_odds_shift": 1.2109,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 8,
+            "valid_pairs": 32
+          },
+          "python-gap+1": {
+            "both_right": 1,
+            "forward_flip": 19,
+            "mean_operator_log_odds_shift": 1.2461,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 13,
+            "valid_pairs": 32
+          },
+          "python-gap+12": {
+            "both_right": 1,
+            "forward_flip": 18,
+            "mean_operator_log_odds_shift": 1.1895,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 14,
+            "valid_pairs": 32
+          },
+          "python-gap-1": {
+            "both_right": 12,
+            "forward_flip": 19,
+            "mean_operator_log_odds_shift": 1.2852,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 13,
+            "valid_pairs": 32
+          },
+          "python-gap-12": {
+            "both_right": 12,
+            "forward_flip": 19,
+            "mean_operator_log_odds_shift": 1.2852,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 13,
+            "valid_pairs": 32
+          }
+        },
+        "checkpoint_sha256": "98964ee9aa7d005935caf4f9aac6aa549643a83a57ab7c0e76bd11ff9070187f",
+        "eval_receipt_sha256": {
+          "answers": "3f2f3424d031089c8c27dd75738d6dd84a64a479f0d5f134da9043ddfd95fe34",
+          "ranking": "75c198672f0e51f0f6b0920641844bf20425deb316e2cfc82fe9caa965d082ea"
+        },
+        "operator_shift_auc": {
+          "plain:-gap+1": 0.5615,
+          "plain:-gap+12": 0.5176,
+          "plain:-gap-1": 0.4932,
+          "plain:-gap-12": 0.4912,
+          "plain:absolute-1": 0.5273,
+          "plain:absolute-12": 0.5044,
+          "python:-gap+1": 0.481,
+          "python:-gap+12": 0.5088,
+          "python:-gap-1": 0.4712,
+          "python:-gap-12": 0.4736,
+          "python:absolute-1": 0.4761,
+          "python:absolute-12": 0.4912
+        }
+      }
+    },
+    "scrambled": {
+      "77": {
+        "cells": {
+          "plain-gap+0": {
+            "both_right": 22,
+            "forward_flip": 22,
+            "mean_operator_log_odds_shift": 1.7656,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 10,
+            "valid_pairs": 32
+          },
+          "plain-gap+1": {
+            "both_right": 0,
+            "forward_flip": 20,
+            "mean_operator_log_odds_shift": 1.75,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 12,
+            "valid_pairs": 32
+          },
+          "plain-gap+12": {
+            "both_right": 0,
+            "forward_flip": 22,
+            "mean_operator_log_odds_shift": 1.7734,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 10,
+            "valid_pairs": 32
+          },
+          "plain-gap-1": {
+            "both_right": 13,
+            "forward_flip": 19,
+            "mean_operator_log_odds_shift": 1.6875,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 13,
+            "valid_pairs": 32
+          },
+          "plain-gap-12": {
+            "both_right": 11,
+            "forward_flip": 21,
+            "mean_operator_log_odds_shift": 1.6563,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 11,
+            "valid_pairs": 32
+          },
+          "python-gap+0": {
+            "both_right": 14,
+            "forward_flip": 14,
+            "mean_operator_log_odds_shift": 0.8555,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 18,
+            "valid_pairs": 32
+          },
+          "python-gap+1": {
+            "both_right": 6,
+            "forward_flip": 10,
+            "mean_operator_log_odds_shift": 0.8809,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 22,
+            "valid_pairs": 32
+          },
+          "python-gap+12": {
+            "both_right": 2,
+            "forward_flip": 14,
+            "mean_operator_log_odds_shift": 0.8437,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 18,
+            "valid_pairs": 32
+          },
+          "python-gap-1": {
+            "both_right": 15,
+            "forward_flip": 12,
+            "mean_operator_log_odds_shift": 0.8711,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 20,
+            "valid_pairs": 32
+          },
+          "python-gap-12": {
+            "both_right": 16,
+            "forward_flip": 13,
+            "mean_operator_log_odds_shift": 0.8867,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 19,
+            "valid_pairs": 32
+          }
+        },
+        "checkpoint_sha256": "4b8ab67262f9b2e10146f8bb8da5175e4549c268fb92264da0a8aa9cd19e0974",
+        "eval_receipt_sha256": {
+          "answers": "f89962e79ba7b2915f24c361cff61b53d66190b195a0143e31e7136790fae37f",
+          "ranking": "87ecc5148054efd5ee520a782d7979e0500c6acad88b931688aa774d8a6e3e8b"
+        },
+        "operator_shift_auc": {
+          "plain:-gap+1": 0.5171,
+          "plain:-gap+12": 0.4897,
+          "plain:-gap-1": 0.5405,
+          "plain:-gap-12": 0.5576,
+          "plain:absolute-1": 0.5288,
+          "plain:absolute-12": 0.5237,
+          "python:-gap+1": 0.4917,
+          "python:-gap+12": 0.5068,
+          "python:-gap-1": 0.5,
+          "python:-gap-12": 0.4868,
+          "python:absolute-1": 0.4958,
+          "python:absolute-12": 0.4968
+        }
+      },
+      "153": {
+        "cells": {
+          "plain-gap+0": {
+            "both_right": 17,
+            "forward_flip": 17,
+            "mean_operator_log_odds_shift": 1.3555,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 15,
+            "valid_pairs": 32
+          },
+          "plain-gap+1": {
+            "both_right": 0,
+            "forward_flip": 18,
+            "mean_operator_log_odds_shift": 1.4805,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 14,
+            "valid_pairs": 32
+          },
+          "plain-gap+12": {
+            "both_right": 0,
+            "forward_flip": 17,
+            "mean_operator_log_odds_shift": 1.5117,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 15,
+            "valid_pairs": 32
+          },
+          "plain-gap-1": {
+            "both_right": 13,
+            "forward_flip": 19,
+            "mean_operator_log_odds_shift": 1.4219,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 13,
+            "valid_pairs": 32
+          },
+          "plain-gap-12": {
+            "both_right": 17,
+            "forward_flip": 15,
+            "mean_operator_log_odds_shift": 1.3438,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 17,
+            "valid_pairs": 32
+          },
+          "python-gap+0": {
+            "both_right": 15,
+            "forward_flip": 15,
+            "mean_operator_log_odds_shift": 0.8594,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 17,
+            "valid_pairs": 32
+          },
+          "python-gap+1": {
+            "both_right": 7,
+            "forward_flip": 10,
+            "mean_operator_log_odds_shift": 0.8242,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 22,
+            "valid_pairs": 32
+          },
+          "python-gap+12": {
+            "both_right": 3,
+            "forward_flip": 14,
+            "mean_operator_log_odds_shift": 0.791,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 18,
+            "valid_pairs": 32
+          },
+          "python-gap-1": {
+            "both_right": 14,
+            "forward_flip": 14,
+            "mean_operator_log_odds_shift": 0.7988,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 18,
+            "valid_pairs": 32
+          },
+          "python-gap-12": {
+            "both_right": 14,
+            "forward_flip": 15,
+            "mean_operator_log_odds_shift": 0.7715,
+            "pairs": 32,
+            "reverse_flip": 0,
+            "same": 17,
+            "valid_pairs": 32
+          }
+        },
+        "checkpoint_sha256": "5b03132b32e4ac24c3995799de2b3bd0835c167999bdd43f6873af0e9ed753f5",
+        "eval_receipt_sha256": {
+          "answers": "a0293079c14ecd15bd5d5f89117eb5f4623f78d04e61b276f39aa0494f00dd86",
+          "ranking": "ccad709e1bcd19abc1cb06069c141018fe07871dfa1a89d88d21bec6ce04c9dd"
+        },
+        "operator_shift_auc": {
+          "plain:-gap+1": 0.4795,
+          "plain:-gap+12": 0.4839,
+          "plain:-gap-1": 0.4956,
+          "plain:-gap-12": 0.5322,
+          "plain:absolute-1": 0.4875,
+          "plain:absolute-12": 0.5081,
+          "python:-gap+1": 0.5244,
+          "python:-gap+12": 0.5439,
+          "python:-gap-1": 0.5171,
+          "python:-gap-12": 0.5415,
+          "python:absolute-1": 0.5208,
+          "python:absolute-12": 0.5427
+        }
+      }
+    }
+  },
+  "starting_weights_sha256": {
+    "weights-00001.safetensors": "88c0e9aa5956005c794faaee7970bed20e8ef4783e57d4e83876fd5fe962c053",
+    "weights-00002.safetensors": "7e6b5b61319207283b1c31d76b013b4b9ee2594e08b3b52777e35f5c3666e359",
+    "weights-00003.safetensors": "a1cf1c0e37ff3039808c6dc5bf74c6896c7bc0f0c937fe9c3de6fecbb8caabe5"
+  }
+}

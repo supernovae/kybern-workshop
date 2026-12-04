@@ -1,0 +1,432 @@
+{
+  "packed_audit": {
+    "changed_auxiliary_targets": 4096,
+    "non_target_tokens_identical": true,
+    "same_supervision_masks": true,
+    "supervision_targets": 49152,
+    "total_packed": 2359297
+  },
+  "panel_sha256": {
+    "change": "6f19648bb5c9372c23e56ebef674b761195074339cbceac8e0523bb10d5f10d1",
+    "order": "cb7ec422e641fe4dbcdc56995aad2027d6e1d8c1154e57a39e82c500e1ace0f2"
+  },
+  "protocol_sha256": "4ce2878d2d2462c42aec0279fc12994cba01964c89c8febf0e62958f5484fe39",
+  "seeds": {
+    "43": {
+      "change": {
+        "checkpoints": {
+          "384": {
+            "applied_targets": 32910,
+            "cells": {
+              "-12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 64,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "-1": {
+                "both_right": 1,
+                "flips": 63,
+                "joint_exact": 64,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "0": {
+                "both_right": 63,
+                "flips": 63,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "1": {
+                "both_right": 0,
+                "flips": 63,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "12": {
+                "both_right": 0,
+                "flips": 62,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              }
+            },
+            "checkpoint_sha256": "0a07a04593fd53fd19b2a037b6cef680b9869a043336a3e23af6441de5dc72e2",
+            "packed_positions": 1572864,
+            "receipt_sha256": "413bf5148596def2ec7d138b591ad0bb834a2719b240f9ed4dd7502d765d7ccc"
+          },
+          "768": {
+            "applied_targets": 65534,
+            "cells": {
+              "-12": {
+                "both_right": 0,
+                "flips": 56,
+                "joint_exact": 39,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "-1": {
+                "both_right": 0,
+                "flips": 62,
+                "joint_exact": 40,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "0": {
+                "both_right": 64,
+                "flips": 64,
+                "joint_exact": 13,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "1": {
+                "both_right": 2,
+                "flips": 62,
+                "joint_exact": 12,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "12": {
+                "both_right": 3,
+                "flips": 61,
+                "joint_exact": 16,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              }
+            },
+            "checkpoint_sha256": "966a9204f4797441c4c97559cd897ada92296e1041e8f8687d107c45bcf27d85",
+            "packed_positions": 3145728,
+            "receipt_sha256": "98c583137f14230dfd3bea347f2dfb47993a036b7034d892be93303392c0e1de"
+          }
+        },
+        "starting_weights": {
+          "weights-00001.safetensors": "82e362f0310a85af8513064813873879069c446ceb11a507f71c43402137a517"
+        }
+      },
+      "order": {
+        "checkpoints": {
+          "384": {
+            "applied_targets": 32910,
+            "cells": {
+              "-12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 16,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "-1": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 8,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "0": {
+                "both_right": 64,
+                "flips": 64,
+                "joint_exact": 61,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "1": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              }
+            },
+            "checkpoint_sha256": "cba390653b4ddbd0ef37419c97bad89b44d1242b14947d906497ad8bfc7aeecb",
+            "packed_positions": 1572864,
+            "receipt_sha256": "4cbf264b455fce1db68e0e9792eef02eccc40ec9a96854ba2f15938f03a11ed1"
+          },
+          "768": {
+            "applied_targets": 65534,
+            "cells": {
+              "-12": {
+                "both_right": 0,
+                "flips": 51,
+                "joint_exact": 26,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "-1": {
+                "both_right": 0,
+                "flips": 60,
+                "joint_exact": 18,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "0": {
+                "both_right": 62,
+                "flips": 62,
+                "joint_exact": 49,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "1": {
+                "both_right": 5,
+                "flips": 59,
+                "joint_exact": 2,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "12": {
+                "both_right": 10,
+                "flips": 54,
+                "joint_exact": 6,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              }
+            },
+            "checkpoint_sha256": "75e1b6969a7cea9cb4eacaba27b83af75d0b0236a64ccb09b4bb5477e8a07af2",
+            "packed_positions": 3145728,
+            "receipt_sha256": "b483b5f90826b2ea3a61d694464803d1eddc3cabb91a737a02c6f3d7afe388d8"
+          }
+        },
+        "starting_weights": {
+          "weights-00001.safetensors": "82e362f0310a85af8513064813873879069c446ceb11a507f71c43402137a517"
+        }
+      }
+    },
+    "47": {
+      "change": {
+        "checkpoints": {
+          "384": {
+            "applied_targets": 32796,
+            "cells": {
+              "-12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 12,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "-1": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 17,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "0": {
+                "both_right": 64,
+                "flips": 64,
+                "joint_exact": 5,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "1": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 43,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 49,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              }
+            },
+            "checkpoint_sha256": "d3a684cb3ede00db4daa954d7a8203374a94f496391b5976f59388b50721738f",
+            "packed_positions": 1572864,
+            "receipt_sha256": "af689c7729553162f1a9d4f3f25ce8c6e98a4fbfae99f2a1fafdf2b00b661efa"
+          },
+          "768": {
+            "applied_targets": 65554,
+            "cells": {
+              "-12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 57,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "-1": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 53,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "0": {
+                "both_right": 64,
+                "flips": 64,
+                "joint_exact": 20,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "1": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              }
+            },
+            "checkpoint_sha256": "9c6e2b24566e26b2d272ebde41993937b4f010b2e67cd0b02c5793a12a8ce1b5",
+            "packed_positions": 3145728,
+            "receipt_sha256": "1032d44d8c358fbb9bd8ad077e06affdb6dbe9f0bb9bbee0ef18ba4f70c2ea38"
+          }
+        },
+        "starting_weights": {
+          "weights-00001.safetensors": "27e08c5315b8541df7facc7010080a712399b7950c2d1b88a615825254e4658c"
+        }
+      },
+      "order": {
+        "checkpoints": {
+          "384": {
+            "applied_targets": 32796,
+            "cells": {
+              "-12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 24,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "-1": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 12,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "0": {
+                "both_right": 64,
+                "flips": 64,
+                "joint_exact": 59,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "1": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              }
+            },
+            "checkpoint_sha256": "fdd59f9a91cdf6c4efeaea1d7b130b5513ee18cee9bc75cc93237be860aec944",
+            "packed_positions": 1572864,
+            "receipt_sha256": "874e773610348b2a0380008317eea3a8d4b56b2ed0cb975013a772093ecb6903"
+          },
+          "768": {
+            "applied_targets": 65554,
+            "cells": {
+              "-12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 48,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "-1": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 39,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "0": {
+                "both_right": 64,
+                "flips": 64,
+                "joint_exact": 31,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "1": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              },
+              "12": {
+                "both_right": 0,
+                "flips": 64,
+                "joint_exact": 0,
+                "pairs": 64,
+                "reverse": 0,
+                "valid": 64
+              }
+            },
+            "checkpoint_sha256": "f86d26369fb6b548b777bafe99d21d915d41b4d08aec886dce45d2ec6e473bd1",
+            "packed_positions": 3145728,
+            "receipt_sha256": "4e428b3412902a727c349b2cb622c7974062053fa05c636e62125eee81d8af7e"
+          }
+        },
+        "starting_weights": {
+          "weights-00001.safetensors": "27e08c5315b8541df7facc7010080a712399b7950c2d1b88a615825254e4658c"
+        }
+      }
+    }
+  }
+}
