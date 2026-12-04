@@ -87,3 +87,35 @@ If reopened, hold both records and their order fixed and change only which stati
 | Balanced / 47 | 5be3b9bdba7f4766ad5e900630f4e0dd | 588c6a782e5e2da6c755b0a873706dfa4b2e12ec22c3df25780e79e7367f79ac |
 
 SHA-256: frozen evaluation 69a0d87114ccd7df1d87ec94581fc7dc7ba305012e260eb0aac81f179dbc0084; fixed corpus 6e36b1ea5a9c1c6d2d8526fb360472ff9d066b06b6ef16f42bbc925ca8d53114; balanced corpus 6e1555809eead971d728228a358a9f228653f7ddf8192dda58e79ac2111fa9e9; shared prepared supervision mask ad4854531d173ddc9097707ef043345466262f19a6fd05981d8affc84fd0b1a2.
+
+## Matched training test: hold records fixed and change only the question
+
+**Decision: stop scaling this station curriculum as written.** Teaching both queries per context did not produce reliable answer switching at this budget, and one seed lost eight of 32 on the binary inequality control. This does not rule out the ability at larger capacities or with a different representation.
+
+The checkpoint-only development screen first held the records and ticket fixed and changed the queried key. On 32 disagreement pairs, the two fixed seeds and one balanced seed got zero both right; balanced seed 43 got seven right with familiar wording and four with rewritten wording. All four got all 32 familiar agreement pairs right. A query-blind deterministic rule can score 96/128 individual answers in this balanced construction, but never both answers on a disagreement pair.
+
+The matched training study used 4,992 distinct ordered record contexts with two ticket-tagged views each, and 14,592 unchanged fact and format rows per arm. The repeat arm asked the same key twice for each context; the contrast arm asked each key once. Counts by requested key, position and ordered bit configuration matched. Initialization payloads and prepared supervision masks matched within seed. Answer labels differed on 2,496 rows by design; total counts and applied budgets matched. Both seeds, both arms completed 768 updates and 49,152 applied answer/stop targets with verified full endpoints on the same 10.15M BF16 hybrid and ROCm runtime described above. This compares contrast coverage, not adjacency or memory layout.
+
+On a new frozen 352-item panel with previously unseen station keys, the prior gate required at least 24/32 both-right disagreement pairs, at least eight more than repeat, at least 28/32 agreement pairs, and no loss over four on any retention control, in both seeds. Alternate phrasing reused the same held-out contexts.
+
+| Measure | Seed 43 repeat �w^~)�v contrast | Seed 47 repeat!� contrast |
+| --- | ---: | ---: |
+| Familiar wording, disagreement pairs both right | 2 �w^~)�v 0 / 32 | 0!� 0 / 32 |
+| Familiar wording, agreement pairs both right | 32!� 32 / 32 | 32!� 32 / 32 |
+| Familiar wording, individual answers | 98 �w^~)�v 96 / 128 | 96!� 96 / 128 |
+| Rewritten wording, disagreement pairs both right | 0 �w^~)�v 0 / 32 | 0!� 0 / 32 |
+| Rewritten wording, agreement pairs both right | 16!� 16 / 32 | 32!� 16 / 32 |
+| No-context common facts | 29 �w^~)�v 30 / 32 | 32 �w^~)�v 31 / 32 |
+| No-context rare facts | 27!� 27 / 32 | 25!� 27 / 32 |
+| Binary inequality | 24 �w^~)�v 24 / 32 | 32 �w^~)�v 24 / 32 |
+
+Neither contrast model changed its generated bit on any of the 32 familiar disagreement pairs. Retain the paired test and common/rare recall as separate measurements. Before spending more compute on this curriculum, qualify a simpler one-token key or explicit record-selector positive control on novel instances, then test transfer to the station format. No production knobs changed.
+
+| Arm / seed | Run ID | Verified checkpoint SHA-256 |
+| --- | --- | --- |
+| Repeat / 43 | bbfde618c0a64df39f5df9ae42e24b31 | 1b06f67ae998c1260d8942301d34f3300b1cd30ac74431cad132b1e465529649 |
+| Contrast / 43 | 60a9751799c0424290e68bda711f85ea | af2164c762af0a3092a094756cc9929bb08105763a9b922ab44c0031e623a6fe |
+| Repeat / 47 | 4a114817c7ad48c297913324f281b54a | 8492a4d3f6416b369de2264614ae70ab83726f4d2d8c052be5b359ebb163117f |
+| Contrast / 47 | 02614636749242378634a46ac01bfaef | 1860496c00404a9c2c16ba34b585946d273f4abb1baaa67b5e1ebafb965ffbe6 |
+
+Frozen panel SHA-256: 44517640645b7dd860e8dd510c09ae682285c632446366eec39ce9319b8ec182. Repeat corpus: a07161dfdccd873f772d52dc51c1becdac44545b48f9d73d5c92b18d46280095. Contrast corpus: b34c131a9a7eb2ee75482dbafd49940e27bf9e007de27c0726cbd89afe7a6a49. Shared supervision mask: c124cb93eb8aca0fc70209d7a9aa1ebb3cb9c5a8b1ae2ecb41455ba57e7da150.
