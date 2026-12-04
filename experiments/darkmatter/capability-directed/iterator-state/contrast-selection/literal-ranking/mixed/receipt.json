@@ -1,0 +1,82 @@
+{
+  "families": 24,
+  "near_overlap": {
+    "familiar/3": 24,
+    "one-new/0": 24
+  },
+  "novel_literals": [
+    "w_e",
+    "p_f",
+    "r_e",
+    "w_p",
+    "b_f",
+    "b_b",
+    "a_f",
+    "q_h",
+    "h_c",
+    "r_n",
+    "a_c",
+    "e_h",
+    "e_a",
+    "e_g",
+    "q_r",
+    "q_m",
+    "q_a",
+    "p_a",
+    "r_d",
+    "w_w",
+    "p_s",
+    "w_m",
+    "c_b",
+    "r_f"
+  ],
+  "panel_sha256": "d09b7e9f6f921c2ad93c2d809bd8fa948ce64024babf23c8e9f4fcbc73285790",
+  "previous_probe_receipt_sha256": "c15810f552adaebc3819ef8ff50c6d569d5691e1e13e190b7c1379d3cd383183",
+  "rows": 144,
+  "rows_sha256": "2c4a32b49716a51b696e678d9a5041f8c62830f36eb7811dd231f6e8a0d8677d",
+  "scanned_distinct_lists": 31960,
+  "seed": 529673,
+  "source_hashes": {
+    "contrast-proximity/far/answers.json": {
+      "distinct_lists": 253,
+      "rows": 896,
+      "sha256": "ca941f79b99e51944599be2b89e542f8b4101d2affed05df50b7d5c5e64a2357"
+    },
+    "contrast-proximity/far/train.jsonl": {
+      "distinct_lists": 14968,
+      "rows": 32768,
+      "sha256": "b74ad9389d9234cb5a1d2dbf3f05b6a57c96ea3bbbf857dffb0bf96d2611e589"
+    },
+    "contrast.order.jsonl": {
+      "distinct_lists": 16384,
+      "rows": 32768,
+      "sha256": "64a7837aa3886771752e265abbbd523c9805708b3e46c91e2200e2643c16ab88"
+    },
+    "development.audit-rows.jsonl": {
+      "distinct_lists": 96,
+      "rows": 384,
+      "sha256": "0c9f940fdcef07c7369aabeee4c3b9f04a4a7b10f6134ace8f6d4cfeb30bcd7a"
+    },
+    "final.audit-rows.jsonl": {
+      "distinct_lists": 288,
+      "rows": 1152,
+      "sha256": "1ca591398156e8bacf65d0514ffeb6b78a85e7e96bc7a15552dce0e83f16a805"
+    },
+    "name-diversity-scale/transfer.answers.json": {
+      "distinct_lists": 190,
+      "rows": 768,
+      "sha256": "f863ef4c4af9a92919e03f26f889d73661369b1c89a6b4f25f0ae4b77ac8be4d"
+    },
+    "pool.jsonl": {
+      "distinct_lists": 16384,
+      "rows": 65536,
+      "sha256": "db68cd27f452dcfc00c9f9c04159e743c0b84c2f0304bad45e912626a668aa1c"
+    },
+    "preserve.order.jsonl": {
+      "distinct_lists": 16384,
+      "rows": 32768,
+      "sha256": "9c1434566c78a91891eb3f093e5f585460523cb6c3a65370f11db3786af38fc6"
+    }
+  },
+  "tokenizer_sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0"
+}

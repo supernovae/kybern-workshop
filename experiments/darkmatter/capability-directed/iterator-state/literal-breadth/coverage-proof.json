@@ -1,0 +1,163 @@
+{
+  "eval_strata": {
+    "development": {
+      "common": {
+        "cp_code_correct_rows": 36,
+        "designated_literal_in_train_source": true,
+        "designated_literal_in_train_targets": true,
+        "designated_literal_types": 8,
+        "families": 12,
+        "number_of_new_token_positions": {
+          "0": 8
+        }
+      },
+      "new-position": {
+        "cp_code_correct_rows": 36,
+        "designated_literal_in_train_source": false,
+        "designated_literal_in_train_targets": false,
+        "designated_literal_types": 12,
+        "families": 12,
+        "number_of_new_token_positions": {
+          "1": 12
+        }
+      },
+      "recombined": {
+        "cp_code_correct_rows": 36,
+        "designated_literal_in_train_source": false,
+        "designated_literal_in_train_targets": false,
+        "designated_literal_types": 8,
+        "families": 12,
+        "number_of_new_token_positions": {
+          "0": 8
+        }
+      },
+      "source-only": {
+        "cp_code_correct_rows": 36,
+        "designated_literal_in_train_source": true,
+        "designated_literal_in_train_targets": false,
+        "designated_literal_types": 8,
+        "families": 12,
+        "number_of_new_token_positions": {
+          "0": 8
+        }
+      }
+    },
+    "final": {
+      "common": {
+        "cp_code_correct_rows": 72,
+        "designated_literal_in_train_source": true,
+        "designated_literal_in_train_targets": true,
+        "designated_literal_types": 8,
+        "families": 24,
+        "number_of_new_token_positions": {
+          "0": 8
+        }
+      },
+      "new-position": {
+        "cp_code_correct_rows": 72,
+        "designated_literal_in_train_source": false,
+        "designated_literal_in_train_targets": false,
+        "designated_literal_types": 24,
+        "families": 24,
+        "number_of_new_token_positions": {
+          "1": 24
+        }
+      },
+      "recombined": {
+        "cp_code_correct_rows": 72,
+        "designated_literal_in_train_source": false,
+        "designated_literal_in_train_targets": false,
+        "designated_literal_types": 16,
+        "families": 24,
+        "number_of_new_token_positions": {
+          "0": 16
+        }
+      },
+      "source-only": {
+        "cp_code_correct_rows": 72,
+        "designated_literal_in_train_source": true,
+        "designated_literal_in_train_targets": false,
+        "designated_literal_types": 8,
+        "families": 24,
+        "number_of_new_token_positions": {
+          "0": 8
+        }
+      }
+    }
+  },
+  "matching_training_source_sets_exclude_eval_triples": true,
+  "receipt_sha256": "b2b03932f676e050b2afaae4a0545ac84219abde7e1a7a74816fdf56504c41dd",
+  "schema": 1,
+  "training": {
+    "narrow": {
+      "labels_by_position": [
+        [
+          408
+        ],
+        [
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75
+        ],
+        [
+          66
+        ],
+        [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87
+        ],
+        [
+          10
+        ]
+      ],
+      "source_sets": 16381,
+      "target_types": 16
+    },
+    "wide": {
+      "labels_by_position": [
+        [
+          408
+        ],
+        [
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75
+        ],
+        [
+          66
+        ],
+        [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87
+        ],
+        [
+          10
+        ]
+      ],
+      "source_sets": 16381,
+      "target_types": 32
+    }
+  }
+}

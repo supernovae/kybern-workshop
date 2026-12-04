@@ -1,0 +1,309 @@
+{
+  "audit_sha256": "0c0691fd9527673caa7b5d56e4e10b110ba5211ce15b65436bcff098c11e6258",
+  "checked_rows": 576,
+  "exact_prior_lists_rejected": true,
+  "familiar_triples_in_history": 17242,
+  "familiar_triples_possible": 17296,
+  "families": 24,
+  "historical_lists": 31912,
+  "names_used": [
+    [
+      "block",
+      "it",
+      "alias"
+    ],
+    [
+      "block",
+      "ne",
+      "lanes"
+    ],
+    [
+      "block",
+      "st",
+      "point"
+    ],
+    [
+      "block",
+      "st",
+      "words"
+    ],
+    [
+      "block",
+      "tr",
+      "point"
+    ],
+    [
+      "items",
+      "al",
+      "lanes"
+    ],
+    [
+      "items",
+      "al",
+      "point"
+    ],
+    [
+      "items",
+      "al",
+      "words"
+    ],
+    [
+      "items",
+      "it",
+      "alias"
+    ],
+    [
+      "items",
+      "ne",
+      "lanes"
+    ],
+    [
+      "items",
+      "ne",
+      "words"
+    ],
+    [
+      "items",
+      "st",
+      "lanes"
+    ],
+    [
+      "items",
+      "st",
+      "point"
+    ],
+    [
+      "items",
+      "st",
+      "words"
+    ],
+    [
+      "items",
+      "tr",
+      "point"
+    ],
+    [
+      "kwwone",
+      "a",
+      "b"
+    ],
+    [
+      "kwwone",
+      "x",
+      "i"
+    ],
+    [
+      "lanes",
+      "al",
+      "point"
+    ],
+    [
+      "lanes",
+      "al",
+      "words"
+    ],
+    [
+      "lanes",
+      "it",
+      "alias"
+    ],
+    [
+      "point",
+      "it",
+      "alias"
+    ],
+    [
+      "point",
+      "ne",
+      "words"
+    ],
+    [
+      "point",
+      "st",
+      "lanes"
+    ],
+    [
+      "rrstru",
+      "a",
+      "b"
+    ],
+    [
+      "rrstru",
+      "i",
+      "m"
+    ],
+    [
+      "rrstru",
+      "z",
+      "x"
+    ],
+    [
+      "upcexy",
+      "a",
+      "b"
+    ],
+    [
+      "upcexy",
+      "m",
+      "i"
+    ],
+    [
+      "upcexy",
+      "m",
+      "z"
+    ],
+    [
+      "upcexy",
+      "z",
+      "m"
+    ],
+    [
+      "uteyse",
+      "a",
+      "b"
+    ],
+    [
+      "uteyse",
+      "i",
+      "m"
+    ],
+    [
+      "uteyse",
+      "i",
+      "x"
+    ],
+    [
+      "uteyse",
+      "m",
+      "i"
+    ],
+    [
+      "uteyse",
+      "x",
+      "m"
+    ],
+    [
+      "values",
+      "a",
+      "b"
+    ],
+    [
+      "values",
+      "i",
+      "m"
+    ],
+    [
+      "values",
+      "i",
+      "x"
+    ],
+    [
+      "values",
+      "m",
+      "i"
+    ],
+    [
+      "values",
+      "m",
+      "z"
+    ],
+    [
+      "values",
+      "x",
+      "i"
+    ],
+    [
+      "values",
+      "x",
+      "m"
+    ],
+    [
+      "values",
+      "z",
+      "m"
+    ],
+    [
+      "values",
+      "z",
+      "x"
+    ],
+    [
+      "words",
+      "al",
+      "lanes"
+    ],
+    [
+      "words",
+      "al",
+      "point"
+    ],
+    [
+      "words",
+      "it",
+      "alias"
+    ],
+    [
+      "words",
+      "st",
+      "lanes"
+    ]
+  ],
+  "novel_literals_absent_from_all_scanned_sources": true,
+  "panel_sha256": "ab7ddec5936b57207924be41adfe4749244fff4a47012c8e3c34282957137fc6",
+  "queried_values_once_per_value_stratum": 48,
+  "rejections": {
+    "list_overlap": 14
+  },
+  "schema": 1,
+  "scope": {
+    "contrast-proximity/far/answers.json": {
+      "distinct_lists": 253,
+      "rows": 896,
+      "sha256": "ca941f79b99e51944599be2b89e542f8b4101d2affed05df50b7d5c5e64a2357"
+    },
+    "contrast-proximity/far/train.jsonl": {
+      "distinct_lists": 14968,
+      "rows": 32768,
+      "sha256": "b74ad9389d9234cb5a1d2dbf3f05b6a57c96ea3bbbf857dffb0bf96d2611e589"
+    },
+    "contrast.order.jsonl": {
+      "distinct_lists": 16384,
+      "rows": 32768,
+      "sha256": "64a7837aa3886771752e265abbbd523c9805708b3e46c91e2200e2643c16ab88"
+    },
+    "development.audit-rows.jsonl": {
+      "distinct_lists": 96,
+      "rows": 384,
+      "sha256": "0c9f940fdcef07c7369aabeee4c3b9f04a4a7b10f6134ace8f6d4cfeb30bcd7a"
+    },
+    "final.audit-rows.jsonl": {
+      "distinct_lists": 288,
+      "rows": 1152,
+      "sha256": "1ca591398156e8bacf65d0514ffeb6b78a85e7e96bc7a15552dce0e83f16a805"
+    },
+    "name-diversity-scale/transfer.answers.json": {
+      "distinct_lists": 190,
+      "rows": 768,
+      "sha256": "f863ef4c4af9a92919e03f26f889d73661369b1c89a6b4f25f0ae4b77ac8be4d"
+    },
+    "pool.jsonl": {
+      "distinct_lists": 16384,
+      "rows": 65536,
+      "sha256": "db68cd27f452dcfc00c9f9c04159e743c0b84c2f0304bad45e912626a668aa1c"
+    },
+    "preserve.order.jsonl": {
+      "distinct_lists": 16384,
+      "rows": 32768,
+      "sha256": "9c1434566c78a91891eb3f093e5f585460523cb6c3a65370f11db3786af38fc6"
+    }
+  },
+  "seed": 178783,
+  "selected_counts_by_stratum_and_overlapping_triples": {
+    "familiar/2": 3,
+    "familiar/3": 20,
+    "familiar/4": 1,
+    "novel/0": 24
+  },
+  "token_position_alignment": "all token positions; exact IDs outside names or values; unchanged answer boundary",
+  "tokenizer_sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0"
+}

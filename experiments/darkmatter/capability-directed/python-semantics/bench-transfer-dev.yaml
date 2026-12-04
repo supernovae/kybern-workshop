@@ -1,0 +1,11 @@
+name: darkmatter-python-semantics-transfer-dev
+repo_id: null
+revision: null
+data_file: bench-transfer-dev.jsonl
+data_sha256: 041a5bbece3d989784bee2012d5f1a82ec9fa1add5e86fd490bae18fb79d45de
+id_field: id
+prompt: "{prompt}"
+program: "{prompt}{completion}\n\n{test}\n"
+stop: ["\ndef ", "\nclass ", "\nassert ", "\n```"]
+max_new_tokens: 256
+source: Authored Kybern public development fixtures; not the final transfer set

@@ -1,0 +1,43 @@
+{
+  "checked_batches_per_pass": 1024,
+  "collator": "TokenBlockDataset.numpy_block, verified_prepared_block_order, Microbatch",
+  "indexed_passes": 2,
+  "input_position_mask_sha256": "317627eb2018ac0a9b509167dccbbf82f838fce3ad55a457134408eb130fcabc",
+  "marginal_token_counts_sha256": "175a7e2da769f0be1dacd744b97a843ba9d13930650e241236e8ab1c55cb4151",
+  "native_plans": {
+    "narrow": {
+      "arrays": {
+        "manifest.json": "99fead980072942bb65a5d1faefcdedab6775d7e424fd0566c13ae5c7fa93531",
+        "train.npy": "750e291ed76d1b7922b18647cfea8d2e985b1b7342b1d42d458c1a6aa68e4b2b",
+        "train_supervision.npy": "ab6d3f1ac1a2f3db7f08497e12e91c2be23458466fb3268f3c0a152490e48182",
+        "validation.npy": "baa9a77acb3be58931bee93ccf87ab268b5a8510ac3c0f0a5ed2ad1e45385cdd",
+        "validation_supervision.npy": "08071ca33ab9a584670aaac2bc3e57ca6471ed23cdb33b6600b936f45d899995"
+      },
+      "config_sha256": {
+        "43": "a7de3e6aa4a0d4e39715bc276b891acb636fb3e01795808200d38c508696f58e",
+        "47": "a0ce404a64481395ef41af325a63610ba717595eee2e1e34463b981ef80cd062"
+      }
+    },
+    "wide": {
+      "arrays": {
+        "manifest.json": "f2b9cced7940ad9e44fcec370f7de370e4221611da496c8ab5809c1d4a985456",
+        "train.npy": "71807c639bd78503ab9e33c5d402132e82427e6408f606d16d8a77861b8a5549",
+        "train_supervision.npy": "ab6d3f1ac1a2f3db7f08497e12e91c2be23458466fb3268f3c0a152490e48182",
+        "validation.npy": "baa9a77acb3be58931bee93ccf87ab268b5a8510ac3c0f0a5ed2ad1e45385cdd",
+        "validation_supervision.npy": "08071ca33ab9a584670aaac2bc3e57ca6471ed23cdb33b6600b936f45d899995"
+      },
+      "config_sha256": {
+        "43": "554dca9817f273df651482e3c03dee86d2f36b1e23852904448f00df59e36ace",
+        "47": "f239d67f9d99a50f6323942d14f301cc951e8d4b08881181f145700bec40d72a"
+      }
+    }
+  },
+  "nominal_positions": 8388608,
+  "paired_source_sha256": "45caf5e3d09188d288481b1831553ceac7d902d52f5e0d9172e3bc10abd8ed19",
+  "schema": 1,
+  "steps": 2048,
+  "supervision_mask_sha256": "70871043b41bde0bf587f1fb682eec7484b67b1e6466d43badcfab0c26adee6b",
+  "targets": 393216,
+  "targets_per_batch": 192,
+  "verified_against": "b2b03932f676e050b2afaae4a0545ac84219abde7e1a7a74816fdf56504c41dd"
+}

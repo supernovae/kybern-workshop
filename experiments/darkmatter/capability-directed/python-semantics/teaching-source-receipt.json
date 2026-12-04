@@ -1,0 +1,124 @@
+{
+  "count": 328,
+  "inventory_sha256": "cbefc2fd1f5da8ccbbf6ebffe61a9f4f5b914c4ee37512434d7ba3be492230f8",
+  "prior_dedup_keys": 8775,
+  "roots": {
+    "UtrechtUniversity/workshop-introduction-to-python": {
+      "accepted_for_screen_only": 8,
+      "credit": "Utrecht University Research Data Management support",
+      "excluded": {},
+      "notice_sha256": {
+        "LICENSE.md": "58ff1b8150b98aefe7bb28ea533d5d96c699f5ae2df1f3b96461a28b8c9eeb2f",
+        "README.md": "1a0b9abc71ed1e167a607a3c8514e35feca52c95bbc6a38671206d6aac37bb48"
+      },
+      "revision": "1dce3e4d016f169d4ac932cb679e45804fbe9e0e",
+      "totals": {
+        "docs": 19430
+      }
+    },
+    "annalenalamprecht/CoTaPP": {
+      "accepted_for_screen_only": 12,
+      "credit": "Anna-Lena Lamprecht and CoTaPP contributors",
+      "excluded": {},
+      "notice_sha256": {
+        "README.md": "a7877553ea5078b7d444b0c702b8619bd82a1d4c87b26f301ef292d04284430c"
+      },
+      "revision": "a2477a102fd079a418cc9ac44345eb0ffd7c3886",
+      "totals": {
+        "docs": 78163
+      }
+    },
+    "numpy/numpy": {
+      "accepted_for_screen_only": 143,
+      "credit": "NumPy developers",
+      "excluded": {
+        "too_short": 15
+      },
+      "notice_sha256": {
+        "LICENSE.txt": "a71740d1db015fd7e9d03304554231e47d5bd4712d7e9d43c14164219828db20",
+        "THANKS.txt": "588f9f1bbf03f1b2956334be22a8f94c09b3b98afad40c51eca04a5deae1b485"
+      },
+      "revision": "41eca088616efe2a4030b299397602f395ddf566",
+      "totals": {
+        "docs": 217589,
+        "reference": 132337
+      }
+    },
+    "pandas-dev/pandas": {
+      "accepted_for_screen_only": 92,
+      "credit": "pandas contributors",
+      "excluded": {},
+      "notice_sha256": {
+        "AUTHORS.md": "1f705bb2dcaf64f50ace724a0a1f0c02b8cf66e65f683203384fbea7249dbfd9",
+        "LICENSE": "9850f6b5bdef7346503065807b878deb8058b976c5c329f4c4d23bf4796ce9ae"
+      },
+      "revision": "2f8a5c46573458a94accaaed8f533b53b49bf4d3",
+      "totals": {
+        "docs": 385291,
+        "reference": 29802
+      }
+    },
+    "patmorin/ods": {
+      "accepted_for_screen_only": 7,
+      "credit": "Pat Morin / Open Data Structures project",
+      "excluded": {},
+      "notice_sha256": {
+        "COPYING": "381d100a6bf229ddeb088ba7fae439493906c149e86b2abc19c393fd8c3b5863"
+      },
+      "revision": "9d22c44906dda2017b2ef0c762025bee644b58aa",
+      "totals": {
+        "docs": 97316
+      }
+    },
+    "programminghistorian/jekyll": {
+      "accepted_for_screen_only": 35,
+      "credit": "Per lesson authors, DOI, canonical URL",
+      "excluded": {
+        "no_frontmatter": 5,
+        "not_verified_python_tag": 87
+      },
+      "notice_sha256": {
+        "README.md": "6700f0bf29ac1dc238c465b9039259c96841cb484b5c213ecb73354ef45e55e4",
+        "en/author-guidelines.md": "b8e9f78571a1f03a99095fae614d1b4f00831d851212ebf4cfdff131e8b891a0"
+      },
+      "revision": "2c2268605809c977920f2db9d37cfb801896b0c4",
+      "totals": {
+        "web": 355962
+      }
+    },
+    "python/peps": {
+      "accepted_for_screen_only": 0,
+      "credit": "Per-PEP authors and copyright statement",
+      "excluded": {
+        "exact_duplicate": 411,
+        "no_confirmed_pep_notice": 15,
+        "not_current_or_accepted": 322
+      },
+      "notice_sha256": {
+        "README.rst": "8619ac15342e50eda53d2e0dce124a31f6bd6d9bda4791e9b13acad8a9e6f717"
+      },
+      "revision": "11c90dd248b4d144a8ded297c40d14685087730f",
+      "totals": {}
+    },
+    "thinkcompute/thinkcompute.github.io": {
+      "accepted_for_screen_only": 31,
+      "credit": "Silvio Peroni, Ivan Heibi, Arcangelo Massari",
+      "excluded": {},
+      "notice_sha256": {
+        "CITATION.cff": "f372b913eaca2668551b7d9b6024124d39347c466fc3913630ce907f9b6c29b1",
+        "LICENSE": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+        "REUSE.toml": "b6eabd2805127134421b6726c67caf1c9987e982ca82eb47c655cc6a84bf51e8"
+      },
+      "revision": "4ab7b439524d495eb39aeae2258959ed77c02b10",
+      "totals": {
+        "docs": 155133
+      }
+    }
+  },
+  "tokenizer_sha256": "b3047a59bed53f10c8f42dd2b3aee23cb952b93fcd2347d5b11cc2d40305f2b8",
+  "totals": {
+    "docs": 952922,
+    "reference": 162139,
+    "web": 355962
+  }
+}

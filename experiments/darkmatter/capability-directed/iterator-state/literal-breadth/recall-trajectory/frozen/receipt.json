@@ -1,0 +1,11 @@
+{
+  "count": 96,
+  "excluded_panel_sha256": "94a8bec4d59be7723fad5a9005d690ecd19f96ad1319d6db4db1087ded390a38",
+  "frozen_receipt_sha256": "b2b03932f676e050b2afaae4a0545ac84219abde7e1a7a74816fdf56504c41dd",
+  "panel_sha256": "f05ae511299f746b25fdbf66d79cef8dd2ad5f47e6aaf8e066f34dee310f44a8",
+  "queries_per_variant_and_literal": 2,
+  "rows_per_query_mode_layout_variant": 2,
+  "rows_sha256": "92c3d43b141a3ea391b51140efea681b01676979e97ebad2294054c3655d1180",
+  "seed": 833564,
+  "tokenizer_sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0"
+}
