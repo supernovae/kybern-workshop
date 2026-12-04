@@ -184,3 +184,45 @@ would encode both cases in the same format: the answer changes for equal
 operands, and holds for unequal operands. Re-run against a matched control
 rather than adding more of this pairing recipe. See the
 [aggregate training and evaluation receipt](results/operator-invariance-20m.json).
+
+## ROCm micro-model: teach the condition explicitly
+
+A separate approximately 10M-parameter answer-only micro-model tested whether
+a supervised change bit would transfer to unhinted single-query comparisons.
+Each training group has two individual comparisons and one joint comparison.
+The two arms differ only in the first supervised bit in the joint response:
+the control repeats the strict comparison result, while the treatment predicts
+whether switching operators changes the answer. Training operands exclude
+multiples of 11; each held-out unequal query has a withheld anchor and a
+lesson-eligible second operand. Training gaps are 2, 4, 8, 16, or 32;
+development gaps are 1 and 12 in both directions, plus equality. This does
+not reuse the B70 panel or the original one-shot final.
+
+Saved masks matched: 49,152 supervised targets per full packed epoch, with
+only 4,096 auxiliary token values different. Each run used 768 steps and
+3,145,728 packed positions. Native supervised target counts matched between
+arms within seed (65,534 for seed 43 and 65,554 for seed 47 at step 768).
+Both arms started with byte-identical weights within seed.
+
+| Seed | Step | Auxiliary target | Equality both right /64 | False flips at gap 1 /128 | False flips at gap 12 /128 | Unequal both right /256 |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 43 | 384 | Strict result | 64 | 128 | 128 | 0 |
+| 43 | 384 | Answer changes | 63 | 126 | 126 | 1 |
+| 47 | 384 | Strict result | 64 | 128 | 128 | 0 |
+| 47 | 384 | Answer changes | 64 | 128 | 128 | 0 |
+| 43 | 768 | Strict result | 62 | 119 | 105 | 15 |
+| 43 | 768 | Answer changes | 64 | 124 | 117 | 5 |
+| 47 | 768 | Strict result | 64 | 128 | 128 | 0 |
+| 47 | 768 | Answer changes | 64 | 128 | 128 | 0 |
+
+All single-query outputs were binary. Both arms already scored at or near
+ceiling on equality at step 384, while usually flipping on unequal inputs.
+At the endpoint, the conditional bit did not improve unhinted comparisons:
+one seed regressed on unequal pairs and the other was unchanged. Exact joint
+output on the trained response format was partial, so this does not establish
+that a successfully learned conditional abstraction fails to transfer.
+This is a negative result for this auxiliary target, architecture and budget,
+not a reason to extrapolate to the B70 model. A next diagnostic should first
+verify reliable discrimination of equal from unequal with the auxiliary bit
+scored by itself, before asking whether it helps an unhinted query.
+See the [ROCm aggregate receipt](results/rocm-conditional-auxiliary.json).
