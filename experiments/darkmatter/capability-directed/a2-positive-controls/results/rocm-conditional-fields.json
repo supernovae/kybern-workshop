@@ -1,0 +1,496 @@
+{
+  "panel_sha256": {
+    "change": "6f19648bb5c9372c23e56ebef674b761195074339cbceac8e0523bb10d5f10d1",
+    "order": "cb7ec422e641fe4dbcdc56995aad2027d6e1d8c1154e57a39e82c500e1ace0f2"
+  },
+  "runs": {
+    "change-43-384": {
+      "checkpoint_sha256": "0a07a04593fd53fd19b2a037b6cef680b9869a043336a3e23af6441de5dc72e2",
+      "fields_by_signed_gap": {
+        "-1": {
+          "all_correct": 64,
+          "comparison_both": 64,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 64,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "-12": {
+          "all_correct": 64,
+          "comparison_both": 64,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 64,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "0": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 0,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 0,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "1": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 0,
+          "strict_correct": 0,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "12": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 0,
+          "strict_correct": 0,
+          "valid_first": 64,
+          "valid_triplet": 64
+        }
+      },
+      "receipt_sha256": "413bf5148596def2ec7d138b591ad0bb834a2719b240f9ed4dd7502d765d7ccc"
+    },
+    "change-43-768": {
+      "checkpoint_sha256": "966a9204f4797441c4c97559cd897ada92296e1041e8f8687d107c45bcf27d85",
+      "fields_by_signed_gap": {
+        "-1": {
+          "all_correct": 40,
+          "comparison_both": 40,
+          "first_correct": 58,
+          "first_ones": 6,
+          "n": 64,
+          "nonstrict_correct": 40,
+          "strict_correct": 46,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "-12": {
+          "all_correct": 39,
+          "comparison_both": 39,
+          "first_correct": 59,
+          "first_ones": 5,
+          "n": 64,
+          "nonstrict_correct": 39,
+          "strict_correct": 44,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "0": {
+          "all_correct": 13,
+          "comparison_both": 13,
+          "first_correct": 13,
+          "first_ones": 13,
+          "n": 64,
+          "nonstrict_correct": 28,
+          "strict_correct": 49,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "1": {
+          "all_correct": 12,
+          "comparison_both": 12,
+          "first_correct": 61,
+          "first_ones": 3,
+          "n": 64,
+          "nonstrict_correct": 15,
+          "strict_correct": 12,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "12": {
+          "all_correct": 16,
+          "comparison_both": 16,
+          "first_correct": 57,
+          "first_ones": 7,
+          "n": 64,
+          "nonstrict_correct": 23,
+          "strict_correct": 16,
+          "valid_first": 64,
+          "valid_triplet": 64
+        }
+      },
+      "receipt_sha256": "98c583137f14230dfd3bea347f2dfb47993a036b7034d892be93303392c0e1de"
+    },
+    "change-47-384": {
+      "checkpoint_sha256": "d3a684cb3ede00db4daa954d7a8203374a94f496391b5976f59388b50721738f",
+      "fields_by_signed_gap": {
+        "-1": {
+          "all_correct": 17,
+          "comparison_both": 17,
+          "first_correct": 61,
+          "first_ones": 3,
+          "n": 64,
+          "nonstrict_correct": 17,
+          "strict_correct": 20,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "-12": {
+          "all_correct": 12,
+          "comparison_both": 12,
+          "first_correct": 61,
+          "first_ones": 3,
+          "n": 64,
+          "nonstrict_correct": 12,
+          "strict_correct": 15,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "0": {
+          "all_correct": 5,
+          "comparison_both": 5,
+          "first_correct": 5,
+          "first_ones": 5,
+          "n": 64,
+          "nonstrict_correct": 47,
+          "strict_correct": 22,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "1": {
+          "all_correct": 43,
+          "comparison_both": 43,
+          "first_correct": 60,
+          "first_ones": 4,
+          "n": 64,
+          "nonstrict_correct": 47,
+          "strict_correct": 43,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "12": {
+          "all_correct": 49,
+          "comparison_both": 49,
+          "first_correct": 63,
+          "first_ones": 1,
+          "n": 64,
+          "nonstrict_correct": 50,
+          "strict_correct": 49,
+          "valid_first": 64,
+          "valid_triplet": 64
+        }
+      },
+      "receipt_sha256": "af689c7729553162f1a9d4f3f25ce8c6e98a4fbfae99f2a1fafdf2b00b661efa"
+    },
+    "change-47-768": {
+      "checkpoint_sha256": "9c6e2b24566e26b2d272ebde41993937b4f010b2e67cd0b02c5793a12a8ce1b5",
+      "fields_by_signed_gap": {
+        "-1": {
+          "all_correct": 53,
+          "comparison_both": 53,
+          "first_correct": 53,
+          "first_ones": 11,
+          "n": 64,
+          "nonstrict_correct": 53,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "-12": {
+          "all_correct": 57,
+          "comparison_both": 57,
+          "first_correct": 57,
+          "first_ones": 7,
+          "n": 64,
+          "nonstrict_correct": 57,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "0": {
+          "all_correct": 20,
+          "comparison_both": 20,
+          "first_correct": 20,
+          "first_ones": 20,
+          "n": 64,
+          "nonstrict_correct": 20,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "1": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 53,
+          "first_ones": 11,
+          "n": 64,
+          "nonstrict_correct": 11,
+          "strict_correct": 0,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "12": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 55,
+          "first_ones": 9,
+          "n": 64,
+          "nonstrict_correct": 9,
+          "strict_correct": 0,
+          "valid_first": 64,
+          "valid_triplet": 64
+        }
+      },
+      "receipt_sha256": "1032d44d8c358fbb9bd8ad077e06affdb6dbe9f0bb9bbee0ef18ba4f70c2ea38"
+    },
+    "order-43-384": {
+      "checkpoint_sha256": "cba390653b4ddbd0ef37419c97bad89b44d1242b14947d906497ad8bfc7aeecb",
+      "fields_by_signed_gap": {
+        "-1": {
+          "all_correct": 8,
+          "comparison_both": 8,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 8,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "-12": {
+          "all_correct": 16,
+          "comparison_both": 16,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 16,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "0": {
+          "all_correct": 61,
+          "comparison_both": 61,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 61,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "1": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 0,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 55,
+          "strict_correct": 0,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "12": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 0,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 51,
+          "strict_correct": 0,
+          "valid_first": 64,
+          "valid_triplet": 64
+        }
+      },
+      "receipt_sha256": "4cbf264b455fce1db68e0e9792eef02eccc40ec9a96854ba2f15938f03a11ed1"
+    },
+    "order-43-768": {
+      "checkpoint_sha256": "75e1b6969a7cea9cb4eacaba27b83af75d0b0236a64ccb09b4bb5477e8a07af2",
+      "fields_by_signed_gap": {
+        "-1": {
+          "all_correct": 18,
+          "comparison_both": 18,
+          "first_correct": 60,
+          "first_ones": 4,
+          "n": 64,
+          "nonstrict_correct": 18,
+          "strict_correct": 60,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "-12": {
+          "all_correct": 26,
+          "comparison_both": 26,
+          "first_correct": 59,
+          "first_ones": 5,
+          "n": 64,
+          "nonstrict_correct": 26,
+          "strict_correct": 59,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "0": {
+          "all_correct": 49,
+          "comparison_both": 49,
+          "first_correct": 62,
+          "first_ones": 2,
+          "n": 64,
+          "nonstrict_correct": 51,
+          "strict_correct": 62,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "1": {
+          "all_correct": 2,
+          "comparison_both": 2,
+          "first_correct": 2,
+          "first_ones": 2,
+          "n": 64,
+          "nonstrict_correct": 44,
+          "strict_correct": 2,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "12": {
+          "all_correct": 6,
+          "comparison_both": 6,
+          "first_correct": 6,
+          "first_ones": 6,
+          "n": 64,
+          "nonstrict_correct": 46,
+          "strict_correct": 6,
+          "valid_first": 64,
+          "valid_triplet": 64
+        }
+      },
+      "receipt_sha256": "b483b5f90826b2ea3a61d694464803d1eddc3cabb91a737a02c6f3d7afe388d8"
+    },
+    "order-47-384": {
+      "checkpoint_sha256": "fdd59f9a91cdf6c4efeaea1d7b130b5513ee18cee9bc75cc93237be860aec944",
+      "fields_by_signed_gap": {
+        "-1": {
+          "all_correct": 12,
+          "comparison_both": 12,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 12,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "-12": {
+          "all_correct": 24,
+          "comparison_both": 24,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 24,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "0": {
+          "all_correct": 59,
+          "comparison_both": 59,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 59,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "1": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 0,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 54,
+          "strict_correct": 0,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "12": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 0,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 48,
+          "strict_correct": 0,
+          "valid_first": 64,
+          "valid_triplet": 64
+        }
+      },
+      "receipt_sha256": "874e773610348b2a0380008317eea3a8d4b56b2ed0cb975013a772093ecb6903"
+    },
+    "order-47-768": {
+      "checkpoint_sha256": "f86d26369fb6b548b777bafe99d21d915d41b4d08aec886dce45d2ec6e473bd1",
+      "fields_by_signed_gap": {
+        "-1": {
+          "all_correct": 39,
+          "comparison_both": 39,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 39,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "-12": {
+          "all_correct": 48,
+          "comparison_both": 48,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 48,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "0": {
+          "all_correct": 31,
+          "comparison_both": 31,
+          "first_correct": 64,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 31,
+          "strict_correct": 64,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "1": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 0,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 25,
+          "strict_correct": 0,
+          "valid_first": 64,
+          "valid_triplet": 64
+        },
+        "12": {
+          "all_correct": 0,
+          "comparison_both": 0,
+          "first_correct": 0,
+          "first_ones": 0,
+          "n": 64,
+          "nonstrict_correct": 20,
+          "strict_correct": 0,
+          "valid_first": 64,
+          "valid_triplet": 64
+        }
+      },
+      "receipt_sha256": "4e428b3412902a727c349b2cb622c7974062053fa05c636e62125eee81d8af7e"
+    }
+  }
+}

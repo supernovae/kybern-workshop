@@ -226,3 +226,23 @@ not a reason to extrapolate to the B70 model. A next diagnostic should first
 verify reliable discrimination of equal from unequal with the auxiliary bit
 scored by itself, before asking whether it helps an unhinted query.
 See the [ROCm aggregate receipt](results/rocm-conditional-auxiliary.json).
+
+### Post-hoc check: did the added bit itself learn?
+
+Rescoring the saved joint responses by field required no inference or training.
+All 2,560 joint outputs were valid three-bit strings. On the conditional arm
+the first bit caught just 13/64 equal cases for seed 43 and 20/64 for seed 47
+at the endpoint, while falsely flagging 21/256 and 38/256 unequal cases.
+Overall first-bit accuracy was 248/320 and 238/320, below the 256/320 from
+always saying the answer does not change. Balanced accuracy was about 56%
+and 58% (50% for the constant baseline), so this was a weak signal, not a
+reliable condition. At step 384, seed 43 always predicted no change.
+
+The final two bits also depended strongly on operand order. For seed 47 in
+the conditional arm, both comparison bits were correct on 29/128 negative-gap
+and 92/128 positive-gap items at step 384, versus 110/128 and 0/128 at step
+768. The strict-result control also ended at 0/128 on positive-gap items.
+These observations do not identify a causal dependency between fields.
+The threshold for testing transfer from a learned auxiliary condition was
+not met. The [field-level aggregate receipt](results/rocm-conditional-fields.json)
+binds this post-hoc breakdown to the original evaluation files.
