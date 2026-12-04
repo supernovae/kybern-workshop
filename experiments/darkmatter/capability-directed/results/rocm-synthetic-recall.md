@@ -53,3 +53,37 @@ The two-station check named which station to answer for. With that station liste
 The next matched training test should vary where the queried record appears while keeping the same records, answers, and token budget. Require target sensitivity **and** distractor invariance. Do not change memory geometry to solve a behavior the models have not yet learned.
 
 Development panel SHA-256: cbf6e212a9f50c4756f8825789661cd1cf414b71aa04cbfe387623b91877e9ea (greedy), e5ca973368bff775162d6532caef909f738aaa5b447839d47362e23e086220ec (ranking), 6bd67c525d8c64b14a3e52adf786bfca836c882ceee9bf804b3f2b51d2fcef76 (reversed order). These checkpoints received no additional training.
+
+## Matched training test: does balancing record order teach selection?
+
+**Decision: do not promote record-order balancing alone.** The treatment removed the last-position advantage on the novel-key panel, but did not teach reliable query-conditioned selection. No production or memory-geometry changes followed.
+
+Four December 4 runs completed 768 updates each on the same RX 7900 XTX with the same BF16 hybrid, optimizer, tokenizer, validation corpus, and pinned Lab #847 runtime. The arms delivered identical masks and ordered answer/stop targets (49,152 targets across 24,576 rows). Step-zero weight payloads matched byte-for-byte within seed. The only arm difference was swapping the station records on 4,992 of 9,984 two-station rows. Fixed always asked about the last record; balanced crossed requested position with target bit and distractor bit for each of 32 query keys. The other 14,592 rows were identical. Shared validation did not adjudicate the new selection skill.
+
+The frozen 480-item panel crossed target bit, distractor bit and target position. Strict success requires all eight exact answers per key pair. The criteria set before launch were at least 12/16 strict novel-key cases, a gain of at least six cases in each seed, and no loss of more than four answers on any 32-item retention control.
+
+| Measure | Seed 43 fixed � balanced | Seed 47 fixed � balanced |
+| --- | ---: | ---: |
+| Strict seen keys | 0 � 2 / 16 | 0 � 0 / 16 |
+| Strict novel keys, primary | 0 � 1 / 16 | 0 � 0 / 16 |
+| Strict alternate wording and novel keys | 0 � 0 / 16 | 0 � 0 / 16 |
+| Novel-key individual answers | 96 � 100 / 128 | 96 � 96 / 128 |
+| Novel keys, target first | 32 � 49 / 64 | 32 � 48 / 64 |
+| Novel keys, target last | 64 � 51 / 64 | 64 � 48 / 64 |
+| Novel-key distractor-only flips that changed output | 32 � 28 / 64 | 32 � 32 / 64 |
+| No-context common fact recall | 32 � 32 / 32 | 32 � 32 / 32 |
+| No-context rare fact recall | 26 � 26 / 32 | 25 � 28 / 32 |
+| Binary inequality control | 32 � 32 / 32 | 32 � 32 / 32 |
+
+Both fixed runs copied the last bit on all 128 primary prompts. The balanced seed 47 matched logical AND on **128/128**: it said 1 only when both stations said 1, regardless of which station it was asked about. AND and last-bit copy each score 96/128 here; neither passes a complete group. Balanced seed 43 had mixed errors rather than a clean AND rule. Positional balance can **change the shortcut while leaving task success nearly unchanged**. The alternate slice also changes key identities and does not isolate wording. This experiment does not identify an Engram or PKM contribution, or show that bigger models would fail.
+
+If reopened, hold both records and their order fixed and change only which station the question asks about. Use both disagreeing bits (answer must change) and agreeing bits (answer must stay), reserve fresh keys and renderers, and keep the counterfactual success criteria. Another position-only sweep is not justified by these runs.
+
+| Arm / seed | Run ID | Verified endpoint SHA-256 |
+| --- | --- | --- |
+| Fixed / 43 | a65f9db4e6c44a6c9c2c5a830f2ad0dc | d4b69441cb14ab00d1ae93a268203a20ceb6808fb86a33cdd3b83d537e6f9e67 |
+| Balanced / 43 | 1572ced6de9d4c108111c93ea130c138 | e0f1146c71b4b251127feaa295df9208c82c312a5682791bf634a069f7f3b018 |
+| Fixed / 47 | 8c07e436d4b74fef8dcb00fd4356e906 | 4b039b7a1c79593c25bd003b2930f408fc563ce291299ae30db8711766ce6243 |
+| Balanced / 47 | 5be3b9bdba7f4766ad5e900630f4e0dd | 588c6a782e5e2da6c755b0a873706dfa4b2e12ec22c3df25780e79e7367f79ac |
+
+SHA-256: frozen evaluation 69a0d87114ccd7df1d87ec94581fc7dc7ba305012e260eb0aac81f179dbc0084; fixed corpus 6e36b1ea5a9c1c6d2d8526fb360472ff9d066b06b6ef16f42bbc925ca8d53114; balanced corpus 6e1555809eead971d728228a358a9f228653f7ddf8192dda58e79ac2111fa9e9; shared prepared supervision mask ad4854531d173ddc9097707ef043345466262f19a6fd05981d8affc84fd0b1a2.
