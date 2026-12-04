@@ -274,3 +274,47 @@ whether supplying the binding helps on a separate downstream state
 decision, with wrong-binding and irrelevant-record controls.
 
 CPU diagnostic summary SHA-256: `7880d3c0cb8ed379a1b1b6e101f8e31ce54d2d4429041e1382d7fb1e11328ef3`.
+
+## Exact binding before a fixed state decision
+
+No training was needed. Reuse the two direct-value checkpoints
+from the two-key study (same verified endpoints). Both pass 32/32
+fresh standalone tickets for the trained fixed inequality policy,
+but the reversed equality wording scores 1/32 and 0/32. Do not use
+these checkpoints to claim learned policy switching.
+
+A code lookup binds the raw target bit, not the outcome. Cross four
+pairs of key identities withheld from the two-key lessons, both
+record orders, target and distractor bits, and the independent
+reference bit in a 64-context CPU development grid. The true action
+is the XOR of the actual bound bit and the reference bit. Compare
+the existing standalone format with just the two operands
+(projection), and the same suffix after the full two-record context.
+In full context the first operand is missing, correct, or replaced
+by the distractor bit. Deduplicate equivalent prompts and score
+only 32 opposite-record cases for binding sensitivity.
+
+| Seed | Projection /64 | Full, unbound /64 | Full, correct /64 | Full, wrong /64 | Correct on disagreements /32 | Wrong follows substituted state /32 | Correct despite both distractor values /32 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 43 | 64 | 40 | 48 | 32 | 24 | 24 | 24 |
+| 47 | 64 | 32 | 48 | 32 | 24 | 24 | 24 |
+
+Full unbound scored 16/32 on disagreements in both seeds. Correct
+binding improved that to 24/32, but missed the predeclared 28/32
+bar, as did the wrong-binding and irrelevant-value controls. With
+the correct operand in full context, seed 43 failed all 16 cases
+where both comparison operands were 1; seed 47 failed all 16
+where both were 0. Neither of those failures occurs in the compact
+projection. Removing context changes several things at once
+(length, wording and exposure to irrelevant bits), so this does
+not identify a specific mechanism.
+
+Keep the compact operand projection as a scoped integration
+positive control, not as evidence of general tool use. The entire
+fixed policy is computable with exact code; that implementation
+is the system baseline, not a result the model improves upon.
+Use a new state decision that needs interpretation before
+promoting a learned decision component.
+
+Panel SHA-256: `3725f67d90ebf857bde933fd2412ee3715cd5f3da753208c312e022a2d33155c`.
+Score summary SHA-256: `3e511cba204f34e2da28510c6adc1d9be03d5dfc52686b5c8eaa76d42248c6ff`.

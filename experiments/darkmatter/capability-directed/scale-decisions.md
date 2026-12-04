@@ -42,6 +42,13 @@ familiar-key control; require fresh-identity transfer before trying
 to compose it into record selection. Do not scale this as a
 candidate training recipe.
 
+[Exact binding plus a fixed decision](results/rocm-synthetic-recall.md#exact-binding-before-a-fixed-state-decision)
+passed 64/64 per seed when only the selected bit and reference reached
+the model. Keeping the raw records in the prompt cut both to 48/64;
+the opposite-record and irrelevant-value gates did not clear.
+Keep compact projection as a narrow control. Hold learned binding
+and prompt-only handoff for the larger recipe.
+
 ## Operating order
 
 1. **ROCm behavior lane:** cheaply qualify an existing model on a new panel before spending GPU time. Freeze the train/development/final splits and practical decision bars before any new training. Only advance a result when the same benefit appears in both seeds and the paired negative/retention control does not materially regress.
