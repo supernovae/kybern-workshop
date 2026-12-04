@@ -183,3 +183,35 @@ This does not rule out an internal representation.
 Frozen design SHA-256: `16052016d42b36d1a1a4f223b8e6c6497d4f8dda6a41dae421129106b8c36a63`.
 Native packing audit SHA-256: `93fc4916fa5af07895799eaf1618b374636426f2360368ca79b2dbaf0087e296`.
 Forced-choice summary SHA-256: `3486714ee1e8047752e8d7198f795dff37cdaf1f877ddccd40cbb47e514c3265`.
+
+
+## Can the two-key selector learn in isolation?
+
+Keep the same sparse model, seed-specific initial weights, 768
+updates and 49,152 applied targets. Replace the 14,592 background
+rows with additional selector examples: 24,576 selector documents
+instead of 9,984, preserving the 312 trained key pairs and frozen
+panel. The retest changes both selector dose and the presence of
+background tasks; it is a learnability control, not an estimate of
+mixture interference alone.
+
+| Seed | Seen /16 | New pair /39 | New keys /28 | Paired disagreements /332 |
+| ---: | ---: | ---: | ---: | ---: |
+| 43 | 0 | 0 | 0 | 0 |
+| 47 | 0 | 0 | 0 | 0 |
+
+Both endpoints always emitted the first slot (1,328/1,328).
+They also got none of the fact or inequality controls right, but
+those tasks are absent from training and their answer labels are
+outside this run's output alphabet. This is not a retention test.
+More exposure within this budget did not qualify this selector.
+Before changing model capacity, isolate the one-record key-match
+task to distinguish learning identity matching from using it to
+select a record.
+
+| Seed | Endpoint manifest SHA-256 | Greedy evaluation SHA-256 |
+| ---: | --- | --- |
+| 43 | `479c970134ff1fcce114112b87ae91c207bed6710437f9e4e86f4df2424ee5b1` | `7e2e4a3db0da9cde9d48e2775f9a58593490833f1ed5be0662dd355a7c4ca579` |
+| 47 | `6a555ccd78c6b91c047635ece3bf62249ef126589d43113f9ec0b8cf0d17ab5f` | `15e9bfde3fd7287a74e987f1d9bdbeb5a97d61f51910f2b3637025db17862d0e` |
+
+Frozen design SHA-256: `8176c3b7b1dcf219ac465304002d75fe1e0638917ed5fd6706acf86ba2d41cc6`.

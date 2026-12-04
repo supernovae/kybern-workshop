@@ -30,6 +30,11 @@ constant position. Hold this mixed lesson and sparse-geometry changes.
 Qualify the selection objective in isolation before attributing the
 failure to scale or spending a larger training budget.
 
+[Isolating the selector](results/rocm-synthetic-recall.md#can-the-two-key-selector-learn-in-isolation)
+at the same total budget still gave 0/16 exact seen groups in each
+seed. Keep the scale hold. Qualify one-record key matching before
+running another two-record mixture or tuning sparse density.
+
 ## Operating order
 
 1. **ROCm behavior lane:** cheaply qualify an existing model on a new panel before spending GPU time. Freeze the train/development/final splits and practical decision bars before any new training. Only advance a result when the same benefit appears in both seeds and the paired negative/retention control does not materially regress.
