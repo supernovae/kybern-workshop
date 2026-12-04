@@ -138,7 +138,10 @@ earlier execution gain is evidence of washout at that dose.
 
 ## Status
 
-Source anchors and model/mixture declarations plus the grading fixture are the first implementation
-slice. The scalable executable lesson generator, sealed source releases, and
-checkpoint scoring panel still need to land before the 256M pair. No training
-result is claimed.
+The **256M paired study has not launched**. The model and mixture declarations are unchanged.
+See the [run log](run-log.md) for the one-update ROCm qualification, the
+[24.576M paired diagnostic](diagnostic-24576m-status.md) for the completed
+loss and behavior results, and the [iterator study](../iterator-state/README.md)
+for the smaller controls. See the [artifact index](historical-artifacts.md)
+for the research snapshot and the [source tiers](python-source-tiers.md) for
+corpus sourcing decisions.
