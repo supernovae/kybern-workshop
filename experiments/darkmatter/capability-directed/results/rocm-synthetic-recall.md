@@ -119,3 +119,67 @@ Neither contrast model changed its generated bit on any of the 32 familiar disag
 | Contrast / 47 | 02614636749242378634a46ac01bfaef | 1860496c00404a9c2c16ba34b585946d273f4abb1baaa67b5e1ebafb965ffbe6 |
 
 Frozen panel SHA-256: 44517640645b7dd860e8dd510c09ae682285c632446366eec39ce9319b8ec182. Repeat corpus: a07161dfdccd873f772d52dc51c1becdac44545b48f9d73d5c92b18d46280095. Contrast corpus: b34c131a9a7eb2ee75482dbafd49940e27bf9e007de27c0726cbd89afe7a6a49. Shared supervision mask: c124cb93eb8aca0fc70209d7a9aa1ebb3cb9c5a8b1ae2ecb41455ba57e7da150.
+
+## Two one-token keys: select the record or return its value?
+
+This diagnostic asks whether the earlier failed station selector was
+limited by the key spelling or by emitting the value. Train four
+~10M sparse hybrid runs on the ROCm RX 7900 XTX: seeds 43 and 47
+for direct value (0/1) and explicit first/second slot (2/3). Both
+arms saw identical input tokens, record order and supervision masks.
+Exactly 9,984 packed targets changed, one answer per lookup document;
+14,592 fact/inequality documents stayed byte-identical. Each run
+finished 768 updates and 49,152 applied targets, verified at full
+resume level. Initial weight payloads matched within seed.
+
+The same literal key maps to the same single token ID in all three
+key locations in the rendered prompt. The 35 keys were split into 27
+used for lookup training and eight withheld from the lookup examples.
+Of the familiar-key pairs, 312 were used in training and 39 withheld.
+Every scored group crosses both queries and both record orders,
+holding each keys value fixed through the order swap. The frozen
+gate on canonical disagreement groups was 14/16 exact seen, 33/39
+held-out pairs of familiar keys, and 24/28 groups with unseen keys,
+in both seeds. The opposite bit assignment was scored separately.
+
+| Arm | Seed | Seen /16 | New pair /39 | New keys /28 | Common /32 | Rare /32 | Inequality /32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| value | 43 | 0 | 0 | 0 | 32 | 28 | 32 |
+| slot | 43 | 0 | 0 | 0 | 32 | 24 | 32 |
+| value | 47 | 0 | 0 | 0 | 32 | 29 | 32 |
+| slot | 47 | 0 | 0 | 0 | 32 | 28 | 24 |
+
+Neither answer format cleared even the exact seen groups. On all
+1,328 lookup rows per checkpoint, both value models emitted the OR
+of the visible bits regardless of the query. Their 996/1,328 (75%)
+individual score therefore hides **0/332** paired disagreements.
+The slot runs always selected first (seed 43) or second (seed 47).
+A deterministic slot-to-value reader still returned zero complete
+disagreement pairs and exactly 75% individual value answers. This
+control does not show that slot supervision or one-token keys are
+sufficient, nor does it establish a capacity or sparse-memory limit.
+The earlier [CPython write-slot replay](../iterator-state/README.md#query-retarget-control)
+reproduced 170/256 and 0/256, so the instrument can distinguish a
+query-sensitive checkpoint from a constant on a separate task.
+
+
+A post-hoc native forced-choice scoring pass reused the four verified
+endpoints and 664 disagreement prompts per arm. No checkpoint ranked
+both answers correctly on any of 332 paired contexts; mean
+correct-direction log-odds shifts were under 0.002 nats in absolute
+value in every seed/arm/slice at the scorer's precision. We did not
+find a reliable query signal at the output that decoding was hiding.
+This does not rule out an internal representation.
+
+### Two-key artifact identity
+
+| Arm | Seed | Endpoint manifest SHA-256 | Greedy evaluation SHA-256 |
+| --- | ---: | --- | --- |
+| value | 43 | `c13f59fb27e7765102f58c8baa34df42cd7186379ed9376a1d6add06864f50ee` | `8776a893da7e7a1b2357bf18b8e73f299c6264c6387e6ef583dc7ccefd87713c` |
+| slot | 43 | `9416fc6a7d442852ce33c0f5a4569e6dc5ac51f5749172415093e70de66437c8` | `92fa3539598aaeba83c1e24d7d4a9d940a88633439cb131e733ac204da9a984a` |
+| value | 47 | `fb1ab13047f8f8057b029f0e966b3cedaaa2dbfe42ebe0b8c9eb21cbdea6d5e8` | `f981f99cc5bd893861fbf39d8986ce9723fb635322b6899a5767b4ecc0520ec1` |
+| slot | 47 | `3a816cc299f89aa5b50a22b1e9b0d918cc8f7684bb47ff7f56a78444d18af017` | `7d03553f16e524ea8246256aee5ef1fdef4374a354e468b143b6087f24d894d9` |
+
+Frozen design SHA-256: `16052016d42b36d1a1a4f223b8e6c6497d4f8dda6a41dae421129106b8c36a63`.
+Native packing audit SHA-256: `93fc4916fa5af07895799eaf1618b374636426f2360368ca79b2dbaf0087e296`.
+Forced-choice summary SHA-256: `3486714ee1e8047752e8d7198f795dff37cdaf1f877ddccd40cbb47e514c3265`.

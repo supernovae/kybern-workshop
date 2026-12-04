@@ -21,6 +21,15 @@ A 16-update BF16 smoke on the RX 7900 XTX verified a full checkpoint after 3,072
 
 The [synthetic recall qualification](results/rocm-synthetic-recall.md) reached 3132/32 common and 2427/32 rare recall on fresh tickets, but went 0/64 on strict live-value overrides in each seed. All greedy answers stayed identical with Engram bypassed. Keep this as a recall positive control; hold sparse density changes until the model demonstrates that it can select a supplied value instead of defaulting to a constant.
 
+
+The [two-key follow-up](results/rocm-synthetic-recall.md#two-one-token-keys-select-the-record-or-return-its-value)
+removed multi-token key ambiguity and split selecting a record from
+emitting its value. Neither arm passed an exact seen group in either
+seed: the direct models returned OR and the slot models picked a
+constant position. Hold this mixed lesson and sparse-geometry changes.
+Qualify the selection objective in isolation before attributing the
+failure to scale or spending a larger training budget.
+
 ## Operating order
 
 1. **ROCm behavior lane:** cheaply qualify an existing model on a new panel before spending GPU time. Freeze the train/development/final splits and practical decision bars before any new training. Only advance a result when the same benefit appears in both seeds and the paired negative/retention control does not materially regress.
