@@ -59,3 +59,42 @@ There was no positive recall signal to justify extra learned-delta intervention 
 | Tokenizer | `46e699fa068b95799dfb372328549870d14a60c9be8b90c7432cf7383a62e487` |
 | native step-300 manifest | `8b2c7275b5d3f9a3ca973be3778eb2a5cad9768fce035e0dd3a315658830ace6` |
 | full step-300 manifest | `9050e0bcbffdaba3faa19e89191e12de1e92780afd62728cea5f023230103a7e` |
+
+
+## Checkpoint follow-up: cue-specific ranking and retention
+
+No retraining. At each dose, pair 128 facts into 64 disjoint same-dose pairs, greedy-matching the log counts of the two answer tokens in the verified packed training stream, with first-token IDs distinct. Each two-token value appears once as the correct continuation and once as the foil. A constant preference for the more common value cannot make both cues correct or produce a nonzero pair-averaged log-likelihood margin. Score both candidates autoregressively using their own first token when evaluating the tail. The shared prefix check yielded exactly the same first-token logits for both continuations, and identity row reindexing reproduced output margins exactly. No final holdout was used.
+
+| Dose | Native first/whole-span strict pairs (of 64) | Fixed first/whole-span strict pairs (of 64) | Fixed whole-span cue margin | Fixed minus native whole-span margin |
+| ---: | ---: | ---: | --- | --- |
+| 0 | 1 / 2 | 2 / 2 | -0.0647 [-0.1638, +0.0280] | -0.0135 [-0.1645, +0.1322] |
+| 1 | 2 / 2 | 2 / 3 | -0.0377 [-0.1449, +0.0721] | -0.1055 [-0.2544, +0.0421] |
+| 4 | 3 / 6 | 3 / 5 | +0.0863 [-0.0108, +0.1851] | +0.1342 [-0.0316, +0.2935] |
+| 16 | 4 / 1 | 2 / 2 | +0.0383 [-0.0658, +0.1449] | +0.0171 [-0.1365, +0.1669] |
+| 64 | 2 / 4 | 4 / 4 | +0.0605 [-0.0400, +0.1689] | +0.0944 [-0.0694, +0.2671] |
+
+The margin is the mean correct-minus-foil sum of log probabilities across both cues, in nats. Intervals resample 64 disjoint pair units (5,000 bootstraps) and do not represent training-seed uncertainty. At dose 64, fixed full-minus-Engram-off was +0.0019 [-0.0035, +0.0073]; fixed full-minus-row-shift was +0.0048 [-0.0030, +0.0126]; fixed full-minus-PKM-off was +0.0026 [-0.0093, +0.0151]. These are support for the intended value relative to its paired foil, not the ground-truth-only NLL deltas above. Turning PKM off made the true value less surprising in the original test but did not reliably improve the cue-specific margin.
+
+To separate a terminal-only miss from a simple tag mismatch, reuse the same pair assignment and compare novel tags with each k=64 fact's first trainer-visible tag. All 128 of those exact short local sequences had appeared by update 26; this is a seen-tag control, not replay of the original full packed context. At updates 100/200/300 the same cohort had median 21/41.5/64 exposures, with a median 2/3/4 updates since last exposure. This is a regularly refreshed stream, not a clean retention-after-withdrawal study. Initialization is shown once because its weight shards matched.
+
+| Arm | Step | k=0 margin | k=64 unseen tag margin (strict pairs) | k=64 seen tag margin (strict pairs) |
+| --- | ---: | --- | --- | --- |
+| full | 0 | +0.0075 [-0.0217, +0.0372] | -0.0156 [-0.0511, +0.0181] (3/64) | -0.0187 [-0.0527, +0.0150] (2/64) |
+| native | 100 | +0.0037 [-0.0064, +0.0149] | -0.0057 [-0.0140, +0.0025] (0/64) | -0.0054 [-0.0137, +0.0032] (0/64) |
+| full | 100 | +0.0019 [-0.0054, +0.0096] | -0.0086 [-0.0167, -0.0015] (0/64) | -0.0093 [-0.0196, -0.0003] (0/64) |
+| native | 200 | +0.0192 [-0.0228, +0.0633] | -0.0016 [-0.0357, +0.0299] (0/64) | +0.0173 [-0.0192, +0.0526] (0/64) |
+| full | 200 | -0.0311 [-0.0862, +0.0092] | -0.0145 [-0.0287, -0.0006] (0/64) | -0.0071 [-0.0241, +0.0102] (1/64) |
+| native | 300 | -0.0512 [-0.1608, +0.0577] | -0.0339 [-0.1491, +0.0793] (4/64) | +0.0205 [-0.0812, +0.1187] (5/64) |
+| full | 300 | -0.0647 [-0.1638, +0.0280] | +0.0605 [-0.0400, +0.1689] (4/64) | +0.0003 [-0.0967, +0.0933] (4/64) |
+
+The sampled trajectory cannot rule out transient acquisition between saved checkpoints or a useful internal representation not read out by these prompts. It is not evidence for a token-count threshold or for deterministic key-value storage in ordinary learned Engram rows.
+
+### What prior work changes about the next test
+
+- [BEAR (Wiland et al., 2024)](https://aclanthology.org/2024.findings-naacl.155/) already ranks true against alternative statements. The reciprocal candidate control here is for short synthetic cue-value bindings and paired component ablations, not a new general factual probe.
+- [Chang et al., 2024](https://arxiv.org/html/2406.11813v2) measured short-term acquisition and forgetting in continued pretraining of OLMo. They contrast identical repeats with paraphrases; the latter often retained gains longer. This argues for measuring right after a controlled exposure and after a matched gap, rather than assuming a terminal miss is failure to acquire. It does not establish a threshold for this from-scratch model. [Allen-Zhu and Li](https://arxiv.org/abs/2309.14316) likewise separate fact storage from ability to extract it using varied prompts.
+- [Ye et al., 2026](https://proceedings.mlr.press/v306/ye26e.html) found that skewed fact frequencies can leave memorization well below capacity, and that targeted data pruning helped a 110M model. This supports testing a small, balanced fact bank before increasing the model or budget, not expecting the reported improvement to transfer unchanged to sparse memory.
+- [DeepSeek's original Engram study](https://arxiv.org/html/2601.07372v1) compares architectures at 262B tokens and 3.8B activated parameters; its lookup vectors support local features and are jointly interpreted by the backbone. It does not establish that 64 occurrences create addressable facts in a 39M-token run. [Hertel's independent adaptation report](https://tatehertel.com/research/engram) finds better perplexity without measurable improvement on its downstream tasks, a related distinction under a different setup.
+- [Frozen Memory Is Not Enough](https://arxiv.org/html/2608.17050#S4.SS4) compares answer-token support with random and disabled memory and finds selective gains that depend on the reader. [EngramEdit](https://arxiv.org/html/2610.10533v1) deliberately fits selected rows in a pretrained model; [Memory Grafting](https://arxiv.org/html/2605.20948) sources frozen rows from a donor model. Both give controls for testing the reader independently of joint training. Neither verifies teacher-free automatic writes during early training.
+
+**Next decision:** Keep the 300M and Bus runs closed on this evidence. Qualify a small positive control before another dose ladder: use deterministic cue-value facts with a simple exact map as the reference; place known payloads into the addressed memory path and compare real payloads with swapped payloads, keeping the shared trunk fixed. If the reader cannot extract them, fix the read path first. If it can, compare same-count exposures with a fixed address suffix and varied context, and measure immediately after exposure and after a controlled washout. Do not broaden the hypothesis until the positive control works.
