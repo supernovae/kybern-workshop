@@ -38,3 +38,33 @@ Continue upstream only after the downstream tap qualifies: post-normalization he
 For PKM, make a separate control: force the selected product-key slot while leaving its existing fast-weight path and residual integration in place, then compare learned routing on the identical cues. If the forced route works but learned routing does not, measure per-cue top-k overlap and routing weights across checkpoints before blaming value learning. If forced routing fails, investigate the value/read path first. Template or offset variation is useful only once the actual address footprint is audited; it does not by itself force dependence on PKM. See [Product-Key Memory](https://arxiv.org/abs/1907.05242) and [UltraMemV2, value learning-rate ablation](https://arxiv.org/html/2508.18756#S4.SS2.SSS9). The latter compares multiple value schedules at its own scale; neither establishes a minimum active model size or a universal multiplier for DarkMatter.
 
 Do not read a near-zero knockout as a confirmed optimizer bug. The historical device Engram tables had sparse row-wise Adagrad, 5x LR and zero table decay; the actual frozen-row bug was already fixed in [Phase 3B](phase3b-device-engram-audit.md). Canonicalization and sparse optimizer changes are separate hypotheses. A canary-only read/write pass can justify testing ordinary training; failure to see a knockout without that positive control does not tell us that more tokens are the answer.
+
+
+## Phase 3E: head-first calibration and forced PKM routing
+
+Same frozen repaired A2 checkpoint family and same 8 reciprocal development pairs (16 cues). The correct and foil first tokens are distinct. Fitting used observed tags and evaluation used disjoint tags; no checkpoint weights were changed and no pretraining ran. Each strict pair requires both cues to prefer their respective value with the intended payload and their alternate with the corresponding swapped payload.
+
+The **output-head positive control** set the two signed logit targets analytically and met them in FP32. With the actual BF16 output head, all 8 pairs reversed; the least positive margin was +0.9688 and the closest negative margin was -0.9844 nats. This qualifies the downstream scorer, not the memory. Independently fitting each value direction at the earlier fixed-norm ports produced 0/8 strict swaps at the pre-final-norm input (cap 0.20), post-Engram output (0.20), and value-only Engram input (0.08). Zero patches preserved baseline margins exactly.
+
+The same absolute patch size was not comparable across taps. At the final RMSNorm input the unpatched median activation RMS was 3,340.48. A requested 0.20 RMS BF16 perturbation changed only 219/16,384 elements and delivered median RMS 0.04259; after normalization the median difference was 0.00001349 RMS and all tested first-token margins were unchanged. The probed normalization output matched the head input exactly. The relative-amplitude check below is an explicitly calibrated downstream stress test, not a natural row update.
+
+| Patch RMS as fraction of pre-norm activation | Requested median patch RMS | Mean signed margin separation | Strict pairs (of 8) |
+| ---: | ---: | ---: | ---: |
+| 0.1% | 3.340 | +0.0303 | 0/8 |
+| 1.0% | 33.405 | +0.6196 | 2/8 |
+| 3.0% | 100.214 | +1.8457 | 4/8 |
+
+### PKM: can a supplied value affect the answer?
+
+At the last of six UltraMem calls, nominate distinct slots from the actual top-k on fitting cues. On disjoint evaluation tags, compare natural routing with forced insertion of the fit-selected slot in its original head/rank, preserving the native mixture weights and keeping distinct slots within that head. Both conditions use the real lookup and normalized fast-weight contraction. Add the temporary fitted row delta multiplied by the actual selected-slot mass; all other token positions and calls are unchanged. An equal-norm random sham, zero identity and reciprocal payload swap control for indiscriminate perturbations. No abstain-gate adjustment, table rewrite or extra data was used.
+
+| Update | Natural selected-slot hit (of 16) | 0.08 RMS-cap fit gain | Native / forced correct-minus-swapped, nats | Native / forced correct-minus-sham, nats | Native / forced strict reversals (of 8) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 15/16 | +0.0012 | +0.0000 / +0.0000 | +0.0000 / +0.0000 | 0/8 / 0/8 |
+| 100 | 16/16 | +0.1024 | +0.1929 / +0.1929 | +0.0918 / +0.0918 | 0/8 / 0/8 |
+| 200 | 16/16 | +0.2376 | +0.4365 / +0.4365 | +0.2246 / +0.2246 | 0/8 / 0/8 |
+| 300 | 14/16 | +0.3524 | +0.4595 / +0.5051 | +0.2537 / +0.2747 | 2/8 / 2/8 |
+
+A fresh fit at each checkpoint estimates **how steerable that checkpoint is by a fitted payload**, not whether a fixed payload was retained or whether the model learned these facts on its own. At update 300 the 0.02 RMS cap gave 0/8 under both routing modes; 0.08 gave 2/8 under both. Forcing the slot alone changed mean margin by only +0.00049 nats. Natural routing was already hitting the nominated slot on 14/16 cues, and forcing the last two hits did not improve strict reversal. This cohort does not point to routing as the first thing to fix.
+
+The 65,536-by-512 pool's median row change from initialization was 0.000052 / 0.000111 / 0.000236 RMS at updates 100 / 200 / 300; at step 300 the 99th percentile was 0.00710 RMS and median row weight RMS was 0.0200. The 0.08 synthetic cap is much larger than even the pool-wide 99th percentile natural change; these are not matched local slot measurements. The route that starts to steer output is worth a bounded native-write experiment, but this does not qualify a 300M run. Use the same held-out reciprocal check and natural-sized deltas before treating this as a token-budget benefit in actual training.
