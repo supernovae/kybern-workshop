@@ -159,3 +159,29 @@ typed lookup as a positive control and test whether the model can select the
 governing record and decline missing evidence when both plausible records
 share the same identifier. That tests an actual selection problem rather
 than asking a learned scanner to beat a dictionary at dictionary lookup.
+
+## Follow-on evidence selection smoke
+
+Each of three synthetic receipt layouts contained 128 matched triples.
+Both records shared the same identifier, so a key-only lookup could not
+select one. The exact rule was mechanically checked: choose a qualifying
+record with a count strictly above the threshold, or neither. Within a
+triple, change only the record statuses or counts. The frozen A2 chose
+A on all 384 cases in every layout, even under forced choice. It got
+128/384 individual cases by label balance, 0/128 complete triples and
+misattributed 128/128 neither cases. Unconstrained top-1 was zero.
+
+A small linear head fitted frozen A2 features using one layout and disjoint
+synthetic IDs. With mean pooling over the last 32 positions, it got
+22-23/128 strict triples on the same layout with new IDs, all driven by
+status changes. The shuffled-label controls got at most 1/128 there.
+It got no complete quantity triple and no complete triple in any of
+three altered layouts, including one with the same vocabulary but reordered
+fields. On that reordered layout the mean-pooled head abstained on all
+unsupported cases but still got no complete triple. These are readout
+fitting seeds on one checkpoint, not model-training replicas.
+
+No finding warrants a 100M trial. Use typed checks for exact counts and
+attributes in working systems. The experiment is closed at this budget;
+larger-run work can proceed on runtime integrity and evidence tooling
+without relying on a learned receipt selector.
