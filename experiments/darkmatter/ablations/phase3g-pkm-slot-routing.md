@@ -59,3 +59,16 @@ Each fact kept the contribution used in its isolated write, then we summed contr
 Without clipping, the 32-fact gain was approximately zero [-0.0146, +0.0146], despite peak row RMS increasing to 0.03138. No group yielded an exact span. The trend tracks simultaneous load in this intervention, not the low-versus-high overlap grouping consistently. Clipping is not sufficient to explain the outcome.
 
 A second positive control kept a single 32-entry side bank, with one private value per exact four-token cue and no answer token in the address. The last native PKM read stayed in place and the additional side-read weight was capped at that of its strongest coalesced native slot. At the 99th-percentile cap, correct versus wrong values improved first-token margin by +0.0273 [0.0215, 0.0342], with 0/16 strict pairs and 0/32 exact spans in every condition. This exact-key intervention is not a learned router or a reproduction of the isolated multi-slot write. It shows cue-addressed direction specificity but does not yet show a useful recall win or qualify a larger run.
+
+## A disjoint item cohort reproduces the gain, and a cue swap explains it
+
+A second random sample of 32 k64 facts excluded every fact in the first routing study. It used the same trained model and repeated the replay and write interventions without changing settings. This tests new items, not a new training seed. The isolated 99th-percentile write improved the first-token margin by **+0.5684 nats** [0.5156, 0.6250] versus untouched and **+1.1377** [1.0322, 1.2490] versus a wrong write. First-token top-1 rose from 1/32 to 6/32; exact spans remained 0/32. The mean first-token margin gain dropped to +0.0020 with 32 simultaneous capped writes, and to zero with their unclipped sum.
+
+For the cue-swap control, we kept the write and the two answer tokens fixed and changed only which fact the prompt asked for. A factual association should favor the write's target more when the prompt asks for its fact. It did not:
+
+| Cohort | Gain for written answer, own cue | Gain for same answer, different cue | Own-minus-different difference, 95% interval |
+| --- | ---: | ---: | ---: |
+| First 32 facts | +0.5410 | +0.5332 | +0.0078 [-0.0078, +0.0234] |
+| Second 32 facts | +0.5684 | +0.5664 | +0.0020 [-0.0195, +0.0234] |
+
+The isolated write reproduced as **answer steering** across distinct items, not as a recovered fact-specific association. That explains why an own-cue-only readout is insufficient and why multiple reciprocal facts can cancel in the aggregate. These results do not establish that shared PKM cannot learn associations, or that each simultaneously written fact was erased. A small follow-up should use cue selectivity as the primary measure and test how much of the steering comes from reads before the cue versus the reads that follow it.
