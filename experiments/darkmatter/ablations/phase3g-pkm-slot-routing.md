@@ -42,3 +42,20 @@ A checkpoint-only intervention then computed the negative NLL-gradient direction
 Brackets resample the 16 reciprocal cue pairs. The isolated test's two members are separate table interventions, not a simultaneous paired success. At the 99th-percentile cap the isolated correct write produced 24/32 positive first-token margins and 5/32 first-token top-1 predictions, versus 9/32 and 2/32 for the wrong write and 16/32 and 2/32 untouched. No condition yielded an exact top-1 span. The simultaneous arm did not materially worsen the 128-item algorithmic control at the native-sized caps. These interventions start from the same trained checkpoint, write in memory only, and leave the weights on disk untouched.
 
 The two write tests differ in how they combine and normalize row deltas as well as in the number of facts written together. The measured split is cause to test simultaneous load at fixed per-fact write strength, not yet proof that overlapping destinations alone caused it. A follow-up should compare low- and high-overlap groups at the same size, and compare clipped versus summed 32-fact writes, before proposing new training.
+
+## Fixed-strength concurrency and a separate-address control
+
+Each fact kept the contribution used in its isolated write, then we summed contributions for groups of different sizes. The main comparison clipped only the resulting row update back to the same historical 99th-percentile cap. Groups were formed before scoring by minimizing or maximizing weighted training-route overlap within their size.
+
+| Simultaneous facts | Mean first-token margin gain over untouched, low/high overlap |
+| ---: | ---: |
+| 1 | +0.5410 |
+| 2 | +0.3740 / +0.3799 |
+| 4 | +0.2764 / +0.2559 |
+| 8 | +0.1582 / +0.1523 |
+| 16 | +0.0381 / +0.0615 |
+| 32 | +0.0039 [-0.0049, +0.0127] |
+
+Without clipping, the 32-fact gain was approximately zero [-0.0146, +0.0146], despite peak row RMS increasing to 0.03138. No group yielded an exact span. The trend tracks simultaneous load in this intervention, not the low-versus-high overlap grouping consistently. Clipping is not sufficient to explain the outcome.
+
+A second positive control kept a single 32-entry side bank, with one private value per exact four-token cue and no answer token in the address. The last native PKM read stayed in place and the additional side-read weight was capped at that of its strongest coalesced native slot. At the 99th-percentile cap, correct versus wrong values improved first-token margin by +0.0273 [0.0215, 0.0342], with 0/16 strict pairs and 0/32 exact spans in every condition. This exact-key intervention is not a learned router or a reproduction of the isolated multi-slot write. It shows cue-addressed direction specificity but does not yet show a useful recall win or qualify a larger run.
