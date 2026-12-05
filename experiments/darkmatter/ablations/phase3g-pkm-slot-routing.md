@@ -90,3 +90,16 @@ We froze the trunk and natural router at the same endpoint and fit first-answer 
 | Reciprocal contrast, step 128 | 3/32 | 1/32 | 0/64 |
 
 The step-128 mean first-token margin difference was -0.0024 nats for contrast versus cross-entropy, with a paired 95% interval [-0.0078, +0.0029]; both arms remained at 3/64 first-token top-1. Changing only the value-training objective did not establish a selective effect. This leaves the routing hypothesis open, as the fit could not change the actively selected destinations.
+
+## Cue identity is recoverable when training and test contexts are aligned
+
+At the same checkpoint, we fit a 64-way ridge readout with two examples per fact and no answer tokens in its inputs. The feature is the hidden state **one token before the first-answer prediction**, immediately before the last PKM query projection. We compared how the two examples were presented, keeping all evaluation cues fixed. The standardized training examples used earlier training tags and reference examples excluded from both evaluation prefixes. The second evaluation prefix uses different references; the short condition removes the reference prefix.
+
+| Context used to fit the readout | Held tag and original reference format | Different references in the same format | Short cue |
+| --- | ---: | ---: | ---: |
+| Two natural packed crops | 8/64 | 5/64 | 1/64 |
+| Two standardized reference contexts | 64/64 | 64/64 | 1/64 |
+| Two short cue contexts | 1/64 | 3/64 | 61/64 |
+| One packed crop and one standardized context | 59/64 | 60/64 | 2/64 |
+
+The earlier cue position matters: in the standardized condition, the actual projected query at the answer-prediction position got 10/64 and 12/64 on the two reference prefixes. The table measures **identity of already taught cues**, not answers or generalization to new facts. The context comparisons change format as well as length, so they cannot isolate length alone. They do provide a stronger target for routing than simply increasing the number of write steps.
