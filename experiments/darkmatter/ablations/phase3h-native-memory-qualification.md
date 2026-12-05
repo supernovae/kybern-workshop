@@ -1,6 +1,6 @@
 # DarkMatter A2: native cue memory qualification plan (Phase 3H)
 
-Status: **small matched trial underway**, not a capability result. The [Phase 3G checkpoints](phase3g-pkm-slot-routing.md) found a repeatable improvement from a separate cue-addressed reader. They did not establish that native PKM learned these facts, and full-answer transfer to new wording remained weak. Do not promote the 100M-target run based on the checkpoint probes.
+Status: **matched development trial complete; do not promote to 100M targets.** The [Phase 3G checkpoints](phase3g-pkm-slot-routing.md) found a repeatable improvement from a separate cue-addressed reader. They did not establish that native PKM learned these facts, and full-answer transfer to new wording remained weak. Do not promote the 100M-target run based on the checkpoint probes.
 
 ## Small matched trial
 
@@ -52,3 +52,59 @@ per unknown cue family rather than multiplying the denominator by the five
 renderings, and compares an unordered literal matcher with a stronger,
 typed final-query parser. That parser is explicitly given the artificial
 query grammar, not case answers. A sealed confirmation remains separate.
+
+
+## Matched results: no exact recall
+
+Both arms completed 80 updates and 10,485,760 supervised targets with
+verified endpoints. Their shared weights were bitwise identical at step 0.
+All 256 address-by-position bank rows subsequently changed. The table uses
+greedy generation of both target tokens without supplying a gold key, phase,
+or answer. The development prompt families share the same 128 identifiers
+and are not five independent samples.
+
+| Wording | Exact A2 / reader (out of 128) | Known admits / wrong address | Unsupported unknown admits (out of 128) |
+| --- | ---: | ---: | ---: |
+| assignment | 0 / 0 | 128 / 96 | 128 |
+| colon | 0 / 0 | 127 / 95 | 128 |
+| maps_to | 0 / 0 | 0 / 0 | 0 |
+| equals | 0 / 0 | 24 / 13 | 16 |
+| value_is | 0 / 0 | 0 / 0 | 0 |
+
+Neither arm got a strict reciprocal pair right. An unsupported read is a
+bank event, not a claim that the resulting text was correct or that it
+explicitly abstained. Counting each unknown identifier once across the five
+renderings, the reader admitted 128/128 plain unknowns and 103/128 unknowns
+with a taught distractor. The deterministic final-query parser got all
+known queries right and refused all unknown queries in this artificial
+grammar; the unordered matcher did not handle competing cues.
+
+Broad validation loss was 5.81789 vs 5.81042 nats, and
+the 128-item algorithmic token loss was 10.8225 vs
+10.3806 nats (A2 vs reader). Median logged training throughput
+after step 10 was 46,098 vs
+45,263 targets/s, about
+1.8% lower with the reader.
+These validation results are one continuation, not a capability or scale
+endorsement. The working set was 187.55M active trunk/adapter parameters and
+151.07M native sparse parameters plus 0.396M reader parameters for the
+candidate. The A2 reference estimate is 2.014 GFLOP/token at 4,096 context;
+candidate compiled FLOP count and memory traffic were not separately measured.
+
+### Correct address supplied as a diagnostic
+
+Giving the reader the correct address and answer phase at the trained gain
+of 3 (without supplying the gold answer for greedy generation) still got
+0/128 exact on each of three development wordings. It did consistently
+improve teacher-forced answer-token likelihood relative to a zero bank or a
+deranged assignment, so the learned value vectors contain address-specific
+signal. Correct routing alone at this gain is insufficient.
+
+| Wording | Zero bank NLL | Correct address NLL | Wrong address NLL |
+| --- | ---: | ---: | ---: |
+| assignment | 5.8043 | 5.4594 | 5.8027 |
+| equals | 6.2485 | 5.9040 | 6.2473 |
+| value_is | 6.8291 | 6.4845 | 6.8262 |
+
+All values in nats per answer token. These are oracle routing measurements,
+not autonomous extraction. The paired, fully unassisted result stays 0.
