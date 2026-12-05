@@ -1,6 +1,6 @@
 # DarkMatter A2: native cue memory qualification plan (Phase 3H)
 
-Status: **planned**, not a training result. The [Phase 3G checkpoints](phase3g-pkm-slot-routing.md) found a repeatable improvement from a separate cue-addressed reader. They did not establish that native PKM learned these facts, and full-answer transfer to new wording remained weak. Do not promote the 100M-target run based on the checkpoint probes.
+Status: **small matched trial underway**, not a capability result. The [Phase 3G checkpoints](phase3g-pkm-slot-routing.md) found a repeatable improvement from a separate cue-addressed reader. They did not establish that native PKM learned these facts, and full-answer transfer to new wording remained weak. Do not promote the 100M-target run based on the checkpoint probes.
 
 ## Small matched trial
 
@@ -20,4 +20,35 @@ Before starting the pair, on CPU validate a zero-bank identity, disjoint items/t
 
 ## Prototype verification
 
-A standalone implementation of the causal cue lookup and answer-phase value read passed CPU zero-init, bounded-read, prefix-causality, finite-gradient, state round-trip and inference-label rejection checks. A synthetic fixture with typed cue and phase labels learned to select at new cue positions and reject its constructed negative cases. A B70 smoke test matched eager and compiled forward routing and residuals and verified finite BF16 zero-bank backward. These checks do not integrate the component into A2 or implement typed packing; neither training arm has started.
+A standalone implementation of the causal cue lookup and answer-phase value read passed CPU zero-init, bounded-read, prefix-causality, finite-gradient, state round-trip and inference-label rejection checks. A synthetic fixture with typed cue and phase labels learned to select at new cue positions and reject its constructed negative cases. A B70 smoke test matched eager and compiled forward routing and residuals and verified finite BF16 zero-bank backward. These standalone checks are distinct from A2 training.
+
+## Native preflight and restart audit
+
+The isolated research branch explicitly declares the new reader in the model
+tensor inventory and the SHA-256 of the training-only label file in the
+scientific configuration. Both arms use the same prepared A2 input bytes and
+epoch order. Among 2,560 blocks the packed labels contain 8,192 address cues,
+16,384 prediction positions and 10,240 sampled background negatives. Labels
+are not passed to validation or generation.
+
+The four-B70 two-update smoke saved and verified full state. The promoted
+model preserved every inherited tensor bit for bit; the added reader has
+396,291 parameters and started with a zero value bank. All four new tensors
+changed, including 222 of the 256 address-by-answer-position rows. Movement
+is not evidence that it recalled a fact.
+
+The step-2 restore exactly reproduced weights, initial validation loss and
+all 267 checked optimizer/RNG state tensors. After one additional update the
+resumed and uninterrupted weights differed (96 tensors, maximum absolute
+difference 0.02148), and two uninterrupted runs also differed (96 tensors,
+maximum 0.01953). The run uses the existing nondeterministic BF16 recipe.
+The comparison therefore starts both arms uninterrupted, from the same
+parent and at the same token budget; it does not claim bitwise-equivalent
+optimization across launches.
+
+The first unassisted scoring pass is development only. Five phrasing forms
+include previously examined Phase 3G families. It counts unsupported accepts
+per unknown cue family rather than multiplying the denominator by the five
+renderings, and compares an unordered literal matcher with a stronger,
+typed final-query parser. That parser is explicitly given the artificial
+query grammar, not case answers. A sealed confirmation remains separate.
