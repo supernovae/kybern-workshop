@@ -72,3 +72,9 @@ For the cue-swap control, we kept the write and the two answer tokens fixed and 
 | Second 32 facts | +0.5684 | +0.5664 | +0.0020 [-0.0195, +0.0234] |
 
 The isolated write reproduced as **answer steering** across distinct items, not as a recovered fact-specific association. That explains why an own-cue-only readout is insufficient and why multiple reciprocal facts can cancel in the aggregate. These results do not establish that shared PKM cannot learn associations, or that each simultaneously written fact was erased. A small follow-up should use cue selectivity as the primary measure and test how much of the steering comes from reads before the cue versus the reads that follow it.
+
+## Where the steering enters
+
+On the second cohort, editing only the token position that predicts the first answer, across all six native lookup calls, reproduced the global table edit: +0.5693 nats with the own cue and +0.5674 with the competing cue. Editing only earlier positions was approximately zero. Editing only the last lookup at that position gave +0.2129 and +0.2158. Restricting all six onset edits to the own cue yielded +0.5693 versus zero, but the cue selection is supplied by the test and does not establish that the model learned it.
+
+Scoring all 32 cues under each single write, the average diagonal gains were +0.5303 and +0.5654 nats across the two cohorts; the summed off-diagonal effects were -0.6748 and -0.4854. The actual unclipped joint means were -0.0039 and 0.0000. The differences between the measured and linearly predicted means were inconclusive, and per-cue prediction errors were large (RMSE 1.52 and 1.35 nats). The cue-fixed writes have broad effects that can offset isolated gains, but a linear sum does not model individual joint outcomes well.
