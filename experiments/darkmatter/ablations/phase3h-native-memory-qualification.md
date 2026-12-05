@@ -108,3 +108,21 @@ signal. Correct routing alone at this gain is insufficient.
 
 All values in nats per answer token. These are oracle routing measurements,
 not autonomous extraction. The paired, fully unassisted result stays 0.
+
+### Amplifying the supplied-address read
+
+Holding every learned weight fixed, multiplying the bounded read residual
+beyond its trained gain of 3 exposed a second bottleneck. With the correct
+address and answer phase supplied externally, the exact counts were:
+
+| Wording | Gain 3 | Gain 6 | Gain 12 | Gain 24 | Wrong address, gain 24 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Assignment | 0/128 | 2/128 | 17/128 | 64/128 | 0/128 |
+| Equals | 0/128 | 0/128 | 1/128 | 22/128 | 0/128 |
+| Value is | 0/128 | 0/128 | 0/128 | 1/128 | 0/128 |
+
+This is a dose-response diagnostic for the stored value direction, not a
+recommended gain. The model still does not know when to open the bank or
+which row to read; amplification would also amplify incorrect reads. Even
+with the right row, one unfamiliar phrasing remains almost entirely
+unsolved. Do not interpret this as a routing fix or as a 100M qualification.
