@@ -26,3 +26,19 @@ For 16 disjoint reciprocal pairs formed within the same 32 facts, the scorer gav
 Every condition got **0/16** strict first-token and full-answer pairs. The learned pool's correct-over-foil margin improved by +0.0059 nats with same-fact versus donor routes for the first token (95% paired interval [-0.0146, +0.0254]); adjustment for the parent pool yielded +0.0098 [-0.0039, +0.0225]. The corresponding whole-answer adjusted difference was +0.0104 [-0.0031, +0.0233]. This panel does not establish native value writing under a correct route. The natural-routing parent and learned value paths both kept their original checkpoint weights on disk.
 
 A smaller next test is whether answer gradients on the same PKM values point in consistent directions across occurrences, compared with other facts. That distinguishes a weak or conflicting value-writing signal from an address-only failure. [Large Memory Layers with Product Keys](https://arxiv.org/abs/1907.05242) and [UltraMemV2](https://arxiv.org/abs/2508.18756) motivate tracking selection and utilization; their aggregate results do not resolve the per-fact write/read question here.
+
+## A native-sized write works in isolation, not across this fact mix
+
+At the fixed endpoint, last-call first-token NLL gradients with respect to the retrieved value vector aligned across occurrences of the same fact (mean cosine 0.938 for two packed occurrences, 0.936 packed versus held prefix), while different facts averaged close to zero. After accounting for sparse routing weights, the corresponding whole-pool cosines were 0.703 and 0.643. The same-fact comparison also shares an answer token. These local endpoint derivatives are a directional check, not evidence about the full training gradient or its accumulation.
+
+A checkpoint-only intervention then computed the negative NLL-gradient direction from **one packed occurrence per fact** and applied it to the value rows that occurrence selected in the last call. The wrong-direction control used a fact with a different answer token, the same destination rows, and matched displacement. Queries retained natural routing. All effects are measured on held-tag development queries; the external holdout remains untouched.
+
+| Intervention | Nominal per-row RMS cap | Correct minus wrong write, first-token margin | Correct write minus untouched |
+| --- | ---: | ---: | ---: |
+| Apply 32 directions together, 91 distinct rows | 0.000117 (observed pool median) | +0.0010 [-0.0039, +0.0059] | -0.0010 [-0.0068, +0.0049] |
+| Apply 32 directions together, 91 distinct rows | 0.00549 (observed pool 99th percentile) | -0.0010 [-0.0088, +0.0078] | -0.0068 [-0.0156, +0.0029] |
+| Apply one direction at a time in a fresh copy of the pool | 0.00549 | **+1.0771 [1.0010, 1.1553]** | **+0.5410 [0.5000, 0.5840]** |
+
+Brackets resample the 16 reciprocal cue pairs. The isolated test's two members are separate table interventions, not a simultaneous paired success. At the 99th-percentile cap the isolated correct write produced 24/32 positive first-token margins and 5/32 first-token top-1 predictions, versus 9/32 and 2/32 for the wrong write and 16/32 and 2/32 untouched. No condition yielded an exact top-1 span. The simultaneous arm did not materially worsen the 128-item algorithmic control at the native-sized caps. These interventions start from the same trained checkpoint, write in memory only, and leave the weights on disk untouched.
+
+The two write tests differ in how they combine and normalize row deltas as well as in the number of facts written together. The measured split is cause to test simultaneous load at fixed per-fact write strength, not yet proof that overlapping destinations alone caused it. A follow-up should compare low- and high-overlap groups at the same size, and compare clipped versus summed 32-fact writes, before proposing new training.
