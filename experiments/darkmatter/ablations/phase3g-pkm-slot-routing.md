@@ -206,3 +206,7 @@ On the second 64 facts, the same disjoint-cohort bank fit got more exact answers
 The fixed gain study controls in-memory fitting of the bank; it does not establish that base-model training would produce the same behavior. Wrong-value controls yielded no exact spans in the preset and joint arms. The scanner on this disjoint cohort accepted 39/64 taught cues, of which 37 were correct, and **6/128 unknowns** per tested syntax. The earlier zero-unknown observation did not replicate; that uncertainty is a blocker for treating the stronger read as a general capability.
 
 See the [Phase 3H qualification plan](phase3h-native-memory-qualification.md) for the next matched native training comparison.
+
+## Risk and recall after recalibration
+
+Calibrating the same scanner on disjoint unknown cues in several contexts reduced false accepts without refitting the memory. On the second 64 taught facts, the same preset-gain bank retained 10/64 exact original answers (previous gate: 13/64), 1/64 and 2/64 exact on the two held delimiters (unchanged), and 14/64 exact in the short context (previous gate: 20/64). Unknown accepts on the main context dropped from 6/128 to 0/128; in the short context they dropped from 8/128 to 1/128. Known-cue accepts dropped from 39 to 28 and from 50 to 39, respectively. All accepts of known cues were correct at the stricter gate in these splits. There is no claim of zero population risk.
