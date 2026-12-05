@@ -204,3 +204,5 @@ On the second 64 facts, the same disjoint-cohort bank fit got more exact answers
 | Held value is | 1/64 | 1/64 | 2/64 | 2/64 |
 
 The fixed gain study controls in-memory fitting of the bank; it does not establish that base-model training would produce the same behavior. Wrong-value controls yielded no exact spans in the preset and joint arms. The scanner on this disjoint cohort accepted 39/64 taught cues, of which 37 were correct, and **6/128 unknowns** per tested syntax. The earlier zero-unknown observation did not replicate; that uncertainty is a blocker for treating the stronger read as a general capability.
+
+See the [Phase 3H qualification plan](phase3h-native-memory-qualification.md) for the next matched native training comparison.

@@ -1,0 +1,19 @@
+# DarkMatter A2: native cue memory qualification plan (Phase 3H)
+
+Status: **planned**, not a training result. The [Phase 3G checkpoints](phase3g-pkm-slot-routing.md) found a repeatable improvement from a separate cue-addressed reader. They did not establish that native PKM learned these facts, and full-answer transfer to new wording remained weak. Do not promote the 100M-target run based on the checkpoint probes.
+
+## Small matched trial
+
+Use the Phase 3F A2 compilation profile and the same verified parent. Start with at most 80 updates (10,485,760 supervised targets) per arm, same seed and fresh optimizer. Keep token stream, data order, validation, packing, native PKM and Engram, hardware, and optimizer schedule matched. Record changed parameters and extra read bandwidth. The first pair should share one starting model; any follow-up with a different RNG seed from that same parent is only a continuation-seed replication, not independent pretraining.
+
+1. **Native A2:** leave its sparse reads and optimizer unchanged.
+2. **Cue-addressed arm:** leave native PKM intact and add an opt-in causal selective read with two answer-position values. Fit address supervision only on typed training cue spans. Addresses and abstention must be selected from the causal input at inference; neither a fixture ID nor a gold boundary may be injected. Initialize no knowledge in the new bank: copy the same native A2 weights and start from zero additional value contribution. Surface selected cue, confidence, read strength, and whether the bank changed the answer. Keep the first training comparison narrow; do not add a new trunk, special optimizer, or altered data mix in the same pair.
+
+Before starting the pair, on CPU validate a zero-bank identity, disjoint items/templates, no target-in-input leakage, separate calibration, bank reset and wrong-value controls. On B70, verify one forward/backward, compiled identity within the declared precision, initialization and checkpoint resume identity. Do not publish unimplemented configuration fields as working commands. Use Model Lab for runnable components and Workshop for declarations and results.
+
+## Evaluation and scale decision
+
+- **Primary:** greedy full answer on seen facts presented in held query families, plus strict reciprocal pairs with both cues and both answers correct. Report first-token margin only as a diagnostic. Contrast learned values, exact initialized-bank reset and deranged values without changing the router or trunk.
+- **Selectivity:** a calibrated unknown/ambiguous cue stream with plausible distractor and evidence-swap cases. Publish recall at fixed wrong-accept rate, not just the rate of abstaining. Report active widths/reads, useful answers per GPU-hour, and ordinary validation and unseen algorithmic probes. Check exact-match metrics after removing oracle boundaries.
+- **Baselines:** unchanged A2 and a plain exact-key dictionary or typed canonicalizer that can decline unmatched cues. Report recall separately when syntax is possible to normalize mechanically. To justify a learned route over the dictionary, include phrases, variable placement and competing cues where literal matching cannot decide which record is requested.
+- **Decision:** require improvement in complete-answer recall across more than one held phrase family, a matched direction across a second training continuation, attribution to the learned bank, and comparable wrong-accept and broad-validation behavior before recommending 100M targets. Run the untouched external panel only after the development decision is frozen. If exact answers remain sparse or only formulaic cues improve, report that limitation rather than extending the same recipe.
