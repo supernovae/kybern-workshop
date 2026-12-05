@@ -170,3 +170,9 @@ At equal fit steps, supervised tokens, value-vector RMS cap, and read sites, we 
 | Held value is | 2/32 / 3/32 | 0/64 / 0/64 |
 
 This is a small improvement in complete answers under familiar or closely related syntax. It does not resolve broad syntax transfer. A disjoint item repeat and a locator that does not know the delimiter are the next checks.
+
+## Disjoint position fit and delimiter-free selection
+
+On the second 64 facts, splitting the two answer-position values moved strict full-span pairs from 8 to 11 on assignment, 3 to 6 on colon, and 8 to 12 on held value-is (out of 32). Exact spans did not increase on assignment (1/64 in each arm); colon and value-is each reached 1/64 from zero. A parameter-matched control that applied one fixed alternating sign transform to the second read did not reproduce the independently fitted split-value gain. This tests only one transform, not all compact parameterizations.
+
+A causal locator that scanned the last eight available tokens and chose the largest cue confidence margin produced the same accepted set and recall counts as the supplied delimiter locator on all five forms: 27/64 accepted taught cues, all correct, and zero accepts out of 128 unknown cues per form. Raw identity accuracy was lower (49/64 versus 63/64); the equivalence is at this calibrated operating point. This removes the test-specific delimiter input for routed items without resolving the gap in full-answer transfer.
