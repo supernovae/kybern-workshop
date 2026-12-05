@@ -126,3 +126,36 @@ recommended gain. The model still does not know when to open the bank or
 which row to read; amplification would also amplify incorrect reads. Even
 with the right row, one unfamiliar phrasing remains almost entirely
 unsolved. Do not interpret this as a routing fix or as a 100M qualification.
+
+### Which token contains the cue?
+
+A separate address-head diagnostic kept A2 frozen and replaced equally many
+background negative examples with unknown cues in the same query syntax.
+At a threshold set on disjoint unknown identifiers, neither fit admitted
+a single known cue when it had to scan all 12 positions. At a calibration
+budget of 16/128 unknown families, the scanner still got only 6-8/128 known
+addresses per clean wording and admitted 6-8/128 unknown families on the
+diagnostic panel. Training-fit accuracy was 100% in both conditions and
+did not predict transfer.
+
+At the supplied entity position, the query-shaped negatives yielded 48/128
+correct addresses, with no unknown family admitted at the zero-calibration
+threshold. Adding a competing taught cue reduced that to 11-12/128.
+Wordings after this supplied position produce the same causal hidden state;
+those counts are not independent transfer across wordings.
+
+A learned position head on the same frozen features found the entity position
+on 88-106/128 clean queries for two unseen operators, and 122-125/128 with a
+distractor. It did not reliably translate that into right-address reads:
+7-8/128 without a distractor and 2/128 with one, both at zero observed
+unknown-family admits. The fixed one-token offset got 48/128 right on the
+matching operator and 0/128 on the longer operator. These fits use two head
+initializations over the same checkpoint, not two independent training runs.
+
+**Branch decision.** The bank has information, but a correct query location,
+correct address, and sufficient output strength are separate requirements.
+Further budget on this exact-key reader is not the next experiment. Keep the
+typed lookup as a positive control and test whether the model can select the
+governing record and decline missing evidence when both plausible records
+share the same identifier. That tests an actual selection problem rather
+than asking a learned scanner to beat a dictionary at dictionary lookup.
