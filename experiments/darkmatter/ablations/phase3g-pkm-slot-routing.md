@@ -190,3 +190,17 @@ Using the delimiter-free gate, we compared unit read gain to two scalars (one pe
 | Held value is | 3/32 / 6/32 | 0/64 / 2/64 |
 
 All swapped-donor exact counts were zero. The gate still accepted 27 known cues and zero of 128 unknowns per format. This suggests the read amplitude is a bottleneck in the side bank, but co-fitting and amplitude changed together. A disjoint cohort now compares joint gain learning with post-fit gain and gain fixed during training, using the gains selected by the first fit before scoring the new cohort.
+
+## Independence check: gain at training time versus after fitting
+
+On the second 64 facts, the same disjoint-cohort bank fit got more exact answers with the preset gains from the first cohort. Applying those gains only after fitting helped, but fitting the values with the gains was stronger. Jointly learning two new gains did not beat the preset fit.
+
+| Evaluation syntax | Unit gain | Gain applied after fitting | Preset gain during fitting | Joint gain fit |
+| --- | ---: | ---: | ---: | ---: |
+| Original assignment | 1/64 | 9/64 | 13/64 | 12/64 |
+| Colon | 1/64 | 4/64 | 9/64 | 9/64 |
+| Maps to | 0/64 | 0/64 | 0/64 | 0/64 |
+| Held equals word | 0/64 | 0/64 | 1/64 | 1/64 |
+| Held value is | 1/64 | 1/64 | 2/64 | 2/64 |
+
+The fixed gain study controls in-memory fitting of the bank; it does not establish that base-model training would produce the same behavior. Wrong-value controls yielded no exact spans in the preset and joint arms. The scanner on this disjoint cohort accepted 39/64 taught cues, of which 37 were correct, and **6/128 unknowns** per tested syntax. The earlier zero-unknown observation did not replicate; that uncertainty is a blocker for treating the stronger read as a general capability.
