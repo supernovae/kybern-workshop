@@ -128,3 +128,17 @@ At the historical cap, repeating the learned bank read at all six calls and both
 Strict full-span reciprocal pairs with all six calls were 9/32, 9/32, and 12/32 on the first cohort versus 1/32, 2/32, and 0/32 untouched. On the disjoint cohort they were 9/32, 11/32, and 17/32 versus 0/32, 1/32, and 3/32. In the disjoint cohort the gate accepted zero unknowns in the two long contexts and 2/128 in the short context; swapped values produced one exact answer on the original-reference context and none on the others.
 
 This is genuine selectivity evidence for the bounded learned side bank under these formats, not yet a broad pretraining improvement. The next tests should change cue syntax and position, preserve unknown-cue checks, and compare a small native training variant against both regular A2 and a simple exact-key baseline before considering a larger token budget.
+
+## Changing the cue syntax
+
+The bank above was fit only with the assignment delimiter. Changing held syntax to a one-token delimiter preserved learned cue selection (63/64 raw correct; 27/64 accepted, all correct). With two-token delimiters, looking immediately before the prediction instead read a delimiter token; it accepted zero. A delimiter-aware locator restored the same 27/64 accepted IDs for both two-token formats without being supplied the entity's identity or the answer. It is a grammar rule, not a learned locator.
+
+| Held delimiter, using the entity-position read | Untouched strict full-span pairs | Learned bank strict full-span pairs | Learned bank exact top-1 |
+| --- | ---: | ---: | ---: |
+| Original assignment | 1/32 | 9/32 | 4/64 |
+| Equals word | 3/32 | 7/32 | 0/64 |
+| Colon | 1/32 | 7/32 | 2/64 |
+| Maps to | 2/32 | 8/32 | 0/64 |
+| Value is | 0/32 | 3/32 | 0/64 |
+
+The locator recovered the address without reliably recovering the answer outside the original syntax. These controls show two separate problems and motivate a small matched format-curriculum check before changing the main training run.
