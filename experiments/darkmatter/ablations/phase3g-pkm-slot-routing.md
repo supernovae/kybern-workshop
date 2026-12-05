@@ -156,3 +156,17 @@ We held the cue locator and base model fixed, matched steps, cue examples, prefi
 | Held value is | 3/32 / 4/32 | 0/64 / 0/64 |
 
 No unknown cue was accepted on this panel. The mixed curriculum did not solve held-format exact recall at the matched budget, and it lost some accuracy in the original format. This tests a two-token fitted bank and a specific syntax mix; it does not settle whether broader mixed-format pretraining helps.
+
+## Shared versus separate values for the two answer positions
+
+At equal fit steps, supervised tokens, value-vector RMS cap, and read sites, we compared one value per cue shared across both answer tokens with two values specialized by answer position. The second arm doubles bank parameters, so this is a test of the combined capacity and position change, not a capacity-matched ablation.
+
+| Evaluation syntax | Strict span pairs: shared / split | Exact spans: shared / split |
+| --- | ---: | ---: |
+| Original assignment | 7/32 / 9/32 | 3/64 / 6/64 |
+| Colon | 7/32 / 8/32 | 1/64 / 5/64 |
+| Maps to | 7/32 / 8/32 | 0/64 / 0/64 |
+| Held equals word | 7/32 / 7/32 | 0/64 / 1/64 |
+| Held value is | 2/32 / 3/32 | 0/64 / 0/64 |
+
+This is a small improvement in complete answers under familiar or closely related syntax. It does not resolve broad syntax transfer. A disjoint item repeat and a locator that does not know the delimiter are the next checks.
