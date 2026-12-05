@@ -142,3 +142,17 @@ The bank above was fit only with the assignment delimiter. Changing held syntax 
 | Value is | 0/32 | 3/32 | 0/64 |
 
 The locator recovered the address without reliably recovering the answer outside the original syntax. These controls show two separate problems and motivate a small matched format-curriculum check before changing the main training run.
+
+## Matched delimiter curriculum
+
+We held the cue locator and base model fixed, matched steps, cue examples, prefixes, two supervised target tokens, physical sequence widths, and the value cap. One arm fit values on assignment syntax; the other rotated assignment, colon and maps-to syntax. The equals-word and value-is forms were omitted from both fits.
+
+| Evaluation syntax | Strict span pairs: assignment-only / mixed | Exact spans: assignment-only / mixed |
+| --- | ---: | ---: |
+| Original assignment | 9/32 / 6/32 | 4/64 / 1/64 |
+| Colon | 7/32 / 5/32 | 2/64 / 1/64 |
+| Maps to | 8/32 / 8/32 | 0/64 / 0/64 |
+| Held equals word | 7/32 / 6/32 | 0/64 / 0/64 |
+| Held value is | 3/32 / 4/32 | 0/64 / 0/64 |
+
+No unknown cue was accepted on this panel. The mixed curriculum did not solve held-format exact recall at the matched budget, and it lost some accuracy in the original format. This tests a two-token fitted bank and a specific syntax mix; it does not settle whether broader mixed-format pretraining helps.
