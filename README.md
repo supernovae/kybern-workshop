@@ -20,6 +20,7 @@
   <a href="experiments/devmind/README.md">Devmind</a> ·
   <a href="experiments/darkmatter/README.md">DarkMatter</a> ·
   <a href="#community-experiments--forks">Community Experiments</a> ·
+  <a href="docs/research/README.md">Research Knowledge Base</a> ·
   <a href="https://kybern.dev/experiments/">Kybern Research</a>
 </p>
 
