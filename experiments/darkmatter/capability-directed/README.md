@@ -14,6 +14,8 @@ training, with [held-out curves](base-mix-10m/RESULTS.md) and no RL.
 The [Python semantics study](python-semantics/README.md) asks whether
 teacher-free Corpus enrichment improves executable transfer in base training.
 
+Use the [scale decisions](scale-decisions.md) to see which ideas are ready to keep, need a bounded test, or should stay out of the larger recipe.
+
 ## What we need to learn before the full run
 
 | Decision | What the pilots have covered | What still needs a matched test |
