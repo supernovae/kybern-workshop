@@ -111,3 +111,20 @@ A small linear router fit on standardized long and short examples identified 63/
 With each learned address serving a correct first-answer value rather than a swapped donor, allocating one native slot's worth of read weight gave a modest lift. Giving the separate bank the full native read weight while retaining the native lookup increased strict first-token pairs on the original-reference panel from **1/32 to 9/32** (correct address supplied by the test: 19/32). The different-reference and short panels reached 5/32 and 6/32 from zero. The learned gate produced no exact two-token top-1 spans in this first-token-only test. The full-weight addition is an extra memory channel, not an equal-compute native improvement.
 
 A second fit learned a shared value per cue with both answer tokens supervised, at the last PKM call. The 96-step in-memory fits used matched examples at the historical cap and a larger stress cap. At the historical cap, learned routing raised strict full-span pairs from 1/32 to 5/32 on the original-reference panel, 2/32 to 5/32 on the other-reference panel, and 0/32 to 6/32 on the short panel. Exact top-1 answers were 0/64, 2/64 and 2/64 respectively (untouched: zero in all three). These are small results from known cue identities and the same frozen base, not an independently trained model or a case for a 100M run.
+
+## Repeating the learned read across the six native calls
+
+At the historical cap, repeating the learned bank read at all six calls and both prediction positions yielded more complete answers than the last-call-only setup. Both designs used matched token schedules and the same frozen A2 model. A second fit used the remaining 64 k64 facts, disjoint from all prior routing probes, with a new example-order seed. It is replication across item sets and fitting schedules, not across base-model training seeds.
+
+| Cohort and read mode | Original-reference exact | Different-reference exact | Short-context exact |
+| --- | ---: | ---: | ---: |
+| First 64, untouched | 0/64 | 0/64 | 0/64 |
+| First 64, last call | 0/64 | 2/64 | 2/64 |
+| First 64, all six calls | 4/64 | 4/64 | 5/64 |
+| Disjoint 64, untouched | 0/64 | 0/64 | 0/64 |
+| Disjoint 64, last call | 0/64 | 0/64 | 0/64 |
+| Disjoint 64, all six calls | 2/64 | 2/64 | 5/64 |
+
+Strict full-span reciprocal pairs with all six calls were 9/32, 9/32, and 12/32 on the first cohort versus 1/32, 2/32, and 0/32 untouched. On the disjoint cohort they were 9/32, 11/32, and 17/32 versus 0/32, 1/32, and 3/32. In the disjoint cohort the gate accepted zero unknowns in the two long contexts and 2/128 in the short context; swapped values produced one exact answer on the original-reference context and none on the others.
+
+This is genuine selectivity evidence for the bounded learned side bank under these formats, not yet a broad pretraining improvement. The next tests should change cue syntax and position, preserve unknown-cue checks, and compare a small native training variant against both regular A2 and a simple exact-key baseline before considering a larger token budget.
