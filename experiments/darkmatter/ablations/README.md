@@ -58,3 +58,8 @@ done
 klab grmc advise --exp darkmatter-grmc-ablation --ledger-root "$WORK/ledger"
 klab grmc plots --exp darkmatter-grmc-ablation --ledger-root "$WORK/ledger" --output "$WORK/figures"
 ```
+
+## Device Engram follow-ups
+
+- [Phase 3B: gradient repair and four-B70 audit](phase3b-device-engram-audit.md)
+- [Phase 3C: verified repeat counts and recall](phase3c-device-engram-dose.md)
