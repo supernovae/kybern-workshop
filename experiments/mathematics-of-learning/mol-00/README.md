@@ -1,6 +1,6 @@
 # MOL-00: Calibrate on binary interaction worlds
 
-[Program stages](../README.md) | [Current status](../STATUS.md) | [Results](results/2026-12-07.md) | [Rank-curve follow-up](rank-curve/README.md)
+[Program stages](../README.md) | [Current status](../STATUS.md) | [Results](results/2026-12-07.md) | [Rank curve](rank-curve/README.md) | [Rank-screened control](rank-screen/README.md)
 
 ## Question
 

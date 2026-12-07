@@ -36,3 +36,25 @@ For train design matrix A and held-out design H, the coefficient is
 prediction error per unit standard deviation of observation noise. Compute it
 only for full-rank square A by solving `A.T @ X = H.T`. The rows come from
 the native receipts and their `basis_terms`, with sign `2*bit-1`.
+
+## Reproduce
+
+Run from the Workshop root with [Model Lab #886](https://github.com/supernovae/model-lab/pull/886)
+at `160d92258d1c8bac190a1cc35f1aafa275220084`:
+
+```sh
+R="$PWD/experiments/mathematics-of-learning/mol-00/rank-screen"
+WORK="$HOME/klab-experiments/mol-00/rank-screen"
+mkdir -p "$WORK"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for i in 1 2 3 4; do
+  klab data binary-design "$R/proposals-$i.json" --output "$WORK/proposals-$i.json"
+done
+```
+
+Group the ordered `runs` in each receipt into two sets of eight. Compare
+the first `designs.random` draw with the first whose `interaction.rank`
+is 23, then read `interaction.rmse`. Count identical
+`designs.informative` masks once. Build A and H from `train_masks`,
+`test_masks`, and `basis_terms` as above. Timings and receipt hashes can
+differ in a rerun. See the [readout](RESULT.md) and [measurements](result.json).

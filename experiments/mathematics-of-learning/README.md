@@ -1,10 +1,10 @@
 # Mathematics of Learning
 
-[Workshop](../../README.md) | [Current status](STATUS.md) | [MOL-00 calibration](mol-00/README.md) | [What we learned](LEARNINGS.md) | [Experiment card](EXPERIMENT-CARD.md)
+[Workshop](../../README.md) | [Thesis](THESIS.md) | [Current status](STATUS.md) | [MOL-00 calibration](mol-00/README.md) | [What we learned](LEARNINGS.md) | [Experiment card](EXPERIMENT-CARD.md)
 
 Can we teach a useful behavior with fewer observations or less real compute, or do well-tuned conventional models already win at the budgets we can run? We will test this on known worlds first, then on behaviors that matter outside those worlds. DarkMatter is a possible beneficiary, not a requirement for a positive result. A well-defined negative result can save more time than another larger run.
 
-**Only MOL-00 is active.** The other stages are independently selectable questions, not a build order or permission to run them. Match exposure and, where meaningful, wall time against a competitive baseline. Keep exact proof, measured result, explanation, and conjecture separate. Workshop records the question, protocol and results. Model Lab changes only when a live experiment exposes a missing reusable capability. No research registry, controller or alternate training path.
+**MOL-00 is active.** The first neural assay combines the overlapping acquisition and coverage checks in MOL-01/02; later questions remain independently selectable. Match exposure and, where meaningful, wall time against a competitive baseline. Keep exact proof, measured result, explanation, and conjecture separate. Workshop records the question, protocol and results. Model Lab changes only when a live experiment exposes a missing reusable capability. No research registry, controller or alternate training path.
 
 | Stage | Question and competing explanations | First discriminating test, measure and decision | Prior work, possible reusable capability and implication |
 | --- | --- | --- | --- |
