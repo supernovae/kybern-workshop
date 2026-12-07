@@ -19,9 +19,10 @@ answer even when evidence was present in the new format. This is a failed
 probe qualification, not a reason to train a larger lookup model.
 
 **Decision:** Close this lookup format as an abstention probe. Preserve the
-exact arithmetic as the reference and use an existing typed-decision model
-that already knows how to express insufficient evidence for the next
-retained-checkpoint check. Keep its original format fixed rather than
-asking a lookup specialist to learn a new output protocol on the fly.
+exact arithmetic as the reference. A retained typed-decision model is a
+possible follow-up only if its original response vocabulary includes
+insufficient evidence and its unchanged control qualifies. The reserve
+checkpoints currently document yes/no, which does not qualify abstention.
+Do not ask another lookup specialist to invent the output protocol.
 
 [Protocol and panel](README.md) | [Native receipt summary](result.json)
