@@ -30,11 +30,22 @@ Other possibilities include ineffective answer supervision or insufficient
 optimization at this budget. Neither the shuffled arm nor the failed
 positive arm provides evidence that a learned rule would not transfer.
 
+### Read-only packed-context check
+
+Of 40 seen records, 36 could be compared with exact reconstructed
+training-window tokens using the native block layout and ranking command.
+Nineteen exposed an intact record; 17 started inside it. Two more
+straddled a scoring boundary and two were in the unused tail. Each selected
+prefix round-tripped to the original IDs and the answer digit was checked
+against the corresponding training target. Both copy checkpoints scored
+**8/19 intact and 10/17 truncated**, exactly the same on the paired
+isolated contexts (18/36 overall). The packed prefix did not rescue digit
+choice, even in intact cases. This does not distinguish low effective
+answer exposure from weak optimization; it rules out blaming isolated
+prompt context alone.
+
 **Decision:** Do not open a curriculum or sparse architecture comparison on
-this assay. Keep the original result. In one bounded diagnostic, verify
-the answer positions and compare the same terminal model on actual training
-prefixes versus the isolated prompts, before deciding whether an aligned
-native recipe earns a fresh CPU run. Do not add a Lab feature to repair an
+this assay. Keep the original result. The matched packed-prefix check did not rescue the result. Before comparing coverage, verify a native path that gives the answer an explicit supervised target, with a fresh small split and a predeclared fit gate. Do not add a Lab feature to repair an
 unqualified benchmark.
 
 To reproduce the secondary ranking, after the primary evaluation:
