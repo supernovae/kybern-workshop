@@ -28,6 +28,10 @@ klab stage "$WORK/resident-vram.yaml" --through warmup --runtime b70-dm \
 
 Run the host candidate in a separate store and override its bank path into that store. For a causal placement test, keep the ~2B table geometry and all training settings identical, changing only device versus fully resident host placement. Separately compare against a feasible same-width, 12-block dense-trunk reference at matched targets, and state differences in active FLOPs, batching and effective wall time. Do not compare these larger candidates against the 4K A2 headline as if they were the same workload.
 
+### First four-B70 fit observation
+
+The all-VRAM model ran two smoke updates, saved and reloaded, and ran all five warmup updates at 4K and 131,072 applied targets/update with no host/NVMe Engram backend. Warmup updates 3–5 averaged **13.28k targets/s** (9.85–9.89 s/update); the trainer reported **24.82 GiB peak reserved** and about **23.96 GiB peak allocated**. The first cold smoke update took 346.10 s, including initial compilation. These are short engineering observations, not end-to-end throughput or a production fit margin. Separate sealed warmup publication, same-checkpoint resumed continuation, and measured serving remain gates. This uses a much larger active shape than the 49.3k A2 baseline; the two rates are not a controlled backend comparison.
+
 ## Decisions backed by evidence, and what is still open
 
 | Component | Start here | Evidence needed to promote |
