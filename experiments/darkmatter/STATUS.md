@@ -2,6 +2,10 @@
 
 Updated 30 November 2026 with `DarkMatter-1B-MaxMem` (`model.yaml`, `57.37B` total / `1.00B` active across 2 shared `8.05B` PKM pools + `40.00B` `memory_dim: 128` NVMe Engram, `activation_checkpointing.enabled: false` verified at `16,243 tok/s` on 4× B70), width-matched `2.51B` growth core (`model-2.5b-core.yaml` for direct `klab weights memory-attach` carry-over of all `56.11B` sparse parameters), `agentic_v1` Interleaved Thinking (`<|effort_none|low|med|high|>`), RoPE ABF vs. YaRN 32K cooldown arms, Reverse Speculative Decoding (`distill-rsd.yaml`), and memory-frozen budgeted RLVR (`rlvr-grpo.yaml`).
 
+## Resident-first qualification
+
+The [resident-first pilot](resident-first/README.md) is the workstation training and serving candidate. It does not supersede the MaxMem declarations or their results. Sizing and corpus smoke are separate from measured run receipts; see the candidate matrix before comparing capacities.
+
 ## What exists
 
 | Stage | Run ID | Status | Notes |
