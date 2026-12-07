@@ -19,7 +19,14 @@ Neither arm qualified at both seeds under the predeclared sustained familiar-val
 
 ## What distinguishes the failures?
 
-All 384 unseen-name answers per endpoint stopped normally and were nonblank. Most novel-value misses returned a string not in the displayed list. Using native forced-candidate scoring on the same checkpoint and novel-value prompts, putting the two correct alternatives from the counterfactual pair on equal footing, both seed-43 arms ranked both answers correctly in **90/96** pairs and both seed-47 arms in **94/96** pairs. This is favorable relative discrimination within a two-choice set, not free recall, explanation, or proof of the model's internal mechanism. Exact generation and two-choice rankings tell different stories. The next diagnostic measures both trajectories at existing saved checkpoints to see whether relative discrimination appears before unconstrained emission, without training another model.
+All 384 unseen-name answers per endpoint stopped normally and were nonblank. Most novel-value misses returned a string not in the displayed list. Using native forced-candidate scoring on the same checkpoint and novel-value prompts, putting the two correct alternatives from the counterfactual pair on equal footing, both seed-43 arms ranked both answers correctly in **90/96** pairs and both seed-47 arms in **94/96** pairs. This is favorable relative discrimination within a two-choice set, not free recall, explanation, or proof of the model's internal mechanism. Exact generation and two-choice rankings tell different stories. The [checkpoint trajectory](ranking-trajectory.json) shows seed 47 reaching
+90/96 and 91/96 under two alternatives by 98,304 targets even though neither
+arm could yet emit one exact strict pair. The terminal check using [all four
+visible values](eval/all-visible-ranking.json) avoids oracle-selected alternatives.
+Scores were 89, 84, 93 and 93 out of 96 in repeat-43, contrast-43, repeat-47
+and contrast-47 order. [Exact counts and hashes](all-visible-result.json).
+This control still restricts the output vocabulary to the displayed values.
+It does not establish reliable spontaneous emission or closed-book recall.
 
 ## Inspect or replay the published evals
 
