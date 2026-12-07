@@ -1,0 +1,55 @@
+# Bounded resident pilot. Compose with model.yaml, attention-flex.yaml,
+# the pinned optimizer section, and a local paths file using prepared inputs.
+schema_version: 2
+name: darkmatter-resident-first-pilot
+seed: 42
+training:
+  seq_len: 4096
+  micro_batch_size: 1
+  gradient_accumulation: 32
+  max_steps: 2290
+  max_tokens: 300154880
+  grad_clip_norm: 1.0
+  deterministic: false
+evaluation:
+  every_steps: 250
+  max_batches: 16
+  grmc:
+    enabled: true
+    probe_interval: 250
+    factual_probe_in_corpus: false
+checkpoint:
+  every_steps: 250
+  keep_periodic: true
+  save_on_new_best: false
+  background: true
+logging:
+  root_dir: ../../work/darkmatter/resident-first/runs
+  every_steps: 10
+  paper_ledger:
+    enabled: true
+    experiment_id: darkmatter-resident-first
+    ledger_root: ../../work/darkmatter/resident-first/ledger
+    write_parquet: true
+    ablation_tier: resident_first
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  secondary_device_indices: [1, 2, 3]
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 2048
+  parallel:
+    mode: zero2
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false

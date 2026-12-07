@@ -1,0 +1,77 @@
+# Resident-first capacity candidate. Model section, not a launch authorization.
+vocab_size: 131072
+hidden_dim: 2048
+num_layers: 12
+num_heads: 32
+num_kv_heads: 8
+ffn_dim: 4608
+max_seq_len: 4096
+rms_norm_eps: 1.0e-6
+tie_embeddings: false
+role_embeddings: true
+trunk_loop:
+  num_loops: 3
+  local_window_size: 64
+ffn: dense
+layers:
+  - blocks: [3, 9]
+    ffn:
+      kind: ultramem_v2
+      params:
+        num_heads: 2
+        key_dim: 64
+        num_subkeys: 1024
+        top_m: 32
+        top_k: 16
+        tucker_rank: 4
+        value_dim: 1536
+        operator_mode: fast_weight
+        operator_rank: 8
+        abstain_gate: true
+        sparse_lr_multiplier: 5.0
+        shared_pool_group: pool_a
+memory: ngram
+memory_storage: tiered_nvme
+memory_storage_dtype: bf16
+memory_nvme_dir: ../../work/darkmatter/resident-first/engram
+memory_hot_cache_gib: 18.0
+memory_io_mode: o_direct
+memory_prefetch_lookahead: true
+memory_prefetch_workers: 8
+memory_injection: after_block
+memory_block_index: 2
+memory_ngram_size: 4
+memory_ngram_orders: [2, 3, 4]
+memory_hash_heads: 8
+memory_dim: 128
+memory_conv_kernel_size: 4
+memory_hash_seed: 42
+memory_table_size: 1666711
+memory_table_sizes:
+  - 1666711
+  - 1666727
+  - 1666729
+  - 1666733
+  - 1666757
+  - 1666771
+  - 1666781
+  - 1666783
+  - 2604167
+  - 2604187
+  - 2604191
+  - 2604211
+  - 2604227
+  - 2604253
+  - 2604257
+  - 2604263
+  - 3541679
+  - 3541691
+  - 3541709
+  - 3541723
+  - 3541739
+  - 3541753
+  - 3541757
+  - 3541777
+memory_independent_init: true
+memory_boundary_token_ids: [3, 5, 13]
+memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]

@@ -1,0 +1,9 @@
+name: muon_adamw
+lr_schedule: wsd
+peak: 0.02
+floor: 0.002
+adamw_lr: 0.0004
+warmup_steps: 200
+weight_decay: 0.1
+betas: [0.9, 0.95]
+state_dtype: bf16

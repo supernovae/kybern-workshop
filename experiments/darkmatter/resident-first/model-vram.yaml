@@ -1,0 +1,71 @@
+# Device-resident speed candidate. Distinct Engram address space from model.yaml.
+vocab_size: 131072
+hidden_dim: 2048
+num_layers: 12
+num_heads: 32
+num_kv_heads: 8
+ffn_dim: 4608
+max_seq_len: 4096
+rms_norm_eps: 1.0e-6
+tie_embeddings: false
+role_embeddings: true
+trunk_loop:
+  num_loops: 3
+  local_window_size: 64
+ffn: dense
+layers:
+  - blocks: [3, 9]
+    ffn:
+      kind: ultramem_v2
+      params:
+        num_heads: 2
+        key_dim: 64
+        num_subkeys: 1024
+        top_m: 32
+        top_k: 16
+        tucker_rank: 4
+        value_dim: 1536
+        operator_mode: fast_weight
+        operator_rank: 8
+        abstain_gate: true
+        sparse_lr_multiplier: 5.0
+        shared_pool_group: pool_a
+memory: ngram
+memory_storage: device
+memory_injection: after_block
+memory_block_index: 2
+memory_ngram_size: 4
+memory_ngram_orders: [2, 3, 4]
+memory_hash_heads: 8
+memory_dim: 128
+memory_conv_kernel_size: 4
+memory_hash_seed: 42
+memory_table_size: 416693
+memory_table_sizes:
+  - 416693
+  - 416719
+  - 416761
+  - 416797
+  - 416821
+  - 416833
+  - 416839
+  - 416849
+  - 651043
+  - 651067
+  - 651071
+  - 651097
+  - 651103
+  - 651109
+  - 651127
+  - 651139
+  - 885421
+  - 885427
+  - 885449
+  - 885473
+  - 885487
+  - 885497
+  - 885503
+  - 885509
+memory_independent_init: true
+memory_boundary_token_ids: [3, 5, 13]
+memory_skip_address_token_ids: [8, 9, 14, 15, 16, 17]
