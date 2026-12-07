@@ -1,7 +1,7 @@
 # Current research status
 
-- **Active: MOL-00**, instrument calibration. [Question and protocol](mol-00/README.md) | [Observed results](mol-00/results/2026-12-07.md).
-- **Known:** 64 configurations, 23 declared coefficients. The rank-aware acquisition reached 23/23 at 23 observations. Uniform reached 23, 23 and 22; restricting one sign always gave 16. The oracle and matched noiseless fits behaved as predicted; rich fitting did not help independent random labels.
-- **Still uncertain:** how often the gap appears beyond three random draws or a single untouched panel, how much it costs at larger sizes, and whether acquisition helps a neural learner. This is not evidence against scaling.
-- **Next discriminating test:** measure random full-rank rate at and just above 23 labels with a new predeclared holdout. Promote a neural acquisition comparison only if that test finds a useful gap or there is a concrete reason to measure neural deviation from the analytic control.
-- **Capabilities and blockers:** the reusable CPU design diagnostic is the only new Lab capability. Native Try completed the dense wiring check. No GPU work, real neural acquisition test, large run, or later stage has been started.
+- **Active: MOL-00**, instrument calibration. [First protocol and readout](mol-00/README.md) | [Rank-curve decision](mol-00/rank-curve/RESULT.md).
+- **Known:** the instrument flags non-identifiability and recovers a declared noiseless law under full rank. On the second panel, a fixed rank-aware design recovered at 23 labels; uniform passed the predeclared recovery bar at 28, the first tested passing budget.
+- **Still uncertain:** whether this transfers to a neural learner, another world, or real-data acquisition costs. No new trainer capability follows from this result.
+- **One next action:** design a bounded CPU neural acquisition comparison, holding architecture, loss-bearing targets, and holdout constant. Use exact unseen-answer behavior and a uniform baseline, not just text loss.
+- **State:** two CPU analytical comparisons complete; dense Try wiring checked. No GPU work or later stage started. [Stable findings](LEARNINGS.md) link the receipts; [copyable experiment card](EXPERIMENT-CARD.md) sets the stop or promote rule before each run.

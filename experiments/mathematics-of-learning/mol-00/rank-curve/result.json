@@ -1,0 +1,350 @@
+{
+  "budgets": {
+    "23": {
+      "elapsed_seconds": 0.00788896600715816,
+      "informative": {
+        "condition": 4.15881474658431,
+        "rank": 23,
+        "rmse": 2.0501584111064935e-14,
+        "seed": 100
+      },
+      "random": [
+        {
+          "condition": 24.228038210965416,
+          "rank": 23,
+          "rmse": 8.299242000755827e-15,
+          "seed": 100
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 0.35572912430182524,
+          "seed": 101
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 0.25712973861329175,
+          "seed": 102
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 0.9354143466934862,
+          "seed": 103
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 2.1213203435596415,
+          "seed": 104
+        },
+        {
+          "condition": 34.65878825964672,
+          "rank": 23,
+          "rmse": 1.3731129572021518e-14,
+          "seed": 105
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 7.94139355446679e-15,
+          "seed": 106
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 0.2500000000000042,
+          "seed": 107
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 1.7677669529663664,
+          "seed": 108
+        },
+        {
+          "condition": 24.254317387396465,
+          "rank": 23,
+          "rmse": 9.101797679571344e-15,
+          "seed": 109
+        },
+        {
+          "condition": 36.51152577121677,
+          "rank": 23,
+          "rmse": 1.0097843085314696e-14,
+          "seed": 110
+        },
+        {
+          "condition": 11.000252681446867,
+          "rank": 23,
+          "rmse": 1.0008338824980016e-14,
+          "seed": 111
+        },
+        {
+          "condition": null,
+          "rank": 21,
+          "rmse": 1.4683621518375551,
+          "seed": 112
+        },
+        {
+          "condition": 46.091629924820936,
+          "rank": 23,
+          "rmse": 7.409855032222075e-15,
+          "seed": 113
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 0.35355339059326685,
+          "seed": 114
+        },
+        {
+          "condition": 28.87612106457489,
+          "rank": 23,
+          "rmse": 8.879355252007146e-15,
+          "seed": 115
+        }
+      ],
+      "receipt_sha256": "411dbbc2d50c3c19516d9fbdb9a6e00d1b357d4bb41a34fa98d2563606d48483",
+      "restricted": {
+        "condition": null,
+        "rank": 16,
+        "rmse": 2.5495097567963936,
+        "seed": 100
+      },
+      "study_sha256": "69a0309f629fd071d270f30e9a7aee075468a0cd4eb8a665a346d3e66894d1ca"
+    },
+    "25": {
+      "elapsed_seconds": 0.007983559044077992,
+      "informative": {
+        "condition": 4.247262486306007,
+        "rank": 23,
+        "rmse": 4.698486926079954e-15,
+        "seed": 100
+      },
+      "random": [
+        {
+          "condition": 20.82222381224401,
+          "rank": 23,
+          "rmse": 8.161460818052071e-15,
+          "seed": 100
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 0.4999999999999998,
+          "seed": 101
+        },
+        {
+          "condition": 19.942513313147362,
+          "rank": 23,
+          "rmse": 1.3345785898812087e-14,
+          "seed": 102
+        },
+        {
+          "condition": 12.385856361390497,
+          "rank": 23,
+          "rmse": 1.0530159589964839e-14,
+          "seed": 103
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 0.5000000000000013,
+          "seed": 104
+        },
+        {
+          "condition": 15.210516852206926,
+          "rank": 23,
+          "rmse": 6.78962879315599e-15,
+          "seed": 105
+        },
+        {
+          "condition": 8.079479177611365,
+          "rank": 23,
+          "rmse": 2.6771342594210273e-14,
+          "seed": 106
+        },
+        {
+          "condition": 26.289224976594515,
+          "rank": 23,
+          "rmse": 1.2066239713342884e-14,
+          "seed": 107
+        },
+        {
+          "condition": 12.919670106880593,
+          "rank": 23,
+          "rmse": 1.1620275395225272e-14,
+          "seed": 108
+        },
+        {
+          "condition": 10.598977843444283,
+          "rank": 23,
+          "rmse": 7.069340205487037e-15,
+          "seed": 109
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 1.76776695296637,
+          "seed": 110
+        },
+        {
+          "condition": 39.18569732412834,
+          "rank": 23,
+          "rmse": 1.1814619731221348e-14,
+          "seed": 111
+        },
+        {
+          "condition": 8.452416082715914,
+          "rank": 23,
+          "rmse": 6.930228753883318e-15,
+          "seed": 112
+        },
+        {
+          "condition": 16.79652068013358,
+          "rank": 23,
+          "rmse": 8.760567214048048e-15,
+          "seed": 113
+        },
+        {
+          "condition": 15.849077267890378,
+          "rank": 23,
+          "rmse": 2.3621413569558803e-14,
+          "seed": 114
+        },
+        {
+          "condition": 13.733603290899973,
+          "rank": 23,
+          "rmse": 1.0837619351888227e-14,
+          "seed": 115
+        }
+      ],
+      "receipt_sha256": "4f83ada25e8e21d89d5ccdc95e3ca542ed46c3db33f4753b4d67c436d0fa18d5",
+      "restricted": {
+        "condition": null,
+        "rank": 16,
+        "rmse": 2.5495097567963914,
+        "seed": 100
+      },
+      "study_sha256": "10aa1012dc013dd95f552b7554394987ac30dcf62cb6be929d11e299a2eb09f7"
+    },
+    "28": {
+      "elapsed_seconds": 0.007992842933163047,
+      "informative": {
+        "condition": 4.38023189560904,
+        "rank": 23,
+        "rmse": 3.908710409180381e-15,
+        "seed": 100
+      },
+      "random": [
+        {
+          "condition": 12.37234147229248,
+          "rank": 23,
+          "rmse": 8.32963275328011e-15,
+          "seed": 100
+        },
+        {
+          "condition": 11.26035466767497,
+          "rank": 23,
+          "rmse": 1.0217068291525665e-14,
+          "seed": 101
+        },
+        {
+          "condition": 8.67001615232272,
+          "rank": 23,
+          "rmse": 7.177057330173924e-15,
+          "seed": 102
+        },
+        {
+          "condition": 7.757082638407871,
+          "rank": 23,
+          "rmse": 3.184037566872352e-15,
+          "seed": 103
+        },
+        {
+          "condition": 6.983193072547071,
+          "rank": 23,
+          "rmse": 6.374362681453271e-15,
+          "seed": 104
+        },
+        {
+          "condition": 7.321820685543529,
+          "rank": 23,
+          "rmse": 4.689953167021792e-15,
+          "seed": 105
+        },
+        {
+          "condition": 8.755662550005853,
+          "rank": 23,
+          "rmse": 8.298128033456911e-15,
+          "seed": 106
+        },
+        {
+          "condition": 8.652874779086998,
+          "rank": 23,
+          "rmse": 7.621420282514213e-15,
+          "seed": 107
+        },
+        {
+          "condition": 14.648603295150329,
+          "rank": 23,
+          "rmse": 8.358438485664404e-15,
+          "seed": 108
+        },
+        {
+          "condition": 9.651936982058285,
+          "rank": 23,
+          "rmse": 2.0832736746856357e-14,
+          "seed": 109
+        },
+        {
+          "condition": 7.407041934196847,
+          "rank": 23,
+          "rmse": 5.613492262227338e-15,
+          "seed": 110
+        },
+        {
+          "condition": null,
+          "rank": 22,
+          "rmse": 1.2388318042430901e-14,
+          "seed": 111
+        },
+        {
+          "condition": 10.93319046069176,
+          "rank": 23,
+          "rmse": 1.019139988072423e-14,
+          "seed": 112
+        },
+        {
+          "condition": 5.846397580118662,
+          "rank": 23,
+          "rmse": 7.42356584133758e-15,
+          "seed": 113
+        },
+        {
+          "condition": 8.041831291770611,
+          "rank": 23,
+          "rmse": 6.748201860425287e-15,
+          "seed": 114
+        },
+        {
+          "condition": 24.63717859817881,
+          "rank": 23,
+          "rmse": 5.324442579404919e-15,
+          "seed": 115
+        }
+      ],
+      "receipt_sha256": "a5cf78f06897a93606b8250edfc651b6c6f8d18dc3cfb089e27d46b2a5321ea6",
+      "restricted": {
+        "condition": null,
+        "rank": 16,
+        "rmse": 2.5495097567963922,
+        "seed": 100
+      },
+      "study_sha256": "78fcb25e38d988f42d966d86f196d2ec11e0ce2697f0fbd56b6d463068459bd5"
+    }
+  },
+  "interpretation": "Descriptive on one fixed holdout; deterministic rows stored once; native receipts remain outside Git."
+}
