@@ -1,0 +1,7 @@
+{
+  "kind": "delta",
+  "question": "Does native Try measure a one-field dense change with the same offline data and target budget?",
+  "set": {
+    "model.ffn_dim": 48
+  }
+}
