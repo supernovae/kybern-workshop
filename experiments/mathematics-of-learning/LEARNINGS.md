@@ -18,3 +18,25 @@ Use this index for conclusions that change a decision. Keep detailed measurement
 | MOL-00-L10 | A prompt legend by itself dropped complete-fact accuracy from 14/24 to 2/24 and 3/24 in the retained lookup checkpoints. | [List evidence contrast](mol-00/list-evidence/RESULT.md) | Test selective answering inside a task the model already knows, not via a new prompt format. |
 | MOL-00-L11 | At matched labels, repeating the smallest face always lost to broad coverage under independent noise. A query-directed shell could beat broad coverage, but the pairwise advantage disappeared when repeated reads shared the same fixed label error. | [Noisy evidence](mol-00/noisy-evidence/RESULT.md) | Separate new measurements from repeated training exposures. Close cube variants until a real acquisition problem motivates one. |
 | MOL-08-L01 | In a learned lookup, hiding the queried value rather than a neighbor reduced confidence, even with both candidate strings present elsewhere. The frozen margin policy missed the harder rejection gate in one seed. | [Lookup selectivity](mol-08/lookup-selectivity/README.md) | Keep as a positive control. Use exact binding where available; do not ship a generic confidence cutoff or train another lookup variant by default. |
+
+## Learnability watchlist
+
+Measure the boundary for a specified task, representation, architecture and
+training budget. A threshold is conditional, not a minimum imposed by
+gradient descent. Keep **measured signal**, **unresolved**, and **ruled out
+in this setting** distinct; failed positive controls cannot rule out an axis.
+
+| Dimension | What the evidence currently says | What could change the call |
+| --- | --- | --- |
+| Minimum width | **Unresolved.** The 29K assay did not qualify. The [identifier-diversity runs](../darkmatter/capability-directed/iterator-state/README.md#identifier-diversity-across-model-sizes) qualify some 4.5M and 9.98M settings but have seed and data effects; a parameter count alone is not a width bracket. | At one exposure schedule and qualified task, vary width with depth fixed; verify with a longer exposure point and a small tuning control before calling a capacity boundary. |
+| Minimum depth | **Unresolved.** [Single-operator composition](../darkmatter/capability-directed/iterator-state/README.md#standard-library-composition-emitted-versus-consumed-counts) failed to qualify the value primitives. That is not a depth limit. | Establish both primitives first. Then compare depth or repeated applications with an architecture-matched control on unseen compositions; distinguish physical depth and recurrent passes. |
+| Information coverage | **Signal, not an adopted recipe.** In the new 9.98M paired screen, strict novel-value endpoints changed 61→1 and 2→84 of 96 when repeating a prompt was replaced by rearranging irrelevant values. Opposite directions across seeds rule out promotion of this treatment, not informative coverage generally. | Diagnose what each run learned before adding seeds or another data arm. Do not equate new input arrangements with new independent labels. |
+| Gradient dynamics | **Mechanism measured; acquisition effect unresolved.** [TinyStories](../tinystories/gradient-routing/README.md) found a different first effective update from the same starting function, but no reliable loss benefit. | Align cue-conditioned gradients and realized updates to behavior just before and after a verified acquisition point; compare against matched shams, not gradient norm alone. |
+| Sparse capacity | **Unresolved substitution.** [Phase 3E](../darkmatter/ablations/phase3d-device-engram-reader.md#pkm-can-a-supplied-value-affect-the-answer) separated a working readout control from weak natural memory evidence. Occupancy and fitted payloads do not prove learned recall. | At matched usable quality and budget, check whether increasing memory recovers missing no-context recall in a smaller core without hurting independently qualified composition. |
+| Training exposure | **Measured effects, no universal plateau.** Existing checkpoint curves separate fit from transfer: scores can still rise late, and the ordering changes with seed and exposure. | Report applied targets, unique observations, repeats and elapsed time to a sustained target. Extend exposure only where an existing curve and positive control make the extra rung interpretable. |
+| Representation rank | **Loss signal in head ablation; behavior link unverified.** [LM head bottleneck](../tinystories/lm-head-bottleneck/README.md) changed head rank and measured loss; even a full-rank factorization changed optimization. | Measure task-conditioned effective rank on paired held-out prompts near acquisition, then perturb matched directions at fixed norm and verify a change in behavior. Treat rank alone as descriptive. |
+
+Cross-domain experiments should start with two representations of the same
+oracle and evidence. Only after that comparison can changing the underlying
+task identify a different source of difficulty. See the [experiment card](EXPERIMENT-CARD.md#when-measuring-learnability)
+for the separate recall, abstraction and composition curves.
