@@ -19,8 +19,13 @@ query is never measured; the rule class is known and correctly specified.
 The broad design beats repeating the smallest face at all seven matched
 budgets. A query-directed design can beat broad coverage when it uses
 which *other* measurements matter. At budget 24, the pairwise shell plan
-cuts prediction variance by about 47% relative to broad coverage. It is
-not a full-rule estimator: all comparisons score one fixed query.
+cuts prediction variance by about 47% relative to broad coverage. Both
+estimators put exactly the same signed weights on the same 16 masks.
+Broad coverage measures eight additional masks with zero weight for
+this query; the shell design instead takes eight fresh measurements of
+the 16 useful masks. This is a remeasurement gain, not a gain from
+observing more distinct configurations. Neither comparison scores
+full-rule recovery; both score one fixed query.
 All 31 distinct pairwise rows give variance 1, independently checked
 against the full-cube information matrix minus the held-out row.
 
@@ -37,7 +42,7 @@ benefit of giving an optimizer more exposure to a fixed example.
 
 For the one predeclared missing interaction with unit amplitude, the face
 underestimates the query by 1 in both classes. The shell underestimates by
-0.25 in both; broad underestimates by 0.25 for pairwise, and by 0.3Q0.50
+0.25 in both; broad underestimates by 0.25 for pairwise, and by 0.31 to 0.50
 for additive across these budgets. Lower variance does not remove
 systematic bias, and this one perturbation gives no worst-case guarantee
 under an incorrect basis.
