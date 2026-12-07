@@ -1,0 +1,113 @@
+{
+  "panel_sha256": "f1e21fdcc9ee587790f8ba4ecfccb54e39205f2446d3048dec162067d090cd45",
+  "runs": {
+    "repeat-43": {
+      "0": {
+        "strict_pairs": 1,
+        "mean_margin": 0.0006815433502197071,
+        "native_report_sha256": "8e127fe3428071365bc5ba0feb1c0991b4e31dca2c811826282d8235c102679e"
+      },
+      "512": {
+        "strict_pairs": 26,
+        "mean_margin": 0.19952377898061682,
+        "native_report_sha256": "3cb5a61925e8e12bba481cf979fbcffe458d6ec48b9adec5a847047d832f9d20"
+      },
+      "1024": {
+        "strict_pairs": 60,
+        "mean_margin": 0.6318107574551323,
+        "native_report_sha256": "52617763fd284444c4e8b293b993ae738052cc8eb831d52eaa333c94a352724f"
+      },
+      "1536": {
+        "strict_pairs": 87,
+        "mean_margin": 1.9006843577031527,
+        "native_report_sha256": "2add6fef8a340746b441b84c2ffd73a5378ae280186229ed709f7dbcbe3daceb"
+      },
+      "2048": {
+        "strict_pairs": 90,
+        "mean_margin": 3.327605989479249,
+        "native_report_sha256": "1f2c33ed380d2ccf9fa9ab675e7d5669b9238b2be3117c5838d6b146fb8be088"
+      }
+    },
+    "contrast-43": {
+      "0": {
+        "strict_pairs": 1,
+        "mean_margin": 0.0006815433502197071,
+        "native_report_sha256": "9932af6f338be7ab995ac759ef88005434a59f19aa798e394e2abc29ae8661af"
+      },
+      "512": {
+        "strict_pairs": 38,
+        "mean_margin": 0.3395602860282338,
+        "native_report_sha256": "c0671c59027c72a8d3b068d5c8b03795d018f8c680a4197b6d08cea1e645992f"
+      },
+      "1024": {
+        "strict_pairs": 78,
+        "mean_margin": 1.2220241993995784,
+        "native_report_sha256": "2c5d752cffe393811d3fa66fc629682b86d6345ef4d7c8bdc08a5353c1a6eabd"
+      },
+      "1536": {
+        "strict_pairs": 86,
+        "mean_margin": 1.686172227458466,
+        "native_report_sha256": "90e869024ef11a72faa3d381c7a8c3506beff3247b62f686a98bbb928a23be9b"
+      },
+      "2048": {
+        "strict_pairs": 90,
+        "mean_margin": 1.6619799836040718,
+        "native_report_sha256": "06519f6916488c447c4c3924b428f01bebe4230c92d37cfdfb4c3f08ffc4255b"
+      }
+    },
+    "repeat-47": {
+      "0": {
+        "strict_pairs": 0,
+        "mean_margin": 0.0002173682053883963,
+        "native_report_sha256": "87a675b053a3c829918674bb08e0cb20aff2d3c27b629936825d6d44b87b3154"
+      },
+      "512": {
+        "strict_pairs": 90,
+        "mean_margin": 1.5585963094961925,
+        "native_report_sha256": "18aea53281f712f93bcdfcc41a090fd389e586e879bddd088ccbee8069f3e58f"
+      },
+      "1024": {
+        "strict_pairs": 93,
+        "mean_margin": 2.59136787977774,
+        "native_report_sha256": "3071ba698bf128fcbea4612ccd33203df039329e3eeecbb19c0ee9eb448b1ab1"
+      },
+      "1536": {
+        "strict_pairs": 92,
+        "mean_margin": 3.0733065112541533,
+        "native_report_sha256": "bb2b9041ab42860f7d3d12fbe31edae89ec7ff94fda22bdee8c96fbc8722b45f"
+      },
+      "2048": {
+        "strict_pairs": 94,
+        "mean_margin": 3.3073993266932855,
+        "native_report_sha256": "195853fd5f3bb277055b0893df6cc02ab707d3468e17d77ef069b1fb02d5ac07"
+      }
+    },
+    "contrast-47": {
+      "0": {
+        "strict_pairs": 0,
+        "mean_margin": 0.0002173682053883963,
+        "native_report_sha256": "ac128c1e89389a942101a3c7ac9f7a1d77e482eba2794cf961ee763f9efd3a63"
+      },
+      "512": {
+        "strict_pairs": 91,
+        "mean_margin": 1.6430296105607056,
+        "native_report_sha256": "c766a55288bdc3da201fcb3103167f1b3945b0a3ed86ac98e04d1bace5692b25"
+      },
+      "1024": {
+        "strict_pairs": 94,
+        "mean_margin": 3.903910713837903,
+        "native_report_sha256": "946fc06348ef1da200652e272b984b7f8964f5b32798914408f3052e6df66963"
+      },
+      "1536": {
+        "strict_pairs": 96,
+        "mean_margin": 4.3527787776935165,
+        "native_report_sha256": "2ecd6004d22ea208f6d8bc91614ac46c2fa97d2c824a649aba6989f0a29a23a5"
+      },
+      "2048": {
+        "strict_pairs": 94,
+        "mean_margin": 4.753914574412791,
+        "native_report_sha256": "167998a502898ab60501421162b54d144f38a082b10a69a7705387b37bf7c4ec"
+      }
+    }
+  }
+}
