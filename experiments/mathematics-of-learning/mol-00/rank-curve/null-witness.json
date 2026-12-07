@@ -1,0 +1,233 @@
+[
+  {
+    "budget": 23,
+    "seed": 106,
+    "rank": 22,
+    "rmse": 7.94139355446679e-15,
+    "receipt_sha256": "411dbbc2d50c3c19516d9fbdb9a6e00d1b357d4bb41a34fa98d2563606d48483",
+    "train_masks": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14,
+      15,
+      18,
+      19,
+      21,
+      22,
+      37,
+      40,
+      41,
+      44,
+      47,
+      52,
+      53,
+      59,
+      62
+    ],
+    "perturbation": [
+      {
+        "term": [
+          1
+        ],
+        "coefficient": 2
+      },
+      {
+        "term": [
+          3
+        ],
+        "coefficient": -2
+      },
+      {
+        "term": [
+          4
+        ],
+        "coefficient": -2
+      },
+      {
+        "term": [
+          5
+        ],
+        "coefficient": 2
+      },
+      {
+        "term": [
+          0,
+          3
+        ],
+        "coefficient": -1
+      },
+      {
+        "term": [
+          0,
+          4
+        ],
+        "coefficient": -1
+      },
+      {
+        "term": [
+          1,
+          2
+        ],
+        "coefficient": -2
+      },
+      {
+        "term": [
+          1,
+          3
+        ],
+        "coefficient": -1
+      },
+      {
+        "term": [
+          1,
+          4
+        ],
+        "coefficient": 1
+      },
+      {
+        "term": [
+          1,
+          5
+        ],
+        "coefficient": 2
+      },
+      {
+        "term": [
+          2,
+          3
+        ],
+        "coefficient": 1
+      },
+      {
+        "term": [
+          2,
+          4
+        ],
+        "coefficient": 1
+      },
+      {
+        "term": [
+          2,
+          5
+        ],
+        "coefficient": -2
+      },
+      {
+        "term": [
+          3,
+          4
+        ],
+        "coefficient": -2
+      },
+      {
+        "term": [
+          3,
+          5
+        ],
+        "coefficient": -1
+      },
+      {
+        "term": [
+          4,
+          5
+        ],
+        "coefficient": 1
+      }
+    ],
+    "holdout_deltas": {
+      "5": 4,
+      "12": 8,
+      "17": -8,
+      "24": -12,
+      "31": -8,
+      "34": 12,
+      "49": 0,
+      "60": -4
+    },
+    "unseen_changed": 32
+  },
+  {
+    "budget": 28,
+    "seed": 111,
+    "rank": 22,
+    "rmse": 1.2388318042430901e-14,
+    "receipt_sha256": "a5cf78f06897a93606b8250edfc651b6c6f8d18dc3cfb089e27d46b2a5321ea6",
+    "train_masks": [
+      4,
+      6,
+      10,
+      13,
+      14,
+      15,
+      19,
+      20,
+      22,
+      26,
+      27,
+      33,
+      35,
+      37,
+      39,
+      41,
+      43,
+      45,
+      46,
+      47,
+      48,
+      51,
+      53,
+      55,
+      56,
+      57,
+      61,
+      63
+    ],
+    "perturbation": [
+      {
+        "term": [
+          0,
+          2
+        ],
+        "coefficient": -1
+      },
+      {
+        "term": [
+          0,
+          4
+        ],
+        "coefficient": -1
+      },
+      {
+        "term": [
+          2,
+          5
+        ],
+        "coefficient": 1
+      },
+      {
+        "term": [
+          4,
+          5
+        ],
+        "coefficient": 1
+      }
+    ],
+    "holdout_deltas": {
+      "5": 0,
+      "12": 0,
+      "17": 0,
+      "24": 0,
+      "31": -4,
+      "34": -4,
+      "49": 0,
+      "60": 4
+    },
+    "unseen_changed": 16
+  }
+]
