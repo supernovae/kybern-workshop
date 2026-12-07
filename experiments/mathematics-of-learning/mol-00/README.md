@@ -55,3 +55,5 @@ Record the Try ID and report hashes if run. The first real neural acquisition co
 [Answer-supervision follow-up](answer-supervision/README.md) | [Exact identifiability witnesses](rank-curve/IDENTIFIABILITY.md)
 
 [Optimal query-specific coverage](query-coverage/RESULT.md)
+
+[Noisy query-specific evidence](noisy-evidence/RESULT.md)
