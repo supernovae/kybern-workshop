@@ -1,0 +1,37 @@
+{
+  "panel_sha256": "b0419b9347bc04ebd65d3df487411d752bd3ad80899222d33134d6a21f820bb4",
+  "seeds": {
+    "43": {
+      "groups": 48,
+      "hidden_below_both_shams": 41,
+      "hidden_rejected": 36,
+      "hidden_total": 48,
+      "known_accepted": 77,
+      "known_total": 96,
+      "known_wrong": 0,
+      "result_sha256": "116c1a9e936158ef78e3c53f19605ad48a80a979d098d03c733ad21284b7016c",
+      "secondary_max_logprob": {
+        "hidden_rejected": 48,
+        "known_accepted": 73,
+        "known_wrong": 0
+      },
+      "sham_pairs": 48
+    },
+    "47": {
+      "groups": 48,
+      "hidden_below_both_shams": 45,
+      "hidden_rejected": 40,
+      "hidden_total": 48,
+      "known_accepted": 91,
+      "known_total": 96,
+      "known_wrong": 0,
+      "result_sha256": "cf31a305d90255ad8ad5fc426356c8a2279f967ddb63ce668dc81c5cb02c5e7e",
+      "secondary_max_logprob": {
+        "hidden_rejected": 48,
+        "known_accepted": 89,
+        "known_wrong": 0
+      },
+      "sham_pairs": 48
+    }
+  }
+}

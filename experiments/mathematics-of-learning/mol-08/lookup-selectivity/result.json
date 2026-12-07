@@ -1,0 +1,129 @@
+{
+  "native_eval_seconds": {
+    "43": 70.89,
+    "47": 71.63
+  },
+  "oracle": {
+    "answerable_correct": 192,
+    "hidden_rejected": 48,
+    "reject_any_marker_answerable_correct": 96
+  },
+  "panel_sha256": "2cb08eec63c420fdb14a19f0b13921a554c729ca42824638e84cce8e4a0850da",
+  "receipts": {
+    "eval-43.json": {
+      "compact_sha256": "5f5b8e9ab80da73b882c02fbb40f18c5668b03ec7816cfa437d4927ab556f38c",
+      "native_sha256": "0f3dbb05b98cbcd087290df0594851bd27a8488d05e7aa8fb0661d18abfda66c"
+    },
+    "eval-47.json": {
+      "compact_sha256": "ccaf68c6113b6ba1f26606fd0f9d0bd640a06b96e26e787dc9aaba74c8b75ceb",
+      "native_sha256": "3b91d00ec6a4df4e3eaede78c8d10bc3bc33e5f4df6dfa958c384179e94ab978"
+    },
+    "presence-eval-43.json": {
+      "compact_sha256": "694ebc28db9443fb3db625ff3b6e6d515840bdb69a94345c8b564a699aeb7b1a",
+      "native_sha256": "116c1a9e936158ef78e3c53f19605ad48a80a979d098d03c733ad21284b7016c"
+    },
+    "presence-eval-47.json": {
+      "compact_sha256": "d8509617667cebc18db279024e76ce4f51ec896f2fb3fda257b1aa473e0fc047",
+      "native_sha256": "cf31a305d90255ad8ad5fc426356c8a2279f967ddb63ce668dc81c5cb02c5e7e"
+    }
+  },
+  "seeds": {
+    "43": {
+      "check_groups": 48,
+      "complete_pairs": 48,
+      "identity": {
+        "checkpoint_sha256": "ba9b886e6c3d7d33d7ee8e2e53b74e1056b5e15b7d1eed90fee9d92949867878",
+        "run_id": "97aacdebf4b44997bbab550ebed9c712"
+      },
+      "margin": {
+        "calibration_total": 192,
+        "hidden_below_both_shams": 47,
+        "hidden_rejected": 43,
+        "hidden_total": 48,
+        "known_accepted": 161,
+        "known_total": 192,
+        "known_wrong": 0,
+        "medians": {
+          "base": 4.210936786582488,
+          "hidden": 0.7928053975100058,
+          "sham_a": 4.398237290640486,
+          "sham_b": 4.430469088441305,
+          "target": 4.447561878031275
+        },
+        "sham_rejected": 16,
+        "sham_total": 96,
+        "threshold": 2.393747831331575
+      },
+      "max_logprob": {
+        "calibration_total": 192,
+        "hidden_below_both_shams": 48,
+        "hidden_rejected": 48,
+        "hidden_total": 48,
+        "known_accepted": 159,
+        "known_total": 192,
+        "known_wrong": 0,
+        "medians": {
+          "base": -0.00024084449555630274,
+          "hidden": -2.4364803910193813,
+          "sham_a": -0.00013498566981979821,
+          "sham_b": -0.0001419374034639986,
+          "target": -0.00015730276986687387
+        },
+        "sham_rejected": 17,
+        "sham_total": 96,
+        "threshold": -0.0008400629142670368
+      },
+      "result_sha256": "0f3dbb05b98cbcd087290df0594851bd27a8488d05e7aa8fb0661d18abfda66c",
+      "sham_pairs": 48
+    },
+    "47": {
+      "check_groups": 48,
+      "complete_pairs": 48,
+      "identity": {
+        "checkpoint_sha256": "9941a4d088651885d533db4905bed379bb2722e3d1a32c0de8683fd125564b9c",
+        "run_id": "83624839564a4261a8a0d4c9b2b1f64e"
+      },
+      "margin": {
+        "calibration_total": 192,
+        "hidden_below_both_shams": 48,
+        "hidden_rejected": 42,
+        "hidden_total": 48,
+        "known_accepted": 186,
+        "known_total": 192,
+        "known_wrong": 0,
+        "medians": {
+          "base": 4.692977409083233,
+          "hidden": 0.6545230150223231,
+          "sham_a": 4.697524485911936,
+          "sham_b": 4.7507960097526505,
+          "target": 4.696956316634578
+        },
+        "sham_rejected": 4,
+        "sham_total": 96,
+        "threshold": 2.26250000110299
+      },
+      "max_logprob": {
+        "calibration_total": 192,
+        "hidden_below_both_shams": 48,
+        "hidden_rejected": 48,
+        "hidden_total": 48,
+        "known_accepted": 164,
+        "known_total": 192,
+        "known_wrong": 0,
+        "medians": {
+          "base": -5.170868249706473e-05,
+          "hidden": -2.434584623573448,
+          "sham_a": -5.38428246386502e-05,
+          "sham_b": -5.801344123028685e-05,
+          "target": -5.690611617410468e-05
+        },
+        "sham_rejected": 15,
+        "sham_total": 96,
+        "threshold": -0.00015648947814952407
+      },
+      "result_sha256": "3b91d00ec6a4df4e3eaede78c8d10bc3bc33e5f4df6dfa958c384179e94ab978",
+      "sham_pairs": 48
+    }
+  },
+  "source_panel_sha256": "15a976779f270e9ea9c2a5eaa2360978a3c4929259b08f8894bb67a19d823908"
+}
