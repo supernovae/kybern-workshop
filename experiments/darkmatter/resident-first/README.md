@@ -1,0 +1,44 @@
+# DarkMatter resident-first qualification
+
+This is a new candidate, not a replacement for the [MaxMem design](../model.yaml), the [growth tiers](../tiers/README.md), the [A0–A4 ladder](../ablations/README.md), or the [capability program](../capability-directed/README.md). Runtime experiments remain in the [Arc B70 matrix](https://github.com/supernovae/intel-arc-training-lab/blob/main/docs/darkmatter-b70-tuning-matrix.md) and its [working follow-up](https://github.com/supernovae/intel-arc-training-lab/pull/4).
+
+| Model section | Engram placement | Parameters from native inspect | Estimated peak/rank at 4K, not measured |
+| --- | --- | ---: | ---: |
+| [model-vram.yaml](model-vram.yaml) | ~2.000B device BF16, no training NVMe bank | 4,659,156,290 total | 26.09 GiB |
+| [model.yaml](model.yaml) | ~8.000B BF16, one host cache sized to fit the declared rows; NVMe backing remains | 10,659,123,266 total | 21.30 GiB |
+
+Both have a 2,048-wide, 12-block Shared-KV looped trunk (three passes, a separate 64-token local branch), a shared ~1.61B UltraMemV2 rank-8 fast-weight pool, and an estimated 779,970,626 active parameters per token. Both use the same vocabulary, role embeddings, case-sensitive [2,3,4]-gram addressing strategy, and base LM objective. The two Engram table geometries are different address spaces. They are not portable checkpoints and their comparison changes capacity and placement together. The 8B host variant's estimated cache payload is ~15.14 GiB; 18 GiB is the configured admission budget. These numbers came from Model Lab's schema validation, compose, inspect and staged-inspect paths on the A2 reference checkout (base `3d03ed954f798de6bafb84dfaa61b436e2f85856` plus the existing A2 experiment diff); no allocator, trained weights, serving speed, or corpus quality was inferred from them.
+
+## Start with the all-VRAM candidate
+
+Use the [pilot](pilot.yaml) and [A2 optimizer section](optimizer.yaml) with an explicit local paths overlay carrying the tokenizer, dataset and separate run, cache and ledger roots; no paths from the ongoing benchmark should be reused for output.
+
+```sh
+R=experiments/darkmatter/resident-first
+klab config compose "$R/pilot.yaml" model="$R/model-vram.yaml" \
+  attention=experiments/darkmatter/attention-flex.yaml optimizer="$R/optimizer.yaml" \
+  "$WORK/paths.yaml" --output "$WORK/resident-vram.yaml"
+klab config validate "$WORK/resident-vram.yaml" --kind run
+klab inspect "$WORK/resident-vram.yaml" --explain
+klab stage "$WORK/resident-vram.yaml" --through warmup --runtime b70-dm \
+  --output "$WORK/resident-vram-stage"
+```
+
+Run the host candidate in a separate store and override its bank path into that store. For a causal placement test, keep the ~2B table geometry and all training settings identical, changing only device versus fully resident host placement. Separately compare against a feasible same-width, 12-block dense-trunk reference at matched targets, and state differences in active FLOPs, batching and effective wall time. Do not compare these larger candidates against the 4K A2 headline as if they were the same workload.
+
+## Decisions backed by evidence, and what is still open
+
+| Component | Start here | Evidence needed to promote |
+| --- | --- | --- |
+| Shared-KV GQA/recurrent trunk | Exact full-history outer and middle global attention plus the local branch. Keep full-context exact Flex as the 4K optimization candidate. | Validate compiled forward/backward and resume on this shape. Compare native and optimized paths without changing attention visibility. No 32K claim; qualify position schedule and trained retrieval separately. |
+| PKM / UltraMem | Shared fast-weight pool, abstain gate, post-#846 unit-RMS implementation. | Report per-pool address use vs successful updates, optimizer and collective costs, headroom on the busiest rank, and interference on novel procedures. Test equal-budget routing/geometry alternatives only with an oracle or positive control. |
+| Engram | Preserve case and boundary distinctions; keep learned row update checks. | Distinguish all-VRAM from DDR5 fit and from NVMe spill. Verify nonzero row updates, present/absent table effects, reset-to-initialization and reciprocal payload swap controls; run a conflicting-context override. Zero initialized-row forward NVMe reads required for a run called host-resident. |
+| Readouts and routing | GRMC diagnostics enabled; pointer, JEPA, MTP and GRMC training changes are not bundled into this base comparison. | Each contender earns its slot by held-out utility per applied target and elapsed hour, plus a verified serving and export path. Candidate failures stay in the existing trackers. |
+| Serving and growth | Full-prefix eager logits serve as the reference, not the performance target. | Exact incremental Shared-KV caching with per-pass local state and Engram boundary state: verify prefill, decode, reset, reorder and wrap, then measure TTFT, decode speed, and bytes/sequence. Verify memory transfer on a disposable checkpoint, including optimizer state if continuing training. Keep old logical IDs fixed; adding capacity is a versioned bank or explicit migration, never a silent modulus change. |
+
+## Learn while training
+
+1. **Fit and reliability:** capture real per-rank peak/reserved/free VRAM, host RSS/cgroup headroom, collective wait/rank skew, prefetch and read/write counters, checkpoint foreground vs durable publication, and warmed plus end-to-end applied targets/s. Authenticate and reopen the checkpoint, continue for a short matched suffix against uninterrupted training, and exercise serving from that exact checkpoint. Log the stock-runtime result separately from experimental kernels.
+2. **Prepare a small representative corpus release:** bind source licenses and exact tokenizer, normalize and dedup across splits, separate source/repository/problem families, report unique eligible and applied loss-bearing tokens by stratum, and verify train-only dose and near-duplicate checks. Run `klab data engram-sizing PREPARED_ROOT --config RUN.yaml` on verified materialized as well as held-out addressing audits; record collisions, active and rare-row coverage by order/head, and rights exclusions. A source list or short sizing sample is not a production corpus.
+3. **Estimate returns from matched checkpoints:** use development at approximately 33M, 98M, 197M and 300M applied targets when present (250-step cadence; exact counts from receipts). At each checkpoint, report loss by stratum, exact code tests and evidence/abstain/override coverage, and matched interventions: full, Engram off, PKM off, both off, same-checkpoint initialized rows or an appropriate sham. Measure actual successful updates and recall benefit by repeat-count, collision and load bucket; keep later whole-family holdout untouched for confirmation. Report capability per applied target and elapsed hour, with exposed stalls rather than a best-step headline.
+4. **Decide the next branch:** grow **core** when novel reasoning fails with memory off and a matched core increase improves it without eroding recall; grow **PKM** when controlled routing shows a learned value benefit and scan/selection stats implicate a capacity or load limit; grow **Engram** when learned rows help and benefit saturates where verified collisions or insufficient useful slots occur. If neither memory system beats its matched sham or it breaks live overrides, keep it parked or remove it. Compare one intervention at a time under equal applied-token budgets; confirm winners across paired seeds before opening the final split. Never scale from lower loss, slot occupancy, or throughput alone.
