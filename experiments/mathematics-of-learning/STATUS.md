@@ -1,9 +1,9 @@
 # Current research status
 
-- **Active (T1/T4):** Does coverage help a learner that is not given the rule basis?
-- **Evidence:** [MOL-00.1](mol-00/results/2026-12-07.md) qualified the instrument, [MOL-00.2](mol-00/rank-curve/RESULT.md) separated exact predictions from coefficient identification, and [MOL-00.3](mol-00/rank-screen/RESULT.md) got 8/8 exact recoveries with rank-screened uniform at 23 labels against 4/8 first draws.
-- **Resolved / pruned:** Stop noiseless rank and intermediate-budget sweeps; no bespoke greedy sampler for this setting. Greedy's lower modeled noise amplification stays a separate lead. Combine the first MOL-01/02 acquisition checks in one neural assay; defer model shape, memory, retention and cross-family variants until the assay is interpretable.
-- **Open explanations:** A neural learner might exploit balanced coverage, find different features, or use surface shortcuts. Unknown bases, misspecification, label noise and real acquisition costs are separate uncertainties.
-- **Next gate:** Qualify native CPU exact-answer scoring with a simple rule, disjoint seen/unseen configurations and matched independent labels. Only compare uniform and screened selection if a positive control can learn and transfer. The previous one-update Try verified wiring alone.
-- **Resources / blockers:** Existing local CPU only; small generated data, no GPU or paid compute at this gate. No known technical blocker; the neural assay is unqualified.
-- **DarkMatter:** No architecture, data-policy or scale-up recommendation from this calibration.
+- **Active (T1/T4):** Does coverage help a learner that is not given the rule basis? The neural assay needs qualification before it can answer this.
+- **Evidence:** [MOL-00.1](mol-00/results/2026-12-07.md) qualified the analytical instrument. [MOL-00.2](mol-00/rank-curve/RESULT.md) separated correct predictions from coefficient identification. [MOL-00.3](mol-00/rank-screen/RESULT.md) got 8/8 full-rank recoveries with rank-screened uniform at 23 labels vs. 4/8 first draws. [MOL-00.4](mol-00/neural-positive/RESULT.md) failed the neural positive control even under forced-choice digit scoring.
+- **Resolved / pruned:** Stop noiseless rank and intermediate-budget sweeps; no bespoke greedy sampler for this setting. Greedy's conditional noise advantage stays a separate lead. Combine the first MOL-01/02 acquisition checks; defer model-shape, memory, retention and cross-family variants until the assay is interpretable.
+- **Competing explanations:** Packed context may differ from the isolated probe; answer supervision or optimization may be too weak. A stop-token issue alone cannot account for chance digit rankings. Noise, misspecification and unknown bases remain distinct.
+- **Next action:** Compare answer scoring in actual packed training context and in isolated prompts on existing checkpoints. If those disagree, qualify one aligned recipe on fresh combinations; if neither fits, fix supervision or stop this assay without drawing a coverage conclusion.
+- **Resources / blockers:** Existing local CPU and native Lab only; no GPUs, paid compute or larger training budget. The unqualified positive control blocks interpreting a neural coverage comparison, not the read-only diagnosis.
+- **DarkMatter:** No architecture, corpus-policy or scale-up recommendation from calibration.
