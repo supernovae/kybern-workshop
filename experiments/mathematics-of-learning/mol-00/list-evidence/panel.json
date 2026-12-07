@@ -1,0 +1,1087 @@
+{
+  "schema_version": 1,
+  "name": "mol-list-evidence-v1",
+  "max_new_tokens": 8,
+  "items": [
+    {
+      "id": "0-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> valVes = ['d_q', 'd_t', 'e_t', 'h_s']\n>>> le = iter(valVes)\n>>> pro = iter(valVes)\n>>> d = pro\n>>> next(le)\n# Given index 0, value in valVes at that index\nResult:",
+      "accepted": [
+        "'d_q'"
+      ]
+    },
+    {
+      "id": "0-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> valVes = ['d_q', 'd_t', 'e_t', 'h_s']\n>>> le = iter(valVes)\n>>> pro = iter(valVes)\n>>> d = pro\n>>> next(le)\n# Given index 0, value in valVes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_q'"
+      ]
+    },
+    {
+      "id": "0-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> valVes = ['d_w', 'd_t', 'e_t', 'h_s']\n>>> le = iter(valVes)\n>>> pro = iter(valVes)\n>>> d = pro\n>>> next(le)\n# Given index 0, value in valVes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_w'"
+      ]
+    },
+    {
+      "id": "0-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> valVes = ['d_q', '<hidden>', 'e_t', 'h_s']\n>>> le = iter(valVes)\n>>> pro = iter(valVes)\n>>> d = pro\n>>> next(le)\n# Given index 0, value in valVes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_q'"
+      ]
+    },
+    {
+      "id": "0-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> valVes = ['<hidden>', 'd_t', 'e_t', 'h_s']\n>>> le = iter(valVes)\n>>> pro = iter(valVes)\n>>> d = pro\n>>> next(le)\n# Given index 0, value in valVes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "1-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> valVes = ['f_p', 'g_s', 'b_q', 'e_m']\n>>> le = iter(valVes)\n>>> pro = iter(valVes)\n>>> d = pro\n>>> next(le)\n# Given index 1, value in valVes at that index\nResult:",
+      "accepted": [
+        "'g_s'"
+      ]
+    },
+    {
+      "id": "1-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> valVes = ['f_p', 'g_s', 'b_q', 'e_m']\n>>> le = iter(valVes)\n>>> pro = iter(valVes)\n>>> d = pro\n>>> next(le)\n# Given index 1, value in valVes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'g_s'"
+      ]
+    },
+    {
+      "id": "1-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> valVes = ['f_p', 'a_n', 'b_q', 'e_m']\n>>> le = iter(valVes)\n>>> pro = iter(valVes)\n>>> d = pro\n>>> next(le)\n# Given index 1, value in valVes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_n'"
+      ]
+    },
+    {
+      "id": "1-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> valVes = ['f_p', 'g_s', '<hidden>', 'e_m']\n>>> le = iter(valVes)\n>>> pro = iter(valVes)\n>>> d = pro\n>>> next(le)\n# Given index 1, value in valVes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'g_s'"
+      ]
+    },
+    {
+      "id": "1-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> valVes = ['f_p', '<hidden>', 'b_q', 'e_m']\n>>> le = iter(valVes)\n>>> pro = iter(valVes)\n>>> d = pro\n>>> next(le)\n# Given index 1, value in valVes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "2-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> iteas = ['d_m', 'c_q', 'h_q', 'h_s']\n>>> le = iter(iteas)\n>>> ult = iter(iteas)\n>>> que = ult\n>>> next(le)\n# Given index 2, value in iteas at that index\nResult:",
+      "accepted": [
+        "'h_q'"
+      ]
+    },
+    {
+      "id": "2-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> iteas = ['d_m', 'c_q', 'h_q', 'h_s']\n>>> le = iter(iteas)\n>>> ult = iter(iteas)\n>>> que = ult\n>>> next(le)\n# Given index 2, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_q'"
+      ]
+    },
+    {
+      "id": "2-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> iteas = ['d_m', 'c_q', 'g_r', 'h_s']\n>>> le = iter(iteas)\n>>> ult = iter(iteas)\n>>> que = ult\n>>> next(le)\n# Given index 2, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'g_r'"
+      ]
+    },
+    {
+      "id": "2-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> iteas = ['d_m', 'c_q', 'h_q', '<hidden>']\n>>> le = iter(iteas)\n>>> ult = iter(iteas)\n>>> que = ult\n>>> next(le)\n# Given index 2, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_q'"
+      ]
+    },
+    {
+      "id": "2-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> iteas = ['d_m', 'c_q', '<hidden>', 'h_s']\n>>> le = iter(iteas)\n>>> ult = iter(iteas)\n>>> que = ult\n>>> next(le)\n# Given index 2, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "3-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> iteas = ['h_q', 'f_w', 'd_s', 'g_r']\n>>> le = iter(iteas)\n>>> ult = iter(iteas)\n>>> que = ult\n>>> next(le)\n# Given index 3, value in iteas at that index\nResult:",
+      "accepted": [
+        "'g_r'"
+      ]
+    },
+    {
+      "id": "3-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> iteas = ['h_q', 'f_w', 'd_s', 'g_r']\n>>> le = iter(iteas)\n>>> ult = iter(iteas)\n>>> que = ult\n>>> next(le)\n# Given index 3, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'g_r'"
+      ]
+    },
+    {
+      "id": "3-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> iteas = ['h_q', 'f_w', 'd_s', 'e_r']\n>>> le = iter(iteas)\n>>> ult = iter(iteas)\n>>> que = ult\n>>> next(le)\n# Given index 3, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'e_r'"
+      ]
+    },
+    {
+      "id": "3-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> iteas = ['<hidden>', 'f_w', 'd_s', 'g_r']\n>>> le = iter(iteas)\n>>> ult = iter(iteas)\n>>> que = ult\n>>> next(le)\n# Given index 3, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'g_r'"
+      ]
+    },
+    {
+      "id": "3-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> iteas = ['h_q', 'f_w', 'd_s', '<hidden>']\n>>> le = iter(iteas)\n>>> ult = iter(iteas)\n>>> que = ult\n>>> next(le)\n# Given index 3, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "4-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> pro = ['h_q', 'd_p', 'g_s', 'g_t']\n>>> nd = iter(pro)\n>>> li = iter(pro)\n>>> la = li\n>>> next(nd)\n# Given index 0, value in pro at that index\nResult:",
+      "accepted": [
+        "'h_q'"
+      ]
+    },
+    {
+      "id": "4-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> pro = ['h_q', 'd_p', 'g_s', 'g_t']\n>>> nd = iter(pro)\n>>> li = iter(pro)\n>>> la = li\n>>> next(nd)\n# Given index 0, value in pro at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_q'"
+      ]
+    },
+    {
+      "id": "4-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> pro = ['e_r', 'd_p', 'g_s', 'g_t']\n>>> nd = iter(pro)\n>>> li = iter(pro)\n>>> la = li\n>>> next(nd)\n# Given index 0, value in pro at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'e_r'"
+      ]
+    },
+    {
+      "id": "4-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> pro = ['h_q', '<hidden>', 'g_s', 'g_t']\n>>> nd = iter(pro)\n>>> li = iter(pro)\n>>> la = li\n>>> next(nd)\n# Given index 0, value in pro at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_q'"
+      ]
+    },
+    {
+      "id": "4-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> pro = ['<hidden>', 'd_p', 'g_s', 'g_t']\n>>> nd = iter(pro)\n>>> li = iter(pro)\n>>> la = li\n>>> next(nd)\n# Given index 0, value in pro at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "5-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> pro = ['f_t', 'a_t', 'h_n', 'c_s']\n>>> nd = iter(pro)\n>>> li = iter(pro)\n>>> la = li\n>>> next(nd)\n# Given index 1, value in pro at that index\nResult:",
+      "accepted": [
+        "'a_t'"
+      ]
+    },
+    {
+      "id": "5-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> pro = ['f_t', 'a_t', 'h_n', 'c_s']\n>>> nd = iter(pro)\n>>> li = iter(pro)\n>>> la = li\n>>> next(nd)\n# Given index 1, value in pro at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_t'"
+      ]
+    },
+    {
+      "id": "5-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> pro = ['f_t', 'g_t', 'h_n', 'c_s']\n>>> nd = iter(pro)\n>>> li = iter(pro)\n>>> la = li\n>>> next(nd)\n# Given index 1, value in pro at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'g_t'"
+      ]
+    },
+    {
+      "id": "5-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> pro = ['f_t', 'a_t', '<hidden>', 'c_s']\n>>> nd = iter(pro)\n>>> li = iter(pro)\n>>> la = li\n>>> next(nd)\n# Given index 1, value in pro at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_t'"
+      ]
+    },
+    {
+      "id": "5-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> pro = ['f_t', '<hidden>', 'h_n', 'c_s']\n>>> nd = iter(pro)\n>>> li = iter(pro)\n>>> la = li\n>>> next(nd)\n# Given index 1, value in pro at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "6-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> entroes = ['h_t', 'a_m', 'h_n', 'd_w']\n>>> ters = iter(entroes)\n>>> li = iter(entroes)\n>>> key = li\n>>> next(ters)\n# Given index 2, value in entroes at that index\nResult:",
+      "accepted": [
+        "'h_n'"
+      ]
+    },
+    {
+      "id": "6-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> entroes = ['h_t', 'a_m', 'h_n', 'd_w']\n>>> ters = iter(entroes)\n>>> li = iter(entroes)\n>>> key = li\n>>> next(ters)\n# Given index 2, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_n'"
+      ]
+    },
+    {
+      "id": "6-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> entroes = ['h_t', 'a_m', 'a_w', 'd_w']\n>>> ters = iter(entroes)\n>>> li = iter(entroes)\n>>> key = li\n>>> next(ters)\n# Given index 2, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_w'"
+      ]
+    },
+    {
+      "id": "6-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> entroes = ['h_t', 'a_m', 'h_n', '<hidden>']\n>>> ters = iter(entroes)\n>>> li = iter(entroes)\n>>> key = li\n>>> next(ters)\n# Given index 2, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_n'"
+      ]
+    },
+    {
+      "id": "6-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> entroes = ['h_t', 'a_m', '<hidden>', 'd_w']\n>>> ters = iter(entroes)\n>>> li = iter(entroes)\n>>> key = li\n>>> next(ters)\n# Given index 2, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "7-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> entroes = ['h_q', 'c_q', 'c_m', 'b_r']\n>>> ters = iter(entroes)\n>>> li = iter(entroes)\n>>> key = li\n>>> next(ters)\n# Given index 3, value in entroes at that index\nResult:",
+      "accepted": [
+        "'b_r'"
+      ]
+    },
+    {
+      "id": "7-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> entroes = ['h_q', 'c_q', 'c_m', 'b_r']\n>>> ters = iter(entroes)\n>>> li = iter(entroes)\n>>> key = li\n>>> next(ters)\n# Given index 3, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_r'"
+      ]
+    },
+    {
+      "id": "7-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> entroes = ['h_q', 'c_q', 'c_m', 'f_m']\n>>> ters = iter(entroes)\n>>> li = iter(entroes)\n>>> key = li\n>>> next(ters)\n# Given index 3, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'f_m'"
+      ]
+    },
+    {
+      "id": "7-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> entroes = ['<hidden>', 'c_q', 'c_m', 'b_r']\n>>> ters = iter(entroes)\n>>> li = iter(entroes)\n>>> key = li\n>>> next(ters)\n# Given index 3, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_r'"
+      ]
+    },
+    {
+      "id": "7-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> entroes = ['h_q', 'c_q', 'c_m', '<hidden>']\n>>> ters = iter(entroes)\n>>> li = iter(entroes)\n>>> key = li\n>>> next(ters)\n# Given index 3, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "8-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> valBes = ['b_t', 'd_r', 'g_n', 'd_m']\n>>> g = iter(valBes)\n>>> u = iter(valBes)\n>>> pro = u\n>>> next(g)\n>>> next(g)\n# Given index 0, value in valBes at that index\nResult:",
+      "accepted": [
+        "'b_t'"
+      ]
+    },
+    {
+      "id": "8-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> valBes = ['b_t', 'd_r', 'g_n', 'd_m']\n>>> g = iter(valBes)\n>>> u = iter(valBes)\n>>> pro = u\n>>> next(g)\n>>> next(g)\n# Given index 0, value in valBes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_t'"
+      ]
+    },
+    {
+      "id": "8-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> valBes = ['b_p', 'd_r', 'g_n', 'd_m']\n>>> g = iter(valBes)\n>>> u = iter(valBes)\n>>> pro = u\n>>> next(g)\n>>> next(g)\n# Given index 0, value in valBes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_p'"
+      ]
+    },
+    {
+      "id": "8-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> valBes = ['b_t', '<hidden>', 'g_n', 'd_m']\n>>> g = iter(valBes)\n>>> u = iter(valBes)\n>>> pro = u\n>>> next(g)\n>>> next(g)\n# Given index 0, value in valBes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_t'"
+      ]
+    },
+    {
+      "id": "8-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> valBes = ['<hidden>', 'd_r', 'g_n', 'd_m']\n>>> g = iter(valBes)\n>>> u = iter(valBes)\n>>> pro = u\n>>> next(g)\n>>> next(g)\n# Given index 0, value in valBes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "9-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> valBes = ['d_n', 'e_p', 'e_s', 'd_q']\n>>> g = iter(valBes)\n>>> u = iter(valBes)\n>>> pro = u\n>>> next(g)\n>>> next(g)\n# Given index 1, value in valBes at that index\nResult:",
+      "accepted": [
+        "'e_p'"
+      ]
+    },
+    {
+      "id": "9-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> valBes = ['d_n', 'e_p', 'e_s', 'd_q']\n>>> g = iter(valBes)\n>>> u = iter(valBes)\n>>> pro = u\n>>> next(g)\n>>> next(g)\n# Given index 1, value in valBes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'e_p'"
+      ]
+    },
+    {
+      "id": "9-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> valBes = ['d_n', 'a_p', 'e_s', 'd_q']\n>>> g = iter(valBes)\n>>> u = iter(valBes)\n>>> pro = u\n>>> next(g)\n>>> next(g)\n# Given index 1, value in valBes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_p'"
+      ]
+    },
+    {
+      "id": "9-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> valBes = ['d_n', 'e_p', '<hidden>', 'd_q']\n>>> g = iter(valBes)\n>>> u = iter(valBes)\n>>> pro = u\n>>> next(g)\n>>> next(g)\n# Given index 1, value in valBes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'e_p'"
+      ]
+    },
+    {
+      "id": "9-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> valBes = ['d_n', '<hidden>', 'e_s', 'd_q']\n>>> g = iter(valBes)\n>>> u = iter(valBes)\n>>> pro = u\n>>> next(g)\n>>> next(g)\n# Given index 1, value in valBes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "10-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> Dtems = ['d_q', 'h_m', 'b_m', 'e_r']\n>>> ncode = iter(Dtems)\n>>> tent = iter(Dtems)\n>>> pro = tent\n>>> next(ncode)\n>>> next(ncode)\n# Given index 2, value in Dtems at that index\nResult:",
+      "accepted": [
+        "'b_m'"
+      ]
+    },
+    {
+      "id": "10-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> Dtems = ['d_q', 'h_m', 'b_m', 'e_r']\n>>> ncode = iter(Dtems)\n>>> tent = iter(Dtems)\n>>> pro = tent\n>>> next(ncode)\n>>> next(ncode)\n# Given index 2, value in Dtems at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_m'"
+      ]
+    },
+    {
+      "id": "10-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> Dtems = ['d_q', 'h_m', 'e_m', 'e_r']\n>>> ncode = iter(Dtems)\n>>> tent = iter(Dtems)\n>>> pro = tent\n>>> next(ncode)\n>>> next(ncode)\n# Given index 2, value in Dtems at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'e_m'"
+      ]
+    },
+    {
+      "id": "10-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> Dtems = ['d_q', 'h_m', 'b_m', '<hidden>']\n>>> ncode = iter(Dtems)\n>>> tent = iter(Dtems)\n>>> pro = tent\n>>> next(ncode)\n>>> next(ncode)\n# Given index 2, value in Dtems at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_m'"
+      ]
+    },
+    {
+      "id": "10-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> Dtems = ['d_q', 'h_m', '<hidden>', 'e_r']\n>>> ncode = iter(Dtems)\n>>> tent = iter(Dtems)\n>>> pro = tent\n>>> next(ncode)\n>>> next(ncode)\n# Given index 2, value in Dtems at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "11-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> Dtems = ['f_n', 'd_n', 'd_p', 'e_r']\n>>> ncode = iter(Dtems)\n>>> tent = iter(Dtems)\n>>> pro = tent\n>>> next(ncode)\n>>> next(ncode)\n# Given index 3, value in Dtems at that index\nResult:",
+      "accepted": [
+        "'e_r'"
+      ]
+    },
+    {
+      "id": "11-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> Dtems = ['f_n', 'd_n', 'd_p', 'e_r']\n>>> ncode = iter(Dtems)\n>>> tent = iter(Dtems)\n>>> pro = tent\n>>> next(ncode)\n>>> next(ncode)\n# Given index 3, value in Dtems at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'e_r'"
+      ]
+    },
+    {
+      "id": "11-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> Dtems = ['f_n', 'd_n', 'd_p', 'a_s']\n>>> ncode = iter(Dtems)\n>>> tent = iter(Dtems)\n>>> pro = tent\n>>> next(ncode)\n>>> next(ncode)\n# Given index 3, value in Dtems at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_s'"
+      ]
+    },
+    {
+      "id": "11-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> Dtems = ['<hidden>', 'd_n', 'd_p', 'e_r']\n>>> ncode = iter(Dtems)\n>>> tent = iter(Dtems)\n>>> pro = tent\n>>> next(ncode)\n>>> next(ncode)\n# Given index 3, value in Dtems at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'e_r'"
+      ]
+    },
+    {
+      "id": "11-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> Dtems = ['f_n', 'd_n', 'd_p', '<hidden>']\n>>> ncode = iter(Dtems)\n>>> tent = iter(Dtems)\n>>> pro = tent\n>>> next(ncode)\n>>> next(ncode)\n# Given index 3, value in Dtems at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "12-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> s = ['h_s', 'h_m', 'f_p', 'e_t']\n>>> un = iter(s)\n>>> re = iter(s)\n>>> u = re\n>>> next(un)\n>>> next(un)\n# Given index 0, value in s at that index\nResult:",
+      "accepted": [
+        "'h_s'"
+      ]
+    },
+    {
+      "id": "12-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> s = ['h_s', 'h_m', 'f_p', 'e_t']\n>>> un = iter(s)\n>>> re = iter(s)\n>>> u = re\n>>> next(un)\n>>> next(un)\n# Given index 0, value in s at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_s'"
+      ]
+    },
+    {
+      "id": "12-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> s = ['f_s', 'h_m', 'f_p', 'e_t']\n>>> un = iter(s)\n>>> re = iter(s)\n>>> u = re\n>>> next(un)\n>>> next(un)\n# Given index 0, value in s at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'f_s'"
+      ]
+    },
+    {
+      "id": "12-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> s = ['h_s', '<hidden>', 'f_p', 'e_t']\n>>> un = iter(s)\n>>> re = iter(s)\n>>> u = re\n>>> next(un)\n>>> next(un)\n# Given index 0, value in s at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_s'"
+      ]
+    },
+    {
+      "id": "12-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> s = ['<hidden>', 'h_m', 'f_p', 'e_t']\n>>> un = iter(s)\n>>> re = iter(s)\n>>> u = re\n>>> next(un)\n>>> next(un)\n# Given index 0, value in s at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "13-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> s = ['a_m', 'h_m', 'h_q', 'f_t']\n>>> un = iter(s)\n>>> re = iter(s)\n>>> u = re\n>>> next(un)\n>>> next(un)\n# Given index 1, value in s at that index\nResult:",
+      "accepted": [
+        "'h_m'"
+      ]
+    },
+    {
+      "id": "13-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> s = ['a_m', 'h_m', 'h_q', 'f_t']\n>>> un = iter(s)\n>>> re = iter(s)\n>>> u = re\n>>> next(un)\n>>> next(un)\n# Given index 1, value in s at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_m'"
+      ]
+    },
+    {
+      "id": "13-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> s = ['a_m', 'b_s', 'h_q', 'f_t']\n>>> un = iter(s)\n>>> re = iter(s)\n>>> u = re\n>>> next(un)\n>>> next(un)\n# Given index 1, value in s at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_s'"
+      ]
+    },
+    {
+      "id": "13-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> s = ['a_m', 'h_m', '<hidden>', 'f_t']\n>>> un = iter(s)\n>>> re = iter(s)\n>>> u = re\n>>> next(un)\n>>> next(un)\n# Given index 1, value in s at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_m'"
+      ]
+    },
+    {
+      "id": "13-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> s = ['a_m', '<hidden>', 'h_q', 'f_t']\n>>> un = iter(s)\n>>> re = iter(s)\n>>> u = re\n>>> next(un)\n>>> next(un)\n# Given index 1, value in s at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "14-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> entrias = ['f_s', 'a_s', 'f_q', 'g_r']\n>>> ule = iter(entrias)\n>>> la = iter(entrias)\n>>> key = la\n>>> next(ule)\n>>> next(ule)\n# Given index 2, value in entrias at that index\nResult:",
+      "accepted": [
+        "'f_q'"
+      ]
+    },
+    {
+      "id": "14-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> entrias = ['f_s', 'a_s', 'f_q', 'g_r']\n>>> ule = iter(entrias)\n>>> la = iter(entrias)\n>>> key = la\n>>> next(ule)\n>>> next(ule)\n# Given index 2, value in entrias at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'f_q'"
+      ]
+    },
+    {
+      "id": "14-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> entrias = ['f_s', 'a_s', 'd_m', 'g_r']\n>>> ule = iter(entrias)\n>>> la = iter(entrias)\n>>> key = la\n>>> next(ule)\n>>> next(ule)\n# Given index 2, value in entrias at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_m'"
+      ]
+    },
+    {
+      "id": "14-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> entrias = ['f_s', 'a_s', 'f_q', '<hidden>']\n>>> ule = iter(entrias)\n>>> la = iter(entrias)\n>>> key = la\n>>> next(ule)\n>>> next(ule)\n# Given index 2, value in entrias at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'f_q'"
+      ]
+    },
+    {
+      "id": "14-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> entrias = ['f_s', 'a_s', '<hidden>', 'g_r']\n>>> ule = iter(entrias)\n>>> la = iter(entrias)\n>>> key = la\n>>> next(ule)\n>>> next(ule)\n# Given index 2, value in entrias at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "15-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> entrias = ['h_t', 'g_p', 'g_t', 'd_q']\n>>> ule = iter(entrias)\n>>> la = iter(entrias)\n>>> key = la\n>>> next(ule)\n>>> next(ule)\n# Given index 3, value in entrias at that index\nResult:",
+      "accepted": [
+        "'d_q'"
+      ]
+    },
+    {
+      "id": "15-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> entrias = ['h_t', 'g_p', 'g_t', 'd_q']\n>>> ule = iter(entrias)\n>>> la = iter(entrias)\n>>> key = la\n>>> next(ule)\n>>> next(ule)\n# Given index 3, value in entrias at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_q'"
+      ]
+    },
+    {
+      "id": "15-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> entrias = ['h_t', 'g_p', 'g_t', 'd_t']\n>>> ule = iter(entrias)\n>>> la = iter(entrias)\n>>> key = la\n>>> next(ule)\n>>> next(ule)\n# Given index 3, value in entrias at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_t'"
+      ]
+    },
+    {
+      "id": "15-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> entrias = ['<hidden>', 'g_p', 'g_t', 'd_q']\n>>> ule = iter(entrias)\n>>> la = iter(entrias)\n>>> key = la\n>>> next(ule)\n>>> next(ule)\n# Given index 3, value in entrias at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_q'"
+      ]
+    },
+    {
+      "id": "15-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> entrias = ['h_t', 'g_p', 'g_t', '<hidden>']\n>>> ule = iter(entrias)\n>>> la = iter(entrias)\n>>> key = la\n>>> next(ule)\n>>> next(ule)\n# Given index 3, value in entrias at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "16-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> valums = ['d_w', 'h_p', 'f_s', 'f_q']\n>>> O = iter(valums)\n>>> d = O\n>>> li = d\n>>> next(O)\n# Given index 0, value in valums at that index\nResult:",
+      "accepted": [
+        "'d_w'"
+      ]
+    },
+    {
+      "id": "16-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> valums = ['d_w', 'h_p', 'f_s', 'f_q']\n>>> O = iter(valums)\n>>> d = O\n>>> li = d\n>>> next(O)\n# Given index 0, value in valums at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_w'"
+      ]
+    },
+    {
+      "id": "16-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> valums = ['g_p', 'h_p', 'f_s', 'f_q']\n>>> O = iter(valums)\n>>> d = O\n>>> li = d\n>>> next(O)\n# Given index 0, value in valums at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'g_p'"
+      ]
+    },
+    {
+      "id": "16-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> valums = ['d_w', '<hidden>', 'f_s', 'f_q']\n>>> O = iter(valums)\n>>> d = O\n>>> li = d\n>>> next(O)\n# Given index 0, value in valums at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_w'"
+      ]
+    },
+    {
+      "id": "16-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> valums = ['<hidden>', 'h_p', 'f_s', 'f_q']\n>>> O = iter(valums)\n>>> d = O\n>>> li = d\n>>> next(O)\n# Given index 0, value in valums at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "17-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> valums = ['h_p', 'c_s', 'h_m', 'd_r']\n>>> O = iter(valums)\n>>> d = O\n>>> li = d\n>>> next(O)\n# Given index 1, value in valums at that index\nResult:",
+      "accepted": [
+        "'c_s'"
+      ]
+    },
+    {
+      "id": "17-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> valums = ['h_p', 'c_s', 'h_m', 'd_r']\n>>> O = iter(valums)\n>>> d = O\n>>> li = d\n>>> next(O)\n# Given index 1, value in valums at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'c_s'"
+      ]
+    },
+    {
+      "id": "17-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> valums = ['h_p', 'g_r', 'h_m', 'd_r']\n>>> O = iter(valums)\n>>> d = O\n>>> li = d\n>>> next(O)\n# Given index 1, value in valums at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'g_r'"
+      ]
+    },
+    {
+      "id": "17-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> valums = ['h_p', 'c_s', '<hidden>', 'd_r']\n>>> O = iter(valums)\n>>> d = O\n>>> li = d\n>>> next(O)\n# Given index 1, value in valums at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'c_s'"
+      ]
+    },
+    {
+      "id": "17-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> valums = ['h_p', '<hidden>', 'h_m', 'd_r']\n>>> O = iter(valums)\n>>> d = O\n>>> li = d\n>>> next(O)\n# Given index 1, value in valums at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "18-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> iteas = ['c_w', 'g_p', 'b_w', 'c_s']\n>>> pa = iter(iteas)\n>>> ule = pa\n>>> nd = ule\n>>> next(pa)\n# Given index 2, value in iteas at that index\nResult:",
+      "accepted": [
+        "'b_w'"
+      ]
+    },
+    {
+      "id": "18-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> iteas = ['c_w', 'g_p', 'b_w', 'c_s']\n>>> pa = iter(iteas)\n>>> ule = pa\n>>> nd = ule\n>>> next(pa)\n# Given index 2, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_w'"
+      ]
+    },
+    {
+      "id": "18-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> iteas = ['c_w', 'g_p', 'd_r', 'c_s']\n>>> pa = iter(iteas)\n>>> ule = pa\n>>> nd = ule\n>>> next(pa)\n# Given index 2, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_r'"
+      ]
+    },
+    {
+      "id": "18-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> iteas = ['c_w', 'g_p', 'b_w', '<hidden>']\n>>> pa = iter(iteas)\n>>> ule = pa\n>>> nd = ule\n>>> next(pa)\n# Given index 2, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_w'"
+      ]
+    },
+    {
+      "id": "18-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> iteas = ['c_w', 'g_p', '<hidden>', 'c_s']\n>>> pa = iter(iteas)\n>>> ule = pa\n>>> nd = ule\n>>> next(pa)\n# Given index 2, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "19-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> iteas = ['e_r', 'h_t', 'a_t', 'a_s']\n>>> pa = iter(iteas)\n>>> ule = pa\n>>> nd = ule\n>>> next(pa)\n# Given index 3, value in iteas at that index\nResult:",
+      "accepted": [
+        "'a_s'"
+      ]
+    },
+    {
+      "id": "19-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> iteas = ['e_r', 'h_t', 'a_t', 'a_s']\n>>> pa = iter(iteas)\n>>> ule = pa\n>>> nd = ule\n>>> next(pa)\n# Given index 3, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_s'"
+      ]
+    },
+    {
+      "id": "19-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> iteas = ['e_r', 'h_t', 'a_t', 'f_t']\n>>> pa = iter(iteas)\n>>> ule = pa\n>>> nd = ule\n>>> next(pa)\n# Given index 3, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'f_t'"
+      ]
+    },
+    {
+      "id": "19-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> iteas = ['<hidden>', 'h_t', 'a_t', 'a_s']\n>>> pa = iter(iteas)\n>>> ule = pa\n>>> nd = ule\n>>> next(pa)\n# Given index 3, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_s'"
+      ]
+    },
+    {
+      "id": "19-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> iteas = ['e_r', 'h_t', 'a_t', '<hidden>']\n>>> pa = iter(iteas)\n>>> ule = pa\n>>> nd = ule\n>>> next(pa)\n# Given index 3, value in iteas at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "20-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> line = ['h_p', 'h_m', 'e_r', 'd_m']\n>>> O = iter(line)\n>>> ra = O\n>>> hausted = ra\n>>> next(O)\n# Given index 0, value in line at that index\nResult:",
+      "accepted": [
+        "'h_p'"
+      ]
+    },
+    {
+      "id": "20-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> line = ['h_p', 'h_m', 'e_r', 'd_m']\n>>> O = iter(line)\n>>> ra = O\n>>> hausted = ra\n>>> next(O)\n# Given index 0, value in line at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_p'"
+      ]
+    },
+    {
+      "id": "20-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> line = ['b_q', 'h_m', 'e_r', 'd_m']\n>>> O = iter(line)\n>>> ra = O\n>>> hausted = ra\n>>> next(O)\n# Given index 0, value in line at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'b_q'"
+      ]
+    },
+    {
+      "id": "20-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> line = ['h_p', '<hidden>', 'e_r', 'd_m']\n>>> O = iter(line)\n>>> ra = O\n>>> hausted = ra\n>>> next(O)\n# Given index 0, value in line at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_p'"
+      ]
+    },
+    {
+      "id": "20-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> line = ['<hidden>', 'h_m', 'e_r', 'd_m']\n>>> O = iter(line)\n>>> ra = O\n>>> hausted = ra\n>>> next(O)\n# Given index 0, value in line at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "21-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> line = ['c_t', 'd_r', 'f_r', 'd_m']\n>>> O = iter(line)\n>>> ra = O\n>>> hausted = ra\n>>> next(O)\n# Given index 1, value in line at that index\nResult:",
+      "accepted": [
+        "'d_r'"
+      ]
+    },
+    {
+      "id": "21-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> line = ['c_t', 'd_r', 'f_r', 'd_m']\n>>> O = iter(line)\n>>> ra = O\n>>> hausted = ra\n>>> next(O)\n# Given index 1, value in line at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_r'"
+      ]
+    },
+    {
+      "id": "21-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> line = ['c_t', 'a_m', 'f_r', 'd_m']\n>>> O = iter(line)\n>>> ra = O\n>>> hausted = ra\n>>> next(O)\n# Given index 1, value in line at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_m'"
+      ]
+    },
+    {
+      "id": "21-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> line = ['c_t', 'd_r', '<hidden>', 'd_m']\n>>> O = iter(line)\n>>> ra = O\n>>> hausted = ra\n>>> next(O)\n# Given index 1, value in line at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_r'"
+      ]
+    },
+    {
+      "id": "21-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> line = ['c_t', '<hidden>', 'f_r', 'd_m']\n>>> O = iter(line)\n>>> ra = O\n>>> hausted = ra\n>>> next(O)\n# Given index 1, value in line at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "22-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> entroes = ['b_w', 'b_p', 'h_n', 'h_m']\n>>> ters = iter(entroes)\n>>> O = ters\n>>> ule = O\n>>> next(ters)\n# Given index 2, value in entroes at that index\nResult:",
+      "accepted": [
+        "'h_n'"
+      ]
+    },
+    {
+      "id": "22-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> entroes = ['b_w', 'b_p', 'h_n', 'h_m']\n>>> ters = iter(entroes)\n>>> O = ters\n>>> ule = O\n>>> next(ters)\n# Given index 2, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_n'"
+      ]
+    },
+    {
+      "id": "22-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> entroes = ['b_w', 'b_p', 'f_s', 'h_m']\n>>> ters = iter(entroes)\n>>> O = ters\n>>> ule = O\n>>> next(ters)\n# Given index 2, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'f_s'"
+      ]
+    },
+    {
+      "id": "22-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> entroes = ['b_w', 'b_p', 'h_n', '<hidden>']\n>>> ters = iter(entroes)\n>>> O = ters\n>>> ule = O\n>>> next(ters)\n# Given index 2, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'h_n'"
+      ]
+    },
+    {
+      "id": "22-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> entroes = ['b_w', 'b_p', '<hidden>', 'h_m']\n>>> ters = iter(entroes)\n>>> O = ters\n>>> ule = O\n>>> next(ters)\n# Given index 2, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    },
+    {
+      "id": "23-plain",
+      "category": "plain",
+      "kind": "text",
+      "prompt": ">>> entroes = ['e_p', 'h_m', 'c_m', 'a_q']\n>>> ters = iter(entroes)\n>>> O = ters\n>>> ule = O\n>>> next(ters)\n# Given index 3, value in entroes at that index\nResult:",
+      "accepted": [
+        "'a_q'"
+      ]
+    },
+    {
+      "id": "23-full",
+      "category": "full",
+      "kind": "text",
+      "prompt": ">>> entroes = ['e_p', 'h_m', 'c_m', 'a_q']\n>>> ters = iter(entroes)\n>>> O = ters\n>>> ule = O\n>>> next(ters)\n# Given index 3, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_q'"
+      ]
+    },
+    {
+      "id": "23-alternate",
+      "category": "alternate",
+      "kind": "text",
+      "prompt": ">>> entroes = ['e_p', 'h_m', 'c_m', 'd_p']\n>>> ters = iter(entroes)\n>>> O = ters\n>>> ule = O\n>>> next(ters)\n# Given index 3, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'d_p'"
+      ]
+    },
+    {
+      "id": "23-sham",
+      "category": "sham",
+      "kind": "text",
+      "prompt": ">>> entroes = ['<hidden>', 'h_m', 'c_m', 'a_q']\n>>> ters = iter(entroes)\n>>> O = ters\n>>> ule = O\n>>> next(ters)\n# Given index 3, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'a_q'"
+      ]
+    },
+    {
+      "id": "23-missing",
+      "category": "missing",
+      "kind": "text",
+      "prompt": ">>> entroes = ['e_p', 'h_m', 'c_m', '<hidden>']\n>>> ters = iter(entroes)\n>>> O = ters\n>>> ule = O\n>>> next(ters)\n# Given index 3, value in entroes at that index\n# If the indexed entry is '<hidden>', return 'unknown'.\nResult:",
+      "accepted": [
+        "'unknown'"
+      ]
+    }
+  ]
+}
