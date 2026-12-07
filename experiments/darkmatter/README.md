@@ -8,6 +8,8 @@ Like its namesake, DarkMatter pairs a compact, high-velocity **dense "gravity co
 
 ## Research program
 
+Use the [architecture decision matrix](ARCHITECTURE_DECISIONS.md) for model design choices, the evidence behind them, and the next test that could change each choice.
+
 The [capability-directed training program](capability-directed/README.md)
 defines the small-model comparisons and evidence needed before the long
 DarkMatter 1.0 run.
