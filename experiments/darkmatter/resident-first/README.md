@@ -52,6 +52,19 @@ A bounded CPU pass scanned **60,627** already staged Python records. It kept **6
 
 The candidate receipt binds both source-bearing JSONL files and the exact tokenizer. Native `local_text` rejected the provenance fields rather than ignoring them. Keep those fields in the auditable records and produce a separate, hash-bound text-only projection for the packer. This does not change the selected text or move validation into training. Native packing produced **61,698,831 training** and **3,159,121 validation** token positions, including document separators. The two resolved configurations share the input; each run is capped at **33,554,432 applied targets**, not the prepared inventory size. An initial startup correctly refused a cache built by a different source checkout. Preparing from the pinned trainer checkout resolved it without waiving `--require-prepared`. The 1,024-wide arm started on four B70s at 20:19 UTC and completed its first two updates; the 768-wide arm is queued behind terminal checkpoint verification. No comparison result yet.
 
+### First matched quality screen: narrow overtook wide on the short loss panel
+
+Both device-resident A2s finished **256 updates / 33,554,432 targets** and terminal checkpoint verification on the four B70s. They used the same seed, packed corpus, 4K context, and 32-update warmup. Main-loop elapsed, including periodic validation and saves, was **577.61 s wide** and **494.37 s narrow** (14.4% less time; roughly 58.1k vs 67.9k applied targets/s). The detached launcher verified the first checkpoint and started the second arm automatically; wall time from the successful first launch through the final verification was 18m52s.
+
+| Applied targets | 1,024-wide loss | 768-wide loss |
+| ---: | ---: | ---: |
+| 8,388,608 | 5.15923 | 5.22469 |
+| 16,777,216 | 4.52562 | 4.57308 |
+| 25,165,824 | 4.41698 | 4.40619 |
+| 33,554,432 | 4.39033 | 4.31232 |
+
+At the smaller arm's terminal time, the last saved wide checkpoint was step 192, not a checkpoint at the exact same second. Its measured loss was 4.41698. Don't interpolate a wider model's loss or capability between saves. These are results from a single paired seed and **16 validation batches per checkpoint**, not a full validation-pack result. The narrow arm overtook wide on this panel; the earlier warmup-only fixture did not predict that ranking. The decision is to examine the saved checkpoints at a broader held-out readout and on fresh repairs/evidence before declaring a winner or buying more training.
+
 ## Qualification history: 4.66B all-VRAM candidate
 
 Use the [pilot](pilot.yaml) and [A2 optimizer section](optimizer.yaml) with an explicit local paths overlay carrying the tokenizer, dataset and separate run, cache and ledger roots; no paths from the ongoing benchmark should be reused for output.
