@@ -65,6 +65,33 @@ Both device-resident A2s finished **256 updates / 33,554,432 targets** and termi
 
 At the smaller arm's terminal time, the last saved wide checkpoint was step 192, not a checkpoint at the exact same second. Its measured loss was 4.41698. Don't interpolate a wider model's loss or capability between saves. These are results from a single paired seed and **16 validation batches per checkpoint**, not a full validation-pack result. The narrow arm overtook wide on this panel; the earlier warmup-only fixture did not predict that ranking. The decision is to examine the saved checkpoints at a broader held-out readout and on fresh repairs/evidence before declaring a winner or buying more training.
 
+### What the saved checkpoints could actually do
+
+| Development readout | 1,024-wide | 768-wide | Interpretation |
+| --- | ---: | ---: | --- |
+| Unfamiliar Python function repair, including existing-behavior tests | 0/3 | 0/3 | Both completed the isolated benchmark. The known fixes passed on all three families, while the original bugs and shortcuts failed. Neither checkpoint showed a working repair on this small suite. |
+| Evidence choice, plain next-token ranking | 3/6 | 3/6 | Chance accuracy for a binary choice. Neither got both versions right in any of the three evidence-present/missing pairs. This is not a calibrated abstention result. |
+
+The repair protocol used one greedy completion of up to 96 tokens per case, with generated code executed only in Bubblewrap. The published scores are aggregates; the development prompts, generated outputs, and sealed final families stay private. Model Lab's typed-decision readout explicitly refused these role-embedding checkpoints. The separate plain-text ranking used the original checkpoint without altering its architecture. The full-pack next-token rerun is separate: an initial scorer attempt used the wrong package identity and produced no score. Use the readout from the pinned source, not those failed attempts. No more training is required to make those checks.
+
+### Audit trail and reuse
+
+- **Share the finding, not a winner:** the 768-wide arm improved the matched-budget throughput and won the short terminal loss panel in this seed. It did not show better Python repair or selective abstention. The earlier timing fixture predicted the wrong ordering for this training screen. Publish those observations together.
+- **Hardware history:** [Arc Training Lab #4](https://github.com/supernovae/intel-arc-training-lab/pull/4) keeps the cold-buffer, checkpoint, placement and width experiments and their parity limits. [Workshop architecture matrix #187](https://github.com/supernovae/kybern-workshop/pull/187) keeps the larger model decisions. Neither is replaced by the small quality pair.
+- **Reuse the recipe:** start from the [A2 ablation](../ablations/A2_hybrid_fast_weights.yaml), use device Engram in both arms, four blocks × three passes, matched optimizer and schedule as above, and set the 768-wide arm to FFN 2,304, 12 query heads and 3 KV heads instead of 3,072, 16, and 4. The quality pair did not run the old planted-canary GRMC panel. Use whole-source/family splits and re-check the shared prepared token stream before running. The hashed local resolved configs and runtime source identify the evidence, but are not a claim that a stock checkout plus this README recreates the exact experimental kernel build or the private holdout.
+
+| Local evidence identity | SHA-256 |
+| --- | --- |
+| Shared Model Lab runtime source | `d0d5afa8d6ca7b328e82196fc9eb5008f789f5f584ec9982e4d5ebd38597b30a` |
+| Python source-split receipt | `309d4d3e1075cfb4c795dd2fc09e696b04dc8709678276958cc93f70f8ce96dc` |
+| Native split prepared-manifest identity from the candidate verification | `5fd4a2f1d0e3dea9be5c0cbe401439576f27ba69fbc04f4a5ee308912fe9ef21` |
+| 1,024-wide resolved training config | `3edbd2ab4b4a3f0b0bee7bb9386df0575539ad5f278c53aa1c24a3ed2573628c` |
+| 768-wide resolved training config | `45a90a49ca5b68caac085b027bed2d84c9e73b6c284fff46da86858513f48336` |
+| 1,024-wide terminal checkpoint manifest | `9b7c415520aa009a9d94159097f746f004a687aad60ae0c37c3fdc1eaec7d275` |
+| 768-wide terminal checkpoint manifest | `5cbb3444adf2e0d1f25dfabf1250b2156c24de595aaca440bbc63e79ddb70e0a` |
+| 1,024-wide isolated repair receipt | `02a9ba988c383d85b381594b61db431e79fdb6425b34528e7780aa4b4aab5f1b` |
+| 768-wide isolated repair receipt | `fb9a17d9ebd7a25fd2f78edacb8f2c1675ffa6aed9334dbd89d8f9780b78a194` |
+
 ## Qualification history: 4.66B all-VRAM candidate
 
 Use the [pilot](pilot.yaml) and [A2 optimizer section](optimizer.yaml) with an explicit local paths overlay carrying the tokenizer, dataset and separate run, cache and ledger roots; no paths from the ongoing benchmark should be reused for output.
