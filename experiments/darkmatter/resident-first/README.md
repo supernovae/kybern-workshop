@@ -17,6 +17,16 @@ The end product is a checkpoint Byron can load and actually use on the existing 
 
 For the first usable checkpoint, verify that it loads in the intended local inference path and run an end-to-end held-out coding workflow: read evidence, propose a patch, pass the bug-fix and regression tests, and report missing evidence instead of guessing. Record decode latency, context limits, memory headroom, and a reproducible save/resume. Use scope and capability criteria defined before grading, not a favorable loss curve. Compare elapsed training time to the same capability bar. If neither small reference reaches it, identify the failure and test the change most likely to fix it (data, core, or memory) within the workstation budget. Grow when that evidence supports it; don't lock the product to the size of a timing fixture.
 
+### What we know and what we are building next
+
+| What changed | What happened | What it means |
+| --- | --- | --- |
+| Same A2-sized model, moved Engram from host backing into VRAM | About 48.6k → 60.0k warm targets/s in both orders. The two paths did not start with identical rows. | VRAM is faster on this workload. We still owe a shared-start four-card parity check before treating it as the same training recipe. |
+| Same VRAM path and training tokens, narrowed the core | 282M trained faster, but 339M had lower early loss. | Both are useful test points. Neither is the product or the demonstrated capability winner. |
+| Built the first small Python grading check | Across three synthetic families, broken code failed the repair test, correct fixes passed, and shortcuts that fixed the reported example but broke existing behavior were rejected. Missing-evidence checks rejected both guessing and refusing when evidence was present. | The grading logic worked on trusted controls. No trained checkpoint was scored. Next build the sealed evaluation split and compare exported checkpoints on it. |
+
+What counts as a fix: passes **both** the bug test and previous behavior tests. What counts as a good abstention: identifies the specific missing evidence without proposing a speculative patch. Development tests and sealed holdouts must come from separate problem families; this small grader smoke is not the holdout or a model-quality result. The next GPU test uses the same audited data and grading setup across contenders. See the [coding-trace pilot](agentic-corpus-pilot.md) for the separate data-enrichment question.
+
 ## Qualification history: 4.66B all-VRAM candidate
 
 Use the [pilot](pilot.yaml) and [A2 optimizer section](optimizer.yaml) with an explicit local paths overlay carrying the tokenizer, dataset and separate run, cache and ledger roots; no paths from the ongoing benchmark should be reused for output.
