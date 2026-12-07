@@ -21,6 +21,39 @@ Neither arm qualified at both seeds under the predeclared sustained familiar-val
 
 All 384 unseen-name answers per endpoint stopped normally and were nonblank. Most novel-value misses returned a string not in the displayed list. Using native forced-candidate scoring on the same checkpoint and novel-value prompts, putting the two correct alternatives from the counterfactual pair on equal footing, both seed-43 arms ranked both answers correctly in **90/96** pairs and both seed-47 arms in **94/96** pairs. This is favorable relative discrimination within a two-choice set, not free recall, explanation, or proof of the model's internal mechanism. Exact generation and two-choice rankings tell different stories. The next diagnostic measures both trajectories at existing saved checkpoints to see whether relative discrimination appears before unconstrained emission, without training another model.
 
-## Replay
+## Inspect or replay the published evals
 
-Use the original study's pinned tokenizer and retained generated varied-name training, validation and development inputs. Model Lab trained with the original 384-wide five-layer decoder, 12 attention heads, 1,152 FFN width, vocabulary 1,024, sequence length 128, batch 32, AdamW peak 0.001, floor 0.0001, warmup 16, BF16. Checkpoints are saved every 512 updates. Rebuild in a new work directory; pin input hashes against the result receipt. Populate the two matched streams via the declared permutation rule and verify the exact prepared target masks/IDs before training with the supported per-device XPU profiles; use `klab checkpoint verify` and `klab eval --answers` or `--ranking` for the recorded CPU scoring. Exact fixture-generation code lives with the retained run; the portable result here does not by itself reconstruct that input. No Model Lab feature was needed to measure the distinction.
+The exact [generated-answer panel](eval/answers.json), [two-choice ranking
+panel](eval/novel-ranking.json), and [pair/family key](eval/pairs.json) are
+checked in. The answer keys are scorer metadata, never part of the model
+prompt. The panel contains 768 held-out items and 128 shared training-format
+checks. It is development data, not a final benchmark.
+
+With Model Lab installed, set `R` to this recipe directory, `RUNS` to
+the checkpoint store, `RUN` to a run ID, and `CHECKPOINT` to its
+selected generation directory. Run:
+
+```bash
+klab checkpoint verify "$CHECKPOINT" --json
+klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
+  --answers "$R/eval/answers.json" > answers.json
+klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
+  --ranking "$R/eval/novel-ranking.json" > ranking.json
+```
+
+For an independent implementation, join the generated-answer results to
+`pairs.json`: a pair is correct only if both `<id>-unseen-0` and
+`<id>-unseen-1` are correct (use `base` for familiar names). Sum
+within each category before aggregating; `*-known` and `*-novel`
+denote answer vocabulary, not name familiarity. For ranking use the
+same two IDs and require full credit on both, with ties not a strict pass.
+
+The original 384-wide five-layer decoder uses 12 attention heads, a 1,152
+FFN width, vocabulary 1,024, sequence length 128, batch 32, AdamW peak
+0.001, floor 0.0001, warmup 16, and BF16. Checkpoints were saved every
+512 updates. **The eval definitions are portable; a Workshop clone alone
+cannot retrain the exact historical arms yet.** That needs the pinned
+varied-name source generator, the tokenizer, and the repeat/permutation
+materialization step. The published hashes let a reproducer check those
+inputs when available; checkpoints, raw training corpora and local scripts
+are deliberately not checked into Workshop.

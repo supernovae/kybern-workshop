@@ -38,42 +38,34 @@ masked slot is irrelevant. The task is intentionally simple enough that
 exact code should win. The research question is what signal the checkpoint
 carries, not whether to replace a parser with this model.
 
-## Reproduce
+## Reproduce the checkpoint scores
 
-Use Model Lab commit `f268047b10de2b367104e5b65bea006d3365592d` and the
-verified step-2048 large varied-name endpoints from the
-[identifier-diversity study](../../../darkmatter/capability-directed/iterator-state/README.md#identifier-diversity-across-model-sizes).
-Use the original 1,024-token tokenizer (SHA-256
-`80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0`).
-Historical weights and tokenizer are separate inputs; the panel source,
-oracle, and score records are published, not the training state.
+Workshop contains the [original ranking declaration](ranking.json), the
+[visible-candidate follow-up](presence.json), and [compact score
+records](scores/). The former synthetic lookup panel is retained as
+[source-lookup.json](source-lookup.json). The appropriate evaluation
+tool is Model Lab at `f268047b10de2b367104e5b65bea006d3365592d`, with
+the exact step-2048 varied-name checkpoints referenced in
+[result.json](result.json). The tokenizer SHA-256 is
+`80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0`.
 
-Set `R` to this recipe's absolute path, `TOKENIZER` to the original
-tokenizer JSON, and `RUNS_43`, `RUNS_47` to the respective retained run
-stores, then start in an empty work directory:
+Set `R` to this recipe directory, `RUNS` to the retained checkpoint
+store, `RUN` to the run ID and `CHECKPOINT` to the exact generation.
 
 ```bash
-set -euo pipefail
-export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
-export HIP_VISIBLE_DEVICES="" CUDA_VISIBLE_DEVICES=""
-python "$R/panel.py" "$R/source-lookup.json" "$TOKENIZER" ranking.json
-python "$R/oracle.py" ranking.json
-for seed in 43 47; do
-  var="RUNS_$seed"; store="${!var}"
-  run=$(jq -er --arg s "$seed" '.seeds[$s].identity.run_id' "$R/result.json")
-  checkpoint=$(find "$store/$run/checkpoints" -maxdepth 1 -type d -name 'step_00002048_*' -print -quit)
-  test -n "$checkpoint"
-  klab checkpoint verify "$checkpoint" --json > "verified-$seed.json"
-  klab eval "$run" --runs-dir "$store" --checkpoint "$(realpath "$checkpoint")" \
-    --backend cpu --ranking ranking.json > "eval-$seed.json"
-done
-python "$R/score.py" . "$R/result.json"
+klab checkpoint verify "$CHECKPOINT" --json
+klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
+  --ranking "$R/ranking.json" > ranking.json
+klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
+  --ranking "$R/presence.json" > presence.json
 ```
 
-You can also recompute without a model using the included compact
-score records: generate the panel, copy the `eval-*.json` records in
-`scores/` beside it, and run the same score command. Native report hashes
-and compact-record hashes are both recorded so they are not conflated.
+Use the rows in the native score output or the shipped compact scores,
+and group by the numeric prefix of each item ID. See the frozen
+[main rule](decision.txt) and [follow-up rule](presence-decision.txt)
+for exact calibration, rejection and coverage scoring. The first rows
+in each source include the original answer labels so the target and sham
+interventions can also be independently checked.
 
 ## Result
 
@@ -115,12 +107,7 @@ This is narrower than learned abstention. The same marker and templates
 were reused; neither confidence measure is a universal policy, nor was
 the output text "not enough evidence" trained or observed.
 
-To rerun the follow-up, build `presence.json` with
-`python "$R/presence.py" ranking.json "$TOKENIZER" presence.json`.
-Run the same verified CPU command per seed using `--ranking presence.json`
-and save `presence-eval-$seed.json`. Then run
-`python "$R/score-presence.py" . "$R/result.json"`. See
-[presence-result.json](presence-result.json) for the primary counts and
+The [follow-up receipt](presence-result.json) records the primary counts and
 native hashes. Main evaluation took 70.89 and 71.63 seconds on the
 5900X, including model load; the follow-up took 29.18 and 27.71 seconds
 per seed, running concurrently. These are full evaluation wall times,
