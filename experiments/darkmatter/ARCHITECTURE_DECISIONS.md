@@ -4,7 +4,7 @@ Decision index for the model design. Update the status when evidence changes, an
 
 - [A0–A4 ablations](ablations/README.md): experiment recipes and model-component comparisons. A rung can change several components at once; similar active FLOPs do not isolate the contribution of any one component.
 - [Capability matrix](capability-directed/README.md#what-we-need-to-learn-before-the-full-run) and [scale decisions](capability-directed/scale-decisions.md): data, objectives, behavior and criteria for scaling them.
-- [Arc Training Lab tuning matrix](https://github.com/supernovae/intel-arc-training-lab/pull/3): hardware, kernels, storage and throughput; linked separately to avoid repeating the numbers here.
+- [Arc Training Lab tuning matrix](https://github.com/supernovae/intel-arc-training-lab/blob/main/docs/darkmatter-b70-tuning-matrix.md): hardware, kernels, storage and throughput; linked separately to avoid repeating the numbers here.
 
 | Decision | Current call and evidence | What would change the call |
 | --- | --- | --- |
