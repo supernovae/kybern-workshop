@@ -1,0 +1,271 @@
+{
+  "eval_panel_sha256": "dd7c925352d16a49c70710d2e977ea915eb25b51c0896fff56cd79e403d96ac6",
+  "init_weight_sha256": {
+    "contrast-43": "82e362f0310a85af8513064813873879069c446ceb11a507f71c43402137a517",
+    "contrast-47": "27e08c5315b8541df7facc7010080a712399b7950c2d1b88a615825254e4658c",
+    "repeat-43": "82e362f0310a85af8513064813873879069c446ceb11a507f71c43402137a517",
+    "repeat-47": "27e08c5315b8541df7facc7010080a712399b7950c2d1b88a615825254e4658c"
+  },
+  "runs": {
+    "contrast-43": {
+      "512": {
+        "checkpoint_sha256": "f2ec80ed4f2cb640d88cc4143bbbf8d215e521e447a5f1f60aceec4ad42fb263",
+        "native_report_sha256": "39832dedcdda65667456cf53277269ecefa1209e58a3830b941317c1b6fbdd3a",
+        "targets": 98304,
+        "test": {
+          "base_known": 0,
+          "base_novel": 0,
+          "shared_training_recall": 26,
+          "unseen_known": 0,
+          "unseen_novel": 0
+        }
+      },
+      "1024": {
+        "checkpoint_sha256": "9d0f813ee537ffe49250ba3174a5eab3aca727a25c911f6dc3a97eac4ed0ca61",
+        "native_report_sha256": "1d8239167125252ed11c2147da6f0c344f7da35d93002be3ec04a2eeb5d0cf31",
+        "targets": 196608,
+        "test": {
+          "base_known": 1,
+          "base_novel": 1,
+          "shared_training_recall": 41,
+          "unseen_known": 0,
+          "unseen_novel": 0
+        }
+      },
+      "1536": {
+        "checkpoint_sha256": "f64e6a7bd851040d77f86d1efa0e1fcf10614a26fe32021f83480c6ef150e7d0",
+        "native_report_sha256": "437ac9aa8b9a45d23e736a0ccb66183d2b552db6cf83c9cd6e2c8688b8d08e5b",
+        "targets": 294912,
+        "test": {
+          "base_known": 8,
+          "base_novel": 0,
+          "shared_training_recall": 45,
+          "unseen_known": 6,
+          "unseen_novel": 1
+        }
+      },
+      "2048": {
+        "checkpoint_sha256": "d43af8d4bcfbb05cb22536ae60a1db3ad73b774c6bbe039ea4c9516fafedd514",
+        "native_report_sha256": "1cacb14ff920cc40933abde99e55efdf2742415f30401d8f38244769daa7caf0",
+        "targets": 393216,
+        "test": {
+          "base_known": 33,
+          "base_novel": 1,
+          "shared_training_recall": 77,
+          "unseen_known": 29,
+          "unseen_novel": 1
+        }
+      }
+    },
+    "contrast-47": {
+      "512": {
+        "checkpoint_sha256": "daf5d75cc901f7ea9f6ecb9fce464d60b4ee042ef2c103584305753ab9fa26b7",
+        "native_report_sha256": "bbab7f5e330f566ecb703aebbd3defe7ab51259b1da081099a9320cbe398fd31",
+        "targets": 98304,
+        "test": {
+          "base_known": 32,
+          "base_novel": 0,
+          "shared_training_recall": 80,
+          "unseen_known": 34,
+          "unseen_novel": 0
+        }
+      },
+      "1024": {
+        "checkpoint_sha256": "993735464411d86f5ea3640244acb2ec5df62a75dc3b1eeab3817d6d9724efd1",
+        "native_report_sha256": "3313a39ede526114d464162ec6297897c94af74f182aba76ea47b21339fd47b4",
+        "targets": 196608,
+        "test": {
+          "base_known": 86,
+          "base_novel": 50,
+          "shared_training_recall": 124,
+          "unseen_known": 88,
+          "unseen_novel": 53
+        }
+      },
+      "1536": {
+        "checkpoint_sha256": "e518261cdbce98eee1c98f201e09b4661fa3dfae8e73d00366333a515a7c1257",
+        "native_report_sha256": "084c317a4eeb546205cbc73e711fab49875d8e7f38da4b49199d267a447f5496",
+        "targets": 294912,
+        "test": {
+          "base_known": 90,
+          "base_novel": 78,
+          "shared_training_recall": 127,
+          "unseen_known": 90,
+          "unseen_novel": 79
+        }
+      },
+      "2048": {
+        "checkpoint_sha256": "78ee1527114829dce40495424a0386ad36a4e57cdf636b67f796bd807a038f9d",
+        "native_report_sha256": "cad26e665fc54ab94bfdba1306617d7d45b9915b066ebfa1b215cb22b218da07",
+        "targets": 393216,
+        "test": {
+          "base_known": 90,
+          "base_novel": 83,
+          "shared_training_recall": 128,
+          "unseen_known": 91,
+          "unseen_novel": 84
+        }
+      }
+    },
+    "repeat-43": {
+      "512": {
+        "checkpoint_sha256": "4afbe32bfec0f91a77d30c6c59210e6342fdd449d54a69fd1345d162cf8da099",
+        "native_report_sha256": "3813a1bd6092a29cffed136fdbc46a1452c1790eaf8930b9a1147be782fa7d1f",
+        "targets": 98304,
+        "test": {
+          "base_known": 2,
+          "base_novel": 0,
+          "shared_training_recall": 31,
+          "unseen_known": 2,
+          "unseen_novel": 0
+        }
+      },
+      "1024": {
+        "checkpoint_sha256": "47e77a74df292bfc3fe301794347e1dd97b4710a5d2e152caa2a573fcbe7e5b5",
+        "native_report_sha256": "05bff62f803136b47d5e776f69da036493a1f95dc4f92aab7ffc1c04c96a596a",
+        "targets": 196608,
+        "test": {
+          "base_known": 9,
+          "base_novel": 1,
+          "shared_training_recall": 49,
+          "unseen_known": 10,
+          "unseen_novel": 2
+        }
+      },
+      "1536": {
+        "checkpoint_sha256": "e63c41a9fa633a118eb9dbcfc43913e17f4328b76bb6db985336dbd7d55dc3d4",
+        "native_report_sha256": "f3a40cfa6670b0ecf0c05b33bc770f85547d7c0631f983e0b23bb8160ab11876",
+        "targets": 294912,
+        "test": {
+          "base_known": 47,
+          "base_novel": 11,
+          "shared_training_recall": 103,
+          "unseen_known": 51,
+          "unseen_novel": 15
+        }
+      },
+      "2048": {
+        "checkpoint_sha256": "cffe9befad9086511e9f17b7bdcf2203554fb1b3672510f45b3c00be7dbf810f",
+        "native_report_sha256": "2d87290752dd149d7f5222967233f4bc5956ef83f851fa7e48f4ed9d9bfb44b9",
+        "targets": 393216,
+        "test": {
+          "base_known": 81,
+          "base_novel": 57,
+          "shared_training_recall": 126,
+          "unseen_known": 84,
+          "unseen_novel": 61
+        }
+      }
+    },
+    "repeat-47": {
+      "512": {
+        "checkpoint_sha256": "ccd18ab3c7a61fca6a34a2b228c92d0300f4ac546d775ba01780eee970370183",
+        "native_report_sha256": "ab6e7eaefa400b8f200b5155fa5d26424f4668681aef2b259caf3a72602853ee",
+        "targets": 98304,
+        "test": {
+          "base_known": 26,
+          "base_novel": 0,
+          "shared_training_recall": 65,
+          "unseen_known": 27,
+          "unseen_novel": 0
+        }
+      },
+      "1024": {
+        "checkpoint_sha256": "0a2c1d445ff5ec754eb6b52072810e8103da7539829a22fb023940ea8c22198d",
+        "native_report_sha256": "b8d90f3b1328f2d242f36c758a06e68f2ba1268fdc4c197716b68c826ef4c2d2",
+        "targets": 196608,
+        "test": {
+          "base_known": 62,
+          "base_novel": 0,
+          "shared_training_recall": 103,
+          "unseen_known": 57,
+          "unseen_novel": 0
+        }
+      },
+      "1536": {
+        "checkpoint_sha256": "b208b6af2de43bb1a0b7e3e0de6d43c020637be9c7a33b9ee8f78eff56e8b522",
+        "native_report_sha256": "cc00ee370500bf261ae303a2d937e4bff788e0133c7ad20ec4238031e4f65c46",
+        "targets": 294912,
+        "test": {
+          "base_known": 67,
+          "base_novel": 2,
+          "shared_training_recall": 111,
+          "unseen_known": 66,
+          "unseen_novel": 2
+        }
+      },
+      "2048": {
+        "checkpoint_sha256": "5d8505ccbf848f508043959ff9f5a11624491a42148fe8a9acc063b058b0b72e",
+        "native_report_sha256": "ece0c2d11da56b4ebc07e338c184f0fdcd65872c329465346653d9b6bac4a9c2",
+        "targets": 393216,
+        "test": {
+          "base_known": 69,
+          "base_novel": 3,
+          "shared_training_recall": 113,
+          "unseen_known": 68,
+          "unseen_novel": 2
+        }
+      }
+    }
+  },
+  "design": {
+    "anchors": 16384,
+    "distinct_added": 16384,
+    "gate": "positive control both seeds >=72/96 known-value unseen-name pairs at two consecutive saved rungs, including terminal; primary compare novel-value unseen-name pairs across four budget rungs (record first sustained >=58/96); at least +8/96 at two consecutive rungs or one rung earlier to threshold in both seeds, with no >5/96 loss on known-value controls. If either arm fails known-value gate, interpret only qualified trajectories and do not claim benefit across both replicates.",
+    "layout": "same tokenizer prefix IDs multiset and length, same answer continuation token IDs, same position of decisive value, all three distractors permuted",
+    "panel_sha256": "f863ef4c4af9a92919e03f26f889d73661369b1c89a6b4f25f0ae4b77ac8be4d",
+    "row_count": 32768,
+    "source_sha256": "b86250613bbfdd42b729eff6e06d617e591c77b780c4ac0afa6e1ab8480ee322",
+    "train_sha": {
+      "contrast": "25a7c6476a08f6f9fc5101bb0d9a26f435201ca3a153a54bb0fb3ef9da6718aa",
+      "repeat": "0e4617d9ffb74286ed7437062f3a16558af382dd4106330e60de227ced7ac378"
+    }
+  },
+  "endpoint_finished_errors": {
+    "contrast-43": {
+      "known": {
+        "exact": 106,
+        "off_list": 69,
+        "other_list_value": 17
+      },
+      "novel": {
+        "exact": 12,
+        "off_list": 178,
+        "other_list_value": 2
+      }
+    },
+    "contrast-47": {
+      "known": {
+        "exact": 186,
+        "off_list": 5,
+        "other_list_value": 1
+      },
+      "novel": {
+        "exact": 179,
+        "off_list": 13
+      }
+    },
+    "repeat-43": {
+      "known": {
+        "exact": 175,
+        "off_list": 11,
+        "other_list_value": 6
+      },
+      "novel": {
+        "exact": 151,
+        "off_list": 39,
+        "other_list_value": 2
+      }
+    },
+    "repeat-47": {
+      "known": {
+        "exact": 163,
+        "off_list": 29
+      },
+      "novel": {
+        "exact": 31,
+        "off_list": 161
+      }
+    }
+  }
+}
