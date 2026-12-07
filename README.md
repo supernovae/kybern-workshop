@@ -35,6 +35,10 @@ A few things to know before you start:
 
 ---
 
+## Research Program
+
+[Mathematics of Learning](experiments/mathematics-of-learning/README.md) tests learning and acquisition claims on small, reproducible worlds before they earn a larger model run.
+
 ## Active Experiments & Recipes
 
 | Experiment | What it tests | Status & Evidence | Links |

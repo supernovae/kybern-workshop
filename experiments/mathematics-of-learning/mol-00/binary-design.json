@@ -1,0 +1,95 @@
+{
+  "variables": 6,
+  "budget": 23,
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "test_masks": [
+    7,
+    11,
+    13,
+    19,
+    21,
+    26,
+    37,
+    42
+  ],
+  "terms": [
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "worlds": [
+    {
+      "name": "independent",
+      "kind": "independent"
+    },
+    {
+      "name": "additive",
+      "kind": "polynomial",
+      "coefficients": [
+        {
+          "term": [],
+          "value": 1
+        },
+        {
+          "term": [
+            0
+          ],
+          "value": 2
+        },
+        {
+          "term": [
+            1
+          ],
+          "value": -1
+        }
+      ]
+    },
+    {
+      "name": "pairwise",
+      "kind": "polynomial",
+      "coefficients": [
+        {
+          "term": [
+            0,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "term": [
+            2,
+            3
+          ],
+          "value": -1
+        }
+      ]
+    },
+    {
+      "name": "higher",
+      "kind": "polynomial",
+      "coefficients": [
+        {
+          "term": [
+            0,
+            1
+          ],
+          "value": 2
+        },
+        {
+          "term": [
+            0,
+            1,
+            2
+          ],
+          "value": 3
+        }
+      ]
+    }
+  ]
+}

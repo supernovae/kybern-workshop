@@ -1,0 +1,1705 @@
+{
+  "basis_terms": [
+    [],
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      4
+    ],
+    [
+      5
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "configuration_count": 64,
+  "design_columns": 23,
+  "elapsed_seconds": 0.005655006039887667,
+  "format": "binary-design-v1",
+  "numpy_version": "2.5.3",
+  "runs": [
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 0.9525466528027863
+          },
+          "interaction": {
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 2.1450762035749498
+          },
+          "lookup_rmse": 0.659003774826693,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 2.0151153585953203,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 1.149669448006177
+          },
+          "interaction": {
+            "condition": 72.94535512607123,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 5.284335292262643
+          },
+          "lookup_rmse": 0.6189118394932476,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            1,
+            3,
+            4,
+            6,
+            9,
+            22,
+            23,
+            25,
+            28,
+            29,
+            31,
+            32,
+            34,
+            39,
+            41,
+            45,
+            47,
+            49,
+            54,
+            56,
+            58,
+            59,
+            62
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 0.9436181172991349
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 1.7448005696001176
+          },
+          "lookup_rmse": 0.5961640458989246,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 11,
+      "world": "independent"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 8.527784864785346e-16
+          },
+          "interaction": {
+            "coefficient_rmse": 1.2133497218353067e-15,
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 6.3530566390151456e-15
+          },
+          "lookup_rmse": 2.49252189688019,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 2.0151153585953203,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 1.2755491433176288e-15
+          },
+          "interaction": {
+            "coefficient_rmse": 1.1614791113150965e-15,
+            "condition": 72.94535512607123,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 5.941508689604037e-15
+          },
+          "lookup_rmse": 2.3918971597216108,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            1,
+            3,
+            4,
+            6,
+            9,
+            22,
+            23,
+            25,
+            28,
+            29,
+            31,
+            32,
+            34,
+            39,
+            41,
+            45,
+            47,
+            49,
+            54,
+            56,
+            58,
+            59,
+            62
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 2.5980762113533156
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 2.73861278752583
+          },
+          "lookup_rmse": 3.5725005142596733,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 11,
+      "world": "additive"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 2.3199018178458424
+          },
+          "interaction": {
+            "coefficient_rmse": 9.658736566321846e-16,
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 6.2976416346738455e-15
+          },
+          "lookup_rmse": 2.004248795063671,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 2.0151153585953203,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 1.736837116374745
+          },
+          "interaction": {
+            "coefficient_rmse": 9.943854909050254e-16,
+            "condition": 72.94535512607123,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 7.144352018071917e-15
+          },
+          "lookup_rmse": 2.011780052392917,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            1,
+            3,
+            4,
+            6,
+            9,
+            22,
+            23,
+            25,
+            28,
+            29,
+            31,
+            32,
+            34,
+            39,
+            41,
+            45,
+            47,
+            49,
+            54,
+            56,
+            58,
+            59,
+            62
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 3.6972797632743704
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 1.7320508075688767
+          },
+          "lookup_rmse": 2.000472533969972,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 11,
+      "world": "pairwise"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 4.205070414095346
+          },
+          "interaction": {
+            "coefficient_rmse": 1.6504880854541716e-15,
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 8.211898772193457e-15
+          },
+          "lookup_rmse": 3.68656170978808,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 2.0151153585953203,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 4.126969609607584
+          },
+          "interaction": {
+            "coefficient_rmse": 2.0460256112968588e-15,
+            "condition": 72.94535512607123,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 7.341336633320419e-15
+          },
+          "lookup_rmse": 3.6528208536740356,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            1,
+            3,
+            4,
+            6,
+            9,
+            22,
+            23,
+            25,
+            28,
+            29,
+            31,
+            32,
+            34,
+            39,
+            41,
+            45,
+            47,
+            49,
+            54,
+            56,
+            58,
+            59,
+            62
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 5.485408794435882
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 3.570714214271424
+          },
+          "lookup_rmse": 3.5907094991093786,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 11,
+      "world": "higher"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 1.0378572041000407
+          },
+          "interaction": {
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 1.3266232637156425
+          },
+          "lookup_rmse": 0.8361866125122014,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 2.3781754858254622,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 1.1631299835286992
+          },
+          "interaction": {
+            "condition": 22.30869713759599,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 3.885558520346669
+          },
+          "lookup_rmse": 0.8396501881777634,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8,
+            9,
+            12,
+            15,
+            23,
+            24,
+            25,
+            27,
+            30,
+            32,
+            38,
+            48,
+            51,
+            54,
+            56,
+            57,
+            58,
+            59
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 0.8749190022010171
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 0.9567776640741018
+          },
+          "lookup_rmse": 0.8350747187803037,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 29,
+      "world": "independent"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 8.527784864785346e-16
+          },
+          "interaction": {
+            "coefficient_rmse": 1.2133497218353067e-15,
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 6.3530566390151456e-15
+          },
+          "lookup_rmse": 2.49252189688019,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 2.3781754858254622,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 1.35292417346488e-15
+          },
+          "interaction": {
+            "coefficient_rmse": 1.0385649676611256e-15,
+            "condition": 22.30869713759599,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 3.5292172129724645e-15
+          },
+          "lookup_rmse": 2.463149965079794,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8,
+            9,
+            12,
+            15,
+            23,
+            24,
+            25,
+            27,
+            30,
+            32,
+            38,
+            48,
+            51,
+            54,
+            56,
+            57,
+            58,
+            59
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 2.5980762113533156
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 2.73861278752583
+          },
+          "lookup_rmse": 3.5725005142596733,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 29,
+      "world": "additive"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 2.3199018178458424
+          },
+          "interaction": {
+            "coefficient_rmse": 9.658736566321846e-16,
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 6.2976416346738455e-15
+          },
+          "lookup_rmse": 2.004248795063671,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 2.3781754858254622,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 2.1022464414830577
+          },
+          "interaction": {
+            "coefficient_rmse": 1.1830081700066158e-15,
+            "condition": 22.30869713759599,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 5.355891238970527e-15
+          },
+          "lookup_rmse": 2.05638845050182,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8,
+            9,
+            12,
+            15,
+            23,
+            24,
+            25,
+            27,
+            30,
+            32,
+            38,
+            48,
+            51,
+            54,
+            56,
+            57,
+            58,
+            59
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 3.6972797632743704
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 1.7320508075688767
+          },
+          "lookup_rmse": 2.000472533969972,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 29,
+      "world": "pairwise"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 4.205070414095346
+          },
+          "interaction": {
+            "coefficient_rmse": 1.6504880854541716e-15,
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 8.211898772193457e-15
+          },
+          "lookup_rmse": 3.68656170978808,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 2.3781754858254622,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 4.32788866229094
+          },
+          "interaction": {
+            "coefficient_rmse": 1.4911737564943935e-15,
+            "condition": 22.30869713759599,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 1.0361718090922186e-14
+          },
+          "lookup_rmse": 3.4343698155914635,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            8,
+            9,
+            12,
+            15,
+            23,
+            24,
+            25,
+            27,
+            30,
+            32,
+            38,
+            48,
+            51,
+            54,
+            56,
+            57,
+            58,
+            59
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 5.485408794435882
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 3.570714214271424
+          },
+          "lookup_rmse": 3.5907094991093786,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 29,
+      "world": "higher"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 1.6992276841258829
+          },
+          "interaction": {
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 1.7543887213873575
+          },
+          "lookup_rmse": 1.2985321787918314,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 1.840896929071446,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 1.4318227107769914
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 22,
+            "rmse": 2.776123531801625
+          },
+          "lookup_rmse": 1.3169748842239273,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            3,
+            4,
+            6,
+            10,
+            17,
+            18,
+            20,
+            23,
+            24,
+            25,
+            29,
+            31,
+            32,
+            33,
+            46,
+            48,
+            49,
+            50,
+            55,
+            56,
+            60,
+            61,
+            62
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 1.4695468034044792
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 1.4610505680878332
+          },
+          "lookup_rmse": 1.3143393182987162,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 47,
+      "world": "independent"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 8.527784864785346e-16
+          },
+          "interaction": {
+            "coefficient_rmse": 1.2133497218353067e-15,
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 6.3530566390151456e-15
+          },
+          "lookup_rmse": 2.49252189688019,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 1.840896929071446,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 1.167055121521967e-15
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 22,
+            "rmse": 0.2018433569398316
+          },
+          "lookup_rmse": 2.49252189688019,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            3,
+            4,
+            6,
+            10,
+            17,
+            18,
+            20,
+            23,
+            24,
+            25,
+            29,
+            31,
+            32,
+            33,
+            46,
+            48,
+            49,
+            50,
+            55,
+            56,
+            60,
+            61,
+            62
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 2.5980762113533156
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 2.73861278752583
+          },
+          "lookup_rmse": 3.5725005142596733,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 47,
+      "world": "additive"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 2.3199018178458424
+          },
+          "interaction": {
+            "coefficient_rmse": 9.658736566321846e-16,
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 6.2976416346738455e-15
+          },
+          "lookup_rmse": 2.004248795063671,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 1.840896929071446,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 2.704570436836913
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 22,
+            "rmse": 0.10092167846991619
+          },
+          "lookup_rmse": 2.023024369414233,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            3,
+            4,
+            6,
+            10,
+            17,
+            18,
+            20,
+            23,
+            24,
+            25,
+            29,
+            31,
+            32,
+            33,
+            46,
+            48,
+            49,
+            50,
+            55,
+            56,
+            60,
+            61,
+            62
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 3.6972797632743704
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 1.7320508075688767
+          },
+          "lookup_rmse": 2.000472533969972,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 47,
+      "world": "pairwise"
+    },
+    {
+      "designs": {
+        "informative": {
+          "additive": {
+            "condition": 1.6019959766705605,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 4.205070414095346
+          },
+          "interaction": {
+            "coefficient_rmse": 1.6504880854541716e-15,
+            "condition": 4.756597983413763,
+            "design_columns": 23,
+            "rank": 23,
+            "rmse": 8.211898772193457e-15
+          },
+          "lookup_rmse": 3.68656170978808,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            9,
+            18,
+            27,
+            3,
+            10,
+            23,
+            30,
+            5,
+            17,
+            12,
+            24,
+            6,
+            15,
+            20,
+            29,
+            33,
+            40,
+            51,
+            58,
+            38,
+            47,
+            52
+          ]
+        },
+        "random": {
+          "additive": {
+            "condition": 1.840896929071446,
+            "design_columns": 7,
+            "rank": 7,
+            "rmse": 4.56058011443401
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 22,
+            "rmse": 0.4541475531146223
+          },
+          "lookup_rmse": 3.7220286356315486,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            3,
+            4,
+            6,
+            10,
+            17,
+            18,
+            20,
+            23,
+            24,
+            25,
+            29,
+            31,
+            32,
+            33,
+            46,
+            48,
+            49,
+            50,
+            55,
+            56,
+            60,
+            61,
+            62
+          ]
+        },
+        "restricted": {
+          "additive": {
+            "condition": null,
+            "design_columns": 7,
+            "rank": 6,
+            "rmse": 5.485408794435882
+          },
+          "interaction": {
+            "condition": null,
+            "design_columns": 23,
+            "rank": 16,
+            "rmse": 3.570714214271424
+          },
+          "lookup_rmse": 3.5907094991093786,
+          "observations": 23,
+          "oracle_rmse": 0.0,
+          "train_masks": [
+            0,
+            10,
+            20,
+            30,
+            6,
+            12,
+            34,
+            40,
+            18,
+            54,
+            24,
+            60,
+            36,
+            46,
+            48,
+            58,
+            2,
+            4,
+            8,
+            14,
+            16,
+            22,
+            28
+          ]
+        }
+      },
+      "seed": 47,
+      "world": "higher"
+    }
+  ],
+  "study_sha256": "ec82bd355227878c7fc58229763a691c5bf28b19e43c6ed47165b90846494532",
+  "test_masks": [
+    7,
+    11,
+    13,
+    19,
+    21,
+    26,
+    37,
+    42
+  ]
+}
