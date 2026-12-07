@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "name": "mol-answer-supervision",
+  "seed": 11,
+  "runtime": {
+    "engine": "pytorch",
+    "backend": "cpu",
+    "precision": "fp32"
+  },
+  "model": {
+    "vocab_size": 260,
+    "hidden_dim": 32,
+    "ffn_dim": 64,
+    "num_layers": 2,
+    "num_heads": 4,
+    "max_seq_len": 32,
+    "ffn": "dense",
+    "memory": "none"
+  },
+  "tokenizer": {
+    "path": "../payload/tokenizer/tokenizer.json"
+  },
+  "dataset": {
+    "source": "local_chat",
+    "revision": "mol-answer-supervision-1",
+    "license": "Apache-2.0",
+    "cache_dir": "cache",
+    "train_path": "train.jsonl",
+    "validation_path": "validation.jsonl",
+    "train_max_documents": 40,
+    "validation_max_documents": 24,
+    "train_max_tokens": 10000,
+    "validation_max_tokens": 10000,
+    "chat_packing": "isolated",
+    "chat_template": {
+      "name": "mol_binary",
+      "system": "{content}",
+      "user": "B {content} ",
+      "assistant": "= {content}\n",
+      "generation_prompt": "= ",
+      "stop": [
+        "\n"
+      ],
+      "special_tokens": []
+    }
+  },
+  "training": {
+    "micro_batch_size": 4,
+    "gradient_accumulation": 1,
+    "seq_len": 32,
+    "max_steps": 256,
+    "max_tokens": 32768,
+    "deterministic": true
+  },
+  "optimizer": {
+    "name": "adamw",
+    "peak": 0.001,
+    "floor": 0.0001,
+    "warmup_steps": 8
+  },
+  "attention": {
+    "kind": "dense"
+  },
+  "evaluation": {
+    "every_steps": 256,
+    "max_batches": 4
+  },
+  "checkpoint": {
+    "every_steps": 256
+  },
+  "logging": {
+    "root_dir": "runs",
+    "every_steps": 32
+  }
+}

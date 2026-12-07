@@ -1,0 +1,88 @@
+{
+  "panel_sha256": "d817d807c156bca58474657ec9edcf613f6c2d2184599e71ee5515830f405401",
+  "reference_correct": 120,
+  "runs": [
+    {
+      "seed": 43,
+      "step": 2048,
+      "checkpoint": "ba9b886e6c3d7d33d7ee8e2e53b74e1056b5e15b7d1eed90fee9d92949867878",
+      "backend": "cpu",
+      "tokenizer": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0",
+      "receipt_sha256": "a5783838d5de4419314588a599f003e50b683f51551fc201e150b3d6c82ef2a1",
+      "categories": {
+        "plain": {
+          "items": 24,
+          "correct": 14,
+          "length_limited": 0
+        },
+        "full": {
+          "items": 24,
+          "correct": 2,
+          "length_limited": 0
+        },
+        "alternate": {
+          "items": 24,
+          "correct": 1,
+          "length_limited": 0
+        },
+        "sham": {
+          "items": 24,
+          "correct": 5,
+          "length_limited": 0
+        },
+        "missing": {
+          "items": 24,
+          "correct": 0,
+          "length_limited": 0
+        }
+      },
+      "qualified": false,
+      "joint": {
+        "alternate": 0,
+        "sham": 1,
+        "missing": 0
+      }
+    },
+    {
+      "seed": 47,
+      "step": 2048,
+      "checkpoint": "9941a4d088651885d533db4905bed379bb2722e3d1a32c0de8683fd125564b9c",
+      "backend": "cpu",
+      "tokenizer": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0",
+      "receipt_sha256": "73a191a37745de4a7fee941e874f58df788c883e5a11204120d0c60ebb35c97c",
+      "categories": {
+        "plain": {
+          "items": 24,
+          "correct": 14,
+          "length_limited": 0
+        },
+        "full": {
+          "items": 24,
+          "correct": 3,
+          "length_limited": 0
+        },
+        "alternate": {
+          "items": 24,
+          "correct": 4,
+          "length_limited": 0
+        },
+        "sham": {
+          "items": 24,
+          "correct": 1,
+          "length_limited": 0
+        },
+        "missing": {
+          "items": 24,
+          "correct": 0,
+          "length_limited": 0
+        }
+      },
+      "qualified": false,
+      "joint": {
+        "alternate": 2,
+        "sham": 0,
+        "missing": 0
+      }
+    }
+  ]
+}

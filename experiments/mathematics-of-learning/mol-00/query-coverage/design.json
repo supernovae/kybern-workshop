@@ -1,0 +1,19 @@
+{
+  "variables": 5,
+  "degrees": [
+    1,
+    2
+  ],
+  "query_masks": [
+    0,
+    3,
+    5,
+    9,
+    18,
+    22,
+    27,
+    31
+  ],
+  "random_draws_per_query": 256,
+  "seed": 431277
+}

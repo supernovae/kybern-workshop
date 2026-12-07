@@ -1,6 +1,6 @@
 # MOL-00: Calibrate on binary interaction worlds
 
-[Program stages](../README.md) | [Current status](../STATUS.md) | [Results](results/2026-12-07.md) | [Rank-curve follow-up](rank-curve/README.md)
+[Program stages](../README.md) | [Current status](../STATUS.md) | [Results](results/2026-12-07.md) | [Rank curve](rank-curve/README.md) | [Rank-screened control](rank-screen/README.md)
 
 ## Question
 
@@ -51,3 +51,9 @@ klab try wider-ffn.json --vs run.json --config no-probes --backend cpu --json
 ```
 
 Record the Try ID and report hashes if run. The first real neural acquisition comparison belongs after this calibration: bind a serialization, identical loss-bearing targets, an untouched configuration/family split and a new objective correctness readout. Use a bounded CPU budget before allocating accelerators. Do not interpret untrained or smoke-sized loss as evidence about a usable model.
+
+[Answer-supervision follow-up](answer-supervision/README.md) | [Exact identifiability witnesses](rank-curve/IDENTIFIABILITY.md)
+
+[Optimal query-specific coverage](query-coverage/RESULT.md)
+
+[Noisy query-specific evidence](noisy-evidence/RESULT.md)

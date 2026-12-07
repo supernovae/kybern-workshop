@@ -1,0 +1,698 @@
+[
+  {
+    "id": 0,
+    "index": 0,
+    "sham_index": 1,
+    "full": [
+      "d_q",
+      "d_t",
+      "e_t",
+      "h_s"
+    ],
+    "alternate": [
+      "d_w",
+      "d_t",
+      "e_t",
+      "h_s"
+    ],
+    "sham": [
+      "d_q",
+      "<hidden>",
+      "e_t",
+      "h_s"
+    ],
+    "missing": [
+      "<hidden>",
+      "d_t",
+      "e_t",
+      "h_s"
+    ]
+  },
+  {
+    "id": 1,
+    "index": 1,
+    "sham_index": 2,
+    "full": [
+      "f_p",
+      "g_s",
+      "b_q",
+      "e_m"
+    ],
+    "alternate": [
+      "f_p",
+      "a_n",
+      "b_q",
+      "e_m"
+    ],
+    "sham": [
+      "f_p",
+      "g_s",
+      "<hidden>",
+      "e_m"
+    ],
+    "missing": [
+      "f_p",
+      "<hidden>",
+      "b_q",
+      "e_m"
+    ]
+  },
+  {
+    "id": 2,
+    "index": 2,
+    "sham_index": 3,
+    "full": [
+      "d_m",
+      "c_q",
+      "h_q",
+      "h_s"
+    ],
+    "alternate": [
+      "d_m",
+      "c_q",
+      "g_r",
+      "h_s"
+    ],
+    "sham": [
+      "d_m",
+      "c_q",
+      "h_q",
+      "<hidden>"
+    ],
+    "missing": [
+      "d_m",
+      "c_q",
+      "<hidden>",
+      "h_s"
+    ]
+  },
+  {
+    "id": 3,
+    "index": 3,
+    "sham_index": 0,
+    "full": [
+      "h_q",
+      "f_w",
+      "d_s",
+      "g_r"
+    ],
+    "alternate": [
+      "h_q",
+      "f_w",
+      "d_s",
+      "e_r"
+    ],
+    "sham": [
+      "<hidden>",
+      "f_w",
+      "d_s",
+      "g_r"
+    ],
+    "missing": [
+      "h_q",
+      "f_w",
+      "d_s",
+      "<hidden>"
+    ]
+  },
+  {
+    "id": 4,
+    "index": 0,
+    "sham_index": 1,
+    "full": [
+      "h_q",
+      "d_p",
+      "g_s",
+      "g_t"
+    ],
+    "alternate": [
+      "e_r",
+      "d_p",
+      "g_s",
+      "g_t"
+    ],
+    "sham": [
+      "h_q",
+      "<hidden>",
+      "g_s",
+      "g_t"
+    ],
+    "missing": [
+      "<hidden>",
+      "d_p",
+      "g_s",
+      "g_t"
+    ]
+  },
+  {
+    "id": 5,
+    "index": 1,
+    "sham_index": 2,
+    "full": [
+      "f_t",
+      "a_t",
+      "h_n",
+      "c_s"
+    ],
+    "alternate": [
+      "f_t",
+      "g_t",
+      "h_n",
+      "c_s"
+    ],
+    "sham": [
+      "f_t",
+      "a_t",
+      "<hidden>",
+      "c_s"
+    ],
+    "missing": [
+      "f_t",
+      "<hidden>",
+      "h_n",
+      "c_s"
+    ]
+  },
+  {
+    "id": 6,
+    "index": 2,
+    "sham_index": 3,
+    "full": [
+      "h_t",
+      "a_m",
+      "h_n",
+      "d_w"
+    ],
+    "alternate": [
+      "h_t",
+      "a_m",
+      "a_w",
+      "d_w"
+    ],
+    "sham": [
+      "h_t",
+      "a_m",
+      "h_n",
+      "<hidden>"
+    ],
+    "missing": [
+      "h_t",
+      "a_m",
+      "<hidden>",
+      "d_w"
+    ]
+  },
+  {
+    "id": 7,
+    "index": 3,
+    "sham_index": 0,
+    "full": [
+      "h_q",
+      "c_q",
+      "c_m",
+      "b_r"
+    ],
+    "alternate": [
+      "h_q",
+      "c_q",
+      "c_m",
+      "f_m"
+    ],
+    "sham": [
+      "<hidden>",
+      "c_q",
+      "c_m",
+      "b_r"
+    ],
+    "missing": [
+      "h_q",
+      "c_q",
+      "c_m",
+      "<hidden>"
+    ]
+  },
+  {
+    "id": 8,
+    "index": 0,
+    "sham_index": 1,
+    "full": [
+      "b_t",
+      "d_r",
+      "g_n",
+      "d_m"
+    ],
+    "alternate": [
+      "b_p",
+      "d_r",
+      "g_n",
+      "d_m"
+    ],
+    "sham": [
+      "b_t",
+      "<hidden>",
+      "g_n",
+      "d_m"
+    ],
+    "missing": [
+      "<hidden>",
+      "d_r",
+      "g_n",
+      "d_m"
+    ]
+  },
+  {
+    "id": 9,
+    "index": 1,
+    "sham_index": 2,
+    "full": [
+      "d_n",
+      "e_p",
+      "e_s",
+      "d_q"
+    ],
+    "alternate": [
+      "d_n",
+      "a_p",
+      "e_s",
+      "d_q"
+    ],
+    "sham": [
+      "d_n",
+      "e_p",
+      "<hidden>",
+      "d_q"
+    ],
+    "missing": [
+      "d_n",
+      "<hidden>",
+      "e_s",
+      "d_q"
+    ]
+  },
+  {
+    "id": 10,
+    "index": 2,
+    "sham_index": 3,
+    "full": [
+      "d_q",
+      "h_m",
+      "b_m",
+      "e_r"
+    ],
+    "alternate": [
+      "d_q",
+      "h_m",
+      "e_m",
+      "e_r"
+    ],
+    "sham": [
+      "d_q",
+      "h_m",
+      "b_m",
+      "<hidden>"
+    ],
+    "missing": [
+      "d_q",
+      "h_m",
+      "<hidden>",
+      "e_r"
+    ]
+  },
+  {
+    "id": 11,
+    "index": 3,
+    "sham_index": 0,
+    "full": [
+      "f_n",
+      "d_n",
+      "d_p",
+      "e_r"
+    ],
+    "alternate": [
+      "f_n",
+      "d_n",
+      "d_p",
+      "a_s"
+    ],
+    "sham": [
+      "<hidden>",
+      "d_n",
+      "d_p",
+      "e_r"
+    ],
+    "missing": [
+      "f_n",
+      "d_n",
+      "d_p",
+      "<hidden>"
+    ]
+  },
+  {
+    "id": 12,
+    "index": 0,
+    "sham_index": 1,
+    "full": [
+      "h_s",
+      "h_m",
+      "f_p",
+      "e_t"
+    ],
+    "alternate": [
+      "f_s",
+      "h_m",
+      "f_p",
+      "e_t"
+    ],
+    "sham": [
+      "h_s",
+      "<hidden>",
+      "f_p",
+      "e_t"
+    ],
+    "missing": [
+      "<hidden>",
+      "h_m",
+      "f_p",
+      "e_t"
+    ]
+  },
+  {
+    "id": 13,
+    "index": 1,
+    "sham_index": 2,
+    "full": [
+      "a_m",
+      "h_m",
+      "h_q",
+      "f_t"
+    ],
+    "alternate": [
+      "a_m",
+      "b_s",
+      "h_q",
+      "f_t"
+    ],
+    "sham": [
+      "a_m",
+      "h_m",
+      "<hidden>",
+      "f_t"
+    ],
+    "missing": [
+      "a_m",
+      "<hidden>",
+      "h_q",
+      "f_t"
+    ]
+  },
+  {
+    "id": 14,
+    "index": 2,
+    "sham_index": 3,
+    "full": [
+      "f_s",
+      "a_s",
+      "f_q",
+      "g_r"
+    ],
+    "alternate": [
+      "f_s",
+      "a_s",
+      "d_m",
+      "g_r"
+    ],
+    "sham": [
+      "f_s",
+      "a_s",
+      "f_q",
+      "<hidden>"
+    ],
+    "missing": [
+      "f_s",
+      "a_s",
+      "<hidden>",
+      "g_r"
+    ]
+  },
+  {
+    "id": 15,
+    "index": 3,
+    "sham_index": 0,
+    "full": [
+      "h_t",
+      "g_p",
+      "g_t",
+      "d_q"
+    ],
+    "alternate": [
+      "h_t",
+      "g_p",
+      "g_t",
+      "d_t"
+    ],
+    "sham": [
+      "<hidden>",
+      "g_p",
+      "g_t",
+      "d_q"
+    ],
+    "missing": [
+      "h_t",
+      "g_p",
+      "g_t",
+      "<hidden>"
+    ]
+  },
+  {
+    "id": 16,
+    "index": 0,
+    "sham_index": 1,
+    "full": [
+      "d_w",
+      "h_p",
+      "f_s",
+      "f_q"
+    ],
+    "alternate": [
+      "g_p",
+      "h_p",
+      "f_s",
+      "f_q"
+    ],
+    "sham": [
+      "d_w",
+      "<hidden>",
+      "f_s",
+      "f_q"
+    ],
+    "missing": [
+      "<hidden>",
+      "h_p",
+      "f_s",
+      "f_q"
+    ]
+  },
+  {
+    "id": 17,
+    "index": 1,
+    "sham_index": 2,
+    "full": [
+      "h_p",
+      "c_s",
+      "h_m",
+      "d_r"
+    ],
+    "alternate": [
+      "h_p",
+      "g_r",
+      "h_m",
+      "d_r"
+    ],
+    "sham": [
+      "h_p",
+      "c_s",
+      "<hidden>",
+      "d_r"
+    ],
+    "missing": [
+      "h_p",
+      "<hidden>",
+      "h_m",
+      "d_r"
+    ]
+  },
+  {
+    "id": 18,
+    "index": 2,
+    "sham_index": 3,
+    "full": [
+      "c_w",
+      "g_p",
+      "b_w",
+      "c_s"
+    ],
+    "alternate": [
+      "c_w",
+      "g_p",
+      "d_r",
+      "c_s"
+    ],
+    "sham": [
+      "c_w",
+      "g_p",
+      "b_w",
+      "<hidden>"
+    ],
+    "missing": [
+      "c_w",
+      "g_p",
+      "<hidden>",
+      "c_s"
+    ]
+  },
+  {
+    "id": 19,
+    "index": 3,
+    "sham_index": 0,
+    "full": [
+      "e_r",
+      "h_t",
+      "a_t",
+      "a_s"
+    ],
+    "alternate": [
+      "e_r",
+      "h_t",
+      "a_t",
+      "f_t"
+    ],
+    "sham": [
+      "<hidden>",
+      "h_t",
+      "a_t",
+      "a_s"
+    ],
+    "missing": [
+      "e_r",
+      "h_t",
+      "a_t",
+      "<hidden>"
+    ]
+  },
+  {
+    "id": 20,
+    "index": 0,
+    "sham_index": 1,
+    "full": [
+      "h_p",
+      "h_m",
+      "e_r",
+      "d_m"
+    ],
+    "alternate": [
+      "b_q",
+      "h_m",
+      "e_r",
+      "d_m"
+    ],
+    "sham": [
+      "h_p",
+      "<hidden>",
+      "e_r",
+      "d_m"
+    ],
+    "missing": [
+      "<hidden>",
+      "h_m",
+      "e_r",
+      "d_m"
+    ]
+  },
+  {
+    "id": 21,
+    "index": 1,
+    "sham_index": 2,
+    "full": [
+      "c_t",
+      "d_r",
+      "f_r",
+      "d_m"
+    ],
+    "alternate": [
+      "c_t",
+      "a_m",
+      "f_r",
+      "d_m"
+    ],
+    "sham": [
+      "c_t",
+      "d_r",
+      "<hidden>",
+      "d_m"
+    ],
+    "missing": [
+      "c_t",
+      "<hidden>",
+      "f_r",
+      "d_m"
+    ]
+  },
+  {
+    "id": 22,
+    "index": 2,
+    "sham_index": 3,
+    "full": [
+      "b_w",
+      "b_p",
+      "h_n",
+      "h_m"
+    ],
+    "alternate": [
+      "b_w",
+      "b_p",
+      "f_s",
+      "h_m"
+    ],
+    "sham": [
+      "b_w",
+      "b_p",
+      "h_n",
+      "<hidden>"
+    ],
+    "missing": [
+      "b_w",
+      "b_p",
+      "<hidden>",
+      "h_m"
+    ]
+  },
+  {
+    "id": 23,
+    "index": 3,
+    "sham_index": 0,
+    "full": [
+      "e_p",
+      "h_m",
+      "c_m",
+      "a_q"
+    ],
+    "alternate": [
+      "e_p",
+      "h_m",
+      "c_m",
+      "d_p"
+    ],
+    "sham": [
+      "<hidden>",
+      "h_m",
+      "c_m",
+      "a_q"
+    ],
+    "missing": [
+      "e_p",
+      "h_m",
+      "c_m",
+      "<hidden>"
+    ]
+  }
+]
