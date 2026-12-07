@@ -58,6 +58,11 @@ missing from it:
 
 - **One directory per recipe**, readable on its own: declarations plus a README
   that states the question, the settings, and the exact commands.
+- **Standalone studies get a top-level directory** under `experiments/` and a
+  link in [the experiment catalog](experiments/README.md). Keep dependent model
+  stages with their model. Link shared and previously published inputs instead
+  of copying them; preserve existing paths until a migration verifies readers
+  and published references.
 - **Paths are relative to the declaration** that names them, or are bound from
   a local file outside Git with `klab config compose`. Never commit a host
   path, a credential or a machine name.
