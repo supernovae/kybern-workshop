@@ -1,0 +1,32 @@
+# Workshop experiments
+
+[Workshop home](../README.md)
+
+Start with a question, not a model family. Each row below points to a top-level directory under `experiments/`; open its README for the question, the exact source declarations, native commands, and results.
+
+## Research studies
+
+| Experiment | Question |
+| --- | --- |
+| [Mathematics of Learning](mathematics-of-learning/README.md) | Which acquisition and learning choices help on reproducible small worlds? |
+| [Relational Knowledge Microlab](relational-knowledge/README.md) | Compare prose, triples, procedures, and alternate representations on the same miniature worlds. |
+| [Astronomy relations](astronomy-relations/README.md) | Compare equivalent relation encodings on pinned astronomy facts; measure held-out loss and composition as well as token count. |
+| [LM-head gradient bottleneck](lm-head-bottleneck/README.md) | Test gradient projection and head rank at matched budgets on TinyStories. |
+| [Gradient routing](gradient-routing/README.md) | Test whether full-rank head factorization changes learning from a matched initial function. |
+| [Muon and AdamW rate controls](muon-rate-controls/README.md) | Separate group learning rates under fixed RMS matching instead of moving warmup, decay, and both optimizers at once. |
+| [Resident-first model qualification](resident-first/README.md) | Compare device-resident sparse hybrids and verify what fits, trains, and serves locally. |
+| [Capability-directed learning](capability-directed-learning/README.md) | Measure whether curriculum, coverage, or memory interventions improve specific held-out capabilities. |
+| [Iterator-state transfer](iterator-transfer/README.md) | Separate recalling seen values from applying an iterator state rule on new code. |
+| [Python semantics and corpus enrichment](python-semantics/README.md) | Test whether static Python relations and verified examples help transfer without a model teacher. |
+| [Base-mix coverage and curriculum](base-mix-coverage/README.md) | Compare data exposure, targeted examples, and held-out transfer with fixed budgets. |
+| [Boundary diversity](boundary-diversity/README.md) | Test whether contrastive or structural diversity changes generalization on a fixed A2 checkpoint recipe. |
+| [Sparse-memory positive controls](memory-positive-controls/README.md) | Verify that memory interventions can detect a learned signal before using them to rank models. |
+| [Operator composition and transfer](operator-transfer/README.md) | Separate learning an operator in isolation from transfer into nearby contexts. |
+| [Typed decisions on ROCm](typed-decisions-rocm/README.md) | Test bounded typed-decision behavior on a small ROCm model. |
+
+## Model recipes and examples
+
+- [DarkMatter](darkmatter/README.md), [Waymark](waymark/README.md), [DevMind](devmind/README.md), and [TinyStories](tinystories/README.md) own model definitions and their dependent corpus, training, and post-training stages.
+- [Offline CPU installation check](../examples/synthetic-cpu/README.md), [TinyStories CPU microlab](../examples/tinystories-microlab/README.md), and [custom attention example](../examples/custom-attention/README.md) are starting points for using the tools.
+
+New independently runnable research starts under `experiments/<question>/`, even if it uses one of the model recipes. Put its protocol, declarations, reproduction commands and compact results there; link the baseline instead of copying it. Keep dependent model recipes with their model. For established studies with published paths, the top-level directory gives a working entry point and the original files remain the source of truth until a tested migration can preserve their references.

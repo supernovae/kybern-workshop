@@ -19,6 +19,7 @@
   <a href="experiments/waymark/README.md">Waymark</a> ·
   <a href="experiments/devmind/README.md">Devmind</a> ·
   <a href="experiments/darkmatter/README.md">DarkMatter</a> ·
+  <a href="experiments/README.md">Experiment Catalog</a> ·
   <a href="#community-experiments--forks">Community Experiments</a> ·
   <a href="docs/research/README.md">Research Knowledge Base</a> ·
   <a href="https://kybern.dev/experiments/">Kybern Research</a>
@@ -34,6 +35,10 @@ A few things to know before you start:
 - We don't publish model weights. A reproduction trains its own model and gets its own run IDs.
 
 ---
+
+## Find an experiment
+
+Open the [experiment directory](experiments/README.md) to choose a study by question and get directly to its configurations, native commands, and results. Standalone studies have top-level entries; the model families below hold their own training recipes.
 
 ## Research Program
 
@@ -170,8 +175,9 @@ kybern-workshop/
 ├── experiments/
 │   ├── darkmatter/            # DarkMatter: 60.35B hybrid model, 32K cooldowns, RSD SFT, preference & RLVR
 │   ├── devmind/               # Devmind: model, corpus, training stages and post-training
-│   ├── tinystories/           # TinyStories base model, LM-head bottleneck and gradient routing
-│   └── waymark/               # Waymark: from-scratch capability-directed hybrid typed decision model
+│   ├── tinystories/           # TinyStories base model and original study records
+│   ├── waymark/               # Waymark: from-scratch capability-directed hybrid typed decision model
+│   └── <experiment>/          # Standalone study start points (see experiments/README.md)
 └── docs/
     └── native-workflow.md     # Which klab command to use for each job
 ```
