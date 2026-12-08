@@ -13,7 +13,7 @@ with new training runs. This study uses four new starts and two new orders.
 ## Frozen decision rule
 
 - Starts 101, 103, 107 and 109 each cross with row orders 113 and 127.
-  Run one same-cell replay of 101 × 113, not counted as a fifth start.
+  Run one same-cell replay of 101 x 113, not counted as a fifth start.
   Each pair uses the same verified step-zero weights and fresh optimizer.
   The order seed also seeds the runtime; this model has no configured
   stochastic layers. The actual applied batches are checked separately.
@@ -36,6 +36,8 @@ with new training runs. This study uses four new starts and two new orders.
   In [MOL-02](../mathematics-of-learning/mol-02/reciprocal-query-coverage/README.md#can-the-novel-answer-beat-familiar-completions),
   doing this largely erased the apparent ranking ability; the generation
   gap cannot be attributed to greedy search alone.
+
+[Exploratory diagnostic: score the model's actual wrong output](diagnostics/README.md).
 
 ## What this can decide
 
