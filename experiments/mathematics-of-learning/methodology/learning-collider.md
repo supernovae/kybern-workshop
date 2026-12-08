@@ -3,9 +3,11 @@
 **Status:** The [crossed lookup confirmation](../../lookup-order-confirmation/RESULT.md)
 reproduced large order effects, not the sign reversal. Its single-B70
 bridge also reduced the size of the effect. The [positive-anchor replay](../../lookup-order-confirmation/POSITIVE-ANCHOR.md)
-recreated both endpoints exactly. Crossing the old and new schedules on
-both starts is the next local test; do not assume chronology alone is
-responsible or enlarge the population until it earns the work. The modular-addition recipe remains closed in its tested
+recreated both endpoints exactly. The [reciprocal schedule
+test](../../lookup-order-confirmation/SCHEDULE-BRIDGE.md) found a local
+reversal on the same 113→127 swap with both familiar controls intact.
+Test whole-batch chronology next; that result does not promote the
+original population screen or justify an architecture change. The modular-addition recipe remains closed in its tested
 regime.
 
 ## Question

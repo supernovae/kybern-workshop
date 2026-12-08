@@ -44,6 +44,12 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   reconstruction and the new save cadence reproduce that old effect;
   this is not evidence about its frequency across unseen starts.
   [Positive anchor](../lookup-order-confirmation/POSITIVE-ANCHOR.md).
+- **The same applied schedule swap can reverse across selected starts.**
+  The reciprocal ROCm matrix gave +25 and −41 novel exact pairs out of
+  64 for order 113→127, while 83→89 helped both starts. Familiar
+  performance stayed 64/64. This confirms an interaction on these
+  controls, not its frequency across starting weights or its mechanism.
+  [Reciprocal test](../lookup-order-confirmation/SCHEDULE-BRIDGE.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96

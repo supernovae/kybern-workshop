@@ -78,6 +78,8 @@ files, and all four packed arrays. No new Model Lab engine was needed.
 ## Follow-up
 
 The [original positive-anchor replay](POSITIVE-ANCHOR.md) exactly recreated
-both archived endpoints and recovered the +29/64 gain. Run the four
-missing cells to put the old and new schedule pairs under both starts.
-This is not an architecture recommendation for DarkMatter.
+both archived endpoints and recovered the +29/64 gain. The
+[reciprocal schedule test](SCHEDULE-BRIDGE.md) then confirmed the
+opposite direction for the same 113→127 switch at the two chosen starts.
+The original four-start confirmation's gate remains a miss. This is not
+an architecture recommendation for DarkMatter.

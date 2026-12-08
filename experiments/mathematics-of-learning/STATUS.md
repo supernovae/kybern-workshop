@@ -1,20 +1,22 @@
 # Current research status
 
-## Active question: does the order effect follow the starting weights or the schedules?
+## Active question: can reordering unchanged optimizer batches alter lookup?
 
 The [eight-cell confirmation](../lookup-order-confirmation/RESULT.md)
-reproduced large path effects, not the locked crossover: −1, −41, −38
-and +2 novel pairs out of 64 across four new starts. All familiar
-controls passed. The exact same-cell replay passed; the separate
-B70 comparison had a smaller effect and should not be pooled with ROCm.
+reproduced large path effects, not the preset crossover across four new
+starts. The [positive-anchor replay](../lookup-order-confirmation/POSITIVE-ANCHOR.md)
+recreated both archive endpoints exactly. The
+[reciprocal test](../lookup-order-confirmation/SCHEDULE-BRIDGE.md) then
+found a local reversal: the same 113→127 switch improved novel lookup
+19→44/64 at start 79 but reduced it 64→23/64 at start 103. Both
+starts improved under 83→89; every familiar endpoint was 64/64.
 
-The [positive-anchor replay](../lookup-order-confirmation/POSITIVE-ANCHOR.md)
-recreated both old endpoints byte for byte: start 79 again rose from
-35/64 to 64/64 when switching orders 83→89. The active test fills the
-four missing conditions so each of starts 79 and 103 sees both the old
-and new order pairs. This distinguishes the two influences locally.
-Chronology alone, population frequencies, and DarkMatter changes remain
-unresolved.
+The active test preserves every optimizer batch from schedule 113,
+fixes the warmup, and rearranges whole batches in bounded windows.
+It checks chronology as an intervention separately from batch
+membership. Running it at the two selected starts cannot estimate
+prevalence. No population scaling or DarkMatter architecture change
+follows from these results alone.
 
 ## Earlier lookup and predicate results
 

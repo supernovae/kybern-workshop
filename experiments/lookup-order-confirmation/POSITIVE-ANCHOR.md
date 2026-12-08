@@ -38,7 +38,9 @@ Score the exact-answer panel at the common checkpoint grid and apply
 the published strict pair membership. Compare the endpoint weight hashes
 and exact responses to the compact receipt above.
 
-## Next: cross the old and new schedules at both starts
+## Follow-up: cross the old and new schedules at both starts
+
+[Results of the reciprocal schedule test](SCHEDULE-BRIDGE.md).
 
 Keep starts 79 and 103 fixed, and use orders 83, 89, 113 and 127 with each.
 The existing cells cover 79 on 83/89 and 103 on 113/127; train only the
