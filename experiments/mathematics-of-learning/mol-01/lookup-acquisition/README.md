@@ -28,6 +28,34 @@ and contrast-47 order. [Exact counts and hashes](all-visible-result.json).
 This control still restricts the output vocabulary to the displayed values.
 It does not establish reliable spontaneous emission or closed-book recall.
 
+## Early four-way ranking and equivalent syntax
+
+At 98,304 supervised targets, seed 47 got **86/96** (repeat) and **91/96**
+(contrast) strict pairs when ranking every visible value, even though exact
+greedy generation remained **0/96** in both. Seed 43 got 14/96 and 23/96.
+At 196,608 targets the two seeds reached 44/96 and 69/96 (43), and 91/96
+and 94/96 (47). These are verified pairs on the same checkpoints,
+not a minimum threshold that transfers across seeds.
+[Early receipt](all-visible-early-result.json).
+
+A forward-only check on the two repeat endpoints rewrites the list literal
+using either a trailing comma (list control) or a trailing-comma Python
+tuple. The same source values, requested index, query, answer candidates,
+encoded total prompt length and continuation IDs were verified. Both
+ordinary-list and comma-list controls passed the preset 85% threshold.
+The tuple deficit versus comma-list was 5 and 16 strict pairs respectively,
+not the predeclared 15-point deficit in both seeds.
+
+| Seed | Original list /96 | Comma list /96 | Tuple /96 |
+| --- | ---: | ---: | ---: |
+| 43 | 89 | 84 | 79 |
+| 47 | 93 | 93 | 77 |
+
+Both tuple endpoints still ranked many held-out pairs correctly; do not
+call syntax irrelevant, universal transfer or a replicated large penalty.
+[Exact tuple and comma panel](eval/tuple-surface-ranking.json) |
+[Surface result](tuple-surface-result.json).
+
 ## Inspect or replay the published evals
 
 The exact [generated-answer panel](eval/answers.json), [two-choice ranking

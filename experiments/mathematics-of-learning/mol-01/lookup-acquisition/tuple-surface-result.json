@@ -1,0 +1,51 @@
+{
+  "panel_sha256": "b482ed58cb36a947995e2326c4b0ebc481d8514d294e639887008bc53de9fdfa",
+  "protocol": {
+    "arm": "repeat",
+    "endpoint_step": 2048,
+    "pairs_per_surface": 96,
+    "rule": "List and comma-list controls each must reach >=85% strict in both seeds. A tuple deficit against comma-list of >=15 percentage points in both qualifies a delimiter/representation concern. If comma-list fails, only diagnose sensitivity to small format changes; do not attribute to tuple syntax alone. No retraining or claims about cross-domain transfer.",
+    "seeds": [
+      43,
+      47
+    ]
+  },
+  "runs": {
+    "repeat-43": {
+      "checkpoint_sha256": "cffe9befad9086511e9f17b7bdcf2203554fb1b3672510f45b3c00be7dbf810f",
+      "native_report_sha256": "2853731c5221863a1dd28cff11dc2b9dbb52ce0f9338c9f8a0f4a60b5f76b43a",
+      "surfaces": {
+        "comma-list": {
+          "mean_margin": 2.05934785055633,
+          "strict_pairs": 84
+        },
+        "list": {
+          "mean_margin": 2.4232375466345655,
+          "strict_pairs": 89
+        },
+        "tuple": {
+          "mean_margin": 1.8512274553412091,
+          "strict_pairs": 79
+        }
+      }
+    },
+    "repeat-47": {
+      "checkpoint_sha256": "5d8505ccbf848f508043959ff9f5a11624491a42148fe8a9acc063b058b0b72e",
+      "native_report_sha256": "66f102bd3be5830efb5e28d46f31f5cff363c795f6757e6bca78ea04d15cfb5d",
+      "surfaces": {
+        "comma-list": {
+          "mean_margin": 2.5613688487214508,
+          "strict_pairs": 93
+        },
+        "list": {
+          "mean_margin": 2.5644125095342023,
+          "strict_pairs": 93
+        },
+        "tuple": {
+          "mean_margin": 1.781455254854777,
+          "strict_pairs": 77
+        }
+      }
+    }
+  }
+}
