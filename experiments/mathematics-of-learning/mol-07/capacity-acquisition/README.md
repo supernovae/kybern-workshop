@@ -81,3 +81,28 @@ model before considering another training run.
 [Seed 43 trajectory](results/seed43-result.json) |
 [Training-fit score](results/seed43-train-fit.json) |
 [Rebuilt input digests](results/public-replay-sha256.txt).
+
+### Frozen count-versus-wording check
+
+With training names and wording held fixed, unseen counts 3 and 7 each
+got **6/12** strict pairs on the same endpoint. This recovers some of the
+signal lost on new wording and names, but **does not qualify the rule
+even within the familiar wording**. Conversely even the seen counts
+got only 1/8 each on fresh wording and names. Both axes matter in this
+screen; neither is an identified architectural bottleneck. Skip joint
+scoring and do not scale this configuration on fit alone.
+
+Using the verified step-1,024 checkpoint:
+
+```bash
+python3 generate-diagnostic.py
+klab eval capacity-control-43 --runs-dir "$PWD/work/runs" \
+  --checkpoint "$CHECKPOINT" --backend cpu \
+  --decisions work/panels/known-wording-new-counts.decisions.jsonl \
+  > work/known-wording-new-counts.json
+python3 summarize.py --known-wording-diagnostic \
+  work/panels/known-wording-new-counts.decisions.jsonl \
+  work/known-wording-new-counts.json
+```
+
+[Diagnostic counts](results/known-wording-result.json).

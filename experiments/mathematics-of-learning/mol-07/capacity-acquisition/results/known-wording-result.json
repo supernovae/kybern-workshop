@@ -1,0 +1,8 @@
+{
+  "checkpoint_sha256": "8aa64a05c7646791dd785fc77780692d567a7e141638c812ff36058e98d7cd9f",
+  "pairs_correct_both_orders": {
+    "capacity-known-wording-3": 6,
+    "capacity-known-wording-7": 6
+  },
+  "pairs_per_count": 12
+}
