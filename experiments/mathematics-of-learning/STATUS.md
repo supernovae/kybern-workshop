@@ -26,3 +26,20 @@
 - **Reopen when:** A concrete data-acquisition task has a defined query, measurement costs, and a justified noise model. A separate learned evidence probe requires an established insufficient-evidence response vocabulary and an unchanged positive control. The retained yes/no reserve checkpoint does not qualify it.
 - **Resources / blockers:** Local CPU and GPU are available for the research program. Use the smallest scientifically informative design, not the smallest possible model. Use B70s when they shorten acquisition experiments, and CPU for exact audits or comparable cheap forwards. No paid compute or new infrastructure. This failed assay does not block mathematical work.
 - **DarkMatter:** No architecture, corpus-policy or scale-up recommendation from calibration.
+
+
+## Reproduction debt
+
+- Historical capacity endpoint weights were not recovered. The inequality
+  replay is a distinct diagnostic; do not represent it as capacity
+  replication.
+- The historical lookup acquisition receipts and exact evals permit
+  replay with matching checkpoints. The public tree does not reproduce
+  the original training materialization (generator inputs, tokenizer fit
+  input, and exact permutation/packing stream). Keep this limitation on
+  claims from the historical runs; do not search further as a substitute
+  for a new qualification run.
+- A subsequent confirmatory study must regenerate its training and
+  validation inputs from pinned public inputs and commands, record native
+  control configs and seeds, and verify an independently rebuilt run's
+  receipt and held-out eval. Publish that work separately from this PR.
