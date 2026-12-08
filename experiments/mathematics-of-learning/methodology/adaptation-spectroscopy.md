@@ -47,7 +47,7 @@ new-task outputs (e.g., correct-vs-foil logits or margins) and **B**
 the Jacobian of the old outputs to preserve, both with respect to the
 same allowed parameters. Let **r** be the desired new-output change.
 Use a declared parameter metric; the following calibration uses
-ordinary Euclidean coordinates. If **P** projects onto the null space
+ordinary Euclidean coordinates. If **P** is the orthogonal projector onto the null space
 of **B**, the exact linearized problem becomes:
 
 ```text
@@ -99,8 +99,8 @@ Use one competitive conventional adaptation on a known-rule extension
 and a matched independent fact or scoped exception before expanding
 the methods. Vary independent evidence separately from repeat exposure.
 Fit or tune a predictor on a development cohort only; freeze it before
-opening adaptation trajectories from independent checkpoints, source
-families and adaptation random streams. If the predictor consumes
+opening adaptation trajectories from independently trained base checkpoints (not adjacent checkpoints of one run),
+source families and adaptation random streams. If the predictor consumes
 labeled adaptation examples, charge them to its evidence budget.
 
 The baseline predictors include initial target loss, model size,
