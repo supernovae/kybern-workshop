@@ -31,12 +31,12 @@ paired diagnostic, changing the unselected candidate's suffix broke
 all 226/226 and 218/218 cases that passed the original and same-class
 one-token edit. The correct answer did not change.
 
-**Next discriminant:** Remove the predictable suffix relation from the
-training pairs at the same 128 distinct contexts, model, optimizer and
-target budget. Balance both candidate positions, use independently held
-out ordered pairs and match the two arms on the stable key assignments.
-Score a fresh frozen panel in both arms, including the wrong visible
-and out-of-list error slices. This determines whether the failure is
+**Active test:** The [balanced-pair comparison](../lookup-stable-key/BALANCED.md)
+removes the predictable suffix relation from the training pairs at the same 128 distinct contexts, model, optimizer and
+target budget. Both positions and all cross-component tables are balanced.
+The two ROCm training runs are underway. The original stable models
+supply the comparison on a fresh frozen panel, scored for strict
+groups, wrong visible values and out-of-list answers. This determines whether the failure is
 specific to this training-pair design before testing low-frequency
 overrides. No size, noise or rare-fact sweep is warranted yet.
 
