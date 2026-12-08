@@ -1,0 +1,21 @@
+{
+  "development_rows": 1840,
+  "equal_total_groups": 21,
+  "families": {
+    "development": 3,
+    "final_materialized": 0,
+    "train": 10
+  },
+  "raw_development": 1875,
+  "raw_train": 6250,
+  "sha256": {
+    "development.answers.json": "0400f758982aaee28706d5c2bea865ca6143370ac0229443200807eeecf8db55",
+    "development.chat.jsonl": "2b55e92ca0d4d345d6a9972af1abf062a0d53541144092d1924f5e6db30f12c4",
+    "grid-audit.json": "0069abdb8d8f1ec5e55fffbbca8bd3a1e63f1069d1ae3574af1c4e68a2f2773a",
+    "groups.json": "abb8071cdccc17154c517ddd55b19fa0c4b5367751da6248e667f8f8257e58f1",
+    "tokenizer-fit.jsonl": "a1a740d7e5f030e5e1995b8a3622d76672da5a2a42456da0b20309f26a46a856",
+    "train.chat.jsonl": "6e09927ee5c8495a654430f77de9696112bc6de29e76088684c04b039c93284d"
+  },
+  "strict_groups": 13,
+  "train_rows": 6544
+}
