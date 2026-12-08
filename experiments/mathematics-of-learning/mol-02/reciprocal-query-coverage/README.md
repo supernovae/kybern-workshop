@@ -44,6 +44,8 @@ unseen names and novel values. Values are repeat / second question.
 | 294,912 | not scored | not scored | 15 / 0 | 2 / 0 |
 | 393,216 | 89 / 73 | 93 / 95 | 61 / 5 | 2 / 0 |
 
+The changed queries arrived unevenly because each world's first query was kept unchanged. At 98,304 applied targets, the two runs had seen 3,390 (seed 43) and 3,397 (seed 47) changed-query rows, about a quarter of the 13,576 scheduled for the first epoch. At 196,608 targets, both had seen all 13,576. The cumulative counts at 294,912 were 20,405 and 20,334, and at 393,216 both were 27,152 (including repeat exposures). These early checkpoints compare the two policies **as scheduled**, not distinct-query exposure at a constant rate. The early gap alone does not isolate a learning penalty from the content of the second queries.
+
 The treatment did not accelerate acquisition across seeds. It also
 lowered free generation on the 83 renamed familiar-value pairs:
 73 to 22 (seed 43) and 58 to 31 (seed 47) at the endpoint. The small
