@@ -10,8 +10,8 @@ and 1,024 lost zero across the three informative starts. Ordinary
 validation loss lost 88. The margin gate failed. Do not expand that
 screen or build a detector around its results.
 
-The next discriminating comparison is a bounded confirmation of the
-already-declared lower-displacement rule with new starting weights and
+The [frozen confirmation](../lookup-order-confirmation/DISPLACEMENT-PROTOCOL.md)
+tests the lower-displacement rule with new starting weights and
 an independently generated intact-batch permutation, matched on data
 and learning rate. Freeze choices before exact held-out endpoints and
 compare against loss, gradient norm and fixed orders. The readout can

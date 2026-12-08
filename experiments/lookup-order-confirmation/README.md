@@ -14,6 +14,7 @@ with new training runs. This study uses four new starts and two new orders.
 This describes the initial crossed confirmation; a later
 [early-choice screen](EARLY-CHOICE-RESULT.md) found a chronology crossover
 on fresh starts at a flat rate, and a cheaper predictor than ranking.
+[Displacement confirmation protocol](DISPLACEMENT-PROTOCOL.md).
 
 ## Frozen decision rule
 

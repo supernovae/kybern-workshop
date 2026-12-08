@@ -1,0 +1,12 @@
+{
+  "answer_sha256": "d8c122182bb7dd8be7052bf8f53174650e4a07ee91deffc916abcc19cb715a33",
+  "generator_seed": 2026120824,
+  "old_prompt_overlap": 0,
+  "pair_sha256": "c97af8a9005d0f36d695d996b876ec33a698172d0d78848f260431ae9b2c6077",
+  "pairs": 128,
+  "prior_novel_value_set_overlap": 0,
+  "prompts": 256,
+  "schema_version": 1,
+  "train_prompt_overlap": 0,
+  "validation_prompt_overlap": 0
+}

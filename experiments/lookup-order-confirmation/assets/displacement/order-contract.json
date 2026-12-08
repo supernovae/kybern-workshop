@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "starts": [
+    233,
+    239,
+    241,
+    251
+  ],
+  "permutation_seed": 2026120823,
+  "preserved_prefix_updates": 64,
+  "window_updates": 256,
+  "different_positions_vs_reference": 4019,
+  "different_positions_vs_previous_shuffle": 4013,
+  "stream_sha256": "ba64fe5f4d19285e6d509dca6babc8741f5ee7f32ef53f5aa689a42e9d9f4fce",
+  "expected_batch_sha256": "b1398eddf53236d2415ee446ed42274cd4579914b7a45a380ca66204a5be1bc3",
+  "permutation_sha256": "02327a33fc3988c2fd03f6e7d754f0ea39e889eda44ca823460c4495a576c40c",
+  "reference_expected_batch_sha256": "234b58b471db6410a3c84a4c68f6a5a5e68a731c5ef0b5daed0ba935eca64e5a"
+}
