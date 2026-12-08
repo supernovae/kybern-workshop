@@ -53,3 +53,23 @@ run `mol-operand-null-43`, and swap in `mark` for the marked arm. Both held-out
 panels retain the same world facts and exact arithmetic labels. As with the
 base recipe, exact retraining also needs the tokenizer and the historically
 materialized data; this folder supplies the full evaluation declarations.
+
+## Does the gain survive misleading tags at inference?
+
+No in this run. Cross-scoring the same endpoints on the other arm's panel
+held the worlds, answers, and lengths fixed:
+
+| Training | Eval tags | Entire grids | Equal-sum contrasts |
+| --- | --- | ---: | ---: |
+| Neutral | Neutral | 1/13 | 5/21 |
+| Neutral | Accurate | 1/13 | 2/21 |
+| Accurate | Accurate | 8/13 | 17/21 |
+| Accurate | Neutral | 1/13 | 5/21 |
+
+On the subset where the tags actually changed, the marked checkpoint
+fell from 775 to 574 out of 807 source items and 758 to 581 out of 825
+destination items. Some neutral tags still align with the operands;
+the subset excludes these. This identifies a dependency under conflicting
+tags, not the effect of removing all tags. It does not support promoting
+the cues as a training-only improvement yet.
+[Exact counts and panel hashes](results/crossed-endpoints.json).

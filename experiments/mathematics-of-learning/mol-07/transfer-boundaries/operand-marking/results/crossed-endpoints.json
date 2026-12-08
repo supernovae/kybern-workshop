@@ -1,0 +1,94 @@
+{
+  "null": {
+    "null-1024.json": {
+      "checkpoint": "04ce76cf4da3ad84ede85c762b43746885528dcd909dc03db74e7fde0d9c58d6",
+      "eval_sha256": "a155f38e60b746245d0353690ad9ba13443c9d98e05e07d0ac1654d64262154e",
+      "full_grids": [
+        1,
+        13
+      ],
+      "equal_total_pairs": [
+        5,
+        21
+      ],
+      "changed_tag_only_balanced_items": {
+        "source": [
+          667,
+          807
+        ],
+        "destination": [
+          663,
+          825
+        ]
+      }
+    },
+    "cross-null.json": {
+      "checkpoint": "04ce76cf4da3ad84ede85c762b43746885528dcd909dc03db74e7fde0d9c58d6",
+      "eval_sha256": "54e5d1af099f1704e0a2358bdf50c09701ac0048be0745f1d098763dc9d0232a",
+      "full_grids": [
+        1,
+        13
+      ],
+      "equal_total_pairs": [
+        2,
+        21
+      ],
+      "changed_tag_only_balanced_items": {
+        "source": [
+          677,
+          807
+        ],
+        "destination": [
+          662,
+          825
+        ]
+      }
+    }
+  },
+  "mark": {
+    "mark-1024.json": {
+      "checkpoint": "736f5ddc63f0e3b1b5475f6735f240a1d75d74045319ecf82ca6c271b9ff8c14",
+      "eval_sha256": "54e5d1af099f1704e0a2358bdf50c09701ac0048be0745f1d098763dc9d0232a",
+      "full_grids": [
+        8,
+        13
+      ],
+      "equal_total_pairs": [
+        17,
+        21
+      ],
+      "changed_tag_only_balanced_items": {
+        "source": [
+          775,
+          807
+        ],
+        "destination": [
+          758,
+          825
+        ]
+      }
+    },
+    "cross-mark.json": {
+      "checkpoint": "736f5ddc63f0e3b1b5475f6735f240a1d75d74045319ecf82ca6c271b9ff8c14",
+      "eval_sha256": "a155f38e60b746245d0353690ad9ba13443c9d98e05e07d0ac1654d64262154e",
+      "full_grids": [
+        1,
+        13
+      ],
+      "equal_total_pairs": [
+        5,
+        21
+      ],
+      "changed_tag_only_balanced_items": {
+        "source": [
+          574,
+          807
+        ],
+        "destination": [
+          581,
+          825
+        ]
+      }
+    }
+  }
+}
