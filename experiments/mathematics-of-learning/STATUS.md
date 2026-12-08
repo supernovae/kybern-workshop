@@ -10,12 +10,12 @@ of swapping the order reversed across the two starts on that slice.
 The [modular-addition assay](../modular-addition-qualification/RESULT.md)
 did not qualify and remains closed.
 
-Before inferring a general interaction, verify the closed pilot on fresh,
-prompt-disjoint cases and matched checkpoint epochs. If the outcome
-difference persists, predeclare a compact crossed confirmation with new
-independent starts and orders on a recipe that can be rebuilt from a
-clean checkout. Treat the current four cells and historically used panel
-as development evidence. No DarkMatter change is justified yet.
+A fresh, prompt-disjoint panel on the same weights reproduced both
+directions: 64-to-8 and 37-to-64 on recombined labels. This is evidence
+against an artifact confined to the old panel, not independence across
+training runs. The [next test](../lookup-learning-order/NEXT.md) is a
+bounded crossed confirmation with new starts and orders and a recipe
+another operator can rebuild. No DarkMatter change is justified yet.
 
 ## Closed assay history
 
