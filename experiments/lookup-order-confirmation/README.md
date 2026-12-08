@@ -15,6 +15,7 @@ This describes the initial crossed confirmation; a later
 [early-choice screen](EARLY-CHOICE-RESULT.md) found a chronology crossover
 on fresh starts at a flat rate, and a cheaper predictor than ranking.
 [Displacement confirmation protocol](DISPLACEMENT-PROTOCOL.md).
+[The cheaper predictor did not hold on a new shuffle](DISPLACEMENT-RESULT.md).
 
 ## Frozen decision rule
 

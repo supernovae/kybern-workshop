@@ -1,29 +1,26 @@
 # Current research status
 
-## Active question: does the cheap early signal survive a different order?
+## Active question: does grouping related examples within updates alter transfer?
 
-The [prospective early-choice screen](../lookup-order-confirmation/EARLY-CHOICE-RESULT.md)
-found opposite chronology effects on new starts with learning rates
-held flat. The stronger ranking margin lost seven novel pairs against
-the better endpoint; lower weight displacement between updates 512
-and 1,024 lost zero across the three informative starts. Ordinary
-validation loss lost 88. The margin gate failed. Do not expand that
-screen or build a detector around its results.
+The [displacement confirmation](../lookup-order-confirmation/DISPLACEMENT-RESULT.md)
+closed the early weight-norm branch. Lower displacement picked one of
+four winners on both exact panels and lost 63 novel pairs on each,
+versus 30/35 for always taking the reference. The sign of the order
+effect itself agreed across both panels. The full-answer margin had
+already missed its gate. Do not tune norms or build a detector here.
 
-The [frozen confirmation](../lookup-order-confirmation/DISPLACEMENT-PROTOCOL.md)
-tests the lower-displacement rule with new starting weights and
-an independently generated intact-batch permutation, matched on data
-and learning rate. Freeze choices before exact held-out endpoints and
-compare against loss, gradient norm and fixed orders. The readout can
-be extracted from existing checkpoints; no new Lab feature. If this
-validation fails, do not search other checkpoints or norms here.
-Even if it passes, a two-start selection policy must justify its added
-compute against one fixed reference. No scale or DarkMatter training
-recommendation follows yet.
-
-The prior [midpoint switch](../lookup-order-confirmation/MIDPOINT-RESULT.md)
-did not recover the weaker path at that start and budget; it is not
-a claim of irreversibility.
+The next comparison is a deliberately grouped vs interleaved batch
+recipe, not another arbitrary shuffle. The proposed CPU preflight
+matches the rows of every eight-update window and each update's
+task, query and supervised token histogram while changing whether
+members of the same generator block share an optimizer update.
+Verify the native batches before launching. Keep rate, data,
+architecture and budget fixed; measure exact familiar and novel
+capability through acquisition. A reproducible effect would justify
+a recipe-specific batching perturbation, not explain the earlier
+intact-batch chronology results. A null or mixed effect argues
+against promoting this form of grouping. No scaling policy or
+architecture change follows yet.
 
 ## Earlier lookup and predicate results
 

@@ -83,6 +83,14 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   signal is a candidate to verify on unseen schedules, not a mechanism
   or a compute-efficiency claim.
   [Early-choice result](../lookup-order-confirmation/EARLY-CHOICE-RESULT.md).
+- **Early weight movement broke on an independent shuffle.** All four
+  paired contrasts qualified and both exact panels agreed on the
+  winner for each start. Lower displacement selected three wrong
+  winners on each panel and lost 63 novel pairs versus 30/35 for
+  always using the reference. The cheaper predictor failed; the
+  chronology effect itself survived. Close the norm-selection branch
+  rather than fitting a new proxy to these endpoints.
+  [Confirmation](../lookup-order-confirmation/DISPLACEMENT-RESULT.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96

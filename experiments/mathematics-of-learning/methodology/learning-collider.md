@@ -17,12 +17,15 @@ screen](../../lookup-order-confirmation/EARLY-CHOICE-RESULT.md) reproduced
 opposite effects on new starts under the same flat-rate contrast. The
 full-grammar margin missed its gate: lower checkpoint displacement
 had zero regret versus seven novel pairs for margin on the three
-informative starts. This makes the cheap comparator worth a separate
-confirmation, not the larger population or an alignment detector.
-A branching policy needs a separate equal-cost comparison. These
-results do not retroactively promote the original population screen or
-justify an architecture change. The modular-addition recipe remains
-closed in its tested regime.
+informative starts. The [independent-shuffle confirmation](../../lookup-order-confirmation/DISPLACEMENT-RESULT.md)
+reversed that promise: the cheapest comparator lost 63 pairs on
+both exact panels and picked just one of four winners. Close this
+early-selection branch, not the demonstrated chronology effect.
+Do not promote whichever norm looks best after scoring. Prefer
+an independently specified training intervention over another
+proxy search. These results do not promote the original population
+screen or justify an architecture change. The modular-addition
+recipe remains closed in its tested regime.
 
 ## Question
 

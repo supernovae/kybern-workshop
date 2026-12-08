@@ -56,3 +56,5 @@ the chronology arm only. Reuse the early-choice donor and native run
 commands with these four starts and the two declared arms. No
 ranking pass is needed. At 4,096, replay both panels with
 `klab eval "$CELL" --runs-dir "$RUNS" --checkpoint "$STEP4096" --backend cpu --answers "$PANEL"`.
+
+[Completed comparison and decision](DISPLACEMENT-RESULT.md).
