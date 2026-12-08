@@ -1,22 +1,21 @@
 # Current research status
 
-## Active question: can a late order switch recover novel lookup?
+## Active question: can an early test choose between two batch orders?
 
-The [intact-batch test](../lookup-order-confirmation/CHRONOLOGY-RESULT.md)
-found opposite effects across two selected starts without changing batch
-membership. At start 79, [the flat-rate control](../lookup-order-confirmation/FLAT-LR-RESULT.md)
-changed the effect of the same permutation: +37 strict novel pairs
-under cosine decay versus −31 at an equal 0.001 applied rate. Both
-terminal familiar controls passed. Batch-specific scheduled rates need
-not differ for path dependence to occur.
+The [midpoint switch](../lookup-order-confirmation/MIDPOINT-RESULT.md)
+held the batch membership, budget, and post-warmup rates fixed.
+Reference → reordered scored 61/64 novel pairs versus 64/64
+for no switch. Reordered → reference scored 30/64 versus 33/64
+for no switch. Both tracked the first-half control and retained
+familiar lookup. Late switching did not recover the weaker path at
+this budget and start; it is not a claim of irreversibility.
 
-The next contrast crosses the first and second halves of the two
-flat-rate streams. It asks whether a late change can recover capability
-at the same budget or whether an earlier training path dominates.
-Compare against both no-switch controls and check the actual batches
-and optimizer state at the switch. The frozen four-start screen still
-missed its gate. Do not promote a general curriculum rule or a population
-sweep from any of these selected starts.
+The next question is practical: can an early independent lookup
+probe choose the better of two orders before committing the full
+budget? The [frozen small screen](../lookup-order-confirmation/EARLY-CHOICE-PROTOCOL.md)
+compares a correct-versus-foil margin with exact scores, ordinary
+loss, simple norms and fixed rankings on four untouched starts.
+Do not scale or adopt an order on selected-start evidence alone.
 
 ## Earlier lookup and predicate results
 

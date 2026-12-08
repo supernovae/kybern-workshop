@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "start": 79,
+  "backend": "rocm",
+  "switch_after_update": 2048,
+  "targets_per_arm": 786432,
+  "panel_sha256": "9beee9185237e7b8ed38c34a879bd6e706763f7fa09eddbd87f6e3ae4ea96538",
+  "controls": {
+    "reference": 64,
+    "chronology": 33
+  },
+  "within_anchor_pairs": 6,
+  "familiar_min_pairs": 54,
+  "cells": {
+    "reference-then-chronology": {
+      "by_step": {
+        "2048": {
+          "novel": 52,
+          "familiar": 64,
+          "checkpoint_sha256": "0dc791b5b5de01f78e43244ee7763746d1cab72417bb89d2874bbdb372e18cbc",
+          "score_sha256": "0eae96417444d1f8a620bd134544e3f7c8b45b4afef36a408873a6d3c376f2ad"
+        },
+        "2560": {
+          "novel": 58,
+          "familiar": 64,
+          "checkpoint_sha256": "f9910f439c757217a7557137e72e18e630f31695d996e6fe829d1581e194190e",
+          "score_sha256": "5fc2f0d17ededaf4f274b273816389b00dec31bbbdccb5c20b3432d882350f6c"
+        },
+        "3072": {
+          "novel": 49,
+          "familiar": 64,
+          "checkpoint_sha256": "4b7dbefbd20e82a63e10b977b81e142efef69cd61c423cf79d1a4a62bafcf437",
+          "score_sha256": "db06b465dccdd85bee41dfc263668e58c34680a597342b4783ca22cc1bef1762"
+        },
+        "3584": {
+          "novel": 64,
+          "familiar": 64,
+          "checkpoint_sha256": "4b75d5b16bc7d25d9f8e950995f46d153795d8d2a2cfe3435ab0271d503036b9",
+          "score_sha256": "1b0d52a04ebae26c4a013bc3b555a4cc3c03c0c367084e969cf5e7c36b4c8535"
+        },
+        "4096": {
+          "novel": 61,
+          "familiar": 64,
+          "checkpoint_sha256": "776e09159467ba75b2dd180d1ab83950ee33343c4399756910202b08c42dc4de",
+          "score_sha256": "771e61523e4872ef186965e427cf52493413f858be92e7995195a15b5d5ece6c"
+        }
+      },
+      "matches": "first_half",
+      "midpoint_state": {
+        "exact_match_fields": [
+          "optimizer",
+          "optimizer_parameter_names",
+          "optimizer_updated_parameter_names",
+          "step",
+          "cursor",
+          "tokens_seen",
+          "schedule",
+          "rng",
+          "scaler"
+        ],
+        "step": 2048,
+        "targets": 393216,
+        "optimizer_state_entries": 47
+      },
+      "applied_batch_sha256": "f9df57297fbbe863c6c3c7a9ee38a6d14e1fe3a2495c0c41f2c5132df181f06c",
+      "optimizer_lr_trace_sha256": "6e7e7173406fee9e5d03f697ba766c51b8a2c940bc4f41ed1923f6a005a293c1"
+    },
+    "chronology-then-reference": {
+      "by_step": {
+        "2048": {
+          "novel": 19,
+          "familiar": 64,
+          "checkpoint_sha256": "efcc07d54f8741bf812b7e5de8e5e64d4b455a91afe6e710829820607cd7c6b7",
+          "score_sha256": "a2c6863ffae8e92d2c4b8bab085e58ce244e6ffa41a925b3511fbd5e419c9720"
+        },
+        "2560": {
+          "novel": 28,
+          "familiar": 63,
+          "checkpoint_sha256": "2d0cb8f66c1fa1c5509f7bd9d72a035d52697f402577e3bda65c19feac54eb90",
+          "score_sha256": "08282d1192ae662fb4bee5fe8b234ad9ddbeca210ec532dee99146d224a30969"
+        },
+        "3072": {
+          "novel": 20,
+          "familiar": 64,
+          "checkpoint_sha256": "0c5ccf8f01fe028b8c1579607d71ce6236407abf76c37786d17a3c09a1502de1",
+          "score_sha256": "b542bdd46594a7ad184e0d9b97099d3543b213fac0e5efbe874cf1420404d1c5"
+        },
+        "3584": {
+          "novel": 32,
+          "familiar": 64,
+          "checkpoint_sha256": "fbbe93c8388a1603837628178b78eb135af57a4f30a0c4d91476edccbf302917",
+          "score_sha256": "acf5fdd9d8c977670a1489b694d4e35ee2cb0282ac3b1ac786fec0ff168f727f"
+        },
+        "4096": {
+          "novel": 30,
+          "familiar": 62,
+          "checkpoint_sha256": "c35bd468663affcd59a301cc7bcbbbcc1c41986dd31fa6b5557915ca9b0d2426",
+          "score_sha256": "3649ba2f00db11d5b9b487d73f55a1e7eb5e0fceebaca0a19b93d274cbc00b23"
+        }
+      },
+      "matches": "first_half",
+      "midpoint_state": {
+        "exact_match_fields": [
+          "optimizer",
+          "optimizer_parameter_names",
+          "optimizer_updated_parameter_names",
+          "step",
+          "cursor",
+          "tokens_seen",
+          "schedule",
+          "rng",
+          "scaler"
+        ],
+        "step": 2048,
+        "targets": 393216,
+        "optimizer_state_entries": 47
+      },
+      "applied_batch_sha256": "99534ec1c7a78694fec2cc0d87a6bbe750d09eccb6ce3a2ec994ea8ac9ba4c0b",
+      "optimizer_lr_trace_sha256": "6e7e7173406fee9e5d03f697ba766c51b8a2c940bc4f41ed1923f6a005a293c1"
+    }
+  },
+  "outcome": "first_half"
+}

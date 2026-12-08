@@ -11,9 +11,10 @@ test](../../lookup-order-confirmation/CHRONOLOGY-RESULT.md) moved novel
 scores in opposite directions without changing batch membership.
 The [flat-rate control](../../lookup-order-confirmation/FLAT-LR-RESULT.md)
 preserved the effect and reversed its sign at the same start. Different
-scheduled rates for moved batches are not necessary. A reciprocal
-halfway switch now tests whether early history or late batch chronology
-best explains the endpoint contrast. These selected starts do not
+scheduled rates for moved batches are not necessary. The [reciprocal halfway switch](../../lookup-order-confirmation/MIDPOINT-RESULT.md)
+finished near each first-half control. A [prospective early-choice
+screen](../../lookup-order-confirmation/EARLY-CHOICE-PROTOCOL.md) compares
+a single prespecified margin against simpler predictors on new starts. These selected starts do not
 promote the original population screen or justify an architecture
 change. The modular-addition recipe remains closed in its tested regime.
 

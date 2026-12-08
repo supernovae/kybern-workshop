@@ -45,6 +45,8 @@ against the original per-arm audits.
 
 ## Next test: switch only the order after 2,048 updates
 
+[Both switched runs finished near their first-half controls](MIDPOINT-RESULT.md).
+
 At a flat rate the reference was ahead by 33 novel pairs at halfway.
 Use the same start, warmup, batch membership and token budget. Train the
 two crossed schedules: reference → reordered, and reordered → reference.

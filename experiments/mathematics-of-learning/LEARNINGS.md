@@ -66,6 +66,14 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   next test whether switching order late in training can recover the
   held-out behavior.
   [Flat-rate control](../lookup-order-confirmation/FLAT-LR-RESULT.md).
+- **The halfway switch did not rescue the weaker lookup path.**
+  At the same start and flat rate, changing only the second-half
+  chronology produced 61/64 versus the 64/64 reference-start control
+  and 30/64 versus the 33/64 reordered-start control. Midpoint
+  weights, optimizer state and receipts matched the proper controls.
+  Test whether an early readout can pick an order on untouched
+  starts rather than relying on this late switch.
+  [Midpoint comparison](../lookup-order-confirmation/MIDPOINT-RESULT.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96
