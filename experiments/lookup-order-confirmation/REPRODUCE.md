@@ -307,6 +307,32 @@ PY
 klab data prepare run.yaml | tee work/prepare.log
 ~~~
 
+The active confirmation uses the supplied tokenizer. An independent
+refit from the fresh public build also reproduced the tokenizer and its
+manifest byte-for-byte. To check it without touching the training assets:
+
+~~~sh
+"$PY" - <<'PYTHON'
+import json
+from pathlib import Path
+import yaml
+
+origin = yaml.safe_load(Path("run.yaml").read_text())["tokenizer"]["origin"]
+refit = {
+    "schema_version": 1, "vocab_size": 1024, "min_frequency": 1,
+    "max_documents": 5000, "output_dir": "work/tokenizer-refit",
+    "dataset": origin["dataset"],
+}
+Path("work/refit-config.json").write_text(json.dumps(refit, indent=2) + "\n")
+PYTHON
+# Runtime paths in Lab configs are relative to the config file. Keep the refit
+# config beside run.yaml when invoking klab; write all products under work/.
+cp work/refit-config.json tokenizer-refit.local.json
+klab tokenizer train tokenizer-refit.local.json --workers 1
+cmp assets/tokenizer.json work/tokenizer-refit/tokenizer.json
+cmp assets/tokenizer_manifest.json work/tokenizer-refit/tokenizer_manifest.json
+~~~
+
 ## Derive the independent controls and audit the accepted batches
 
 Run the following block in the same shell. Donors save an initialized
