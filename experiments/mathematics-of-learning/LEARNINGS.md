@@ -105,6 +105,12 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   starts. This does not explain the earlier learning difference. The
   source audit also showed the novel offsets were absent, not rare.
   [Diagnostic and source audit](../lookup-batch-grouping/PROJECTION.md).
+- **Equal oracle accuracy concealed different evidence.** The rare
+  perfect and common weak hint channels both score 56.25% in the
+  exact source, but carry 0.125 and 0.01130 bits per row. Native
+  packed prefixes reproduce the source oracle. Use proper scores
+  and coverage, not pooled accuracy alone; no neural result yet.
+  [Calibration](methodology/rare-evidence-calibration.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96

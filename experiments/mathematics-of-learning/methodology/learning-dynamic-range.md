@@ -76,3 +76,5 @@ a linked question, not a new execution queue.
 [Adaptation Spectroscopy](adaptation-spectroscopy.md) poses the inverse
 problem: given a relationship to add, predict the cost and disturbance
 of incorporating it before running the adaptation.
+
+[Matched-accuracy evidence calibration](rare-evidence-calibration.md) separates how often a cue appears from how reliable it is. The two analytic oracles tie on top-one accuracy and differ by about elevenfold in information; native packing preserves both distributions.

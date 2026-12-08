@@ -15,15 +15,13 @@ Do not turn this into an AdamW mechanism or run another schedule,
 optimizer or norm sweep on this evidence. Retain the demonstrated
 chronology and grouping effects separately.
 
-Use the [Deep Well lens](methodology/learning-dynamic-range.md) when an
-existing qualified study can separate a weak relationship that is
-present from one that is absent. The source audit ruled out using the
-current novel-offset metric for low prevalence. Before adding another
-neural branch, require a known source with rare reliable and common
-noisy relationships that are independently adjustable, a standard
-training baseline that learns the common control, and a held-out
-readout that separates recovery from open use. No architecture change
-or training run is implied by adding the measurement distinctions.
+The [rare-evidence source](methodology/rare-evidence-calibration.md)
+now passes the exact oracle and native packing checks. It separates
+hint availability from reliability, not whether a stable rare fact
+survives in weights. The next neural check, if used, is a conventional
+always-reliable positive control with enough fresh candidate families
+to show exact learned lookup. Do not run the noisy or rare arms until
+that control qualifies; no GPU run was started for source calibration.
 
 ## Earlier lookup and predicate results
 

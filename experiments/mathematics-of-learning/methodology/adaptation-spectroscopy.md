@@ -142,6 +142,11 @@ evidence of generalization.
 - [ROME](https://arxiv.org/abs/2202.05262) gives a targeted factual-update
   comparator with specificity and generalization tests. A successful
   factual edit does not establish acquisition of a new law.
+- [AlphaEdit](https://proceedings.iclr.cc/paper_files/paper/2025/hash/29c8c615b3187ee995029284702d3f43-Abstract-Conference.html)
+  applies null-space preservation to targeted editing. The proposed
+  comparison here is whether measurable local constraints predict
+  adaptation cost on untouched tasks and save resources after
+  accounting for the diagnostic.
 - [Successive Refinement of Information](https://research.ibm.com/publications/successive-refinement-of-information)
   motivates a budget-versus-distortion comparison when distortion is
   explicitly defined. It does not establish that information in a
