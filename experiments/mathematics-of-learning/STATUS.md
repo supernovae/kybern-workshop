@@ -17,16 +17,46 @@ training runs. The [next test](../lookup-learning-order/NEXT.md) is a
 bounded crossed confirmation with new starts and orders and a recipe
 another operator can rebuild. No DarkMatter change is justified yet.
 
-## Closed assay history
+## Earlier lookup and predicate results
+
+- **MOL-08 lookup diagnostic complete.** [Frozen-checkpoint result](mol-08/lookup-selectivity/README.md): the same-length decisive and sham edits leave the known task intact. Simple confidence gating passed first, but missed the two-seed bar after both candidate answers were visible as distractors. The exact parser was perfect on the scoped task. This measures a usable signal, not native refusal.
+- **Prune:** No training for another abstention-marker variant, generic score threshold, or Model Lab feature is justified by this result. Keep the lookup as a positive control and move on rather than searching for a favorable threshold.
+- **Existing transfer candidates screened:** The A2 width pilot got 0/3 strict evidence pairs. In a no-forward receipt audit, Waymark v2 Stage 2a selected checkpoint `step_00001164_gen_000005` got 163/320 single judgments, 8/160 strict pairs, and 0/160 pairs correct across option orders on the counterfactual development panel; OOD retrieval balanced accuracy was 50%. The earlier rotated and pair-trained endpoints got 159/320 and 160/320 respectively on the 320-item panel. Do not count calibrated confidence or raw retrieval accuracy as task qualification. Stage 2a summary SHA-256: `cc55d98330c57cc98c14457970e3271b8d1949dc7c15131c62c9ad4129f08818`. A new evidence-transfer test needs a checkpoint that first passes intact, family-held-out comparisons; none of these receipts clears it.
+- **MOL-01/02 B70 screen complete:** [Acquisition trajectories](mol-01/lookup-acquisition/README.md). Matched distractor variation moved novel-value strict generation in opposite directions, 61→1 and 2→84 of 96 at the terminal budget. Do not promote this data treatment. With two candidate continuations, relative ranking was already 90/96 and 91/96 for seed 47 by 98,304 targets, when neither arm emitted a correct strict pair. At the terminal checkpoint, both arms got 90/96 for seed 43 and 94/96 for seed 47. The two-choice assay tests a different ability from open generation; it is not proof of fully learned lookup.
+- **Early four-way scoring complete.** At 98,304 targets, seed 47 ranked 86/96 and 91/96 strict pairs correctly across all four visible values with 0/96 free-emission pairs; seed 43 got 14/96 and 23/96 constrained. At 196,608 targets the corresponding four-way counts were 91/96, 94/96, 44/96 and 69/96. The early separation is real for seed 47, not just a two-choice artifact or a universal acquisition threshold.
+- **Surface check complete:** On the same frozen repeat endpoints and token-matched prompts, tuple syntax retained 79/96 and 77/96 strict pairs. Against comma-list controls, the losses were 5/96 and 16/96, so the preset large two-seed penalty did not replicate. Keep the readout distinction; skip more delimiter sweeps.
+- **Predicate reuse diagnosis complete:** [MOL-07 truth table](mol-07/predicate-reuse/README.md). Seed 43's 144/192 direct joint was always-zero, and seed 47 missed standalone qualification. Preserving the trained atomic suffix while both pairs were visible recovered both atoms on 192/192 worlds for seed 43 (114/192 for seed 47). This identifies a prompt/operand-selection problem before composition can be isolated; skip depth and scale sweeps off this result.
+- **Earlier proposed transfer check:** Can we qualify two independent transfer constraints under one stable prompt format? The [published Microlab fixture](../../examples/relational-knowledge-microlab/counterfactuals/README.md) replayed all 24 oracle worlds through native CPU tools (audit SHA-256 `cf9c8d6938e2bb008af17d3873bc58ad2b0b811ace7ed1d358d1b3ea4cc87027`). Use the simulator and isolated single-boundary development cases to choose and preflight a learnable model, then reserve a matched pair-of-constraints evaluation with each primitive also scored in the identical context. The public counterfactual development suite is historical; freeze new untouched families before model selection. No repeat of missing capacity checkpoints or an architecture/depth claim until those controls qualify.
+- **Deferred:** Preserve the PKM native-write and reader receipts without launching further PKM runs while neural acquisition is the active priority.
+- **DarkMatter application:** Prefer exact binding where state is typed. Do not substitute a confidence threshold for verified run state or infer that a lower loss conferred evidence sensitivity.
+
+## Closed calibration and assay history
 
 - **Closed calibration branch (T1/T4/T5):** The cube distinguishes full-rule identification, one-query evidence, and noise-sensitive acquisition. This does not establish a neural data-efficiency gain.
 - **Evidence:** [MOL-00.1](mol-00/results/2026-12-07.md) qualified the analytical instrument. [MOL-00.2](mol-00/rank-curve/RESULT.md) separated correct predictions from coefficient identification. [MOL-00.3](mol-00/rank-screen/RESULT.md) got 8/8 full-rank recoveries with rank-screened uniform at 23 labels vs. 4/8 first draws. [MOL-00.4](mol-00/neural-positive/RESULT.md) failed the neural positive control even under forced-choice digit scoring.
 - **Resolved / pruned:** Stop noiseless rank and intermediate-budget sweeps; no bespoke greedy sampler for this setting. Greedy's conditional noise advantage stays a separate lead. Combine the first MOL-01/02 acquisition checks; defer model-shape, memory, retention and cross-family variants until the assay is interpretable.
-- **Competing explanations:** Both held at chance in exact packed contexts as well as isolated prompts. This weakens a prompt-only or stopping-only explanation; answer supervision and optimization are still open. Noise, misspecification and unknown bases remain distinct.
+- **Competing explanations:** Both held at chance in exact packed contexts as well as isolated prompts. This weakens a prompt-only or stopping-only explanation; the subsequent matched supervision test did not qualify the assay. Noise, misspecification and unknown bases remain distinct.
 - **New evidence:** [Exact paired worlds](mol-00/rank-curve/IDENTIFIABILITY.md) show why perfect scores can hide missing evidence. One decisive observation resolves three ambiguities; a matched sham does not. [MOL-00.5](mol-00/answer-supervision/RESULT.md) verified shared context and answer targets, but neither full-token nor masked copy learned at this budget. Close this neural assay without calling it a negative result on sampling.
 - **Query-specific bound:** [MOL-00.6](mol-00/query-coverage/RESULT.md) proves 3 observations are necessary and sufficient for one unseen additive query, 7 for pair interactions, under the declared noiseless basis with all other inputs available. The face plan does not reduce a common held-out panel to that budget; an unmodeled interaction breaks its guarantee.
 - **Retained checkpoint check:** [List evidence](mol-00/list-evidence/RESULT.md) failed qualification at both seeds. Plain lookup got 14/24 each, and identical complete facts with an abstention legend got 2/24 and 3/24. Do not use the missing-case counts to infer evidence sensitivity.
 - **Noisy evidence:** [MOL-00.7](mol-00/noisy-evidence/RESULT.md) finds broad coverage beats repeatedly measuring the smallest identifiable face at all matched budgets. Query-directed allocation cuts pairwise variance at 24 independent measurements, but ties broad coverage with fixed label errors. Stop the cube branch; no additional scaling or neural rerun warranted.
 - **Reopen when:** A concrete data-acquisition task has a defined query, measurement costs, and a justified noise model. A separate learned evidence probe requires an established insufficient-evidence response vocabulary and an unchanged positive control. The retained yes/no reserve checkpoint does not qualify it.
-- **Resources / blockers:** Local CPU and GPU are available for the research program. Stay on CPU while exact math or retained checkpoints suffice; use accelerators only for a discriminating experiment. No paid compute or new infrastructure. This failed assay does not block mathematical work.
+- **Resources / blockers:** Local CPU and GPU are available for the research program. Use the smallest scientifically informative design, not the smallest possible model. Use B70s when they shorten acquisition experiments, and CPU for exact audits or comparable cheap forwards. No paid compute or new infrastructure. This failed assay does not block mathematical work.
 - **DarkMatter:** No architecture, corpus-policy or scale-up recommendation from calibration.
+
+
+## Reproduction debt
+
+- Historical capacity endpoint weights were not recovered. The inequality
+  replay is a distinct diagnostic; do not represent it as capacity
+  replication.
+- The historical lookup acquisition receipts and exact evals permit
+  replay with matching checkpoints. The public tree does not reproduce
+  the original training materialization (generator inputs, tokenizer fit
+  input, and exact permutation/packing stream). Keep this limitation on
+  claims from the historical runs; do not search further as a substitute
+  for a new qualification run.
+- A subsequent confirmatory study must regenerate its training and
+  validation inputs from pinned public inputs and commands, record native
+  control configs and seeds, and verify an independently rebuilt run's
+  receipt and held-out eval. Publish that work separately from this PR.

@@ -1,0 +1,33 @@
+{
+  "panel_sha256": "ad2900195f8c88b9c5c2d2fc67f06a86ac6671ab5f02743e7de3cb315be6ec59",
+  "runs": {
+    "contrast-43": {
+      "checkpoint_sha256": "d43af8d4bcfbb05cb22536ae60a1db3ad73b774c6bbe039ea4c9516fafedd514",
+      "items_correct": 180,
+      "mean_margin": 1.3095650501133975,
+      "native_report_sha256": "916bb1fa8f23dfae7e190d601d4eed2be8466b2bf963f8866ab656dabdbe833d",
+      "strict_pairs": 84
+    },
+    "contrast-47": {
+      "checkpoint_sha256": "78ee1527114829dce40495424a0386ad36a4e57cdf636b67f796bd807a038f9d",
+      "items_correct": 189,
+      "mean_margin": 4.106780258502125,
+      "native_report_sha256": "0c11c1b841e7fe16570eec1dcf1fd82c64875be27195ab899d5efd7ab4f9ff38",
+      "strict_pairs": 93
+    },
+    "repeat-43": {
+      "checkpoint_sha256": "cffe9befad9086511e9f17b7bdcf2203554fb1b3672510f45b3c00be7dbf810f",
+      "items_correct": 183,
+      "mean_margin": 2.4232375466345655,
+      "native_report_sha256": "ab916836d017e56e8a7a18e6a8e57c24f9bf1ef6131306758087d0e747185cf2",
+      "strict_pairs": 89
+    },
+    "repeat-47": {
+      "checkpoint_sha256": "5d8505ccbf848f508043959ff9f5a11624491a42148fe8a9acc063b058b0b72e",
+      "items_correct": 189,
+      "mean_margin": 2.5644125095342023,
+      "native_report_sha256": "4940f29f5c34ecc7930c9275f0a4532dead980d09c6d912be77072b94cec8aff",
+      "strict_pairs": 93
+    }
+  }
+}
