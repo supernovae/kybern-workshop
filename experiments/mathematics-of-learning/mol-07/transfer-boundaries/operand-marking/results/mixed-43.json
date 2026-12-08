@@ -1,0 +1,311 @@
+{
+  "initial_weights_sha256": "dec67d9d8a71a1bd2ae022b0e2cf6bee8b573e8f89b80f92c9d3f9662ae7349b",
+  "null-512": {
+    "checkpoint_sha256": "92232dd84fa4392338c011f0f965e0ab02105dfd8f5ded4d31adbb8395170d43",
+    "panel_sha256": "a155f38e60b746245d0353690ad9ba13443c9d98e05e07d0ac1654d64262154e",
+    "targets": 65536,
+    "cells": {
+      "source:00": [
+        195,
+        230
+      ],
+      "destination:00": [
+        223,
+        230
+      ],
+      "source:01": [
+        80,
+        230
+      ],
+      "destination:01": [
+        100,
+        230
+      ],
+      "source:11": [
+        213,
+        230
+      ],
+      "destination:11": [
+        197,
+        230
+      ],
+      "source:10": [
+        140,
+        230
+      ],
+      "destination:10": [
+        159,
+        230
+      ]
+    },
+    "grids": [
+      0,
+      13
+    ],
+    "equal_total": [
+      2,
+      21
+    ],
+    "edges": {
+      "source": {
+        "decisive": {
+          "n": 26,
+          "both_correct": 1,
+          "flip": 1,
+          "ties": 3
+        },
+        "irrelevant": {
+          "n": 26,
+          "both_correct": 9,
+          "flip": 8,
+          "ties": 3
+        }
+      },
+      "destination": {
+        "decisive": {
+          "n": 26,
+          "both_correct": 6,
+          "flip": 6,
+          "ties": 2
+        },
+        "irrelevant": {
+          "n": 26,
+          "both_correct": 12,
+          "flip": 7,
+          "ties": 2
+        }
+      }
+    }
+  },
+  "mark-512": {
+    "checkpoint_sha256": "92232dd84fa4392338c011f0f965e0ab02105dfd8f5ded4d31adbb8395170d43",
+    "panel_sha256": "54e5d1af099f1704e0a2358bdf50c09701ac0048be0745f1d098763dc9d0232a",
+    "targets": 65536,
+    "cells": {
+      "source:00": [
+        198,
+        230
+      ],
+      "destination:00": [
+        222,
+        230
+      ],
+      "source:01": [
+        100,
+        230
+      ],
+      "destination:01": [
+        111,
+        230
+      ],
+      "source:11": [
+        211,
+        230
+      ],
+      "destination:11": [
+        199,
+        230
+      ],
+      "source:10": [
+        136,
+        230
+      ],
+      "destination:10": [
+        158,
+        230
+      ]
+    },
+    "grids": [
+      0,
+      13
+    ],
+    "equal_total": [
+      0,
+      21
+    ],
+    "edges": {
+      "source": {
+        "decisive": {
+          "n": 26,
+          "both_correct": 5,
+          "flip": 5,
+          "ties": 2
+        },
+        "irrelevant": {
+          "n": 26,
+          "both_correct": 10,
+          "flip": 9,
+          "ties": 2
+        }
+      },
+      "destination": {
+        "decisive": {
+          "n": 26,
+          "both_correct": 11,
+          "flip": 11,
+          "ties": 0
+        },
+        "irrelevant": {
+          "n": 26,
+          "both_correct": 16,
+          "flip": 5,
+          "ties": 0
+        }
+      }
+    }
+  },
+  "null-1024": {
+    "checkpoint_sha256": "909e3ef344e59604e69b7f669e7aea8d3ad36f43becc8a1c1cd42cbcef6aa636",
+    "panel_sha256": "a155f38e60b746245d0353690ad9ba13443c9d98e05e07d0ac1654d64262154e",
+    "targets": 131072,
+    "cells": {
+      "source:00": [
+        205,
+        230
+      ],
+      "destination:00": [
+        197,
+        230
+      ],
+      "source:01": [
+        134,
+        230
+      ],
+      "destination:01": [
+        168,
+        230
+      ],
+      "source:11": [
+        209,
+        230
+      ],
+      "destination:11": [
+        217,
+        230
+      ],
+      "source:10": [
+        149,
+        230
+      ],
+      "destination:10": [
+        109,
+        230
+      ]
+    },
+    "grids": [
+      0,
+      13
+    ],
+    "equal_total": [
+      4,
+      21
+    ],
+    "edges": {
+      "source": {
+        "decisive": {
+          "n": 26,
+          "both_correct": 9,
+          "flip": 10,
+          "ties": 0
+        },
+        "irrelevant": {
+          "n": 26,
+          "both_correct": 11,
+          "flip": 12,
+          "ties": 0
+        }
+      },
+      "destination": {
+        "decisive": {
+          "n": 26,
+          "both_correct": 14,
+          "flip": 14,
+          "ties": 0
+        },
+        "irrelevant": {
+          "n": 26,
+          "both_correct": 17,
+          "flip": 6,
+          "ties": 0
+        }
+      }
+    }
+  },
+  "mark-1024": {
+    "checkpoint_sha256": "909e3ef344e59604e69b7f669e7aea8d3ad36f43becc8a1c1cd42cbcef6aa636",
+    "panel_sha256": "54e5d1af099f1704e0a2358bdf50c09701ac0048be0745f1d098763dc9d0232a",
+    "targets": 131072,
+    "cells": {
+      "source:00": [
+        214,
+        230
+      ],
+      "destination:00": [
+        195,
+        230
+      ],
+      "source:01": [
+        192,
+        230
+      ],
+      "destination:01": [
+        192,
+        230
+      ],
+      "source:11": [
+        203,
+        230
+      ],
+      "destination:11": [
+        222,
+        230
+      ],
+      "source:10": [
+        188,
+        230
+      ],
+      "destination:10": [
+        131,
+        230
+      ]
+    },
+    "grids": [
+      1,
+      13
+    ],
+    "equal_total": [
+      3,
+      21
+    ],
+    "edges": {
+      "source": {
+        "decisive": {
+          "n": 26,
+          "both_correct": 16,
+          "flip": 16,
+          "ties": 1
+        },
+        "irrelevant": {
+          "n": 26,
+          "both_correct": 18,
+          "flip": 5,
+          "ties": 1
+        }
+      },
+      "destination": {
+        "decisive": {
+          "n": 26,
+          "both_correct": 18,
+          "flip": 18,
+          "ties": 0
+        },
+        "irrelevant": {
+          "n": 26,
+          "both_correct": 20,
+          "flip": 4,
+          "ties": 0
+        }
+      }
+    }
+  }
+}

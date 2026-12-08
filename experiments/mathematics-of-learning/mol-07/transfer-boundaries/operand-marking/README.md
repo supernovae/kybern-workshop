@@ -73,3 +73,32 @@ the subset excludes these. This identifies a dependency under conflicting
 tags, not the effect of removing all tags. It does not support promoting
 the cues as a training-only improvement yet.
 [Exact counts and panel hashes](results/crossed-endpoints.json).
+
+## Can tags help only during training?
+
+A third seed-43 run changed exactly half the training rows to valid tags,
+balanced within question and binary label. Within each stratum, rank
+original zero-based row indices by SHA-256 of `mol-cue-mix-v1:{index}` and
+tag the first half. The other rows retained the identical neutral tags.
+Native preprocessing verified that supervision masks and target IDs
+matched the neutral arm in train and validation. The step-zero weight
+file matched both earlier arms byte for byte. The test uses the same
+two panels and world groups already listed above, with
+`RUN=mol-operand-mixed-43` in the native replay command.
+
+| Applied targets | Eval tags | Mixed full grids | Mixed equal-sum contrasts |
+| ---: | --- | ---: | ---: |
+| 65,536 | Neutral | 0/13 | 2/21 |
+| 65,536 | Accurate | 0/13 | 0/21 |
+| 131,072 | Neutral | 0/13 | 4/21 |
+| 131,072 | Accurate | 1/13 | 3/21 |
+
+At the endpoint with neutral tags, the neutral-trained control reached
+1/13 grids and 5/21 equal-sum contrasts. The mixed arm did not beat it
+on either measure. On accurate tags the fully marked arm got 8/13 and
+17/21, which did not survive using accurate tags in just half the
+training examples. This one fixed mixture does not rule out a different
+schedule or treatment. It does rule out promotion of this recipe at
+the measured budget. Neither primitive qualified reliably, so there
+was no joint scoring, new final panel, or architecture sweep.
+[Exact counts and checkpoint hashes](results/mixed-43.json).
