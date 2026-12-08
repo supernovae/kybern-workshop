@@ -45,11 +45,17 @@ against 64 for order 113. This is a counterexample to choosing an early
 winner from those readouts at that checkpoint, not an independently
 validated alternative predictor.
 
+The [exploratory gradient screen](diagnostics/GRADIENT.md)
+also cautions against picking a run by a single cosine. Early alignment
+favored both eventual winners with large order differences, but the
+highest cosine belonged to a run that scored zero. No early signature is
+validated on unseen trajectories.
+
 ## Runtime and readout checks
 
 - **Exact replay:** A second 101 × 113 run on the same ROCm card matched
   all nine checkpoint weight files, all nine sets of free responses and
-  all 4,096 batches. Raw training-state file hashes did not all match; byte parity is established for weights, not serialized runtime state. The replay is not a new start.
+  all 4,096 batches. The state files have different run metadata. Deserialized optimizer tensors, schedule, random state, cursor and counters matched at every save. The replay is not a new start.
 - **Pilot panel bridge:** Saved pilot cells on the new confirmation
   panel gave 64→8 and 35→64.
   The new panel still measures the earlier sign reversal on the old

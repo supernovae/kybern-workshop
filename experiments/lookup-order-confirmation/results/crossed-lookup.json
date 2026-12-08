@@ -2253,7 +2253,108 @@
     "all_weights_equal": true,
     "all_training_state_file_bytes_equal": false,
     "all_exact_item_responses_equal": true,
-    "batch_traces_equal": true
+    "batch_traces_equal": true,
+    "same_named_state_fields": {
+      "step_00000000_gen_000001": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00000512_gen_000002": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00001024_gen_000003": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00001536_gen_000004": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00002048_gen_000005": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00002560_gen_000006": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00003072_gen_000007": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00003584_gen_000008": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00004096_gen_000009": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      }
+    }
   },
   "decision": {
     "familiar_gate": true,
