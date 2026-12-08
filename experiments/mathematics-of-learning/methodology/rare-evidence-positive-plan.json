@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "starts": [
+    271,
+    277
+  ],
+  "training_updates": 1536,
+  "applied_targets_per_run": 294912,
+  "train_candidate_pairs": 1280,
+  "validation_candidate_pairs": 64,
+  "holdout_candidate_pairs": 64,
+  "training_rows": 5120,
+  "unique_training_prompts": 5120,
+  "holdout_quads": 64,
+  "min_endpoint_quads_per_start": 58,
+  "checkpoints": [
+    512,
+    1024,
+    1536
+  ],
+  "scope": "common-perfect hint plus crossed irrelevant tag; no weak, rare or absent hint models",
+  "tokenizer_sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0",
+  "data_sha256": {
+    "train.jsonl": "408bd0e513a99d8cd342d1c0d009c3c372a890ee96adf01737b15edffb5b5285",
+    "validation.jsonl": "0df0ab090f4f133673ee466216ab97f66637af5673884ad29b14ccae36655e5f",
+    "panel.json": "9342d9d4eebc23f390494b72ac726f0d42f34325495c45385f1b3e203c772493",
+    "quads.json": "7571064f925f2c69b71eb668ed847c6a5a424f70aa5c043892d74d0a6c59051f"
+  }
+}

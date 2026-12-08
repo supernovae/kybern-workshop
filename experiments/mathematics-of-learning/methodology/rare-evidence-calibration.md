@@ -87,3 +87,26 @@ a stable hidden fact and independently vary observations of that fact
 across contexts. This fixture instead varies visible evidence for
 one query. It establishes an analytic measurement contrast and a
 reproducible serialization, not a reason to scale a model.
+
+## Frozen neural positive control
+
+The [widened qualification fixture](rare-evidence-positive-plan.json)
+uses all 64 values from the eight-by-eight label grammar, with training
+candidate pairs formed by cyclic distances 1 through 20, validation
+at distance 21, and a held-out exact panel at distance 27. Use both
+reliable hints L/R with both irrelevant tags A/B for every pair. Print
+a third line `Tag: A` or `Tag: B` after the hint. Only one prompt
+token changes in either matched edit; train, validation and holdout
+share no unordered candidate pair. The holdout retains the same
+label vocabulary so the test isolates how the hint is used.
+
+Use the same native lookup model, flat-rate optimizer, tokenizer and
+assistant-only template. Disable no instrumentation and change no
+architecture. Train only the common-perfect condition with independent
+seeds 271 and 277 on ROCm, for 1,536 updates (294,912 supervised targets)
+each. Score held-out exact responses at 512, 1,024 and 1,536. A quad
+earns credit only if both hints produce the correct selection under
+both tag values. At least 58/64 endpoint quads **in both runs** qualifies
+this interface for further evidence-channel tests. No weak, rare or
+absent hint models are planned for this check. A failure leaves the
+neural interface unqualified; it does not contradict the source math.
