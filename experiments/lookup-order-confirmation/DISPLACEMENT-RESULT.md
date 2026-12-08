@@ -4,7 +4,7 @@ The [frozen confirmation](DISPLACEMENT-PROTOCOL.md) changed the
 starting weights and batch chronology, but not batch membership,
 learning rate, model, or 786,432 supervised targets per trajectory.
 All eight native ROCm runs matched their applied batch and group
-rate traces. The eight early choices were sealed before any exact
+rate traces. The early choices for all four starts were sealed before any exact
 endpoint scoring. An independent aggregation matched both summaries
 byte for byte. Each model was scored on both frozen exact panels.
 
