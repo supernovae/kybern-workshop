@@ -1,0 +1,61 @@
+{
+  "panel_sha256": "ad2900195f8c88b9c5c2d2fc67f06a86ac6671ab5f02743e7de3cb315be6ec59",
+  "runs": {
+    "repeat-43": {
+      "512": {
+        "strict_pairs": 14,
+        "mean_margin": -0.008159066767609599,
+        "checkpoint_sha256": "4afbe32bfec0f91a77d30c6c59210e6342fdd449d54a69fd1345d162cf8da099",
+        "native_report_sha256": "765285814a328b205442e7990de1099db26edfa559334ace5b0ef6710c8614c3"
+      },
+      "1024": {
+        "strict_pairs": 44,
+        "mean_margin": 0.2924736148565484,
+        "checkpoint_sha256": "47e77a74df292bfc3fe301794347e1dd97b4710a5d2e152caa2a573fcbe7e5b5",
+        "native_report_sha256": "20c79414ff5039674eba9463f26992cd8d5ff86759a56e23c14623a0fb9fd602"
+      }
+    },
+    "contrast-43": {
+      "512": {
+        "strict_pairs": 23,
+        "mean_margin": 0.06925776927267484,
+        "checkpoint_sha256": "f2ec80ed4f2cb640d88cc4143bbbf8d215e521e447a5f1f60aceec4ad42fb263",
+        "native_report_sha256": "66878be3351ca8ff346f968723f66f6055967ec3c53f6733a0da28b61fe20d2f"
+      },
+      "1024": {
+        "strict_pairs": 69,
+        "mean_margin": 0.8493012544496783,
+        "checkpoint_sha256": "9d0f813ee537ffe49250ba3174a5eab3aca727a25c911f6dc3a97eac4ed0ca61",
+        "native_report_sha256": "ab7a3134aa6f62573ab8b33448930d5db297b16cc970b554c47d476622e14065"
+      }
+    },
+    "repeat-47": {
+      "512": {
+        "strict_pairs": 86,
+        "mean_margin": 1.1470819809896209,
+        "checkpoint_sha256": "ccd18ab3c7a61fca6a34a2b228c92d0300f4ac546d775ba01780eee970370183",
+        "native_report_sha256": "e38d52e639896ac0b3cac40728c2b30de0519b0a86834c0d3bd95e2e8f1355c9"
+      },
+      "1024": {
+        "strict_pairs": 91,
+        "mean_margin": 2.0198353778832105,
+        "checkpoint_sha256": "0a2c1d445ff5ec754eb6b52072810e8103da7539829a22fb023940ea8c22198d",
+        "native_report_sha256": "17c7b3da8bd935984593f4ee85a795a9ed169215bcb738df195edd42ca73ae64"
+      }
+    },
+    "contrast-47": {
+      "512": {
+        "strict_pairs": 91,
+        "mean_margin": 1.3302076542211902,
+        "checkpoint_sha256": "daf5d75cc901f7ea9f6ecb9fce464d60b4ee042ef2c103584305753ab9fa26b7",
+        "native_report_sha256": "e9f6a10391dfbddd63b40c7565eed91d22fface275060386d74f5020b251d759"
+      },
+      "1024": {
+        "strict_pairs": 94,
+        "mean_margin": 3.2449847486653303,
+        "checkpoint_sha256": "993735464411d86f5ea3640244acb2ec5df62a75dc3b1eeab3817d6d9724efd1",
+        "native_report_sha256": "220bd1c4de60f448fc573a64835e420b2c68eb9b9049a0135d5b84fb2b16be3e"
+      }
+    }
+  }
+}
