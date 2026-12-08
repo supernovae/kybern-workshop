@@ -1,0 +1,17 @@
+schema_version: 1
+vocab_size: 288
+min_frequency: 1
+max_documents: 117
+output_dir: work/tokenizer
+control_protocol: none
+dataset:
+  source: local_chat
+  chat_template: chatml
+  license: Apache-2.0
+  train_path: work/oracle/chat/train.jsonl
+  validation_path: work/oracle/chat/validation.jsonl
+  cache_dir: work/tokenizer-data
+  train_max_documents: 117
+  validation_max_documents: 26
+  train_max_tokens: 131072
+  validation_max_tokens: 32768

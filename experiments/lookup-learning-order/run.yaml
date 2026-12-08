@@ -1,0 +1,82 @@
+schema_version: 2
+name: mol-lookup-order
+seed: 83
+model:
+  vocab_size: 1024
+  hidden_dim: 256
+  num_layers: 5
+  num_heads: 8
+  num_kv_heads: 8
+  ffn_dim: 768
+  max_seq_len: 512
+  tie_embeddings: true
+attention:
+  kind: dense
+  implementation: sdpa
+tokenizer:
+  path: work/inputs/tokenizer.json
+  origin:
+    dataset:
+      source: local_text
+      license: CPython PSF-2.0 and study-authored iterator primers
+      train_path: work/inputs/tokenizer-fit.jsonl
+      validation_path: work/inputs/tokenizer-validation.jsonl
+      cache_dir: work/tokenizer-fit-cache
+      train_max_documents: 5000
+      validation_max_documents: 1000
+      train_max_tokens: 16777216
+      validation_max_tokens: 32768
+    train_sha256: 8eef95ae323ddf9c8a28d7a7c141d9e31d122c04e7785253c2ff7ae685ba82c1
+    sha256: 80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0
+    manifest_sha256: 85158fab40d5161f08725f37dc4f600ae630566737deb1f50353df065756b0a0
+dataset:
+  source: local_chat
+  license: Study-authored CPython copy controls
+  train_path: work/inputs/train.jsonl
+  validation_path: work/inputs/validation.jsonl
+  cache_dir: work/prepared
+  train_max_documents: 65536
+  validation_max_documents: 512
+  train_max_tokens: 4194305
+  validation_max_tokens: 65536
+  chat_template:
+    name: copy_result_exact
+    user: '{content}'
+    system: '{content}'
+    assistant: '
+
+      Result: {content}'
+    generation_prompt: '
+
+      Result:'
+    stop:
+    - '
+
+      '
+  chat_packing: isolated
+training:
+  seq_len: 64
+  micro_batch_size: 32
+  gradient_accumulation: 1
+  max_steps: 4096
+  max_tokens: 8388608
+optimizer:
+  name: adamw
+  peak: 0.001
+  floor: 0.0001
+  warmup_steps: 16
+  weight_decay: 0.1
+evaluation:
+  every_steps: 256
+  max_batches: 16
+  batch_size: 8
+checkpoint:
+  every_steps: 512
+  keep_periodic: true
+logging:
+  root_dir: work/runs
+  every_steps: 128
+runtime:
+  engine: pytorch
+  backend: rocm
+  precision: bf16

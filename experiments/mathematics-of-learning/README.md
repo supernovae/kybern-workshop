@@ -23,3 +23,7 @@ Can we teach a useful behavior with fewer observations or less real compute, or 
 | **MOL-12 Real tasks and DarkMatter integration** | Does a replicated effect help a real local workload, or does the small-world result disappear? | Integrate one promoted change at a time against a feasible conventional reference. Require unseen repairs plus regression passes, calibrated evidence behavior, load/restore and measured serving cost. Loss alone does not qualify. | [SWE-bench](https://arxiv.org/abs/2310.06770), [DarkMatter qualification](https://github.com/supernovae/kybern-workshop/pull/188). Extend existing sandbox/serving evidence only when it blocks a real test. |
 
 Use the [experiment card](EXPERIMENT-CARD.md) to design a comparison, [LEARNINGS.md](LEARNINGS.md) to keep decisions grounded in receipts, and [STATUS.md](STATUS.md) for the single next action. Keep clipped or failed runs and true negatives with the condition that would justify reopening them. In particular, a representation with fewer serialized tokens but worse held-out behavior does not establish better learning, and a faster local model is not necessarily more capable. If conventional scaling wins within the measured regime, record that outcome just as prominently.
+
+## Methodology candidates
+
+- [Learning Collider: Statistical Ensembles of Learning Dynamics](methodology/learning-collider.md): calibrate small, independent training populations to test whether early signatures predict capability acquisition at matched compute. This is a cross-stage method, not a new execution queue.

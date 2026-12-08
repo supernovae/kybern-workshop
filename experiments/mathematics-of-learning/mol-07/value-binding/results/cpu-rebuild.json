@@ -1,0 +1,71 @@
+{
+  "calibration_families": 32,
+  "development_families": 32,
+  "calibration_rows": 96,
+  "development_rows": 96,
+  "disjoint_values": true,
+  "calibration_values": 128,
+  "development_values": 128,
+  "base_key_prefix_joint_cells_per_split": 16,
+  "base_examples_per_key_prefix_cell": 2,
+  "typed_exact_oracle": {
+    "correct_rows": 96,
+    "rows": 96,
+    "correct_decisive_and_sham_groups": 32,
+    "groups": 32
+  },
+  "off_list_foil_labels": 8,
+  "each_world_has_four_distinct_suffixes": true,
+  "suffixes_disjoint_across_splits": true,
+  "render": {
+    "inputs": {
+      "train": "cdb3b29a4a57951b2eeff7b9c6ce3021bbbd65f50a5f38a472baeedc85817da3",
+      "validation": "6fa1678e501f7172db1f5575bf09169f6ff74f9ee23d1effbabcc981ec5aac61"
+    },
+    "outputs": {
+      "train.decisions.jsonl": "b65e0b4cfa08c9dd22ed1619fa72d4d32e3449cbf72655ea154ef53b277dbad6",
+      "train.jsonl": "3221e0a0e459e29dba362fc0e52c231f4610c434b8d47795115573e4b76eca0a",
+      "validation.decisions.jsonl": "639f71907f8f6219efdedcc0431760ae5b710e642b0a3434a1220e08ffcb2705",
+      "validation.jsonl": "c1459186430e50c5af4f0eb34c031e10fb14d943c9d09d77c42762b44547f4e3"
+    },
+    "rows": {
+      "train": 96,
+      "validation": 96
+    },
+    "rendered_training_rows": 384,
+    "sampling_seed": 17,
+    "train_option_order": "cyclic"
+  },
+  "public_cpu_smoke": {
+    "model_lab_revision": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+    "checkpoint_sha256": "f0fad87c04a0259c37c8ceacef539844148fc7d68b716137591326f87150c133",
+    "step": 32,
+    "applied_targets": 1024,
+    "verified_checkpoint": true,
+    "overall": {
+      "items": 96,
+      "answered": 96,
+      "answer_coverage": 1.0,
+      "accuracy": 0.20833333333333334,
+      "chance": 0.25,
+      "nll": 1.4704080349745439,
+      "brier": 0.7914698787535709,
+      "option_order_tv": 0.16880415501432286,
+      "ece": 0.14258792577765206,
+      "at_50_percent_coverage": {
+        "coverage": 0.5,
+        "accuracy": 0.22916666666666666
+      },
+      "at_80_percent_coverage": {
+        "coverage": 0.8020833333333334,
+        "accuracy": 0.23376623376623376
+      },
+      "at_90_percent_coverage": {
+        "coverage": 0.90625,
+        "accuracy": 0.20689655172413793
+      }
+    }
+  },
+  "replay_tokenizer_bytes_equal": true,
+  "replay_render_bytes_equal": true
+}

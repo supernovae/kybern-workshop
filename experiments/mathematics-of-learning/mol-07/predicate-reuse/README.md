@@ -59,4 +59,16 @@ klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
   --answers "$RECIPE/eval/answers.json"
 ```
 
-No new training, GPU use, checkpoint selection, or final-split access.
+For the format-preserving comparison, use the same run and verified
+generation with the exact alternate panel:
+
+```bash
+klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
+  --answers "$RECIPE/eval/format-control.json" > format-control-replay.json
+```
+
+This frozen predicate probe used no new training, GPU allocation,
+checkpoint selection or final-split access. It is not a replay of the
+historical capacity experiment. The missing capacity weights are a
+historical reproducibility gap, not a reason to substitute other tasks
+for confirmation. See [the handoff](../../STATUS.md#reproduction-debt).

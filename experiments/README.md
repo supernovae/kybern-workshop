@@ -9,6 +9,8 @@ Start with a question, not a model family. Each row below points to a top-level 
 | Experiment | Question |
 | --- | --- |
 | [Mathematics of Learning](mathematics-of-learning/README.md) | Which acquisition and learning choices help on reproducible small worlds? |
+| [Modular addition qualification](modular-addition-qualification/README.md) | Can exact output distinguish table memorization from learning an arithmetic rule? |
+| [Lookup learning order](lookup-learning-order/README.md) | Cross saved starting weights with example order and measure time to reliable held-out execution. |
 | [Relational Knowledge Microlab](relational-knowledge/README.md) | Compare prose, triples, procedures, and alternate representations on the same miniature worlds. |
 | [Astronomy relations](astronomy-relations/README.md) | Compare equivalent relation encodings on pinned astronomy facts; measure held-out loss and composition as well as token count. |
 | [LM-head gradient bottleneck](lm-head-bottleneck/README.md) | Test gradient projection and head rank at matched budgets on TinyStories. |

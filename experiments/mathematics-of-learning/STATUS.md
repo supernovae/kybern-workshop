@@ -1,6 +1,23 @@
 # Current research status
 
-## Current decision
+## Active question: does the initialization-by-order interaction repeat?
+
+The [ROCm lookup pilot](../lookup-learning-order/RESULT.md) found a late
+crossing in one of four cells. At the same 786,432-target endpoint all
+four approached the familiar-format ceiling (2S24/24), but strict
+transfer to new label combinations ranged from 4/24 to 24/24. The effect
+of swapping the order reversed across the two starts on that slice.
+The [modular-addition assay](../modular-addition-qualification/RESULT.md)
+did not qualify and remains closed.
+
+A fresh, prompt-disjoint panel on the same weights reproduced both
+directions: 64-to-8 and 37-to-64 on recombined labels. This is evidence
+against an artifact confined to the old panel, not independence across
+training runs. The [next test](../lookup-learning-order/NEXT.md) is a
+bounded crossed confirmation with new starts and orders and a recipe
+another operator can rebuild. No DarkMatter change is justified yet.
+
+## Earlier lookup and predicate results
 
 - **MOL-08 lookup diagnostic complete.** [Frozen-checkpoint result](mol-08/lookup-selectivity/README.md): the same-length decisive and sham edits leave the known task intact. Simple confidence gating passed first, but missed the two-seed bar after both candidate answers were visible as distractors. The exact parser was perfect on the scoped task. This measures a usable signal, not native refusal.
 - **Prune:** No training for another abstention-marker variant, generic score threshold, or Model Lab feature is justified by this result. Keep the lookup as a positive control and move on rather than searching for a favorable threshold.
@@ -9,6 +26,7 @@
 - **Early four-way scoring complete.** At 98,304 targets, seed 47 ranked 86/96 and 91/96 strict pairs correctly across all four visible values with 0/96 free-emission pairs; seed 43 got 14/96 and 23/96 constrained. At 196,608 targets the corresponding four-way counts were 91/96, 94/96, 44/96 and 69/96. The early separation is real for seed 47, not just a two-choice artifact or a universal acquisition threshold.
 - **Surface check complete:** On the same frozen repeat endpoints and token-matched prompts, tuple syntax retained 79/96 and 77/96 strict pairs. Against comma-list controls, the losses were 5/96 and 16/96, so the preset large two-seed penalty did not replicate. Keep the readout distinction; skip more delimiter sweeps.
 - **Predicate reuse diagnosis complete:** [MOL-07 truth table](mol-07/predicate-reuse/README.md). Seed 43's 144/192 direct joint was always-zero, and seed 47 missed standalone qualification. Preserving the trained atomic suffix while both pairs were visible recovered both atoms on 192/192 worlds for seed 43 (114/192 for seed 47). This identifies a prompt/operand-selection problem before composition can be isolated; skip depth and scale sweeps off this result.
+- **Earlier proposed transfer check:** Can we qualify two independent transfer constraints under one stable prompt format? The [published Microlab fixture](../../examples/relational-knowledge-microlab/counterfactuals/README.md) replayed all 24 oracle worlds through native CPU tools (audit SHA-256 `cf9c8d6938e2bb008af17d3873bc58ad2b0b811ace7ed1d358d1b3ea4cc87027`). Use the simulator and isolated single-boundary development cases to choose and preflight a learnable model, then reserve a matched pair-of-constraints evaluation with each primitive also scored in the identical context. The public counterfactual development suite is historical; freeze new untouched families before model selection. No repeat of missing capacity checkpoints or an architecture/depth claim until those controls qualify.
 - **Independent transfer qualification complete:** [MOL-07 transfer boundaries](mol-07/transfer-boundaries/README.md). At 131,072 applied targets only 4/13 full matched grids passed, below 11/13; four of eight primitive/cell counts missed 90%. A public Model Lab CPU replay matched 1,904 endpoint ranking credits. Joint scoring was skipped.
 - **Operand-marking comparison complete:** [MOL-07 marked operands](mol-07/transfer-boundaries/operand-marking/README.md). Matched exposure and initialization, one seed: 1/13 to 8/13 full grids and 5/21 to 17/21 equal-sum contrasts. The untagged reference scored 4/13 and 8/21. The marked arm still missed the gate on one balanced cell and the full grids. No joint score or scale change.
 - **Crossed endpoint result:** On the marked checkpoint, replacing valid tags with the length-matched neutral tags returned to 1/13 grids and 5/21 equal-sum contrasts; the same checkpoint on valid tags did 8/13 and 17/21. This is inference-time tag reliance under conflicting cues, not evidence that removing tags is equivalent.
@@ -16,7 +34,7 @@
 - **Iterator ranking replay complete:** [Frozen Python endpoints](mol-07/iterator-ranking/README.md) did not improve over exact emission when ranking every visible value plus exhaustion. The non-exhausted islice scores were 10-22/115 and takewhile 67-78/126. Do not interpret the failed single-call controls as a composition ceiling or retune these retained models.
 - **Reciprocal query coverage complete:** [MOL-02 trajectory](mol-02/reciprocal-query-coverage/README.md). Replacing the second duplicate with a different question did not accelerate acquisition across seeds. Terminal novel free emission declined 61 to 5 and 2 to 0 /96; four-choice rank moved 89 to 73 and 93 to 95. Both arms use the stricter development split, minus 13 familiar world groups whose value multiset was encountered in training. Skip query-dose and size sweeps.
 - **Prefix-foil replay complete:** [MOL-02 expanded candidate result](mol-02/reciprocal-query-coverage/README.md#can-the-novel-answer-beat-familiar-completions). On seed 47, adding familiar out-of-list values reduced repeat from 93/96 to 3/96 and second-query from 95/96 to 0/96. Four-way scoring is evidence of relative discrimination on the displayed set, not unrestricted name production. Do not run another query-density, label-diversity, or width sweep to chase this assay.
-- **Active question:** Can we qualify a reproducible test that independently measures choosing the right value and emitting its exact bytes on fresh names? Start with a fresh deterministic binding/lookup fixture in existing Model Lab Microlab. Compare free emission, ranking visible values plus non-oracle familiar foils, and exact typed binding on the same family-held-out panel. Verify both the unchanged positive control and a public from-scratch procedure before adding a training treatment. Skip any new feature if existing generation can express the fixture.
+- **Follow-up to the training and scoring boundary:** [Portable value-binding calibration](mol-07/value-binding/README.md) separates exact typed binding, free emission, and candidate ranking. The public CPU rebuild verified the fixture; its training smoke was not evidence of learned transfer.
 - **Deferred:** Preserve the PKM native-write and reader receipts without launching further PKM runs while neural acquisition is the active priority.
 - **DarkMatter application:** Prefer exact binding where state is typed. Do not substitute a confidence threshold for verified run state or infer that a lower loss conferred evidence sensitivity.
 
@@ -33,3 +51,20 @@
 - **Reopen when:** A concrete data-acquisition task has a defined query, measurement costs, and a justified noise model. A separate learned evidence probe requires an established insufficient-evidence response vocabulary and an unchanged positive control. The retained yes/no reserve checkpoint does not qualify it.
 - **Resources / blockers:** Local CPU and GPU are available for the research program. Use the smallest scientifically informative design, not the smallest possible model. Use B70s when they shorten acquisition experiments, and CPU for exact audits or comparable cheap forwards. No paid compute or new infrastructure. This failed assay does not block mathematical work.
 - **DarkMatter:** No architecture, corpus-policy or scale-up recommendation from calibration.
+
+
+## Reproduction debt
+
+- Historical capacity endpoint weights were not recovered. The inequality
+  replay is a distinct diagnostic; do not represent it as capacity
+  replication.
+- The historical lookup acquisition receipts and exact evals permit
+  replay with matching checkpoints. The public tree does not reproduce
+  the original training materialization (generator inputs, tokenizer fit
+  input, and exact permutation/packing stream). Keep this limitation on
+  claims from the historical runs; do not search further as a substitute
+  for a new qualification run.
+- A subsequent confirmatory study must regenerate its training and
+  validation inputs from pinned public inputs and commands, record native
+  control configs and seeds, and verify an independently rebuilt run's
+  receipt and held-out eval. Publish that work separately from this PR.
