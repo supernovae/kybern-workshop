@@ -10,6 +10,8 @@ strict-pair accuracy for one start and lowered it for the other. A fresh
 panel on those weights confirmed the readout, but was not a replication
 with new training runs. This study uses four new starts and two new orders.
 
+[Results: large order effects, but no repeated sign reversal](RESULT.md).
+
 ## Frozen decision rule
 
 - Starts 101, 103, 107 and 109 each cross with row orders 113 and 127.

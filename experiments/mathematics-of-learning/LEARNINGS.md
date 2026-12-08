@@ -29,6 +29,15 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   not independent trajectory evidence.
   [Pilot](../lookup-learning-order/RESULT.md) ·
   [Crossed confirmation](../lookup-order-confirmation/README.md).
+- **Order sensitivity replicated; sign reversal did not.** New starts
+  at equal exposure changed by −1, −41, −38 and +2 strict novel pairs
+  out of 64 after the same order switch. The preset threshold needed
+  a +7 as well as a −7. An exact same-cell ROCm replay checked repeatability;
+  a separate B70 pair gave a much smaller drop than its matched ROCm
+  comparison. Start 103's eventual winner also had worse loss and worse
+  exact behavior at update 512. Do not choose an early training path
+  from a single loss/behavior snapshot or treat devices as exchangeable.
+  [Confirmation and replay](../lookup-order-confirmation/RESULT.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96

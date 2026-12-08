@@ -1,9 +1,12 @@
 # Learning Collider: statistical ensembles of learning dynamics
 
-**Status:** Active candidate: the [crossed lookup confirmation](../../lookup-order-confirmation/README.md).
-Use [current status](../STATUS.md) and the [experiment card](../EXPERIMENT-CARD.md)
-for the decision gate. The modular-addition recipe did not qualify and
-remains closed within its tested regime.
+**Status:** The [crossed lookup confirmation](../../lookup-order-confirmation/RESULT.md)
+reproduced large order effects, not the sign reversal. Its single-B70
+bridge also reduced the size of the effect. A new [positive-anchor
+replay](../STATUS.md) tests whether the old improving order swap survives
+the current public recipe before a chronology intervention or larger
+population. The modular-addition recipe remains closed in its tested
+regime.
 
 ## Question
 

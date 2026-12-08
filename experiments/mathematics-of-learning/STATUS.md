@@ -1,23 +1,23 @@
 # Current research status
 
-## Active question: does the initialization-by-order interaction repeat?
+## Active question: does the original positive order contrast replay on today's public recipe?
 
-The [ROCm lookup pilot](../lookup-learning-order/RESULT.md) found a late
-crossing in one of four cells. At the same 786,432-target endpoint all
-four approached the familiar-format ceiling (2S–24/24), but strict
-transfer to new label combinations ranged from 4/24 to 24/24. The effect
-of swapping the order reversed across the two starts on that slice.
-The [modular-addition assay](../modular-addition-qualification/RESULT.md)
-did not qualify and remains closed.
+The [eight-cell confirmation](../lookup-order-confirmation/RESULT.md)
+found large path effects but missed the locked crossover threshold.
+All familiar controls passed; the novel changes from order 113 to 127
+were −1, −41, −38 and +2 pairs out of 64 across four new starts.
+The same inputs and starting weights were used in each pair. In a
+separate one-B70 bridge, the start-103 change shrank from −41 to −7.
+Do not pool hardware as if this were another seed.
 
-A fresh, prompt-disjoint panel on the same weights reproduced both
-directions: 64-to-8 and 37-to-64 on recombined labels. This is evidence
-against an artifact confined to the old panel, not independence across
-training runs. The [crossed confirmation](../lookup-order-confirmation/README.md)
-runs four new starts against two new orders on ROCm, with audited batches,
-a fixed save cadence and a duplicate run. The next discriminating test
-after a replicated reversal is to rearrange whole optimizer batches, not
-their contents. No DarkMatter change is justified yet.
+The archived pilot still reverses on the confirmation panel. The next
+test replays the original **positive** arm pair (start 79 with orders
+83 and 89) under the current public native recipe, matching its
+step-zero weights and verifying actual applied batches. This checks
+whether a positive trajectory survives today's runtime and save schedule.
+The batch-chronology experiment was staged but not launched.
+No population expansion or DarkMatter architecture change is justified
+by the failed sign-reversal gate alone.
 
 ## Earlier lookup and predicate results
 
