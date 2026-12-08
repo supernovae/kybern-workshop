@@ -1,0 +1,57 @@
+{
+  "panel_sha256": "3f0c7a41f4dfe3adda348e856b50aa2899a7e7486e228dea4259b72bda165062",
+  "runs": {
+    "43": {
+      "cells": {
+        "00": {
+          "both_correct": 48,
+          "calculated_AND": 48,
+          "total": 48
+        },
+        "01": {
+          "both_correct": 48,
+          "calculated_AND": 48,
+          "total": 48
+        },
+        "10": {
+          "both_correct": 48,
+          "calculated_AND": 48,
+          "total": 48
+        },
+        "11": {
+          "both_correct": 48,
+          "calculated_AND": 48,
+          "total": 48
+        }
+      },
+      "checkpoint_sha256": "c13f59fb27e7765102f58c8baa34df42cd7186379ed9376a1d6add06864f50ee",
+      "native_report_sha256": "83585c73e1b998ed2a9647b0b4fa08f63c220f39395723e3e2e18b15aa04af91"
+    },
+    "47": {
+      "cells": {
+        "00": {
+          "both_correct": 14,
+          "calculated_AND": 38,
+          "total": 48
+        },
+        "01": {
+          "both_correct": 26,
+          "calculated_AND": 26,
+          "total": 48
+        },
+        "10": {
+          "both_correct": 26,
+          "calculated_AND": 26,
+          "total": 48
+        },
+        "11": {
+          "both_correct": 48,
+          "calculated_AND": 48,
+          "total": 48
+        }
+      },
+      "checkpoint_sha256": "fb1ab13047f8f8057b029f0e966b3cedaaa2dbfe42ebe0b8c9eb21cbdea6d5e8",
+      "native_report_sha256": "db0b17c17157d7ba3753ff130555cd27f139dfded6766b85603d6a4d9fc117dd"
+    }
+  }
+}

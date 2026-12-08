@@ -32,6 +32,19 @@ composition bottleneck. Exact projection plus AND recovers all 192 on
 seed 43 because its standalone answers are correct; a deterministic
 solver remains the reference for this finite task.
 
+### Keep the trained atomic prompt format
+
+The [format control](eval/format-control.json) keeps both pairs visible but
+places the requested pair in the learned `Bits: ...` line and puts the
+other pair in an explicitly irrelevant earlier line. It restores seed 43
+from 48/192 to 192/192 with both atomic answers correct, while seed 47
+gets 114/192 and still fails standalone qualification. For seed 43, the
+mere presence of a second pair is not enough to explain the failure:
+the failure depends on how the desired operands are identified. This
+abstracts over prompt format and position together, so it does not
+isolate which of those changes matters. No new learned conjunction was
+tested by calculating exact AND. See [format-result.json](format-result.json).
+
 ## Replay
 
 The [exact development panel](eval/answers.json), [frozen gate](decision.txt)
