@@ -74,6 +74,10 @@ klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
   --answers "$R/eval/answers.json" > answers.json
 klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
   --ranking "$R/eval/novel-ranking.json" > ranking.json
+klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
+  --ranking "$R/eval/all-visible-ranking.json" > all-visible-ranking.json
+klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
+  --ranking "$R/eval/tuple-surface-ranking.json" > tuple-surface-ranking.json
 ```
 
 For an independent implementation, join the generated-answer results to
