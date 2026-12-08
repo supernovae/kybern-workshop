@@ -106,3 +106,5 @@ python3 summarize.py --known-wording-diagnostic \
 ```
 
 [Diagnostic counts](results/known-wording-result.json).
+
+See [the predeclared matched wording comparison](WORDING.md) for the next test.
