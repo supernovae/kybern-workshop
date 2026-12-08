@@ -23,12 +23,12 @@ at 1,536. This qualifies visible cue use. Keep these endpoints as
 controls; neither their success nor the source oracle measures a
 rare relationship stored in weights.
 
-**Next discriminant:** Materialize a stable, balanced key-to-side mapping
+**Next discriminant:** [Stable key binding](../lookup-stable-key/README.md) uses a stable, balanced key-to-side mapping
 that can be learned only from repeated observations of the key, and a
 matched control in which the key has no stable mapping. Change the
 candidate pair across observations and hold out whole candidate
-contexts. Audit that keys, surface forms and response marginals alone
-cannot leak the answer. Require an ordinary-frequency binding control
+contexts. Both arms have matched packed prefixes, masks and label marginals;
+removing the key leaves every candidate pair and hint balanced. Require an ordinary-frequency binding control
 before testing rare keys against the common default. Count distinct
 observations separately from replay and report both exception recall
 and untouched ordinary lookup. Defer noisy visible-hint training; it

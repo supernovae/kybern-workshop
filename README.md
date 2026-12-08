@@ -45,6 +45,7 @@ Open the [experiment directory](experiments/README.md) to choose a study by ques
 [Mathematics of Learning](experiments/mathematics-of-learning/README.md) tests learning and acquisition claims on small, reproducible worlds before they earn a larger model run.
 [Lookup order confirmation](experiments/lookup-order-confirmation/README.md) tests whether a change in training order helps one initialization and hurts another.
 [Lookup batch grouping](experiments/lookup-batch-grouping/README.md) tests a matched grouping intervention on the same corpus.
+[Stable key binding](experiments/lookup-stable-key/README.md) tests whether a small model learns a repeated arbitrary relationship and applies it to new cases.
 
 ## Active Experiments & Recipes
 
