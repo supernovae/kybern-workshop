@@ -1,0 +1,517 @@
+{
+  "intake": {
+    "worlds": 16384,
+    "rows_per_epoch": 32768,
+    "pairs": 6788,
+    "changed": 13576,
+    "removed_dev_pairs_due_to_unordered_source_value_overlap": [
+      "chain-known-15",
+      "chain-known-6",
+      "direct-known-0",
+      "direct-known-22",
+      "direct-known-25",
+      "direct-known-26",
+      "direct-known-30",
+      "late-known-14",
+      "late-known-17",
+      "late-known-18",
+      "late-known-20",
+      "late-known-25",
+      "late-known-27"
+    ],
+    "development_generation_rows": 716,
+    "development_ranking_rows": 192,
+    "joint_histogram_sha256": "df9d216119985a3a2753eae1d2d75621223c6d8d5b98ef75175321a4de43c92b",
+    "pair_set_sha256": "d709e4be8a12f0752641e1fe00852f44b34c6f8a028a56a38efc95211cd4aa98",
+    "arms": {
+      "43": {
+        "data_sha256": "15c0538699b38915c1b4420ce22be1a7ee99249dae7e545855af2e90354d36d3",
+        "first_epoch_changed_by_half": [
+          3390,
+          10186
+        ],
+        "epoch0_changed_at_each_512_updates": [
+          3390,
+          10186
+        ],
+        "epoch1_changed_at_each_512_updates": [
+          6829,
+          6747
+        ]
+      },
+      "47": {
+        "data_sha256": "33e104949bd4136d06830ad7549afae0316482337e0d3cf302accc517a96b71b",
+        "first_epoch_changed_by_half": [
+          3397,
+          10179
+        ],
+        "epoch0_changed_at_each_512_updates": [
+          3397,
+          10179
+        ],
+        "epoch1_changed_at_each_512_updates": [
+          6758,
+          6818
+        ]
+      }
+    }
+  },
+  "runs": {
+    "43": {
+      "initial_weights_sha256": "82e362f0310a85af8513064813873879069c446ceb11a507f71c43402137a517",
+      "source_identity_sha256": "8943226ce37ad51351583086668c5b96372cf17af985cdc892e9111366d26f89",
+      "checkpoints": {
+        "512": {
+          "repeat": {
+            "targets": 98304,
+            "checkpoint_sha256": "4afbe32bfec0f91a77d30c6c59210e6342fdd449d54a69fd1345d162cf8da099",
+            "generation": {
+              "base_known": [
+                2,
+                83
+              ],
+              "unseen_known": [
+                2,
+                83
+              ],
+              "base_novel": [
+                0,
+                96
+              ],
+              "unseen_novel": [
+                0,
+                96
+              ]
+            },
+            "generation_items_sha256": "dd7c925352d16a49c70710d2e977ea915eb25b51c0896fff56cd79e403d96ac6",
+            "ranking": [
+              14,
+              96
+            ],
+            "ranking_panel_sha256": "ad2900195f8c88b9c5c2d2fc67f06a86ac6671ab5f02743e7de3cb315be6ec59"
+          },
+          "query": {
+            "targets": 98304,
+            "checkpoint_sha256": "f49911d2de577c94e33cfce4eefa584bbead8ffced207bfc4f73aefa765c3732",
+            "generation": {
+              "base_known": [
+                0,
+                83
+              ],
+              "unseen_known": [
+                0,
+                83
+              ],
+              "base_novel": [
+                0,
+                96
+              ],
+              "unseen_novel": [
+                0,
+                96
+              ]
+            },
+            "generation_items_sha256": "8854b8f34fd271207bbdeb2030833ac4b3e437e4b092507b9ce7712cb1c990e6",
+            "ranking": [
+              0,
+              96
+            ],
+            "ranking_panel_sha256": "54ef5eca4b9262ed94745fc682e3517c5465133962545f00167e66c10aeee221"
+          }
+        },
+        "1024": {
+          "repeat": {
+            "targets": 196608,
+            "checkpoint_sha256": "47e77a74df292bfc3fe301794347e1dd97b4710a5d2e152caa2a573fcbe7e5b5",
+            "generation": {
+              "base_known": [
+                8,
+                83
+              ],
+              "unseen_known": [
+                10,
+                83
+              ],
+              "base_novel": [
+                1,
+                96
+              ],
+              "unseen_novel": [
+                2,
+                96
+              ]
+            },
+            "generation_items_sha256": "dd7c925352d16a49c70710d2e977ea915eb25b51c0896fff56cd79e403d96ac6",
+            "ranking": [
+              44,
+              96
+            ],
+            "ranking_panel_sha256": "ad2900195f8c88b9c5c2d2fc67f06a86ac6671ab5f02743e7de3cb315be6ec59"
+          },
+          "query": {
+            "targets": 196608,
+            "checkpoint_sha256": "bcfaa80e43222e357094dc28d90f3a7393e527107122ccd5b53a8f2c76f68c64",
+            "generation": {
+              "base_known": [
+                0,
+                83
+              ],
+              "unseen_known": [
+                0,
+                83
+              ],
+              "base_novel": [
+                0,
+                96
+              ],
+              "unseen_novel": [
+                0,
+                96
+              ]
+            },
+            "generation_items_sha256": "8854b8f34fd271207bbdeb2030833ac4b3e437e4b092507b9ce7712cb1c990e6",
+            "ranking": [
+              22,
+              96
+            ],
+            "ranking_panel_sha256": "54ef5eca4b9262ed94745fc682e3517c5465133962545f00167e66c10aeee221"
+          }
+        },
+        "1536": {
+          "repeat": {
+            "targets": 294912,
+            "checkpoint_sha256": "e63c41a9fa633a118eb9dbcfc43913e17f4328b76bb6db985336dbd7d55dc3d4",
+            "generation": {
+              "base_known": [
+                39,
+                83
+              ],
+              "unseen_known": [
+                42,
+                83
+              ],
+              "base_novel": [
+                11,
+                96
+              ],
+              "unseen_novel": [
+                15,
+                96
+              ]
+            },
+            "generation_items_sha256": "dd7c925352d16a49c70710d2e977ea915eb25b51c0896fff56cd79e403d96ac6"
+          },
+          "query": {
+            "targets": 294912,
+            "checkpoint_sha256": "12c842eee2c423c08fdd2f4e3e0decdded2bd5bbcae59fc77da3010036892007",
+            "generation": {
+              "base_known": [
+                1,
+                83
+              ],
+              "unseen_known": [
+                0,
+                83
+              ],
+              "base_novel": [
+                0,
+                96
+              ],
+              "unseen_novel": [
+                0,
+                96
+              ]
+            },
+            "generation_items_sha256": "8854b8f34fd271207bbdeb2030833ac4b3e437e4b092507b9ce7712cb1c990e6"
+          }
+        },
+        "2048": {
+          "repeat": {
+            "targets": 393216,
+            "checkpoint_sha256": "cffe9befad9086511e9f17b7bdcf2203554fb1b3672510f45b3c00be7dbf810f",
+            "generation": {
+              "base_known": [
+                69,
+                83
+              ],
+              "unseen_known": [
+                73,
+                83
+              ],
+              "base_novel": [
+                57,
+                96
+              ],
+              "unseen_novel": [
+                61,
+                96
+              ]
+            },
+            "generation_items_sha256": "dd7c925352d16a49c70710d2e977ea915eb25b51c0896fff56cd79e403d96ac6",
+            "ranking": [
+              89,
+              96
+            ],
+            "ranking_panel_sha256": "ad2900195f8c88b9c5c2d2fc67f06a86ac6671ab5f02743e7de3cb315be6ec59"
+          },
+          "query": {
+            "targets": 393216,
+            "checkpoint_sha256": "c4d5914bf0907cb51b0567385350470dd82688d1fd9507446343eb9fadb874fa",
+            "generation": {
+              "base_known": [
+                23,
+                83
+              ],
+              "unseen_known": [
+                22,
+                83
+              ],
+              "base_novel": [
+                6,
+                96
+              ],
+              "unseen_novel": [
+                5,
+                96
+              ]
+            },
+            "generation_items_sha256": "8854b8f34fd271207bbdeb2030833ac4b3e437e4b092507b9ce7712cb1c990e6",
+            "ranking": [
+              73,
+              96
+            ],
+            "ranking_panel_sha256": "54ef5eca4b9262ed94745fc682e3517c5465133962545f00167e66c10aeee221"
+          }
+        }
+      }
+    },
+    "47": {
+      "initial_weights_sha256": "27e08c5315b8541df7facc7010080a712399b7950c2d1b88a615825254e4658c",
+      "source_identity_sha256": "8943226ce37ad51351583086668c5b96372cf17af985cdc892e9111366d26f89",
+      "checkpoints": {
+        "512": {
+          "repeat": {
+            "targets": 98304,
+            "checkpoint_sha256": "ccd18ab3c7a61fca6a34a2b228c92d0300f4ac546d775ba01780eee970370183",
+            "generation": {
+              "base_known": [
+                20,
+                83
+              ],
+              "unseen_known": [
+                19,
+                83
+              ],
+              "base_novel": [
+                0,
+                96
+              ],
+              "unseen_novel": [
+                0,
+                96
+              ]
+            },
+            "generation_items_sha256": "dd7c925352d16a49c70710d2e977ea915eb25b51c0896fff56cd79e403d96ac6",
+            "ranking": [
+              86,
+              96
+            ],
+            "ranking_panel_sha256": "ad2900195f8c88b9c5c2d2fc67f06a86ac6671ab5f02743e7de3cb315be6ec59"
+          },
+          "query": {
+            "targets": 98304,
+            "checkpoint_sha256": "9bdac075c1b3f1572ff6f0f44cef7c9a986df582ef17ebe7947eace997236fcc",
+            "generation": {
+              "base_known": [
+                6,
+                83
+              ],
+              "unseen_known": [
+                7,
+                83
+              ],
+              "base_novel": [
+                0,
+                96
+              ],
+              "unseen_novel": [
+                0,
+                96
+              ]
+            },
+            "generation_items_sha256": "8854b8f34fd271207bbdeb2030833ac4b3e437e4b092507b9ce7712cb1c990e6",
+            "ranking": [
+              28,
+              96
+            ],
+            "ranking_panel_sha256": "54ef5eca4b9262ed94745fc682e3517c5465133962545f00167e66c10aeee221"
+          }
+        },
+        "1024": {
+          "repeat": {
+            "targets": 196608,
+            "checkpoint_sha256": "0a2c1d445ff5ec754eb6b52072810e8103da7539829a22fb023940ea8c22198d",
+            "generation": {
+              "base_known": [
+                52,
+                83
+              ],
+              "unseen_known": [
+                46,
+                83
+              ],
+              "base_novel": [
+                0,
+                96
+              ],
+              "unseen_novel": [
+                0,
+                96
+              ]
+            },
+            "generation_items_sha256": "dd7c925352d16a49c70710d2e977ea915eb25b51c0896fff56cd79e403d96ac6",
+            "ranking": [
+              91,
+              96
+            ],
+            "ranking_panel_sha256": "ad2900195f8c88b9c5c2d2fc67f06a86ac6671ab5f02743e7de3cb315be6ec59"
+          },
+          "query": {
+            "targets": 196608,
+            "checkpoint_sha256": "bd92dc25c69afcb58ce9e73effb4a3aa7fd53826c9fafb12b1353d9512d5d130",
+            "generation": {
+              "base_known": [
+                20,
+                83
+              ],
+              "unseen_known": [
+                23,
+                83
+              ],
+              "base_novel": [
+                0,
+                96
+              ],
+              "unseen_novel": [
+                0,
+                96
+              ]
+            },
+            "generation_items_sha256": "8854b8f34fd271207bbdeb2030833ac4b3e437e4b092507b9ce7712cb1c990e6",
+            "ranking": [
+              92,
+              96
+            ],
+            "ranking_panel_sha256": "54ef5eca4b9262ed94745fc682e3517c5465133962545f00167e66c10aeee221"
+          }
+        },
+        "1536": {
+          "repeat": {
+            "targets": 294912,
+            "checkpoint_sha256": "b208b6af2de43bb1a0b7e3e0de6d43c020637be9c7a33b9ee8f78eff56e8b522",
+            "generation": {
+              "base_known": [
+                59,
+                83
+              ],
+              "unseen_known": [
+                57,
+                83
+              ],
+              "base_novel": [
+                2,
+                96
+              ],
+              "unseen_novel": [
+                2,
+                96
+              ]
+            },
+            "generation_items_sha256": "dd7c925352d16a49c70710d2e977ea915eb25b51c0896fff56cd79e403d96ac6"
+          },
+          "query": {
+            "targets": 294912,
+            "checkpoint_sha256": "c55c3cf7971af0a13795ff017409c4ab2ee8b1f10721fedf78bd4a446cd260a1",
+            "generation": {
+              "base_known": [
+                23,
+                83
+              ],
+              "unseen_known": [
+                25,
+                83
+              ],
+              "base_novel": [
+                0,
+                96
+              ],
+              "unseen_novel": [
+                0,
+                96
+              ]
+            },
+            "generation_items_sha256": "8854b8f34fd271207bbdeb2030833ac4b3e437e4b092507b9ce7712cb1c990e6"
+          }
+        },
+        "2048": {
+          "repeat": {
+            "targets": 393216,
+            "checkpoint_sha256": "5d8505ccbf848f508043959ff9f5a11624491a42148fe8a9acc063b058b0b72e",
+            "generation": {
+              "base_known": [
+                59,
+                83
+              ],
+              "unseen_known": [
+                58,
+                83
+              ],
+              "base_novel": [
+                3,
+                96
+              ],
+              "unseen_novel": [
+                2,
+                96
+              ]
+            },
+            "generation_items_sha256": "dd7c925352d16a49c70710d2e977ea915eb25b51c0896fff56cd79e403d96ac6",
+            "ranking": [
+              93,
+              96
+            ],
+            "ranking_panel_sha256": "ad2900195f8c88b9c5c2d2fc67f06a86ac6671ab5f02743e7de3cb315be6ec59"
+          },
+          "query": {
+            "targets": 393216,
+            "checkpoint_sha256": "02af064e84b66837883a74f1148505e48507b910a7a8cdd56fe9f6e8cc0ab69d",
+            "generation": {
+              "base_known": [
+                31,
+                83
+              ],
+              "unseen_known": [
+                31,
+                83
+              ],
+              "base_novel": [
+                0,
+                96
+              ],
+              "unseen_novel": [
+                0,
+                96
+              ]
+            },
+            "generation_items_sha256": "8854b8f34fd271207bbdeb2030833ac4b3e437e4b092507b9ce7712cb1c990e6",
+            "ranking": [
+              95,
+              96
+            ],
+            "ranking_panel_sha256": "54ef5eca4b9262ed94745fc682e3517c5465133962545f00167e66c10aeee221"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "emitted-43": {
+    "run_id": "a660df4880644c928499ebda47d5ca27",
+    "digest": "ee446266467a3f46f209b62daf46437a95aec1de99fdd6294fd915ebedeaf09d",
+    "targets": 131072,
+    "panel_sha256": "080fbb1f42ea54c317988512c1645d3cdcb5d01b2bc87d15f139263089b68f6c",
+    "counts": {
+      "single-0:non_exhausted": {
+        "ranking": 17,
+        "generation": 18,
+        "n": 115
+      },
+      "single-1:exhausted": {
+        "ranking": 1,
+        "generation": 1,
+        "n": 2
+      },
+      "single-1:non_exhausted": {
+        "ranking": 70,
+        "generation": 70,
+        "n": 126
+      },
+      "single-0:exhausted": {
+        "ranking": 13,
+        "generation": 13,
+        "n": 13
+      }
+    }
+  },
+  "emitted-47": {
+    "run_id": "6e3ab85fc5604de8b5d5d06f6de9e88f",
+    "digest": "ab3d1e951fe59b2bae7291bbe7ac77e0cbf709ba87b2253225a0b8a34f6d4307",
+    "targets": 131072,
+    "panel_sha256": "080fbb1f42ea54c317988512c1645d3cdcb5d01b2bc87d15f139263089b68f6c",
+    "counts": {
+      "single-0:non_exhausted": {
+        "ranking": 10,
+        "generation": 10,
+        "n": 115
+      },
+      "single-1:exhausted": {
+        "ranking": 0,
+        "generation": 0,
+        "n": 2
+      },
+      "single-1:non_exhausted": {
+        "ranking": 67,
+        "generation": 67,
+        "n": 126
+      },
+      "single-0:exhausted": {
+        "ranking": 13,
+        "generation": 13,
+        "n": 13
+      }
+    }
+  },
+  "consumed-43": {
+    "run_id": "fa37337f919e4663998a9ead254411c8",
+    "digest": "dca4a8af1cf1f87b898ada366b2ced05a9ed6c94da46cc029e0760f9b8350857",
+    "targets": 131072,
+    "panel_sha256": "080fbb1f42ea54c317988512c1645d3cdcb5d01b2bc87d15f139263089b68f6c",
+    "counts": {
+      "single-0:non_exhausted": {
+        "ranking": 22,
+        "generation": 23,
+        "n": 115
+      },
+      "single-1:exhausted": {
+        "ranking": 1,
+        "generation": 1,
+        "n": 2
+      },
+      "single-1:non_exhausted": {
+        "ranking": 75,
+        "generation": 77,
+        "n": 126
+      },
+      "single-0:exhausted": {
+        "ranking": 13,
+        "generation": 13,
+        "n": 13
+      }
+    }
+  },
+  "consumed-47": {
+    "run_id": "9a51b9b50375481e9a5b80e9961a41a5",
+    "digest": "17a369ebe6f84c7d7586a4606c5e2fc8c84cae96c139ef87108b6e9f8e2e74ab",
+    "targets": 131072,
+    "panel_sha256": "080fbb1f42ea54c317988512c1645d3cdcb5d01b2bc87d15f139263089b68f6c",
+    "counts": {
+      "single-0:non_exhausted": {
+        "ranking": 13,
+        "generation": 16,
+        "n": 115
+      },
+      "single-1:exhausted": {
+        "ranking": 1,
+        "generation": 1,
+        "n": 2
+      },
+      "single-1:non_exhausted": {
+        "ranking": 78,
+        "generation": 78,
+        "n": 126
+      },
+      "single-0:exhausted": {
+        "ranking": 13,
+        "generation": 13,
+        "n": 13
+      }
+    }
+  }
+}

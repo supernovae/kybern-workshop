@@ -1,0 +1,32 @@
+{
+  "repeat": {
+    "counts": {
+      "strict_items": 35,
+      "familiar_foil_wins": 157,
+      "tied_items": 0,
+      "strict_pairs": 3,
+      "items": 192,
+      "pairs": 96
+    },
+    "checkpoint_sha256": "5d8505ccbf848f508043959ff9f5a11624491a42148fe8a9acc063b058b0b72e",
+    "panel_hashes": [
+      "1ffd3b784bd07eac97a5511701ea2407b27b083bd144847f39b2258b71c97168",
+      "c7f25dd2ac005f0d7f951b47899b9855e6b9e00b2b35e1cf008388398b6e0709"
+    ]
+  },
+  "query": {
+    "counts": {
+      "strict_items": 1,
+      "familiar_foil_wins": 191,
+      "tied_items": 3,
+      "strict_pairs": 0,
+      "items": 192,
+      "pairs": 96
+    },
+    "checkpoint_sha256": "02af064e84b66837883a74f1148505e48507b910a7a8cdd56fe9f6e8cc0ab69d",
+    "panel_hashes": [
+      "1ffd3b784bd07eac97a5511701ea2407b27b083bd144847f39b2258b71c97168",
+      "c7f25dd2ac005f0d7f951b47899b9855e6b9e00b2b35e1cf008388398b6e0709"
+    ]
+  }
+}

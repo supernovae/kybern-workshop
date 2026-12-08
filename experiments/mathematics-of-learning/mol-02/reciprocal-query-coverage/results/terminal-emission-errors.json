@@ -1,0 +1,34 @@
+{
+  "repeat-43": {
+    "rank_correct_generation_wrong": 32,
+    "wrong_visible": 0,
+    "outside_visible": 32,
+    "seen_as_training_target": 30,
+    "matched_prefix_before_underscore": 25,
+    "normal_stop": 32
+  },
+  "query-43": {
+    "rank_correct_generation_wrong": 105,
+    "wrong_visible": 0,
+    "outside_visible": 105,
+    "seen_as_training_target": 103,
+    "matched_prefix_before_underscore": 53,
+    "normal_stop": 105
+  },
+  "repeat-47": {
+    "rank_correct_generation_wrong": 158,
+    "wrong_visible": 0,
+    "outside_visible": 158,
+    "seen_as_training_target": 152,
+    "matched_prefix_before_underscore": 155,
+    "normal_stop": 158
+  },
+  "query-47": {
+    "rank_correct_generation_wrong": 190,
+    "wrong_visible": 0,
+    "outside_visible": 190,
+    "seen_as_training_target": 190,
+    "matched_prefix_before_underscore": 190,
+    "normal_stop": 190
+  }
+}
