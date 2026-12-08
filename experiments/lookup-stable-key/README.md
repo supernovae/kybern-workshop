@@ -9,6 +9,7 @@ key-to-side relationship that must be learned from examples.
 **Result:** [Both arms missed the strict transfer gate; a one-token
 neighbor edit isolated a shortcut](RESULT.md).
 [Matched follow-up: balance the candidate components](BALANCED.md).
+[Retained neural reference specimens and native replay](REFERENCE-SPECIMENS.md).
 
 ## What is held fixed
 

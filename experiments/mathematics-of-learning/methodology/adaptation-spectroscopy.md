@@ -14,6 +14,8 @@ interference), MOL-06 (memory and specialization), and MOL-09
 the current decision in [STATUS.md](../STATUS.md), reorder the
 [Learning Collider](learning-collider.md), or authorize a new run.
 
+The [retained stable-key specimens](../../lookup-stable-key/REFERENCE-SPECIMENS.md) give matched starting functions and known-source behavioral anchors for future comparisons of calculated interventions, conventional adaptation, and external memory. They do not authorize an intervention or establish a mechanism.
+
 ## Specify what is new
 
 Pin the original source, base checkpoint, and oracle for both the new

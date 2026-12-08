@@ -46,6 +46,7 @@ Open the [experiment directory](experiments/README.md) to choose a study by ques
 [Lookup order confirmation](experiments/lookup-order-confirmation/README.md) tests whether a change in training order helps one initialization and hurts another.
 [Lookup batch grouping](experiments/lookup-batch-grouping/README.md) tests a matched grouping intervention on the same corpus.
 [Stable key binding](experiments/lookup-stable-key/README.md) tests whether a small model learns a repeated arbitrary relationship and applies it to new cases.
+[Learning Collider reference specimens](experiments/lookup-stable-key/REFERENCE-SPECIMENS.md) preserve the four matched trajectories, from partial selection to reliable transfer.
 
 ## Active Experiments & Recipes
 

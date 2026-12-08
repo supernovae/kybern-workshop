@@ -6,6 +6,8 @@ weak but repeatable structure alongside the dominant signal? It does not
 imply that layers are wells, model parameters are sensor bits, or a second
 pathway is needed. Leave the active experiment and its gates unchanged.
 
+The [retained stable-key specimens](../../lookup-stable-key/REFERENCE-SPECIMENS.md) separate a strong first-component readout from complete output binding, with the source and exact answers preserved. This is a controlled readout contrast, not an established weak-fact or memory capacity result.
+
 ## What to separate
 
 | Property | Evidence to record | What it does not establish |
