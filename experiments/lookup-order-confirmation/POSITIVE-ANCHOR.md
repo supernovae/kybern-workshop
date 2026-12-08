@@ -19,11 +19,11 @@ cadence, so no intermediate weight-file equality is assumed.
 | 83 | 10 | 16 | 30 | 35 | 64 |
 | 89 | 17 | 56 | 61 | 64 | 64 |
 
-[Per-checkpoint receipts](results/positive-anchor.json). The replay rules
-out a public-recipe, save-cadence or scoring-panel mismatch as the
-explanation for why this *old* gain was absent from the new eight-cell
-contrast. It does not distinguish initialization from the two different
-pairs of data schedules, or establish that chronology alone caused it.
+[Per-checkpoint receipts](results/positive-anchor.json). The archived
+gain does not require the old recipe, save cadence or scoring panel.
+The replay only establishes that for this start and these two orders.
+It does not separate initialization from schedule choice in the new
+contrast or establish that chronology alone caused the gain.
 
 ## Reproduce
 
