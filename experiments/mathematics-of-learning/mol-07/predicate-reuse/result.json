@@ -1,0 +1,107 @@
+{
+  "panel_sha256": "b9b07b6445fe07c6e1f1b76a8475071f5275bd74c1d839602e677960584d0ad0",
+  "runs": {
+    "43": {
+      "cells": {
+        "00": {
+          "both_atomics": 48,
+          "direct_invalid": 0,
+          "direct_joint": 48,
+          "joint_given_both_predicted_atomics_correct": 48,
+          "predicted_AND": 48,
+          "project_then_AND": 48,
+          "total": 48
+        },
+        "01": {
+          "both_atomics": 0,
+          "direct_invalid": 0,
+          "direct_joint": 48,
+          "joint_given_both_predicted_atomics_correct": 0,
+          "predicted_AND": 48,
+          "project_then_AND": 48,
+          "total": 48
+        },
+        "10": {
+          "both_atomics": 0,
+          "direct_invalid": 0,
+          "direct_joint": 48,
+          "joint_given_both_predicted_atomics_correct": 0,
+          "predicted_AND": 48,
+          "project_then_AND": 48,
+          "total": 48
+        },
+        "11": {
+          "both_atomics": 0,
+          "direct_invalid": 0,
+          "direct_joint": 0,
+          "joint_given_both_predicted_atomics_correct": 0,
+          "predicted_AND": 0,
+          "project_then_AND": 48,
+          "total": 48
+        }
+      },
+      "checkpoint_sha256": "c13f59fb27e7765102f58c8baa34df42cd7186379ed9376a1d6add06864f50ee",
+      "equal-total-ones": {
+        "0011": 12,
+        "0101": 0,
+        "1100": 12
+      },
+      "native_report_sha256": "f5c62c94a3dc0ac007ee9030b8be5012321ff7f38e29877e283d077102a41e1d",
+      "standalone_correct": 48,
+      "standalone_total": 48,
+      "strict_all16": 0,
+      "tickets": 12
+    },
+    "47": {
+      "cells": {
+        "00": {
+          "both_atomics": 48,
+          "direct_invalid": 0,
+          "direct_joint": 24,
+          "joint_given_both_predicted_atomics_correct": 24,
+          "predicted_AND": 48,
+          "project_then_AND": 38,
+          "total": 48
+        },
+        "01": {
+          "both_atomics": 0,
+          "direct_invalid": 0,
+          "direct_joint": 4,
+          "joint_given_both_predicted_atomics_correct": 0,
+          "predicted_AND": 48,
+          "project_then_AND": 28,
+          "total": 48
+        },
+        "10": {
+          "both_atomics": 0,
+          "direct_invalid": 0,
+          "direct_joint": 25,
+          "joint_given_both_predicted_atomics_correct": 0,
+          "predicted_AND": 48,
+          "project_then_AND": 28,
+          "total": 48
+        },
+        "11": {
+          "both_atomics": 0,
+          "direct_invalid": 0,
+          "direct_joint": 43,
+          "joint_given_both_predicted_atomics_correct": 0,
+          "predicted_AND": 0,
+          "project_then_AND": 48,
+          "total": 48
+        }
+      },
+      "checkpoint_sha256": "fb1ab13047f8f8057b029f0e966b3cedaaa2dbfe42ebe0b8c9eb21cbdea6d5e8",
+      "equal-total-ones": {
+        "0011": 12,
+        "0101": 8,
+        "1100": 0
+      },
+      "native_report_sha256": "d225ca7305222935f80cf75bb7ef597910906c206f424fe4d747412a0e42ea5a",
+      "standalone_correct": 38,
+      "standalone_total": 48,
+      "strict_all16": 0,
+      "tickets": 12
+    }
+  }
+}
