@@ -108,6 +108,7 @@ p=Path("work/composition-preflight")
    "adjacent_seed_overlap_witness":"127 epoch 1 = 128 epoch 0","design":design},indent=2)+"\n")
 np.savez_compressed(p/"draft-orders.npz",grouped=np.asarray(grouped,dtype="<i8"),interleaved=np.asarray(interleaved,dtype="<i8"))
 print(json.dumps({"native_counts":{s:[v["same_block_pairs"] for v in pair] for s,pair in stats.items()},"design":design},indent=2))
+PY
 ~~~
 
 ## Materialize and verify what the trainer sees
@@ -184,6 +185,7 @@ windows=range(64*32,1872*32,32)
 contract["same_input_token_histogram_updates"]=sum(np.array_equal(np.sort(xx[a[s:s+32]].ravel()),np.sort(xx[z[s:s+32]].ravel())) for s in windows)
 contract["same_nonpadding_input_tokens_updates"]=sum(np.count_nonzero(xx[a[s:s+32]])==np.count_nonzero(xx[z[s:s+32]]) for s in windows)
 (o/"input-contract.json").write_text(json.dumps(contract,indent=2,default=int)+"\n")
+PY
 ~~~
 
 The resulting `work/co-batch/input-contract.json` must match the
