@@ -110,3 +110,6 @@ both tag values. At least 58/64 endpoint quads **in both runs** qualifies
 this interface for further evidence-channel tests. No weak, rare or
 absent hint models are planned for this check. A failure leaves the
 neural interface unqualified; it does not contradict the source math.
+
+Both starts passed; see the [results and exact native
+replay](rare-evidence-positive-result.md).

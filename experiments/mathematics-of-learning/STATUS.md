@@ -1,6 +1,6 @@
 # Current research status
 
-## Active decision: stop the lookup optimizer-proxy branch
+## Active question: can a learned rare relationship beat a common shortcut?
 
 The [batch-grouping pilot](../lookup-batch-grouping/RESULT.md) found
 earlier and lasting learning on the selected assay. On the two starts
@@ -16,12 +16,23 @@ optimizer or norm sweep on this evidence. Retain the demonstrated
 chronology and grouping effects separately.
 
 The [rare-evidence source](methodology/rare-evidence-calibration.md)
-now passes the exact oracle and native packing checks. It separates
-hint availability from reliability, not whether a stable rare fact
-survives in weights. The next neural check, if used, is a conventional
-always-reliable positive control with enough fresh candidate families
-to show exact learned lookup. Do not run the noisy or rare arms until
-that control qualifies; no GPU run was started for source calibration.
+passed the exact oracle and native packing checks. Its
+[reliable-hint positive](methodology/rare-evidence-positive-result.md)
+passed in both ROCm starts: 64/64 strict quads by update 1,024 and again
+at 1,536. This qualifies visible cue use. Keep these endpoints as
+controls; neither their success nor the source oracle measures a
+rare relationship stored in weights.
+
+**Next discriminant:** Materialize a stable, balanced key-to-side mapping
+that can be learned only from repeated observations of the key, and a
+matched control in which the key has no stable mapping. Change the
+candidate pair across observations and hold out whole candidate
+contexts. Audit that keys, surface forms and response marginals alone
+cannot leak the answer. Require an ordinary-frequency binding control
+before testing rare keys against the common default. Count distinct
+observations separately from replay and report both exception recall
+and untouched ordinary lookup. Defer noisy visible-hint training; it
+would answer a calibration question rather than this one.
 
 ## Earlier lookup and predicate results
 

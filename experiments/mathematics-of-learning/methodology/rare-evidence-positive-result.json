@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "frozen_commit": "fa2f348b9fb1a37170646aefca0f3e4b46225e3f",
+  "protocol_sha256": "3b5b0f378a1d2f2cbabfab3bc801c24ff4872a207274fbbb9c9071cb592b67dc",
+  "starts": {
+    "271": [
+      {
+        "step": 512,
+        "applied_targets": 98304,
+        "items": 250,
+        "strict_quads": 61,
+        "checkpoint_sha256": "a1a7b129edba5eab61a8e4bd26038b466bd576aa13d2ef6b6dc48befac35bb37",
+        "score_sha256": "bd72a45fa20736fbe99470128daddcdfaf7ac68fccafe5678c535c1b1359d813"
+      },
+      {
+        "step": 1024,
+        "applied_targets": 196608,
+        "items": 256,
+        "strict_quads": 64,
+        "checkpoint_sha256": "e1733b6a4c10d0ef9f1d3b20038fd76c4145945fa6ea63e3b76e0b8352de4b91",
+        "score_sha256": "a3ebc52253e57e7be8178eef456d75657132fba8c672741b91787b75b6cb3871"
+      },
+      {
+        "step": 1536,
+        "applied_targets": 294912,
+        "items": 256,
+        "strict_quads": 64,
+        "checkpoint_sha256": "18af07faba019b57e1041d029c47919d9ef667d235a1e1a82a697537adc51746",
+        "score_sha256": "e0b2a0af86b999f2c10dc70875489371fd539e3516ca2a58b0818caebcf7c7cf"
+      }
+    ],
+    "277": [
+      {
+        "step": 512,
+        "applied_targets": 98304,
+        "items": 178,
+        "strict_quads": 26,
+        "checkpoint_sha256": "85fe7241c52c887e124a25f1f751e886f31d7af0a4d37de8bdf528c1e4129ccb",
+        "score_sha256": "1acf0202b414a6f4bac4e4aa269bb741dfb8a159f5e697a5ab0eefa59fb8fdd2"
+      },
+      {
+        "step": 1024,
+        "applied_targets": 196608,
+        "items": 256,
+        "strict_quads": 64,
+        "checkpoint_sha256": "b10b8bcf3f75d3f0dcaaa226ddf53114bab732ad299e1f02a534ff35bbeb3aa0",
+        "score_sha256": "ffbb2f93f5b9260fd72639e68f18a0b3ccb63b117f7017103f5ead8b7c159bfc"
+      },
+      {
+        "step": 1536,
+        "applied_targets": 294912,
+        "items": 256,
+        "strict_quads": 64,
+        "checkpoint_sha256": "0c51372860b8284ee0978610a4ae960fb6f7e14ae67d963212ceda97a3f64335",
+        "score_sha256": "43d254d8f3964541ca74c8711b498ff584e02b12c48499725b5f7f706a5f2c5a"
+      }
+    ]
+  },
+  "positive_control_qualified": true
+}
