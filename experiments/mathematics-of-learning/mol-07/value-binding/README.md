@@ -92,8 +92,8 @@ The low calibration score mixes two kinds of inputs. Only 21 of
 96 canonical calibration option orders were actually used in training.
 With the [exact trained option orders](eval/exact-seen-order.decisions.jsonl),
 the model got **96/96** in both cyclic orders. When the same familiar
-values and option orders were kept but assigned to
-[new keys](eval/known-values-novel-map.decisions.jsonl), it got **3/32**
+values and option orders were kept but reassigned among
+[the same keys](eval/known-values-novel-map.decisions.jsonl), it got **3/32**
 in both orders. That isolates failure on fresh bindings without
 requiring any novel value spelling. The assay did not qualify;
 additional steps or model size are not justified by this result.
@@ -105,3 +105,64 @@ tokenizer as above, then use `klab data prepare positive-b70.yaml`
 and `klab train positive-b70.yaml --require-prepared --run-id binding-positive-43 --runtime "$XPU_RUNTIME"`.
 Run the same native decision eval on each diagnostic declaration and
 checkpoint. This is a letter-selection result, not free-emission evidence.
+
+## Does seeing four times as many worlds help at fixed exposure?
+
+The expanded arm used the original 32 worlds plus 96 new ones (384
+versus 1,536 rendered training rows). It shared byte-identical
+initial weights and validation inputs with the 32-world arm, the
+same tokenizer, seed, 9.79M-parameter model, GPU and optimizer
+schedule, and 128 supervised targets per update. This trades repeat
+exposure for coverage; it does not estimate the effect of more
+distinct worlds at an unchanged repeat count.
+
+| Applied targets | 32 worlds: held-out items /96 | 128 worlds: held-out items /96 | Complete held-out groups /32 (32 vs. 128 worlds) |
+| ---: | ---: | ---: | ---: |
+| 32,768 | 3 | 0 | 0 vs. 0 |
+| 65,536 | 10 | 0 | 0 vs. 0 |
+| 131,072 | 13 | 8 | 0 vs. 0 |
+
+All entries require correctness in both tested option orders.
+At the endpoint the expanded arm got 50/96 on exact trained forms,
+versus 96/96 for the smaller pool; all 96 forms were present in both
+training sets. On the 32 familiar-value rebindings it got 0/32
+versus 3/32. Wider coverage at this fixed budget did not qualify the
+assay or accelerate held-out acquisition for this seed. It also
+weakened recall of the original forms. This does not establish that
+diversity hurts learning generally, or a capacity floor.
+
+**Decision:** Close this calibration branch. Do not sweep size,
+duration or diversity on this assay without a new basis for a
+learnable control. Keep exact lookup and novel binding separate
+when assessing a model; a successful typed lookup can also be
+implemented without training.
+
+[Exact expanded training cases](eval/calibration-128.decisions.jsonl) |
+[Matched trajectory and checkpoint receipt](results/world-coverage-43.json)
+
+After training the tokenizer from the original calibration stream
+as above, run from this directory:
+
+```bash
+klab data prepare-decisions --train eval/calibration-128.decisions.jsonl \
+  --validation eval/development.decisions.jsonl --seed 17 \
+  --rotate-train-options --output work/decision-chat-128
+klab data prepare positive-128-b70.yaml
+klab train positive-128-b70.yaml --require-prepared \
+  --run-id binding-128-worlds-43 --runtime "$XPU_RUNTIME"
+for step in 00000256 00000512 00001024; do
+  CHECKPOINT=$(find "$PWD/work/runs/binding-128-worlds-43/checkpoints" \
+    -name "step_${step}_*" -type d -print -quit)
+  klab checkpoint verify "$CHECKPOINT" --json
+  klab eval binding-128-worlds-43 --runs-dir "$PWD/work/runs" \
+    --checkpoint "$CHECKPOINT" --backend cpu \
+    --decisions eval/development.decisions.jsonl > "work/development-$step.json"
+done
+```
+
+To reproduce both-order scores, compare the unique maximum in each
+of the two probability maps against the declared option. Near-ties
+(relative tolerance 1e-8, absolute tolerance 1e-10) fail. A complete
+group requires its base, decisive and sham rows to all pass. The CPU
+smoke above verifies the pipeline; these results are measured on the
+B70 training runtime, not claimed as a bitwise CPU replay.
