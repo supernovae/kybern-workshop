@@ -1,0 +1,18 @@
+{
+  "exact-seen-order": {
+    "original_correct": 96,
+    "rotated_correct": 96,
+    "both_orders": 96,
+    "items": 96,
+    "checkpoint_sha256": "35ec836c124a27b28f627ecc4e712ec39cb57f72d786f005bd83158fab180f78",
+    "eval_sha256": "5dfb01ded8eb2a3bc6bbefcbdc0644e98810eedc7c6308b48d91138f06b72e51"
+  },
+  "known-values-novel-map": {
+    "original_correct": 6,
+    "rotated_correct": 3,
+    "both_orders": 3,
+    "items": 32,
+    "checkpoint_sha256": "35ec836c124a27b28f627ecc4e712ec39cb57f72d786f005bd83158fab180f78",
+    "eval_sha256": "68ff4c17be622f1aee276d3f18d4108f94df26d5e0b996edf3f58929b28a7a2d"
+  }
+}

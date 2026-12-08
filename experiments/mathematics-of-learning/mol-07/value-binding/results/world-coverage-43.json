@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "seed": 43,
+  "model_parameters": 9785472,
+  "training": "one Intel Arc Pro B70, BF16",
+  "gate": {
+    "both_orders_items": 77,
+    "complete_groups_both_orders": 24
+  },
+  "arms": {
+    "32": {
+      "worlds": 32,
+      "rendered_training_rows": 384,
+      "training_render_sha256": "3221e0a0e459e29dba362fc0e52c231f4610c434b8d47795115573e4b76eca0a",
+      "validation_render_sha256": "c1459186430e50c5af4f0eb34c031e10fb14d943c9d09d77c42762b44547f4e3",
+      "trajectory": [
+        {
+          "step": 256,
+          "checkpoint_verified": true,
+          "calibration": {
+            "targets": 32768,
+            "checkpoint_sha256": "87c79620ac4a7bc45ecb60094632b8cf51d83912e27fe6d8c622cfab27073b35",
+            "items": 96,
+            "groups": 32,
+            "normal": 33,
+            "rotated": 35,
+            "both_orders": 19,
+            "option_winner_changed": 48,
+            "complete_groups_both_orders": 0
+          },
+          "development": {
+            "targets": 32768,
+            "checkpoint_sha256": "87c79620ac4a7bc45ecb60094632b8cf51d83912e27fe6d8c622cfab27073b35",
+            "items": 96,
+            "groups": 32,
+            "normal": 20,
+            "rotated": 20,
+            "both_orders": 3,
+            "option_winner_changed": 85,
+            "complete_groups_both_orders": 0
+          }
+        },
+        {
+          "step": 512,
+          "checkpoint_verified": true,
+          "calibration": {
+            "targets": 65536,
+            "checkpoint_sha256": "c3ebe72034e69bdba6ab95fd5d27085f481474a0f2f8297dc36a847f6cd51dbc",
+            "items": 96,
+            "groups": 32,
+            "normal": 48,
+            "rotated": 52,
+            "both_orders": 41,
+            "option_winner_changed": 31,
+            "complete_groups_both_orders": 0
+          },
+          "development": {
+            "targets": 65536,
+            "checkpoint_sha256": "c3ebe72034e69bdba6ab95fd5d27085f481474a0f2f8297dc36a847f6cd51dbc",
+            "items": 96,
+            "groups": 32,
+            "normal": 31,
+            "rotated": 22,
+            "both_orders": 10,
+            "option_winner_changed": 65,
+            "complete_groups_both_orders": 0
+          }
+        },
+        {
+          "step": 1024,
+          "checkpoint_verified": true,
+          "calibration": {
+            "targets": 131072,
+            "checkpoint_sha256": "35ec836c124a27b28f627ecc4e712ec39cb57f72d786f005bd83158fab180f78",
+            "items": 96,
+            "groups": 32,
+            "normal": 47,
+            "rotated": 51,
+            "both_orders": 37,
+            "option_winner_changed": 37,
+            "complete_groups_both_orders": 1
+          },
+          "development": {
+            "targets": 131072,
+            "checkpoint_sha256": "35ec836c124a27b28f627ecc4e712ec39cb57f72d786f005bd83158fab180f78",
+            "items": 96,
+            "groups": 32,
+            "normal": 31,
+            "rotated": 28,
+            "both_orders": 13,
+            "option_winner_changed": 64,
+            "complete_groups_both_orders": 0
+          }
+        }
+      ]
+    },
+    "128": {
+      "worlds": 128,
+      "rendered_training_rows": 1536,
+      "training_render_sha256": "877b034bd7cfb7de2dc9bd2504487414c2d1e49d35689bd4bec1e14dc382be83",
+      "validation_render_sha256": "c1459186430e50c5af4f0eb34c031e10fb14d943c9d09d77c42762b44547f4e3",
+      "trajectory": [
+        {
+          "step": 256,
+          "checkpoint_verified": true,
+          "calibration": {
+            "targets": 32768,
+            "checkpoint_sha256": "a2d0a4f596401c3ddc283bfd14493d3ac4bc89c3022891288f98859e194e8492",
+            "items": 96,
+            "groups": 32,
+            "normal": 32,
+            "rotated": 12,
+            "both_orders": 0,
+            "option_winner_changed": 96,
+            "complete_groups_both_orders": 0
+          },
+          "development": {
+            "targets": 32768,
+            "checkpoint_sha256": "a2d0a4f596401c3ddc283bfd14493d3ac4bc89c3022891288f98859e194e8492",
+            "items": 96,
+            "groups": 32,
+            "normal": 20,
+            "rotated": 14,
+            "both_orders": 0,
+            "option_winner_changed": 96,
+            "complete_groups_both_orders": 0
+          }
+        },
+        {
+          "step": 512,
+          "checkpoint_verified": true,
+          "calibration": {
+            "targets": 65536,
+            "checkpoint_sha256": "3fcf05c79c7c5ed7aad8bbee8d2dd79236f94221147f7cadba2851303f4f30c4",
+            "items": 96,
+            "groups": 32,
+            "normal": 26,
+            "rotated": 26,
+            "both_orders": 0,
+            "option_winner_changed": 96,
+            "complete_groups_both_orders": 0
+          },
+          "development": {
+            "targets": 65536,
+            "checkpoint_sha256": "3fcf05c79c7c5ed7aad8bbee8d2dd79236f94221147f7cadba2851303f4f30c4",
+            "items": 96,
+            "groups": 32,
+            "normal": 36,
+            "rotated": 26,
+            "both_orders": 0,
+            "option_winner_changed": 96,
+            "complete_groups_both_orders": 0
+          }
+        },
+        {
+          "step": 1024,
+          "checkpoint_verified": true,
+          "calibration": {
+            "targets": 131072,
+            "checkpoint_sha256": "a8d7791a8b83a527d39931a189a3eeb531731bbe053d396ebd30bc2e092674e1",
+            "items": 96,
+            "groups": 32,
+            "normal": 42,
+            "rotated": 41,
+            "both_orders": 20,
+            "option_winner_changed": 59,
+            "complete_groups_both_orders": 0
+          },
+          "development": {
+            "targets": 131072,
+            "checkpoint_sha256": "a8d7791a8b83a527d39931a189a3eeb531731bbe053d396ebd30bc2e092674e1",
+            "items": 96,
+            "groups": 32,
+            "normal": 23,
+            "rotated": 23,
+            "both_orders": 8,
+            "option_winner_changed": 73,
+            "complete_groups_both_orders": 0
+          }
+        }
+      ]
+    }
+  },
+  "initial_weights_sha256": "9e433b36f797cf1db2287ff3d1e67fa18645d5a499408ace87c1ef2d9267ead3",
+  "tokenizer_sha256": "af10bd182c5535b685ea499e2e192a7fa289f778721d5279fb32df6387c2601f",
+  "model_lab_source_identity_sha256": "8943226ce37ad51351583086668c5b96372cf17af985cdc892e9111366d26f89",
+  "expanded_endpoint_diagnostics": {
+    "exact-seen-order": {
+      "targets": 131072,
+      "checkpoint_sha256": "a8d7791a8b83a527d39931a189a3eeb531731bbe053d396ebd30bc2e092674e1",
+      "items": 96,
+      "groups": 32,
+      "normal": 75,
+      "rotated": 65,
+      "both_orders": 50,
+      "option_winner_changed": 42,
+      "complete_groups_both_orders": 6
+    },
+    "known-values-novel-map": {
+      "targets": 131072,
+      "checkpoint_sha256": "a8d7791a8b83a527d39931a189a3eeb531731bbe053d396ebd30bc2e092674e1",
+      "items": 32,
+      "groups": 32,
+      "normal": 2,
+      "rotated": 3,
+      "both_orders": 0,
+      "option_winner_changed": 20,
+      "complete_groups_both_orders": 0
+    }
+  },
+  "decision": "Neither arm qualified. Close this binding calibration branch; no scale or architecture conclusion."
+}
