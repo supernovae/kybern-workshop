@@ -20,6 +20,84 @@ Use this index for conclusions that change a decision. Keep detailed measurement
 | MOL-07-L01 | In the retained inequality probe, identifying the requested operands was a bottleneck before composition could be tested. Preserving the trained atomic prompt restored both atomics to 192/192 worlds in seed 43; seed 47 did not qualify standalone. Exact projection plus AND is not learned conjunction. | [Predicate reuse and format control](mol-07/predicate-reuse/README.md#keep-the-trained-atomic-prompt-format) | Qualify single decisions and in-context operand selection before attributing failures to composition. Use a fresh capacity-trained control for confirmation. |
 | MOL-08-L01 | In a learned lookup, hiding the queried value rather than a neighbor reduced confidence, even with both candidate strings present elsewhere. The frozen margin policy missed the harder rejection gate in one seed. | [Lookup selectivity](mol-08/lookup-selectivity/README.md) | Keep as a positive control. Use exact binding where available; do not ship a generic confidence cutoff or train another lookup variant by default. |
 
+## Learning paths and readout limits
+
+- **Lookup crossover (pilot).** At equal corpus and endpoint budget, the
+  same order switch moved fresh novel strict scores 64→8/64 for one
+  initialization and 37→64/64 for another. Familiar scores were near
+  ceiling. These were fresh prompts on the same four trained models,
+  not independent trajectory evidence.
+  [Pilot](../lookup-learning-order/RESULT.md) ·
+  [Crossed confirmation](../lookup-order-confirmation/README.md).
+- **Order sensitivity replicated; sign reversal did not.** New starts
+  at equal exposure changed by −1, −41, −38 and +2 strict novel pairs
+  out of 64 after the same order switch. The preset threshold needed
+  a +7 as well as a −7. An exact same-cell ROCm replay checked repeatability;
+  a separate B70 pair gave a much smaller drop than its matched ROCm
+  comparison. Start 103's eventual winner also had worse loss and worse
+  exact behavior at update 512. Do not choose an early training path
+  from a single loss/behavior snapshot or treat devices as exchangeable.
+  [Confirmation and replay](../lookup-order-confirmation/RESULT.md).
+- **A selected old order contrast replays from public inputs.** For
+  start 79, both order-specific final weights and answers exactly match
+  the original endpoints, including the 35→64/64 novel gain. Public
+  reconstruction and the new save cadence reproduce that old effect;
+  this is not evidence about its frequency across unseen starts.
+  [Positive anchor](../lookup-order-confirmation/POSITIVE-ANCHOR.md).
+- **The same applied schedule swap can reverse across selected starts.**
+  The reciprocal ROCm matrix gave +25 and −41 novel exact pairs out of
+  64 for order 113→127, while 83→89 helped both starts. Familiar
+  performance stayed 64/64. This confirms an interaction on these
+  controls, not its frequency across starting weights or its mechanism.
+  [Reciprocal test](../lookup-order-confirmation/SCHEDULE-BRIDGE.md).
+- **Intact optimizer batches can produce opposite outcomes when moved.**
+  With batch membership, within-window exposures, and warmup fixed,
+  a shared batch permutation moved novel pairs by +37 and −63 at the
+  two selected starts, with familiar controls at 64/64. Reference
+  repacking preserved byte-for-byte checkpoints. The intervention
+  still allowed batch-specific learning-rate placement to change;
+  no optimizer-state mechanism has yet been identified.
+  [Chronology test](../lookup-order-confirmation/CHRONOLOGY-RESULT.md).
+- **Position-dependent learning rates are not necessary for chronology.**
+  At the same start and with the same two batch streams, the permutation
+  changed novel exact pairs by +37 under cosine decay, but −31 with a
+  flat rate after warmup. Flat-rate familiar scores were 64/64 and
+  63/64. Do not promote either batch order as a universal curriculum;
+  next test whether switching order late in training can recover the
+  held-out behavior.
+  [Flat-rate control](../lookup-order-confirmation/FLAT-LR-RESULT.md).
+- **The halfway switch did not rescue the weaker lookup path.**
+  At the same start and flat rate, changing only the second-half
+  chronology produced 61/64 versus the 64/64 reference-start control
+  and 30/64 versus the 33/64 reordered-start control. Midpoint
+  weights, optimizer state and receipts matched the proper controls.
+  Test whether an early readout can pick an order on untouched
+  starts rather than relying on this late switch.
+  [Midpoint comparison](../lookup-order-confirmation/MIDPOINT-RESULT.md).
+- **An early, simpler baseline beat the full-answer margin.** Across
+  four new starts with the same two flat-rate batch streams, novel
+  effects were +39, −4, −49 and −7 out of 64. Lower weight movement
+  from update 512 to 1,024 missed zero better-endpoint pairs across
+  the three informative starts, versus seven for the exhaustive margin
+  and 88 for ordinary loss. The margin failed its gate. The weight
+  signal is a candidate to verify on unseen schedules, not a mechanism
+  or a compute-efficiency claim.
+  [Early-choice result](../lookup-order-confirmation/EARLY-CHOICE-RESULT.md).
+- **Early weight movement broke on an independent shuffle.** All four
+  paired contrasts qualified and both exact panels agreed on the
+  winner for each start. Lower displacement selected three wrong
+  winners on each panel and lost 63 novel pairs versus 30/35 for
+  always using the reference. The cheaper predictor failed; the
+  chronology effect itself survived. Close the norm-selection branch
+  rather than fitting a new proxy to these endpoints.
+  [Confirmation](../lookup-order-confirmation/DISPLACEMENT-RESULT.md).
+- **Foils distinguish ranking from expression.** On the frozen MOL-02
+  seed-47 endpoints, adding familiar values absent from the prompt
+  collapsed strict ranking from 93→3/96 (repeat) and 95→0/96
+  (second query). The correct answer is usually outranked in the larger
+  set, so greedy decoding alone cannot account for the gap.
+  [MOL-02](mol-02/reciprocal-query-coverage/README.md#can-the-novel-answer-beat-familiar-completions).
+
 ## Learnability watchlist
 
 Measure the boundary for a specified task, representation, architecture and

@@ -1,0 +1,22 @@
+{
+  "101-113": {
+    "step": 4096,
+    "checkpoint_sha256": "b5229cf9a42cd93f1886419fbe0bd7aac11558044cbae09ba0758bddde6892fb",
+    "panel_sha256": "835cb956072fb34abe4485271f1125e041d1646db6c8b81d78c7346833e9edfa",
+    "cases": 100,
+    "correct_answer_outranks_actual": 1,
+    "actual_outranks_correct": 99,
+    "ties": 0,
+    "median_correct_minus_actual": -3.4456054583217357
+  },
+  "101-127": {
+    "step": 4096,
+    "checkpoint_sha256": "a95a213bc515e7576ac1e034fa20d26b0a070619c49ee634551e56d18a41426e",
+    "panel_sha256": "0f2d9f7a274139b1424f1b3f7bdbde5818104a4a38fad3e312e7ea685a86900e",
+    "cases": 116,
+    "correct_answer_outranks_actual": 0,
+    "actual_outranks_correct": 116,
+    "ties": 0,
+    "median_correct_minus_actual": -1.2484374928288162
+  }
+}

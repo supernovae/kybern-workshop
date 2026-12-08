@@ -1,0 +1,11 @@
+{
+  "answer_sha256": "9beee9185237e7b8ed38c34a879bd6e706763f7fa09eddbd87f6e3ae4ea96538",
+  "pair_sha256": "ce5f76f728150bfb696b89b95c52eb8b2e503b4ac5d3caf8e36458352c3fa12d",
+  "gate_sha256": "a35ef8fedf0b765fbf92385c58f0ed68c00446cd6db26f66b90ed44cc7f9f038",
+  "train_sha256": "f688f6142c5496e1c23d89660c083f02ffc1cf17b1ea112c413f9bf79a8d2a0a",
+  "old_panel_sha256": "103de0be15e4a9c2057fdfc9647cff4c462e53bdb6118b61ca4dfe33368183c0",
+  "training_prompt_overlap": 0,
+  "old_panel_prompt_overlap": 0,
+  "cases": 256,
+  "pairs": 128
+}

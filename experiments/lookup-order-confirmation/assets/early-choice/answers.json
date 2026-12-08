@@ -1,0 +1,1160 @@
+{
+  "items": [
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-0-0-a",
+      "kind": "text",
+      "prompt": ">>> a = 'h_t'\n>>> b = 'f_q'\n>>> c = 'c_m'\n>>> d = 'e_q'\n>>> a\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-0-0-b",
+      "kind": "text",
+      "prompt": ">>> a = 'c_m'\n>>> b = 'f_q'\n>>> c = 'h_t'\n>>> d = 'e_q'\n>>> a\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_q'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-0-1-a",
+      "kind": "text",
+      "prompt": ">>> a = 'e_q'\n>>> b = 'f_r'\n>>> c = 'h_t'\n>>> d = 'g_r'\n>>> a\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-0-1-b",
+      "kind": "text",
+      "prompt": ">>> a = 'g_r'\n>>> b = 'f_r'\n>>> c = 'h_t'\n>>> d = 'e_q'\n>>> a\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_m'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-1-0-a",
+      "kind": "text",
+      "prompt": ">>> a = 'h_t'\n>>> b = 'b_m'\n>>> c = 'c_n'\n>>> d = 'f_q'\n>>> b\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-1-0-b",
+      "kind": "text",
+      "prompt": ">>> a = 'b_m'\n>>> b = 'h_t'\n>>> c = 'c_n'\n>>> d = 'f_q'\n>>> b\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-1-1-a",
+      "kind": "text",
+      "prompt": ">>> a = 'h_s'\n>>> b = 'c_m'\n>>> c = 'g_r'\n>>> d = 'b_w'\n>>> b\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-1-1-b",
+      "kind": "text",
+      "prompt": ">>> a = 'h_s'\n>>> b = 'g_r'\n>>> c = 'c_m'\n>>> d = 'b_w'\n>>> b\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_n'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-2-0-a",
+      "kind": "text",
+      "prompt": ">>> a = 'b_w'\n>>> b = 'f_q'\n>>> c = 'c_n'\n>>> d = 'g_s'\n>>> c\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_w'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-2-0-b",
+      "kind": "text",
+      "prompt": ">>> a = 'c_n'\n>>> b = 'f_q'\n>>> c = 'b_w'\n>>> d = 'g_s'\n>>> c\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_w'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-2-1-a",
+      "kind": "text",
+      "prompt": ">>> a = 'f_q'\n>>> b = 'c_m'\n>>> c = 'a_w'\n>>> d = 'e_q'\n>>> c\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_q'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-2-1-b",
+      "kind": "text",
+      "prompt": ">>> a = 'a_w'\n>>> b = 'c_m'\n>>> c = 'f_q'\n>>> d = 'e_q'\n>>> c\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-3-0-a",
+      "kind": "text",
+      "prompt": ">>> a = 'h_s'\n>>> b = 'd_p'\n>>> c = 'c_n'\n>>> d = 'g_r'\n>>> d\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_p'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-3-0-b",
+      "kind": "text",
+      "prompt": ">>> a = 'h_s'\n>>> b = 'g_r'\n>>> c = 'c_n'\n>>> d = 'd_p'\n>>> d\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_n'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-3-1-a",
+      "kind": "text",
+      "prompt": ">>> a = 'b_w'\n>>> b = 'h_s'\n>>> c = 'f_r'\n>>> d = 'c_n'\n>>> d\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-0-3-1-b",
+      "kind": "text",
+      "prompt": ">>> a = 'b_w'\n>>> b = 'h_s'\n>>> c = 'c_n'\n>>> d = 'f_r'\n>>> d\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-0-0-a",
+      "kind": "text",
+      "prompt": ">>> p = 'f_r'\n>>> q = 'g_s'\n>>> r = 'h_s'\n>>> s = 'e_q'\n>>> p\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_s'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-0-0-b",
+      "kind": "text",
+      "prompt": ">>> p = 'h_s'\n>>> q = 'g_s'\n>>> r = 'f_r'\n>>> s = 'e_q'\n>>> p\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_t'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-0-1-a",
+      "kind": "text",
+      "prompt": ">>> p = 'a_t'\n>>> q = 'h_t'\n>>> r = 'b_m'\n>>> s = 'e_q'\n>>> p\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-0-1-b",
+      "kind": "text",
+      "prompt": ">>> p = 'h_t'\n>>> q = 'a_t'\n>>> r = 'b_m'\n>>> s = 'e_q'\n>>> p\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_n'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-1-0-a",
+      "kind": "text",
+      "prompt": ">>> p = 'c_n'\n>>> q = 'd_n'\n>>> r = 'b_m'\n>>> s = 'a_t'\n>>> q\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_n'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-1-0-b",
+      "kind": "text",
+      "prompt": ">>> p = 'd_n'\n>>> q = 'c_n'\n>>> r = 'b_m'\n>>> s = 'a_t'\n>>> q\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-1-1-a",
+      "kind": "text",
+      "prompt": ">>> p = 'g_r'\n>>> q = 'c_m'\n>>> r = 'e_p'\n>>> s = 'f_q'\n>>> q\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_q'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-1-1-b",
+      "kind": "text",
+      "prompt": ">>> p = 'g_r'\n>>> q = 'f_q'\n>>> r = 'e_p'\n>>> s = 'c_m'\n>>> q\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-2-0-a",
+      "kind": "text",
+      "prompt": ">>> p = 'g_s'\n>>> q = 'a_t'\n>>> r = 'c_m'\n>>> s = 'h_t'\n>>> r\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_s'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-2-0-b",
+      "kind": "text",
+      "prompt": ">>> p = 'c_m'\n>>> q = 'a_t'\n>>> r = 'g_s'\n>>> s = 'h_t'\n>>> r\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-2-1-a",
+      "kind": "text",
+      "prompt": ">>> p = 'h_s'\n>>> q = 'e_q'\n>>> r = 'c_m'\n>>> s = 'g_s'\n>>> r\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_s'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-2-1-b",
+      "kind": "text",
+      "prompt": ">>> p = 'h_s'\n>>> q = 'e_q'\n>>> r = 'g_s'\n>>> s = 'c_m'\n>>> r\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_n'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-3-0-a",
+      "kind": "text",
+      "prompt": ">>> p = 'c_m'\n>>> q = 'g_r'\n>>> r = 'e_p'\n>>> s = 'd_n'\n>>> s\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_p'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-3-0-b",
+      "kind": "text",
+      "prompt": ">>> p = 'c_m'\n>>> q = 'g_r'\n>>> r = 'd_n'\n>>> s = 'e_p'\n>>> s\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_p'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-3-1-a",
+      "kind": "text",
+      "prompt": ">>> p = 'g_r'\n>>> q = 'd_n'\n>>> r = 'h_t'\n>>> s = 'e_p'\n>>> s\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-1-3-1-b",
+      "kind": "text",
+      "prompt": ">>> p = 'g_r'\n>>> q = 'd_n'\n>>> r = 'e_p'\n>>> s = 'h_t'\n>>> s\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_p'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-0-0-a",
+      "kind": "text",
+      "prompt": ">>> j = 'e_p'\n>>> k = 'd_n'\n>>> m = 'b_w'\n>>> n = 'f_r'\n>>> j\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_w'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-0-0-b",
+      "kind": "text",
+      "prompt": ">>> j = 'b_w'\n>>> k = 'd_n'\n>>> m = 'e_p'\n>>> n = 'f_r'\n>>> j\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-0-1-a",
+      "kind": "text",
+      "prompt": ">>> j = 'g_r'\n>>> k = 'c_m'\n>>> m = 'f_r'\n>>> n = 'b_w'\n>>> j\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-0-1-b",
+      "kind": "text",
+      "prompt": ">>> j = 'f_r'\n>>> k = 'c_m'\n>>> m = 'g_r'\n>>> n = 'b_w'\n>>> j\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_w'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-1-0-a",
+      "kind": "text",
+      "prompt": ">>> j = 'b_w'\n>>> k = 'a_w'\n>>> m = 'f_r'\n>>> n = 'c_n'\n>>> k\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-1-0-b",
+      "kind": "text",
+      "prompt": ">>> j = 'b_w'\n>>> k = 'f_r'\n>>> m = 'a_w'\n>>> n = 'c_n'\n>>> k\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_q'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-1-1-a",
+      "kind": "text",
+      "prompt": ">>> j = 'f_r'\n>>> k = 'e_q'\n>>> m = 'a_w'\n>>> n = 'd_p'\n>>> k\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_w'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-1-1-b",
+      "kind": "text",
+      "prompt": ">>> j = 'f_r'\n>>> k = 'a_w'\n>>> m = 'e_q'\n>>> n = 'd_p'\n>>> k\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-2-0-a",
+      "kind": "text",
+      "prompt": ">>> j = 'e_q'\n>>> k = 'a_w'\n>>> m = 'h_t'\n>>> n = 'c_m'\n>>> m\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-2-0-b",
+      "kind": "text",
+      "prompt": ">>> j = 'e_q'\n>>> k = 'a_w'\n>>> m = 'c_m'\n>>> n = 'h_t'\n>>> m\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-2-1-a",
+      "kind": "text",
+      "prompt": ">>> j = 'e_p'\n>>> k = 'a_w'\n>>> m = 'f_r'\n>>> n = 'd_n'\n>>> m\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_p'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-2-1-b",
+      "kind": "text",
+      "prompt": ">>> j = 'f_r'\n>>> k = 'a_w'\n>>> m = 'e_p'\n>>> n = 'd_n'\n>>> m\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_q'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-3-0-a",
+      "kind": "text",
+      "prompt": ">>> j = 'e_q'\n>>> k = 'a_t'\n>>> m = 'c_n'\n>>> n = 'f_q'\n>>> n\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_q'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-3-0-b",
+      "kind": "text",
+      "prompt": ">>> j = 'f_q'\n>>> k = 'a_t'\n>>> m = 'c_n'\n>>> n = 'e_q'\n>>> n\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-3-1-a",
+      "kind": "text",
+      "prompt": ">>> j = 'b_w'\n>>> k = 'h_s'\n>>> m = 'a_w'\n>>> n = 'g_r'\n>>> n\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_w'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-2-3-1-b",
+      "kind": "text",
+      "prompt": ">>> j = 'g_r'\n>>> k = 'h_s'\n>>> m = 'a_w'\n>>> n = 'b_w'\n>>> n\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_n'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-0-0-a",
+      "kind": "text",
+      "prompt": ">>> w = 'd_n'\n>>> x = 'f_q'\n>>> y = 'g_s'\n>>> z = 'e_q'\n>>> w\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_s'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-0-0-b",
+      "kind": "text",
+      "prompt": ">>> w = 'g_s'\n>>> x = 'f_q'\n>>> y = 'd_n'\n>>> z = 'e_q'\n>>> w\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_w'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-0-1-a",
+      "kind": "text",
+      "prompt": ">>> w = 'a_w'\n>>> x = 'f_r'\n>>> y = 'h_s'\n>>> z = 'd_p'\n>>> w\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_s'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-0-1-b",
+      "kind": "text",
+      "prompt": ">>> w = 'h_s'\n>>> x = 'f_r'\n>>> y = 'a_w'\n>>> z = 'd_p'\n>>> w\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_n'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-1-0-a",
+      "kind": "text",
+      "prompt": ">>> w = 'e_p'\n>>> x = 'c_n'\n>>> y = 'a_w'\n>>> z = 'b_m'\n>>> x\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_p'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-1-0-b",
+      "kind": "text",
+      "prompt": ">>> w = 'c_n'\n>>> x = 'e_p'\n>>> y = 'a_w'\n>>> z = 'b_m'\n>>> x\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_w'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-1-1-a",
+      "kind": "text",
+      "prompt": ">>> w = 'g_s'\n>>> x = 'a_w'\n>>> y = 'b_m'\n>>> z = 'e_p'\n>>> x\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_s'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-1-1-b",
+      "kind": "text",
+      "prompt": ">>> w = 'a_w'\n>>> x = 'g_s'\n>>> y = 'b_m'\n>>> z = 'e_p'\n>>> x\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_p'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-2-0-a",
+      "kind": "text",
+      "prompt": ">>> w = 'f_r'\n>>> x = 'd_p'\n>>> y = 'e_p'\n>>> z = 'c_m'\n>>> y\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_p'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-2-0-b",
+      "kind": "text",
+      "prompt": ">>> w = 'f_r'\n>>> x = 'e_p'\n>>> y = 'd_p'\n>>> z = 'c_m'\n>>> y\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_w'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-2-1-a",
+      "kind": "text",
+      "prompt": ">>> w = 'g_s'\n>>> x = 'h_s'\n>>> y = 'a_w'\n>>> z = 'b_w'\n>>> y\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_s'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-2-1-b",
+      "kind": "text",
+      "prompt": ">>> w = 'a_w'\n>>> x = 'h_s'\n>>> y = 'g_s'\n>>> z = 'b_w'\n>>> y\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_n'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-3-0-a",
+      "kind": "text",
+      "prompt": ">>> w = 'f_r'\n>>> x = 'a_t'\n>>> y = 'e_p'\n>>> z = 'd_n'\n>>> z\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_r'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-3-0-b",
+      "kind": "text",
+      "prompt": ">>> w = 'd_n'\n>>> x = 'a_t'\n>>> y = 'e_p'\n>>> z = 'f_r'\n>>> z\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-3-1-a",
+      "kind": "text",
+      "prompt": ">>> w = 'h_s'\n>>> x = 'b_w'\n>>> y = 'a_w'\n>>> z = 'c_m'\n>>> z\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_s'"
+      ],
+      "category": "bind",
+      "id": "cal-bind-3-3-1-b",
+      "kind": "text",
+      "prompt": ">>> w = 'c_m'\n>>> x = 'b_w'\n>>> y = 'a_w'\n>>> z = 'h_s'\n>>> z\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_p'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-0-0-a",
+      "kind": "text",
+      "prompt": ">>> data = ['d_p', 'f_r', 'e_p', 'g_r']\n>>> data[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_p'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-0-0-b",
+      "kind": "text",
+      "prompt": ">>> data = ['e_p', 'f_r', 'd_p', 'g_r']\n>>> data[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_w'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-0-1-a",
+      "kind": "text",
+      "prompt": ">>> data = ['b_w', 'f_r', 'h_s', 'd_p']\n>>> data[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_p'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-0-1-b",
+      "kind": "text",
+      "prompt": ">>> data = ['d_p', 'f_r', 'h_s', 'b_w']\n>>> data[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_q'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-1-0-a",
+      "kind": "text",
+      "prompt": ">>> data = ['b_w', 'f_q', 'a_w', 'e_q']\n>>> data[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_w'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-1-0-b",
+      "kind": "text",
+      "prompt": ">>> data = ['f_q', 'b_w', 'a_w', 'e_q']\n>>> data[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-1-1-a",
+      "kind": "text",
+      "prompt": ">>> data = ['d_p', 'c_m', 'e_q', 'g_s']\n>>> data[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_s'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-1-1-b",
+      "kind": "text",
+      "prompt": ">>> data = ['d_p', 'g_s', 'e_q', 'c_m']\n>>> data[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_w'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-2-0-a",
+      "kind": "text",
+      "prompt": ">>> data = ['c_m', 'a_t', 'b_w', 'd_n']\n>>> data[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-2-0-b",
+      "kind": "text",
+      "prompt": ">>> data = ['b_w', 'a_t', 'c_m', 'd_n']\n>>> data[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_q'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-2-1-a",
+      "kind": "text",
+      "prompt": ">>> data = ['h_t', 'c_n', 'e_q', 'f_r']\n>>> data[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_n'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-2-1-b",
+      "kind": "text",
+      "prompt": ">>> data = ['h_t', 'e_q', 'c_n', 'f_r']\n>>> data[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_p'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-3-0-a",
+      "kind": "text",
+      "prompt": ">>> data = ['c_n', 'e_p', 'g_r', 'd_p']\n>>> data[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_n'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-3-0-b",
+      "kind": "text",
+      "prompt": ">>> data = ['d_p', 'e_p', 'g_r', 'c_n']\n>>> data[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_n'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-3-1-a",
+      "kind": "text",
+      "prompt": ">>> data = ['e_p', 'c_m', 'a_t', 'd_n']\n>>> data[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "index",
+      "id": "cal-index-0-3-1-b",
+      "kind": "text",
+      "prompt": ">>> data = ['e_p', 'd_n', 'a_t', 'c_m']\n>>> data[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_s'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-0-0-a",
+      "kind": "text",
+      "prompt": ">>> values = ['h_s', 'g_r', 'f_r', 'b_w']\n>>> values[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_r'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-0-0-b",
+      "kind": "text",
+      "prompt": ">>> values = ['f_r', 'g_r', 'h_s', 'b_w']\n>>> values[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_n'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-0-1-a",
+      "kind": "text",
+      "prompt": ">>> values = ['d_n', 'g_r', 'a_w', 'b_m']\n>>> values[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_r'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-0-1-b",
+      "kind": "text",
+      "prompt": ">>> values = ['g_r', 'd_n', 'a_w', 'b_m']\n>>> values[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_p'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-1-0-a",
+      "kind": "text",
+      "prompt": ">>> values = ['h_t', 'd_p', 'f_r', 'e_p']\n>>> values[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_r'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-1-0-b",
+      "kind": "text",
+      "prompt": ">>> values = ['h_t', 'f_r', 'd_p', 'e_p']\n>>> values[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_n'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-1-1-a",
+      "kind": "text",
+      "prompt": ">>> values = ['f_q', 'd_n', 'c_n', 'a_t']\n>>> values[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_q'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-1-1-b",
+      "kind": "text",
+      "prompt": ">>> values = ['d_n', 'f_q', 'c_n', 'a_t']\n>>> values[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_q'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-2-0-a",
+      "kind": "text",
+      "prompt": ">>> values = ['d_n', 'a_t', 'f_q', 'b_m']\n>>> values[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_n'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-2-0-b",
+      "kind": "text",
+      "prompt": ">>> values = ['f_q', 'a_t', 'd_n', 'b_m']\n>>> values[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-2-1-a",
+      "kind": "text",
+      "prompt": ">>> values = ['d_n', 'b_m', 'h_t', 'c_n']\n>>> values[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_n'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-2-1-b",
+      "kind": "text",
+      "prompt": ">>> values = ['d_n', 'b_m', 'c_n', 'h_t']\n>>> values[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_w'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-3-0-a",
+      "kind": "text",
+      "prompt": ">>> values = ['e_p', 'b_m', 'h_t', 'a_w']\n>>> values[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-3-0-b",
+      "kind": "text",
+      "prompt": ">>> values = ['e_p', 'b_m', 'a_w', 'h_t']\n>>> values[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_w'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-3-1-a",
+      "kind": "text",
+      "prompt": ">>> values = ['a_t', 'f_q', 'e_p', 'b_w']\n>>> values[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_t'"
+      ],
+      "category": "index",
+      "id": "cal-index-1-3-1-b",
+      "kind": "text",
+      "prompt": ">>> values = ['b_w', 'f_q', 'e_p', 'a_t']\n>>> values[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_m'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-0-0-a",
+      "kind": "text",
+      "prompt": ">>> entries = ['b_m', 'a_t', 'h_t', 'g_s']\n>>> entries[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-0-0-b",
+      "kind": "text",
+      "prompt": ">>> entries = ['h_t', 'a_t', 'b_m', 'g_s']\n>>> entries[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_q'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-0-1-a",
+      "kind": "text",
+      "prompt": ">>> entries = ['e_q', 'h_s', 'a_t', 'g_r']\n>>> entries[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_s'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-0-1-b",
+      "kind": "text",
+      "prompt": ">>> entries = ['h_s', 'e_q', 'a_t', 'g_r']\n>>> entries[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_m'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-1-0-a",
+      "kind": "text",
+      "prompt": ">>> entries = ['c_n', 'b_m', 'h_s', 'e_q']\n>>> entries[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'e_q'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-1-0-b",
+      "kind": "text",
+      "prompt": ">>> entries = ['c_n', 'e_q', 'h_s', 'b_m']\n>>> entries[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_q'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-1-1-a",
+      "kind": "text",
+      "prompt": ">>> entries = ['h_t', 'f_q', 'b_w', 'a_w']\n>>> entries[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-1-1-b",
+      "kind": "text",
+      "prompt": ">>> entries = ['f_q', 'h_t', 'b_w', 'a_w']\n>>> entries[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_s'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-2-0-a",
+      "kind": "text",
+      "prompt": ">>> entries = ['b_w', 'e_q', 'g_s', 'a_t']\n>>> entries[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_t'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-2-0-b",
+      "kind": "text",
+      "prompt": ">>> entries = ['b_w', 'e_q', 'a_t', 'g_s']\n>>> entries[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-2-1-a",
+      "kind": "text",
+      "prompt": ">>> entries = ['b_m', 'a_w', 'c_m', 'h_s']\n>>> entries[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_w'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-2-1-b",
+      "kind": "text",
+      "prompt": ">>> entries = ['b_m', 'c_m', 'a_w', 'h_s']\n>>> entries[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_n'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-3-0-a",
+      "kind": "text",
+      "prompt": ">>> entries = ['g_r', 'f_q', 'e_p', 'd_n']\n>>> entries[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_q'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-3-0-b",
+      "kind": "text",
+      "prompt": ">>> entries = ['g_r', 'd_n', 'e_p', 'f_q']\n>>> entries[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-3-1-a",
+      "kind": "text",
+      "prompt": ">>> entries = ['f_q', 'c_m', 'a_w', 'h_t']\n>>> entries[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "index",
+      "id": "cal-index-2-3-1-b",
+      "kind": "text",
+      "prompt": ">>> entries = ['f_q', 'h_t', 'a_w', 'c_m']\n>>> entries[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_q'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-0-0-a",
+      "kind": "text",
+      "prompt": ">>> items = ['f_q', 'a_t', 'h_t', 'd_n']\n>>> items[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_t'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-0-0-b",
+      "kind": "text",
+      "prompt": ">>> items = ['h_t', 'a_t', 'f_q', 'd_n']\n>>> items[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'a_t'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-0-1-a",
+      "kind": "text",
+      "prompt": ">>> items = ['a_t', 'e_p', 'g_s', 'c_m']\n>>> items[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-0-1-b",
+      "kind": "text",
+      "prompt": ">>> items = ['c_m', 'e_p', 'g_s', 'a_t']\n>>> items[0]\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_r'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-1-0-a",
+      "kind": "text",
+      "prompt": ">>> items = ['f_r', 'g_r', 'c_n', 'e_q']\n>>> items[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_n'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-1-0-b",
+      "kind": "text",
+      "prompt": ">>> items = ['f_r', 'c_n', 'g_r', 'e_q']\n>>> items[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'f_r'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-1-1-a",
+      "kind": "text",
+      "prompt": ">>> items = ['d_p', 'f_r', 'a_t', 'g_r']\n>>> items[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_r'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-1-1-b",
+      "kind": "text",
+      "prompt": ">>> items = ['d_p', 'g_r', 'a_t', 'f_r']\n>>> items[1]\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_r'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-2-0-a",
+      "kind": "text",
+      "prompt": ">>> items = ['d_p', 'e_q', 'g_r', 'c_m']\n>>> items[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_p'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-2-0-b",
+      "kind": "text",
+      "prompt": ">>> items = ['g_r', 'e_q', 'd_p', 'c_m']\n>>> items[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'d_n'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-2-1-a",
+      "kind": "text",
+      "prompt": ">>> items = ['h_t', 'g_r', 'd_n', 'c_m']\n>>> items[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'c_m'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-2-1-b",
+      "kind": "text",
+      "prompt": ">>> items = ['h_t', 'g_r', 'c_m', 'd_n']\n>>> items[2]\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_s'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-3-0-a",
+      "kind": "text",
+      "prompt": ">>> items = ['b_m', 'a_t', 'e_p', 'g_s']\n>>> items[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'b_m'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-3-0-b",
+      "kind": "text",
+      "prompt": ">>> items = ['g_s', 'a_t', 'e_p', 'b_m']\n>>> items[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'h_s'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-3-1-a",
+      "kind": "text",
+      "prompt": ">>> items = ['g_s', 'd_n', 'a_w', 'h_s']\n>>> items[3]\nResult:"
+    },
+    {
+      "accepted": [
+        "'g_s'"
+      ],
+      "category": "index",
+      "id": "cal-index-3-3-1-b",
+      "kind": "text",
+      "prompt": ">>> items = ['h_s', 'd_n', 'a_w', 'g_s']\n>>> items[3]\nResult:"
+    }
+  ],
+  "max_new_tokens": 12,
+  "name": "mol-early-choice-cal-v1",
+  "schema_version": 1,
+  "split": "development"
+}

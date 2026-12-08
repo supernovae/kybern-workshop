@@ -1,21 +1,26 @@
 # Current research status
 
-## Active question: does the initialization-by-order interaction repeat?
+## Active question: does grouping related examples within updates alter transfer?
 
-The [ROCm lookup pilot](../lookup-learning-order/RESULT.md) found a late
-crossing in one of four cells. At the same 786,432-target endpoint all
-four approached the familiar-format ceiling (2S24/24), but strict
-transfer to new label combinations ranged from 4/24 to 24/24. The effect
-of swapping the order reversed across the two starts on that slice.
-The [modular-addition assay](../modular-addition-qualification/RESULT.md)
-did not qualify and remains closed.
+The [displacement confirmation](../lookup-order-confirmation/DISPLACEMENT-RESULT.md)
+closed the early weight-norm branch. Lower displacement picked one of
+four winners on both exact panels and lost 63 novel pairs on each,
+versus 30/35 for always taking the reference. The sign of the order
+effect itself agreed across both panels. The full-answer margin had
+already missed its gate. Do not tune norms or build a detector here.
 
-A fresh, prompt-disjoint panel on the same weights reproduced both
-directions: 64-to-8 and 37-to-64 on recombined labels. This is evidence
-against an artifact confined to the old panel, not independence across
-training runs. The [next test](../lookup-learning-order/NEXT.md) is a
-bounded crossed confirmation with new starts and orders and a recipe
-another operator can rebuild. No DarkMatter change is justified yet.
+The next comparison is a deliberately grouped vs interleaved batch
+recipe, not another arbitrary shuffle. The proposed CPU preflight
+matches the rows of every eight-update window and each update's
+task, query and supervised token histogram while changing whether
+members of the same generator block share an optimizer update.
+Verify the native batches before launching. Keep rate, data,
+architecture and budget fixed; measure exact familiar and novel
+capability through acquisition. A reproducible effect would justify
+a recipe-specific batching perturbation, not explain the earlier
+intact-batch chronology results. A null or mixed effect argues
+against promoting this form of grouping. No scaling policy or
+architecture change follows yet.
 
 ## Earlier lookup and predicate results
 

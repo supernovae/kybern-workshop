@@ -1,0 +1,2396 @@
+{
+  "schema_version": 1,
+  "starts": {
+    "101": "570e6ab6862d057d70056d5dc6683114e58f671706a4b4d1a4b33831413fc9fa",
+    "103": "8c921aebaff21a58e241a66ef85d82219cb9183901745b1e8e17662398752edd",
+    "107": "605ea29106d5762c99bf5bea289a9ccc41175f0a57f228d1ed80849422ad956f",
+    "109": "70d8473300a3c1bf18b83504e270a8da6b97bf1e2ed6cf2e31935fc3733d93f0"
+  },
+  "order_trace_sha256": {
+    "113": "234b58b471db6410a3c84a4c68f6a5a5e68a731c5ef0b5daed0ba935eca64e5a",
+    "127": "383c2c9e5f2a81031ab96d9279d891ce215e506921922fcac7734807b89d9d4e"
+  },
+  "pilot_endpoints_on_confirmation_panel": {
+    "73-83": {
+      "strict_pairs": {
+        "novel-bind": 32,
+        "novel-index": 32,
+        "shared-bind": 32,
+        "shared-index": 32,
+        "familiar": 64,
+        "novel": 64
+      },
+      "checkpoint_sha256": "361545f7c5fa5f9cad0c30b2fe384f3a7c966b51d38e95b767e7529a36faec28",
+      "native_exact_score_sha256": "a386a9e538a5740cda955062a20049982b27e46299d249eb5e9d6423b9cdf0f3"
+    },
+    "73-89": {
+      "strict_pairs": {
+        "novel-bind": 3,
+        "novel-index": 5,
+        "shared-bind": 32,
+        "shared-index": 32,
+        "familiar": 64,
+        "novel": 8
+      },
+      "checkpoint_sha256": "5894739e69e1c417bdac5047812cadd0c9045ec4d330ece3c0a6215fe4dbb7eb",
+      "native_exact_score_sha256": "0d28f317ef2d4fd16f03e30e4adcace7341acaafd7e5bdfa55184d52db933191"
+    },
+    "79-83": {
+      "strict_pairs": {
+        "novel-bind": 18,
+        "novel-index": 17,
+        "shared-bind": 32,
+        "shared-index": 32,
+        "familiar": 64,
+        "novel": 35
+      },
+      "checkpoint_sha256": "19db0f688242f8923f41f1a3d24f2762b93383b2310ff94e4e687701b2f99a8c",
+      "native_exact_score_sha256": "75b74e39fd2e0267059ac90e26cc630657bb50e243a4825820a0521eebe197db"
+    },
+    "79-89": {
+      "strict_pairs": {
+        "novel-bind": 32,
+        "novel-index": 32,
+        "shared-bind": 32,
+        "shared-index": 32,
+        "familiar": 64,
+        "novel": 64
+      },
+      "checkpoint_sha256": "9f60c9216ac097ea1273087e001021a6cff25cba1acdbf1fe2f40f607133923e",
+      "native_exact_score_sha256": "64a3f510aca55761d517ab76ddf6fe8fda54a122baa95c9a9d3e92a3e1c3fe1e"
+    }
+  },
+  "cells": {
+    "101-113": {
+      "training_verified": true,
+      "trace_sha256": "234b58b471db6410a3c84a4c68f6a5a5e68a731c5ef0b5daed0ba935eca64e5a",
+      "trajectory": {
+        "0": {
+          "applied_targets": 0,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 0,
+            "familiar": 0,
+            "novel": 0
+          },
+          "native_metrics": {
+            "validation/loss": 6.988090384347098
+          },
+          "weights_sha256": "570e6ab6862d057d70056d5dc6683114e58f671706a4b4d1a4b33831413fc9fa",
+          "training_state_file_sha256": "db8025921cf8fae4569cfc4b043d9e57d298d24fc70e062d85ac49fe4eb05d2e",
+          "native_exact_score_sha256": "55d8c492eb11f92387ecc186c60ef5639ff2cf4f1e81ec55031d23c457c01364",
+          "checkpoint_sha256": "ee31977d71a49eb42137065868fdb297660a614fde641b95e2fbd04edf9a3d50"
+        },
+        "512": {
+          "applied_targets": 98304,
+          "strict_pairs": {
+            "novel-bind": 1,
+            "novel-index": 0,
+            "shared-bind": 28,
+            "shared-index": 27,
+            "familiar": 55,
+            "novel": 1
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.7708032131195068,
+            "optimizer/learning_rate": 0.0009675779904354586,
+            "train/loss": 0.10507075985272725,
+            "validation/loss": 8.324812665666853
+          },
+          "weights_sha256": "0ad7c6f6301f399fd374252980905f19cb9886b4ef60bcaef882426ed2d88ce3",
+          "training_state_file_sha256": "6a2db714bc584d4b8a5af69f27501242d8b429ca717c83581fdc6d62ccfbfc47",
+          "native_exact_score_sha256": "2caa5230b23dad53141171cb9a3dffb2f555a61e29e84bd5f1d5684ff632880f",
+          "checkpoint_sha256": "d4f0d252601fef113e42b3e4feea3a0acb94541fb88a956c13da0489418f0dc1"
+        },
+        "1024": {
+          "applied_targets": 196608,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 29,
+            "shared-index": 32,
+            "familiar": 61,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.18183743953704834,
+            "optimizer/learning_rate": 0.0008711245694852886,
+            "train/loss": 0.0036463032787044844,
+            "validation/loss": 9.502716151646206
+          },
+          "weights_sha256": "c79624686166ad76cca39455c2ee997788a1f6e1fbc253cca82b79c433ff72ce",
+          "training_state_file_sha256": "06fe50b9038b2a2e28c74c88ad8c9d4e838730024a1dbe9e2dc2fc7d478ba2ad",
+          "native_exact_score_sha256": "d2c8d9a609ad416a8c442b884aebc9ea0f91f8dca95ac17086bc076148b47ee9",
+          "checkpoint_sha256": "ae0a769d1418bfaeb41fc6b5ec7495fc38058e99110cf451c791913504fd8326"
+        },
+        "1536": {
+          "applied_targets": 294912,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 31,
+            "shared-index": 32,
+            "familiar": 63,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.553013265132904,
+            "optimizer/learning_rate": 0.0007254036429817058,
+            "train/loss": 0.022875736157099407,
+            "validation/loss": 10.284854343959264
+          },
+          "weights_sha256": "9c2cd3aa2a03af4b6aa21423a35550d2a2d0ea3f3ac608cfc2187dd617c5cf0f",
+          "training_state_file_sha256": "f1be90788c9585f787baa3a51679da90cbf43dd63c9de54305d69ff4227aa2c1",
+          "native_exact_score_sha256": "6e726e2d698e68b021864b077c84dcecdc8dc45236711d215f43abfeaffed2bf",
+          "checkpoint_sha256": "06162f5a588d6368f82292325f1941ca869f2f74482b76b2cb6ee8fecd41cbd7"
+        },
+        "2048": {
+          "applied_targets": 393216,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 1,
+            "shared-bind": 31,
+            "shared-index": 32,
+            "familiar": 63,
+            "novel": 1
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.06612488627433777,
+            "optimizer/learning_rate": 0.0005527719759871625,
+            "train/loss": 0.0016606001493831475,
+            "validation/loss": 9.845888977050782
+          },
+          "weights_sha256": "6b3bf49c2eab1384d9caa802d34a15380aef3d78afc752e5092a9bd971965df9",
+          "training_state_file_sha256": "9b91df72f71d073e1eb811df2df01f12922ce7f07b2ff656e2e0403a7b6f4cb7",
+          "native_exact_score_sha256": "8a2743020f8b6db3bd35908454c1f2c05d8dcff3023b78bae445fac25b62342c",
+          "checkpoint_sha256": "fce34a1f880542c449d4a4ec1cdea2836722d0f808fa30024e44365a9bcb7149"
+        },
+        "2560": {
+          "applied_targets": 491520,
+          "strict_pairs": {
+            "novel-bind": 1,
+            "novel-index": 0,
+            "shared-bind": 31,
+            "shared-index": 32,
+            "familiar": 63,
+            "novel": 1
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.02703344076871872,
+            "optimizer/learning_rate": 0.00037971502748096036,
+            "train/loss": 0.0005900256025294462,
+            "validation/loss": 10.175195530482702
+          },
+          "weights_sha256": "f27a553c20e2fa3cf702f0756c43bc8d8c767bff46d8e02f9af9ae427b49071e",
+          "training_state_file_sha256": "99e6e183e08bf78edfe233a09a221c38cba989fe5b55e6b9307840d4d61af8d9",
+          "native_exact_score_sha256": "82f448a1dccc538413f43debb5e2937c4a3cdc784ed49ac56d6cab0c9c60fc1b",
+          "checkpoint_sha256": "5ddb27a5666806a8412036b6779bb6c47c8e6f33e0c405b4b935cd35712582dd"
+        },
+        "3072": {
+          "applied_targets": 589824,
+          "strict_pairs": {
+            "novel-bind": 2,
+            "novel-index": 1,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 3
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.0005065356963314116,
+            "optimizer/learning_rate": 0.00023278350389223384,
+            "train/loss": 9.613388707900109e-06,
+            "validation/loss": 11.444803379603794
+          },
+          "weights_sha256": "53924a0b2efdb0e407d8f61ab6fa9761181723a6d5489adaf95c713f116912e5",
+          "training_state_file_sha256": "5bc2697e373aed2f1ee82e2e66a4239f75e5b39156bdc2cf7651fdb8266f3caf",
+          "native_exact_score_sha256": "4e20fe2f9fed0d23c2bed174bd592ab71dee4b8fa72a9a3711695020264c4678",
+          "checkpoint_sha256": "388a9b9ce1b337ababda59bf4277b7ddf4b668ab9b8578bac9e9f1c1c8aafd15"
+        },
+        "3584": {
+          "applied_targets": 688128,
+          "strict_pairs": {
+            "novel-bind": 2,
+            "novel-index": 1,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 3
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 5.618766181214596e-07,
+            "optimizer/learning_rate": 0.00013451990225252976,
+            "train/loss": 8.630253963322805e-08,
+            "validation/loss": 12.796460571289062
+          },
+          "weights_sha256": "d8cbfa1258cc36d079f2a6c100cca33b474bba3e7b3802f6b786feec42bfc5ba",
+          "training_state_file_sha256": "0642814c1b2fd2810a4aad2b7d2ea3e6e1e52983b42e1b844e488e7883beaf7f",
+          "native_exact_score_sha256": "7b30c16b0a8bcfd2afcd3bc1fe492b98f648199681e3177d029a44aa020a9e84",
+          "checkpoint_sha256": "a4490ed79783711f9bf7ece3a1fb9b147312a914a99ff7023279aefa5aa89be7"
+        },
+        "4096": {
+          "applied_targets": 786432,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 1,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 1
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 3.051947885523987e-07,
+            "optimizer/learning_rate": 0.0001,
+            "train/loss": 3.539025309843661e-08,
+            "validation/loss": 12.995855320521763
+          },
+          "weights_sha256": "da49c6e1d23d66af430dc35f3f30616f75b3eef92722fb6e0bc2a41bd420c2b4",
+          "training_state_file_sha256": "519ada0ced4fd4691432dd0381cfba4ee4f10427c9acbb0881793ede03697524",
+          "native_exact_score_sha256": "813f3729e814e68f0e209132980cd04e3a31e81cbef8c73839fbab8a3116346a",
+          "checkpoint_sha256": "b5229cf9a42cd93f1886419fbe0bd7aac11558044cbae09ba0758bddde6892fb"
+        }
+      },
+      "endpoint_ranking": {
+        "visible_candidates_unique_top": {
+          "novel-bind": 25,
+          "novel-index": 20,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 45
+        },
+        "expanded_candidates_unique_top": {
+          "novel-bind": 19,
+          "novel-index": 8,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 27
+        },
+        "native_fractional_pair_rank": {
+          "shared-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.410350739206504
+          },
+          "novel-bind": {
+            "pairs": 32,
+            "joint_accuracy": 0.59375,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 3.807034409660032
+          },
+          "shared-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.744050541520126
+          },
+          "novel-index": {
+            "pairs": 32,
+            "joint_accuracy": 0.25,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 3.680718329798277
+          }
+        }
+      },
+      "sustained_familiar": {
+        "first_pass_interval_exclusive_inclusive": [
+          0,
+          512
+        ],
+        "confirmed_at": 1024
+      }
+    },
+    "101-127": {
+      "training_verified": true,
+      "trace_sha256": "383c2c9e5f2a81031ab96d9279d891ce215e506921922fcac7734807b89d9d4e",
+      "trajectory": {
+        "0": {
+          "applied_targets": 0,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 0,
+            "familiar": 0,
+            "novel": 0
+          },
+          "native_metrics": {
+            "validation/loss": 6.988090384347098
+          },
+          "weights_sha256": "570e6ab6862d057d70056d5dc6683114e58f671706a4b4d1a4b33831413fc9fa",
+          "training_state_file_sha256": "b38806491305e12059803a9d7aeb02a4d9bee97c29c82933bf4bb73a304d4f23",
+          "native_exact_score_sha256": "4899e178bc55ee93b596fa8c8091bbc2c0137135b8402a1c3ae7ddb1b76893c6",
+          "checkpoint_sha256": "6ba78fe3bca2c10bba2795ad14abd91fb73b10cf31a532f7c2e192f6c012d898"
+        },
+        "512": {
+          "applied_targets": 98304,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 6,
+            "familiar": 6,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 1.3483866453170776,
+            "optimizer/learning_rate": 0.0009675779904354586,
+            "train/loss": 0.2817612091700236,
+            "validation/loss": 8.54242427280971
+          },
+          "weights_sha256": "fd581a5a716f4d9ae6c1d7e32f3b70db2611c03a37423fe787a20acada03b178",
+          "training_state_file_sha256": "c2f2948aeb2d72ef7ab510fde333e2ec0b68398f429c1de12613164985b2ea60",
+          "native_exact_score_sha256": "cc17540eb4ec99ea855e3deb08c4bbec10ded743529298d93ad3946a0b528360",
+          "checkpoint_sha256": "cff872c37ad063e14fb4ba62d8e22896d887fa004f67df937df8de5570e75d82"
+        },
+        "1024": {
+          "applied_targets": 196608,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 2,
+            "familiar": 2,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.40035372972488403,
+            "optimizer/learning_rate": 0.0008711245694852886,
+            "train/loss": 0.18477632602055868,
+            "validation/loss": 9.53181623186384
+          },
+          "weights_sha256": "467c6e61aaf6dff1660eb8179402badb1f50a34099f404c157af71dfd86847db",
+          "training_state_file_sha256": "2e2d06992e0352416cdd0df1f6e01177d20ecb7c32191aa3e4e00b2828b90d13",
+          "native_exact_score_sha256": "a1e3ac23b7b47da475db181dddf66d860f3fd020fec66ad25dce631e8d7e3e5b",
+          "checkpoint_sha256": "84be30686dfa9d2aeaae4d28f8c4c16a8010a86d58acb84ea1aa3c585126298e"
+        },
+        "1536": {
+          "applied_targets": 294912,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 4,
+            "shared-index": 4,
+            "familiar": 8,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.3866923451423645,
+            "optimizer/learning_rate": 0.0007254036429817058,
+            "train/loss": 0.18075760205586752,
+            "validation/loss": 9.775827549525669
+          },
+          "weights_sha256": "817cc0be5c820e346440230a41355d9d816448e3ed6c8462b7ccccfd6a35e414",
+          "training_state_file_sha256": "45fb3f2e28365f835073056dcc435cec63d7d064c4ba06a6add9452f4095276a",
+          "native_exact_score_sha256": "0c29cbda5dfe12d77946dcf08e0309beae782d1dacf9c013ce495e1149dc9041",
+          "checkpoint_sha256": "9609418a3b583e5c11af7f89124832339ef7983d48fe7be532cc499ee58c3661"
+        },
+        "2048": {
+          "applied_targets": 393216,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 2,
+            "shared-index": 2,
+            "familiar": 4,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.5237857103347778,
+            "optimizer/learning_rate": 0.0005527719759871625,
+            "train/loss": 0.16656649112701416,
+            "validation/loss": 9.681303405761719
+          },
+          "weights_sha256": "57d251c3cc5f57c49850ca0287cbd2050d69efd3f3754ea00aeab170b68076e5",
+          "training_state_file_sha256": "4af35d316d834a2309eb2f9848191ac2e43a0baa840d14e96acf2d478a7ce0d0",
+          "native_exact_score_sha256": "8de892d74e3435e9f563304a06f182bc4d190851366bf58a3f787e9407660835",
+          "checkpoint_sha256": "dcc97ecbb651b7008d469fd8885b40e3b5073271c523a57aeec5b4c4ebe65196"
+        },
+        "2560": {
+          "applied_targets": 491520,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 9,
+            "shared-index": 12,
+            "familiar": 21,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.3802878260612488,
+            "optimizer/learning_rate": 0.00037971502748096036,
+            "train/loss": 0.0872382124265035,
+            "validation/loss": 9.68456067766462
+          },
+          "weights_sha256": "1433c94a5d0ad3950b8bc61de6478ec6255eddf4fa71d55771823c3e6d924993",
+          "training_state_file_sha256": "df7912198cc4c3d1e093e789991a4f09d34e421bb913ed90887d11123e66b4d2",
+          "native_exact_score_sha256": "9ab49bb0df96c2968a70bc9cfb5aa838ede6be20a8f3984b8b379ddbccb1ce53",
+          "checkpoint_sha256": "ae245fbe544a0633e05c5d8c7114353d2f346953639ad239a7b52fffee435cc9"
+        },
+        "3072": {
+          "applied_targets": 589824,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 21,
+            "shared-index": 25,
+            "familiar": 46,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.33311188220977783,
+            "optimizer/learning_rate": 0.00023278350389223384,
+            "train/loss": 0.07865071296691895,
+            "validation/loss": 9.591772896902901
+          },
+          "weights_sha256": "392273e4370a1f3a089c921dc8be5a5b4f4bee874e16dd7bd6e7c17a591bbad0",
+          "training_state_file_sha256": "0e8e46131e12ecc8c040abaa3def345fc23126404a2bf443a62502ab968d9801",
+          "native_exact_score_sha256": "f9167be27a31d094aa7eb951213dfc56031d9425b08b6a3c0c0cd2c0bd7d21e4",
+          "checkpoint_sha256": "861f8ab03421839c2280c8d2a258d82401faeb526cbaba6f6795f1be20af4f34"
+        },
+        "3584": {
+          "applied_targets": 688128,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 28,
+            "shared-index": 32,
+            "familiar": 60,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.2675991952419281,
+            "optimizer/learning_rate": 0.00013451990225252976,
+            "train/loss": 0.029367417097091675,
+            "validation/loss": 9.34314967564174
+          },
+          "weights_sha256": "9dd22b968759e5c423b843826b4fd766253bd8af3c1157d5160be6c34552f10f",
+          "training_state_file_sha256": "25f55d3952899227e70ec7380e7ff1bcc753d82b2acdc8432c6ffde082a18f21",
+          "native_exact_score_sha256": "957f827eebf4fc083c2ce8e91db39d0d92c41f45e2899ca2157708a22caf1bf5",
+          "checkpoint_sha256": "5de4bdefb2b5fa77171558314c16ad72491fd6608eb5b776fa5f37b13bb6980f"
+        },
+        "4096": {
+          "applied_targets": 786432,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 31,
+            "shared-index": 30,
+            "familiar": 61,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.15539401769638062,
+            "optimizer/learning_rate": 0.0001,
+            "train/loss": 0.004765894263982773,
+            "validation/loss": 9.605574558803013
+          },
+          "weights_sha256": "48d8abd95d6405b4f29319d1421753755c1815058a485650cfa0461de6da119f",
+          "training_state_file_sha256": "dec8c4fcc4ded9a41a36054ce2b23e11a4a474d49c7c333388f841d84cf10f70",
+          "native_exact_score_sha256": "469993bf6bef17b5aaa09d4fb87def873fa1394ed803aee39f1897a6b5c7e21f",
+          "checkpoint_sha256": "a95a213bc515e7576ac1e034fa20d26b0a070619c49ee634551e56d18a41426e"
+        }
+      },
+      "endpoint_ranking": {
+        "visible_candidates_unique_top": {
+          "novel-bind": 31,
+          "novel-index": 31,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 62
+        },
+        "expanded_candidates_unique_top": {
+          "novel-bind": 27,
+          "novel-index": 30,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 57
+        },
+        "native_fractional_pair_rank": {
+          "shared-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 2.2683876502612166
+          },
+          "novel-bind": {
+            "pairs": 32,
+            "joint_accuracy": 0.84375,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 2.4898841954550046
+          },
+          "shared-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 2.242447686734752
+          },
+          "novel-index": {
+            "pairs": 32,
+            "joint_accuracy": 0.9375,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 2.435177479965566
+          }
+        }
+      },
+      "sustained_familiar": {
+        "first_pass_interval_exclusive_inclusive": [
+          3072,
+          3584
+        ],
+        "confirmed_at": 4096
+      }
+    },
+    "103-113": {
+      "training_verified": true,
+      "trace_sha256": "234b58b471db6410a3c84a4c68f6a5a5e68a731c5ef0b5daed0ba935eca64e5a",
+      "trajectory": {
+        "0": {
+          "applied_targets": 0,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 0,
+            "familiar": 0,
+            "novel": 0
+          },
+          "native_metrics": {
+            "validation/loss": 6.902739955357143
+          },
+          "weights_sha256": "8c921aebaff21a58e241a66ef85d82219cb9183901745b1e8e17662398752edd",
+          "training_state_file_sha256": "73065dc7f2d2545787ee3e4c5195ee8ca0a5c015bb415c542c691c8764e3e658",
+          "native_exact_score_sha256": "1a21441fc6bd1a7ff7baa9425534f027a215025b946f7f4b1a074a746a0d1f5f",
+          "checkpoint_sha256": "19c70afd10fd9c59afd49dcdc1eac3fd378595d9d9a299fd6481de544f876890"
+        },
+        "512": {
+          "applied_targets": 98304,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 1,
+            "shared-index": 2,
+            "familiar": 3,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.5128369927406311,
+            "optimizer/learning_rate": 0.0009675779904354586,
+            "train/loss": 0.2525784373283386,
+            "validation/loss": 8.474179251534599
+          },
+          "weights_sha256": "d6d31ac47560ca16c5cc3498d5d8cc348a11ad74ed2618375bbecca9750fc54c",
+          "training_state_file_sha256": "fa4c900b1d94302b251c82b49277716dbc798b8d9e75ed123372a1e61be61435",
+          "native_exact_score_sha256": "eb7e5125bc13b091eca6fd9735200a5f10d782780579b1db8b7e4ee59b30fb33",
+          "checkpoint_sha256": "173bee0192be67eb00d086c823f1c15fd9c237640451750bcc697ebcd5780afa"
+        },
+        "1024": {
+          "applied_targets": 196608,
+          "strict_pairs": {
+            "novel-bind": 24,
+            "novel-index": 17,
+            "shared-bind": 31,
+            "shared-index": 32,
+            "familiar": 63,
+            "novel": 41
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.007345622405409813,
+            "optimizer/learning_rate": 0.0008711245694852886,
+            "train/loss": 0.0004418339813128114,
+            "validation/loss": 8.886512276785714
+          },
+          "weights_sha256": "f00c92267a110721f36d0ac8708d615d8b65acc2c7c0e5137216d4b985e6c127",
+          "training_state_file_sha256": "e9a7b5abcb7dbe600fa2bcc2cf8761396a2ff0ef23f5a843226b5b4052234a1e",
+          "native_exact_score_sha256": "1e28adce925720cc85f0ed5eaa0f1ee0e574990e49a454a365b8231e40c12ff0",
+          "checkpoint_sha256": "3472ffd6a51635e5d14aa2324799179ea0e77bda280483fb0be3f65b05047a15"
+        },
+        "1536": {
+          "applied_targets": 294912,
+          "strict_pairs": {
+            "novel-bind": 25,
+            "novel-index": 31,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 56
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.00021015567472204566,
+            "optimizer/learning_rate": 0.0007254036429817058,
+            "train/loss": 3.822845853089044e-05,
+            "validation/loss": 10.763327418736049
+          },
+          "weights_sha256": "865af60d95332ee171ac132484fad9f2494d4237d0673a561ac5225632ef6a88",
+          "training_state_file_sha256": "3f2356ebb389c98be9502908b51695eb7115693607d29b592fd51b2730d5eb13",
+          "native_exact_score_sha256": "815a336870634f2b50526d88963fc669ff5a318b10169343c3cf9dd3efc72ad7",
+          "checkpoint_sha256": "b0f01c026402b2c10bc6c45a3ac3fa4fba3e5bda6a3a624f650cbd0072060c6f"
+        },
+        "2048": {
+          "applied_targets": 393216,
+          "strict_pairs": {
+            "novel-bind": 32,
+            "novel-index": 32,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 64
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.0008655715500935912,
+            "optimizer/learning_rate": 0.0005527719759871625,
+            "train/loss": 2.4344250656819593e-05,
+            "validation/loss": 11.905439845493861
+          },
+          "weights_sha256": "9f505a3529361485d45f14fa8a9a52777a9dc2be90bd053a44d83aae4628935b",
+          "training_state_file_sha256": "d889495f489f216d44fa32a5c1722088eb4045188a73841d38ed078bc49fa8f3",
+          "native_exact_score_sha256": "939c11c9be50f2174562f3c5ac724c63bc007e3c2c5579ea06ebdac975869858",
+          "checkpoint_sha256": "406154e5282238c11bbea9ad740e33cdcdeb6a219c92df8c3af504b00d88073c"
+        },
+        "2560": {
+          "applied_targets": 491520,
+          "strict_pairs": {
+            "novel-bind": 32,
+            "novel-index": 32,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 64
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 3.1357396323983266e-07,
+            "optimizer/learning_rate": 0.00037971502748096036,
+            "train/loss": 4.470348358154297e-08,
+            "validation/loss": 12.231464582170759
+          },
+          "weights_sha256": "2c71c415b3ff4a1f47f6618e1a41da69f185fdfbb8dcb2510ddb40223672ffe4",
+          "training_state_file_sha256": "aabf2836c4b95acacbbb665d4b9e9e9b030e7801d624aec3f928b39884c8ccc4",
+          "native_exact_score_sha256": "d3102c5b81ab3209e0b87a3f2e8dc44dcd0f15f84bbebc896724219467d3d020",
+          "checkpoint_sha256": "ed338dd7e6ac8b2c83eab4dce1d78fb23d1afd23d75acdaf20f146ca3b518fe3"
+        },
+        "3072": {
+          "applied_targets": 589824,
+          "strict_pairs": {
+            "novel-bind": 32,
+            "novel-index": 32,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 64
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 7.677363811353644e-08,
+            "optimizer/learning_rate": 0.00023278350389223384,
+            "train/loss": 1.241763432820638e-09,
+            "validation/loss": 12.554618791852679
+          },
+          "weights_sha256": "f0eb2901b7d2a7a4dea73213e8df6e10a87e9eadbc646945c23508202783af36",
+          "training_state_file_sha256": "7a8ee8d001f299b7c6f606608c143a3ab0b43f08231aed9038f89836277ee49e",
+          "native_exact_score_sha256": "a8fdeb5eedbedb7c015e3866de2a374700d0c36f391ae5bbd762f5335f978266",
+          "checkpoint_sha256": "925a674c1f5da85a09626450cab80f228d6aaaaa475b563b80a67a9e3ffe9de2"
+        },
+        "3584": {
+          "applied_targets": 688128,
+          "strict_pairs": {
+            "novel-bind": 32,
+            "novel-index": 32,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 64
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 9.429582803477388e-08,
+            "optimizer/learning_rate": 0.00013451990225252976,
+            "train/loss": 6.20881716410319e-10,
+            "validation/loss": 12.784889526367188
+          },
+          "weights_sha256": "c56c35686bb220a50e16a5a1aa74ad3b4c67cbec9ee74209b3ab4d81bf8865ce",
+          "training_state_file_sha256": "38ff1a2f2c006119e04af0517729a39a72253c65739f7a01274d825167f50c8d",
+          "native_exact_score_sha256": "1c731f195cbd3d05cdc75ca524a6f04fe7fe819d454a984a8445be25877b1f29",
+          "checkpoint_sha256": "283b96219b069955bde8f8354294bbe164892ab01f75e0098d658e4d236a9fe6"
+        },
+        "4096": {
+          "applied_targets": 786432,
+          "strict_pairs": {
+            "novel-bind": 32,
+            "novel-index": 32,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 64
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 7.42421590871345e-08,
+            "optimizer/learning_rate": 0.0001,
+            "train/loss": 1.241763432820638e-09,
+            "validation/loss": 12.92042018345424
+          },
+          "weights_sha256": "dd6c8c77be2c67e5f85221962bf07f1d96976275e270db80667ea4b6b98a90a3",
+          "training_state_file_sha256": "530f6619d6d0f22d32854188bb8cc61f1ecd076b87d7570ecd5e1f6f93e9ab0e",
+          "native_exact_score_sha256": "ef42585b7511078994218d33f44c2f17a83b65b5c8d9c62498b2be93485af3a6",
+          "checkpoint_sha256": "bc0ea6f0bff5d6b1c521fecb739dd20322c93c81a0e20f25056257df65aa5972"
+        }
+      },
+      "endpoint_ranking": {
+        "visible_candidates_unique_top": {
+          "novel-bind": 32,
+          "novel-index": 32,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 64
+        },
+        "expanded_candidates_unique_top": {
+          "novel-bind": 32,
+          "novel-index": 32,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 64
+        },
+        "native_fractional_pair_rank": {
+          "shared-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.8961814872920515
+          },
+          "novel-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.56571433283391
+          },
+          "shared-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.859196852892637
+          },
+          "novel-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.762989392504135
+          }
+        }
+      },
+      "sustained_familiar": {
+        "first_pass_interval_exclusive_inclusive": [
+          512,
+          1024
+        ],
+        "confirmed_at": 1536
+      }
+    },
+    "103-127": {
+      "training_verified": true,
+      "trace_sha256": "383c2c9e5f2a81031ab96d9279d891ce215e506921922fcac7734807b89d9d4e",
+      "trajectory": {
+        "0": {
+          "applied_targets": 0,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 0,
+            "familiar": 0,
+            "novel": 0
+          },
+          "native_metrics": {
+            "validation/loss": 6.902739955357143
+          },
+          "weights_sha256": "8c921aebaff21a58e241a66ef85d82219cb9183901745b1e8e17662398752edd",
+          "training_state_file_sha256": "4739a352a984f5edb04a80968361a67fec49d20d300a6293cf8920e2afb4c4dd",
+          "native_exact_score_sha256": "a8aa16a324a5aa1489961666e920a766f5595f33cd76d21094d422cffff27137",
+          "checkpoint_sha256": "cc8a4ea72257ad3d1c79f3dc3444127ad4e3df40fa21e32277c66247472e525c"
+        },
+        "512": {
+          "applied_targets": 98304,
+          "strict_pairs": {
+            "novel-bind": 4,
+            "novel-index": 7,
+            "shared-bind": 24,
+            "shared-index": 28,
+            "familiar": 52,
+            "novel": 11
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.5598849058151245,
+            "optimizer/learning_rate": 0.0009675779904354586,
+            "train/loss": 0.06044123570124308,
+            "validation/loss": 7.843747732979911
+          },
+          "weights_sha256": "fcd9d2d807cdb639eab575437c2727eac70d11fe9b11ab97946ccad90778305b",
+          "training_state_file_sha256": "f5c0f9e9346d8062d5ac933d78c61ddeed97df5a4cceaf0279b005cf1e284991",
+          "native_exact_score_sha256": "6394a2209129fcd4bd3f4fab0c8621283c71fe790d43a4e7b3f6dee52af7a439",
+          "checkpoint_sha256": "d1741cbdec8e82d6cb6660d39a8ce84999e2884e3d994f4c2966cdbcdcb9ced7"
+        },
+        "1024": {
+          "applied_targets": 196608,
+          "strict_pairs": {
+            "novel-bind": 5,
+            "novel-index": 3,
+            "shared-bind": 30,
+            "shared-index": 32,
+            "familiar": 62,
+            "novel": 8
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.03453192487359047,
+            "optimizer/learning_rate": 0.0008711245694852886,
+            "train/loss": 0.0005931703296179572,
+            "validation/loss": 9.521508396693639
+          },
+          "weights_sha256": "00c4290292a30882c4ce964651f8d0ecac070eb83ca4d774cd1d4ac1455de50b",
+          "training_state_file_sha256": "b991f2cf99c9c712f473f3652bedd76cae30f3eefb1b044d1d196ba9ac91c92e",
+          "native_exact_score_sha256": "3cf7cee341f992d5f5c5e84a29f1ba909d906964920c381f562d8d714cbd4f6f",
+          "checkpoint_sha256": "fdc51dc08757bd1a00b1dd8eda0e7613d5b6b5e469f396c95673d9db5b9c406d"
+        },
+        "1536": {
+          "applied_targets": 294912,
+          "strict_pairs": {
+            "novel-bind": 7,
+            "novel-index": 9,
+            "shared-bind": 29,
+            "shared-index": 24,
+            "familiar": 53,
+            "novel": 16
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 1.2802270650863647,
+            "optimizer/learning_rate": 0.0007254036429817058,
+            "train/loss": 0.022092744708061218,
+            "validation/loss": 10.823702000209263
+          },
+          "weights_sha256": "66312a537f85be7b3b490b04375e0d1ea85ad7634c9f8ca5ee57962b3e3dd432",
+          "training_state_file_sha256": "a74715a7dd34902a06fac158d1c26a89e7824f95ee6a1c5964cb0304fcc9b3b8",
+          "native_exact_score_sha256": "dbb553e3c9a948f922e702f1eadcc5d3567d040c74defbac8b88bc33ab3c3261",
+          "checkpoint_sha256": "8018a53534da37352aa11c11e652b34f13161a0917ed015228c6790c30e2a899"
+        },
+        "2048": {
+          "applied_targets": 393216,
+          "strict_pairs": {
+            "novel-bind": 9,
+            "novel-index": 8,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 17
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.001342877629213035,
+            "optimizer/learning_rate": 0.0005527719759871625,
+            "train/loss": 5.763765269269546e-05,
+            "validation/loss": 9.405580182756696
+          },
+          "weights_sha256": "efc0c2cb4b6507a6b19d870a2880c9c9c4ed6f76f586a2220ff322219fa8215d",
+          "training_state_file_sha256": "4841d305b7bd8c5ede01255c4aa7a27175255a9292d988232b93090e10c3b272",
+          "native_exact_score_sha256": "b0cb3b9721b3556abf2481c13bf333ad0e1a8030fca6b0c57e7fb7b37fdc0d68",
+          "checkpoint_sha256": "f4616a39fea6b3c4ad02382ba794f11a50b38673354132d5ae675e003c4f7e6b"
+        },
+        "2560": {
+          "applied_targets": 491520,
+          "strict_pairs": {
+            "novel-bind": 16,
+            "novel-index": 11,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 27
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 3.0834570452498156e-07,
+            "optimizer/learning_rate": 0.00037971502748096036,
+            "train/loss": 4.2219956715901695e-08,
+            "validation/loss": 12.701585083007812
+          },
+          "weights_sha256": "5cf4cd0e3d266266b710996a51470f48831de87c4aababf737ce029d62c02036",
+          "training_state_file_sha256": "3f106f3c1046a5c5be616b6f728a9ea524316b37e3d9f590a5984a2df84320c1",
+          "native_exact_score_sha256": "a9fec9991988e796a0fbd94386adbf5a1a3bb981a193df51aa9e49eb8cbf343a",
+          "checkpoint_sha256": "ee1f8e6bcc9c2fb5e514eca47bea8ada27f6c94bd2e7f71abb8da0a26acb3e1a"
+        },
+        "3072": {
+          "applied_targets": 589824,
+          "strict_pairs": {
+            "novel-bind": 15,
+            "novel-index": 10,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 25
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 6.629320381534853e-08,
+            "optimizer/learning_rate": 0.00023278350389223384,
+            "train/loss": 2.483526865641276e-09,
+            "validation/loss": 13.13893310546875
+          },
+          "weights_sha256": "0fc9b8051d55cbf4ef20accd5a86f9a6c41386e5ca4740f13cbb9e743be52430",
+          "training_state_file_sha256": "907999bfb18193484bd08c63e6b8288e18840a7890a4b25da6cd27cebd1881be",
+          "native_exact_score_sha256": "6c85ac32041f32d5589a0ab821bcc8d7e3d3201fc1d2ac15810aa5d019ca5697",
+          "checkpoint_sha256": "cf6db84befe113b8feefe6b6bd99b35717e41680634acffbf86996d62bce7806"
+        },
+        "3584": {
+          "applied_targets": 688128,
+          "strict_pairs": {
+            "novel-bind": 14,
+            "novel-index": 9,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 23
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 6.576676270242388e-08,
+            "optimizer/learning_rate": 0.00013451990225252976,
+            "train/loss": 0.0,
+            "validation/loss": 13.150702340262276
+          },
+          "weights_sha256": "729ae90f81765c4d0ba936b69269a922a3285e07ecad99aa092cd564ff1777b1",
+          "training_state_file_sha256": "3d3ebffda93ea9d22937ff2e08ce6d78d756950c34738e3d8ae817668c930803",
+          "native_exact_score_sha256": "c6616c72f27ba7d01b580302adb9be3aa572c81047b4d7418cfe1b56ab8e4283",
+          "checkpoint_sha256": "30f7a00de018c31a074552b6d849041b8eab509c853035c054b51995d20caa33"
+        },
+        "4096": {
+          "applied_targets": 786432,
+          "strict_pairs": {
+            "novel-bind": 14,
+            "novel-index": 9,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 23
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 1.0686394347203532e-07,
+            "optimizer/learning_rate": 0.0001,
+            "train/loss": 6.20881716410319e-10,
+            "validation/loss": 13.220254516601562
+          },
+          "weights_sha256": "4e48e2e5b0b75c2247c9e3e0d2391936c727442d229a7838ef5415bef2d113f3",
+          "training_state_file_sha256": "eec7eeaa9a99f27b902908963e77152065e830e53215b5ac6c66f0e700b9773e",
+          "native_exact_score_sha256": "60431b7e75a6431de5548420a07860dc9742357f4eafabee669e2e755bfa38d6",
+          "checkpoint_sha256": "0bc29e85661b9b6ae986401a71074bfe1f10e217c4c7f6200a2b39e875eefe3b"
+        }
+      },
+      "endpoint_ranking": {
+        "visible_candidates_unique_top": {
+          "novel-bind": 28,
+          "novel-index": 28,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 56
+        },
+        "expanded_candidates_unique_top": {
+          "novel-bind": 24,
+          "novel-index": 26,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 50
+        },
+        "native_fractional_pair_rank": {
+          "shared-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.902073763310909
+          },
+          "novel-bind": {
+            "pairs": 32,
+            "joint_accuracy": 0.75,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 5.700716074744621
+          },
+          "shared-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.90742721632123
+          },
+          "novel-index": {
+            "pairs": 32,
+            "joint_accuracy": 0.8125,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 5.178059852033365
+          }
+        }
+      },
+      "sustained_familiar": {
+        "first_pass_interval_exclusive_inclusive": [
+          1536,
+          2048
+        ],
+        "confirmed_at": 2560
+      }
+    },
+    "107-113": {
+      "training_verified": true,
+      "trace_sha256": "234b58b471db6410a3c84a4c68f6a5a5e68a731c5ef0b5daed0ba935eca64e5a",
+      "trajectory": {
+        "0": {
+          "applied_targets": 0,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 0,
+            "familiar": 0,
+            "novel": 0
+          },
+          "native_metrics": {
+            "validation/loss": 6.934449550083706
+          },
+          "weights_sha256": "605ea29106d5762c99bf5bea289a9ccc41175f0a57f228d1ed80849422ad956f",
+          "training_state_file_sha256": "8c669a58ec7863f6180e5db32d9d2623264a6d7a21134ede55e0bb385bc4ff9d",
+          "native_exact_score_sha256": "3aeeaae0123eda764cd2ee504ce2a37b3c60650bb8d5dd0704087a4f540f9a6c",
+          "checkpoint_sha256": "991d59fa9069054479680b1772fb25a4508ad620262a60a1a9aaad2ecdf479a4"
+        },
+        "512": {
+          "applied_targets": 98304,
+          "strict_pairs": {
+            "novel-bind": 3,
+            "novel-index": 2,
+            "shared-bind": 14,
+            "shared-index": 10,
+            "familiar": 24,
+            "novel": 5
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 3.015263557434082,
+            "optimizer/learning_rate": 0.0009675779904354586,
+            "train/loss": 0.10014420747756958,
+            "validation/loss": 7.28427006312779
+          },
+          "weights_sha256": "08e05a2e857363414fdeba35434c49b1834d29ff6cec04c3dc26d4b40b5edbd6",
+          "training_state_file_sha256": "bedfe7eb950fdcc3ab85052ef7026804f736104c7652bd4af5cb1cc71788ab78",
+          "native_exact_score_sha256": "df767ab95d30652f95d701bfdeb4b1976ab7d54b11b5e80fc6fcabade606584d",
+          "checkpoint_sha256": "715c1290e4fa02bf70cadc937455c7f5ce74f2be1fa0cc8a726cbd6ec8ce249c"
+        },
+        "1024": {
+          "applied_targets": 196608,
+          "strict_pairs": {
+            "novel-bind": 6,
+            "novel-index": 7,
+            "shared-bind": 17,
+            "shared-index": 12,
+            "familiar": 29,
+            "novel": 13
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.45947858691215515,
+            "optimizer/learning_rate": 0.0008711245694852886,
+            "train/loss": 0.09306540091832478,
+            "validation/loss": 8.895543212890624
+          },
+          "weights_sha256": "662bee62df5af16a10915d27bb10b01dade72e6b17d9fa2aa89e5a7d75d0c4b8",
+          "training_state_file_sha256": "bd394a38bc500416fb78bbedb5b05b07e62c0d6907b756e156f04c5a1cd36f12",
+          "native_exact_score_sha256": "c6bc7ab7272753fba26493a36cde6357caf34aa9a4df0d332465bbfdcc368cd7",
+          "checkpoint_sha256": "c5fd4444c907647207ecf1d426c37d8d01c119632d75967a42bc5aa066d20737"
+        },
+        "1536": {
+          "applied_targets": 294912,
+          "strict_pairs": {
+            "novel-bind": 20,
+            "novel-index": 14,
+            "shared-bind": 26,
+            "shared-index": 19,
+            "familiar": 45,
+            "novel": 34
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.3344254791736603,
+            "optimizer/learning_rate": 0.0007254036429817058,
+            "train/loss": 0.04491295417149862,
+            "validation/loss": 8.985402003696986
+          },
+          "weights_sha256": "3314167c028734c9f5264abfbfa0e40c8499a1fcad693d0ba185c5e395005253",
+          "training_state_file_sha256": "e2310731dce96594d2216c6a96a137525c2e54de43708d0865727cef63658c12",
+          "native_exact_score_sha256": "a64566b04e53afeeddb1a027acc9072de345ba406fce06440e326b7c21e8796c",
+          "checkpoint_sha256": "0f2f949d9cfdab79cc94e9b29543c2c15488a80ace6dcfbd355dc0bee18d61e2"
+        },
+        "2048": {
+          "applied_targets": 393216,
+          "strict_pairs": {
+            "novel-bind": 30,
+            "novel-index": 26,
+            "shared-bind": 32,
+            "shared-index": 29,
+            "familiar": 61,
+            "novel": 56
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.033012595027685165,
+            "optimizer/learning_rate": 0.0005527719759871625,
+            "train/loss": 0.0013748416677117348,
+            "validation/loss": 8.658965672084264
+          },
+          "weights_sha256": "116637fb14eb8edc25fdcb23ac116b3691788767e981c4ce8a0f47662aea3694",
+          "training_state_file_sha256": "e9a53d29333932cc1e627e9bfadd92940481ff3e977b5810002ca1768a888cfd",
+          "native_exact_score_sha256": "c58048bdbb79cb313c35d2851be5aa02f0916e6233f2bcc7fbb6ffa25e973dfb",
+          "checkpoint_sha256": "db930e105b22d9ec8beaa2a8468c749501f4ffc6248368ed5cb8ce874b72582f"
+        },
+        "2560": {
+          "applied_targets": 491520,
+          "strict_pairs": {
+            "novel-bind": 31,
+            "novel-index": 32,
+            "shared-bind": 31,
+            "shared-index": 31,
+            "familiar": 62,
+            "novel": 63
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.0014343737857416272,
+            "optimizer/learning_rate": 0.00037971502748096036,
+            "train/loss": 7.232125305260222e-05,
+            "validation/loss": 9.144624546595983
+          },
+          "weights_sha256": "924e47646f5f89aed8c6a5161cd1cc8cc162ba5fe4fad1d54e1dab88f4ec4acb",
+          "training_state_file_sha256": "dad49241a64133be9564c982e222f5f113eb2fd502437fc9adf0d3cd0856249f",
+          "native_exact_score_sha256": "6f6f80685d0521b54a8acae86b848b327d0d35db3bde08aa73f1116844a344f4",
+          "checkpoint_sha256": "09a8710d86d012a5cdecbc6e33bb17117d1dd249a19be35b602a01734239d377"
+        },
+        "3072": {
+          "applied_targets": 589824,
+          "strict_pairs": {
+            "novel-bind": 30,
+            "novel-index": 32,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 62
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.0024334995541721582,
+            "optimizer/learning_rate": 0.00023278350389223384,
+            "train/loss": 4.839832642270873e-05,
+            "validation/loss": 9.739472438267299
+          },
+          "weights_sha256": "cd1ba2eb90bd78e9d93d17acaebb42d95312d3037ab21758f4c0e0277a68648d",
+          "training_state_file_sha256": "1d19ddec9ae9ec253989fad89d12f8ee9296d6939f94f9b3f8f5741fb4b344e0",
+          "native_exact_score_sha256": "fcbfef0c1d54b0445a87821f65a051aacd7a09b1112e38aa40a05125abfb48bc",
+          "checkpoint_sha256": "37fbec2d80b5d2b54d210f48a22743912572ea57ddeeeea3aac46ad198c08c93"
+        },
+        "3584": {
+          "applied_targets": 688128,
+          "strict_pairs": {
+            "novel-bind": 30,
+            "novel-index": 32,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 62
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 1.4131981515674852e-05,
+            "optimizer/learning_rate": 0.00013451990225252976,
+            "train/loss": 8.425333059373467e-07,
+            "validation/loss": 10.855801565987724
+          },
+          "weights_sha256": "3599422bc0a8963b597ca13e90684e0db5090015d34d4389d291d675e5e6e176",
+          "training_state_file_sha256": "1b7f4c0761c3e1ac414f33c7c81ccf22728ce9277d39a1695fab34002ef85663",
+          "native_exact_score_sha256": "304e875a083a6362c5fa0ce02bc520ca5f0fa358db0685db9391e7986183a172",
+          "checkpoint_sha256": "0f38c3f2f6de17c294188329574daa69c207d334a532b18f29a7c8933e5be7bf"
+        },
+        "4096": {
+          "applied_targets": 786432,
+          "strict_pairs": {
+            "novel-bind": 32,
+            "novel-index": 32,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 64
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 8.71505505983805e-07,
+            "optimizer/learning_rate": 0.0001,
+            "train/loss": 1.2355543314394404e-07,
+            "validation/loss": 10.974803597586495
+          },
+          "weights_sha256": "9f2221150e695c94153864de7758454adbf4e627e47d8d0b69b103bb05b4d69f",
+          "training_state_file_sha256": "a02c160f563ac30111009046bcb39aa3c5f6f7d9d725b82939dc167b5ad155d1",
+          "native_exact_score_sha256": "d1c7e3fc6a34f2c669a5c6600ecb77a15c740ef9f45a4a0da14366b4180aad90",
+          "checkpoint_sha256": "0e715a04c21262bca3a4329484378d8a576235e2aa3d672f0b945da179e14a8c"
+        }
+      },
+      "endpoint_ranking": {
+        "visible_candidates_unique_top": {
+          "novel-bind": 32,
+          "novel-index": 32,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 64
+        },
+        "expanded_candidates_unique_top": {
+          "novel-bind": 32,
+          "novel-index": 32,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 64
+        },
+        "native_fractional_pair_rank": {
+          "shared-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.262300778925449
+          },
+          "novel-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.0947916528585395
+          },
+          "shared-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.268570743128684
+          },
+          "novel-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.262145479768812
+          }
+        }
+      },
+      "sustained_familiar": {
+        "first_pass_interval_exclusive_inclusive": [
+          1536,
+          2048
+        ],
+        "confirmed_at": 2560
+      }
+    },
+    "107-127": {
+      "training_verified": true,
+      "trace_sha256": "383c2c9e5f2a81031ab96d9279d891ce215e506921922fcac7734807b89d9d4e",
+      "trajectory": {
+        "0": {
+          "applied_targets": 0,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 0,
+            "familiar": 0,
+            "novel": 0
+          },
+          "native_metrics": {
+            "validation/loss": 6.934449550083706
+          },
+          "weights_sha256": "605ea29106d5762c99bf5bea289a9ccc41175f0a57f228d1ed80849422ad956f",
+          "training_state_file_sha256": "10def37ebed3942f26d5ababda318080e783fefddca4d97d82e0fe00021660d0",
+          "native_exact_score_sha256": "52abc64340e92edf3043cfc444f543ffe359de00130aa81073f496b7035b76d7",
+          "checkpoint_sha256": "a27809ad709d24e939f86be1e5affbd8b2e360b2a352743674f4dc3fa07e6745"
+        },
+        "512": {
+          "applied_targets": 98304,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 0,
+            "familiar": 0,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.6931089162826538,
+            "optimizer/learning_rate": 0.0009675779904354586,
+            "train/loss": 0.30956029891967773,
+            "validation/loss": 7.702483694893973
+          },
+          "weights_sha256": "71ef2fb3c2d059f731888bb89c53fc68dbfb43e9d0a69051e48ea70c2970d6d0",
+          "training_state_file_sha256": "b37e8b28fdead11d5f705ae36f5e8a129c6449e231cb6f075a4b89f24bb7e9b4",
+          "native_exact_score_sha256": "2917f6832d5d7dac173d21b6dfd82b7951c660ce4ee1b9e8fb32206f5f8943ad",
+          "checkpoint_sha256": "e8c65cb4de1c404f02c2c27f29dc6c37a02fe19efd3ec46c4115a78b72e480ee"
+        },
+        "1024": {
+          "applied_targets": 196608,
+          "strict_pairs": {
+            "novel-bind": 8,
+            "novel-index": 0,
+            "shared-bind": 29,
+            "shared-index": 31,
+            "familiar": 60,
+            "novel": 8
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.19989430904388428,
+            "optimizer/learning_rate": 0.0008711245694852886,
+            "train/loss": 0.006028834730386734,
+            "validation/loss": 9.00871089390346
+          },
+          "weights_sha256": "605fbe47fcd9228ea60de027dba8b34bd7c7ca52c9d19c83cb16d1506e207f3e",
+          "training_state_file_sha256": "8c441ff0566461c1554d888be4676824bc037d7d8cfd0c772b849d1ee2ad4bd9",
+          "native_exact_score_sha256": "e2fd8e2557b7209604a598df4af30d027277e58e4e7b737a5a79efc85258de42",
+          "checkpoint_sha256": "e66b43df6b64baeb307bff48bb82adeafaeaf4ee466e325751de9efd678ecf23"
+        },
+        "1536": {
+          "applied_targets": 294912,
+          "strict_pairs": {
+            "novel-bind": 10,
+            "novel-index": 10,
+            "shared-bind": 30,
+            "shared-index": 32,
+            "familiar": 62,
+            "novel": 20
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.08754187822341919,
+            "optimizer/learning_rate": 0.0007254036429817058,
+            "train/loss": 0.0017846501432359219,
+            "validation/loss": 9.080359627859933
+          },
+          "weights_sha256": "a281ab7c2ce6cf7106053af7c4b87a98263692d982959466ef868014898d9386",
+          "training_state_file_sha256": "3468877f0ef2acc130f15b2b8cfc1eda842faff23cf52b1bc5ba004fff9a8289",
+          "native_exact_score_sha256": "ea8ce0d6e79d2ac52348a7e9c0f09a9bc87b01ddb5c92984bded2945608bc21f",
+          "checkpoint_sha256": "7728fed82cee711b1701b5ed9df8995789f977948684d81c62e9bda8f1fcf7b0"
+        },
+        "2048": {
+          "applied_targets": 393216,
+          "strict_pairs": {
+            "novel-bind": 8,
+            "novel-index": 5,
+            "shared-bind": 31,
+            "shared-index": 32,
+            "familiar": 63,
+            "novel": 13
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.13798528909683228,
+            "optimizer/learning_rate": 0.0005527719759871625,
+            "train/loss": 0.0027324060599009195,
+            "validation/loss": 9.873267909458706
+          },
+          "weights_sha256": "8c2d7294d94c74f12419fcaa3145ea26b3685681502e7c3e05c855fb6e349725",
+          "training_state_file_sha256": "d9a83dc29c37e3cbde779914904a8f3756757e90f56b7b2a44e5b29ff1474de4",
+          "native_exact_score_sha256": "c36b603f13068ee61bfc7ca0a998c088d47b0c1093ab0b62e09162059e4abdc6",
+          "checkpoint_sha256": "54ced4083f935e4ac125f43b6e7fdc015fe5a4b746a65ba57a6095fb6940bfbe"
+        },
+        "2560": {
+          "applied_targets": 491520,
+          "strict_pairs": {
+            "novel-bind": 12,
+            "novel-index": 6,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 18
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.00921864528208971,
+            "optimizer/learning_rate": 0.00037971502748096036,
+            "train/loss": 0.0001852049220663806,
+            "validation/loss": 10.432232186453684
+          },
+          "weights_sha256": "d2f4443fef067308be34e8eabdcbf75b12668fec3c980738b7303e5504e96842",
+          "training_state_file_sha256": "1d19ccb5ac1151264044ed340d854d0d4b6536f2949e3810b54b8559fd48527f",
+          "native_exact_score_sha256": "14fb219cfcc3fde501eb1ffe821f0d865b6ec0703d8e781d89a7927b4d5cf317",
+          "checkpoint_sha256": "2c28375a9f9faf97f2a0b3f22a7f4db96f121f172a17d52587aa3c16dd44da97"
+        },
+        "3072": {
+          "applied_targets": 589824,
+          "strict_pairs": {
+            "novel-bind": 14,
+            "novel-index": 9,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 23
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 2.017681481447653e-06,
+            "optimizer/learning_rate": 0.00023278350389223384,
+            "train/loss": 3.278253946821981e-07,
+            "validation/loss": 11.591988438197545
+          },
+          "weights_sha256": "3d618130d94369bafb98201206fb51b5395e5d265d161a899c0acb72f1a389f4",
+          "training_state_file_sha256": "f383e4f02990f7f2511ac035c85f4791ec6ff34de169c12847cfdf64dab4b667",
+          "native_exact_score_sha256": "c5fe861db233cf3e69fd615dc49233d299ae61e0bac6c4956acac04ae614f901",
+          "checkpoint_sha256": "638795d86a9ad912893db7fa042d48610deb00e21c1f0b9cbe771223bdeb1b9f"
+        },
+        "3584": {
+          "applied_targets": 688128,
+          "strict_pairs": {
+            "novel-bind": 16,
+            "novel-index": 10,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 26
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 1.0963380248085741e-07,
+            "optimizer/learning_rate": 0.00013451990225252976,
+            "train/loss": 4.967053435223079e-09,
+            "validation/loss": 12.534032897949219
+          },
+          "weights_sha256": "1e07f96f59a8bb5440172ea7d5326732c16d6ab74961c9c1e5a41ed5ed62015e",
+          "training_state_file_sha256": "2e2f7891ba41a8863cf06e2be2aee7595473c72587fb0f66b9b77d1677522623",
+          "native_exact_score_sha256": "aa27716572d30174a894c9533064e0f10f72ab9e2156c3dbf32ec16db532bab5",
+          "checkpoint_sha256": "528e69a8c0dd7e2f175e2b761e489d6358947dc9fb25914c1c0694a247954613"
+        },
+        "4096": {
+          "applied_targets": 786432,
+          "strict_pairs": {
+            "novel-bind": 16,
+            "novel-index": 10,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 26
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 4.469436021281581e-08,
+            "optimizer/learning_rate": 0.0001,
+            "train/loss": 6.20881716410319e-10,
+            "validation/loss": 12.586639229910714
+          },
+          "weights_sha256": "5bbe9ef71d18b67a701b099d38404c2e502469a603cb28b7729e67e5aa5f35c6",
+          "training_state_file_sha256": "4429e947867d38e24bf22b7097c768655ec73f2566c40455cdf0967abeb0d7d5",
+          "native_exact_score_sha256": "299504e6403f89a57f6306ef919b0aff2df26f06ca8de5279aa9b2b0dde7a228",
+          "checkpoint_sha256": "03ffe112d53a308e8a9c11a7c406ee0bf957d5ab7f1b014b5e0c2560eb41867a"
+        }
+      },
+      "endpoint_ranking": {
+        "visible_candidates_unique_top": {
+          "novel-bind": 30,
+          "novel-index": 29,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 59
+        },
+        "expanded_candidates_unique_top": {
+          "novel-bind": 30,
+          "novel-index": 28,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 58
+        },
+        "native_fractional_pair_rank": {
+          "shared-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.967937847971917
+          },
+          "novel-bind": {
+            "pairs": 32,
+            "joint_accuracy": 0.9375,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 5.991934627095834
+          },
+          "shared-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.900092958286405
+          },
+          "novel-index": {
+            "pairs": 32,
+            "joint_accuracy": 0.875,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 5.5168735889579885
+          }
+        }
+      },
+      "sustained_familiar": {
+        "first_pass_interval_exclusive_inclusive": [
+          512,
+          1024
+        ],
+        "confirmed_at": 1536
+      }
+    },
+    "109-113": {
+      "training_verified": true,
+      "trace_sha256": "234b58b471db6410a3c84a4c68f6a5a5e68a731c5ef0b5daed0ba935eca64e5a",
+      "trajectory": {
+        "0": {
+          "applied_targets": 0,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 0,
+            "familiar": 0,
+            "novel": 0
+          },
+          "native_metrics": {
+            "validation/loss": 7.085258353097098
+          },
+          "weights_sha256": "70d8473300a3c1bf18b83504e270a8da6b97bf1e2ed6cf2e31935fc3733d93f0",
+          "training_state_file_sha256": "1c77bc14360e1c8ae80f06df4782462a14fe8452392725e408dfa527c4ff65f4",
+          "native_exact_score_sha256": "f48c362e4944605b4d122c009db2e4f03e3e13841e4c871c5963997bac973b0c",
+          "checkpoint_sha256": "b4acc53a2a739fc829336989e120076a6d0ba8cfcccd456860e48813a367073d"
+        },
+        "512": {
+          "applied_targets": 98304,
+          "strict_pairs": {
+            "novel-bind": 1,
+            "novel-index": 1,
+            "shared-bind": 6,
+            "shared-index": 4,
+            "familiar": 10,
+            "novel": 2
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.8474996089935303,
+            "optimizer/learning_rate": 0.0009675779904354586,
+            "train/loss": 0.22000545263290405,
+            "validation/loss": 8.950001046316965
+          },
+          "weights_sha256": "a04519aa0e1ca752ecb1dfa7c5f5fa6254a63d332c76772c2b579f04ed23d0c5",
+          "training_state_file_sha256": "a35794a015de092e7ff0eba7bc3bfb23b2bb104ce2a975ebc69e10697a0fd9ef",
+          "native_exact_score_sha256": "f3c404943e464ea3ad91313d7c811e1b2335baea6c4b24368d1e3894578fde55",
+          "checkpoint_sha256": "09af3d020dff1a4c04b7136dc833b065c95b62319bb69dc75cd18811ec2e9684"
+        },
+        "1024": {
+          "applied_targets": 196608,
+          "strict_pairs": {
+            "novel-bind": 2,
+            "novel-index": 2,
+            "shared-bind": 15,
+            "shared-index": 9,
+            "familiar": 24,
+            "novel": 4
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.7233540415763855,
+            "optimizer/learning_rate": 0.0008711245694852886,
+            "train/loss": 0.11971037586530049,
+            "validation/loss": 10.121498587472098
+          },
+          "weights_sha256": "9e382adea4a2c59e26fd6e0402f84fe0b2d30d03c47c16a43ed9680de1f81727",
+          "training_state_file_sha256": "c4f5667ea8ce310118d2196171945d4b8a0d9bd75806c1033169b4991f053687",
+          "native_exact_score_sha256": "c2ea26deefe7dd175883bc0fff80ca8cf2d0527e79a20592ae3667493cb20c67",
+          "checkpoint_sha256": "65532d8b0f2339c1a565ea4f0e434115d6bb1e89603d4bec0ffc5b41600a21d3"
+        },
+        "1536": {
+          "applied_targets": 294912,
+          "strict_pairs": {
+            "novel-bind": 6,
+            "novel-index": 5,
+            "shared-bind": 24,
+            "shared-index": 21,
+            "familiar": 45,
+            "novel": 11
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.5027781128883362,
+            "optimizer/learning_rate": 0.0007254036429817058,
+            "train/loss": 0.07137656211853027,
+            "validation/loss": 8.794510890415737
+          },
+          "weights_sha256": "e1609cd2a3a040e4b15db0f131a3eb63721d6636bde47ef4d36fbbd3fbeb257e",
+          "training_state_file_sha256": "5cdea7d3509044ff5ac4aff8515a7f804fbad382c7240371989bbddc52c93068",
+          "native_exact_score_sha256": "ed743066615f80f7cfa43b012f4624a4e28633190c01fbc38b2f49b03cc05ca2",
+          "checkpoint_sha256": "9e045fe92b696022c3a3a7e14cd3d2043d61eab8dba7de1eec524acdd0e7f880"
+        },
+        "2048": {
+          "applied_targets": 393216,
+          "strict_pairs": {
+            "novel-bind": 22,
+            "novel-index": 19,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 41
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.4694473147392273,
+            "optimizer/learning_rate": 0.0005527719759871625,
+            "train/loss": 0.00403023324906826,
+            "validation/loss": 9.880462210518973
+          },
+          "weights_sha256": "90cb308e4edf65501ba1a8eccb86dd44f7415d927c347e6f5227199f4b407490",
+          "training_state_file_sha256": "2847adde30dc33a8b4c98a533006ff396b3f82fb57635fed535e1036fa3bc89d",
+          "native_exact_score_sha256": "6a2b925d445fcd7b35146272914316a1b8423caf013ef7a3096bf86dea43eef6",
+          "checkpoint_sha256": "8f877830ee0e6c07459dff4ad669e7fb43a5c06cdbbd77e625b748ca42077306"
+        },
+        "2560": {
+          "applied_targets": 491520,
+          "strict_pairs": {
+            "novel-bind": 19,
+            "novel-index": 25,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 44
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.001969903940334916,
+            "optimizer/learning_rate": 0.00037971502748096036,
+            "train/loss": 7.342359943625827e-05,
+            "validation/loss": 10.089436863490514
+          },
+          "weights_sha256": "b22dc075e9bc30f19b8c98876f2983c047238b8f3cb547b097f3a29dd20a9663",
+          "training_state_file_sha256": "5a12a746aca8da36f985f53200ab45109719b9542f15ea14358d7fce95b01f87",
+          "native_exact_score_sha256": "709346a3cb3a8e1298c2f339cec5d458f8f2bd75d44181987cf8861b24a6c50b",
+          "checkpoint_sha256": "cd33f0df745c517632b3ac19e0511beef09399738ea1f3678ebf8e377d529102"
+        },
+        "3072": {
+          "applied_targets": 589824,
+          "strict_pairs": {
+            "novel-bind": 22,
+            "novel-index": 24,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 46
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.001315243192948401,
+            "optimizer/learning_rate": 0.00023278350389223384,
+            "train/loss": 3.176411701133475e-05,
+            "validation/loss": 10.53966539655413
+          },
+          "weights_sha256": "ce62a95cc300f204209f1faf16bd6587c072c76964f7a78688772f452ce39556",
+          "training_state_file_sha256": "7576ba59ae0387995b2ae3cf9f378bb86ba84b88149566928b28b718ac6cc235",
+          "native_exact_score_sha256": "7978540079c01ebe81b73659726841479cf3df6b867fe5d8169639de249019cb",
+          "checkpoint_sha256": "5ca613cee36477a9f721d7581de2a0eabe4995dc4d1c747613ecb707425654aa"
+        },
+        "3584": {
+          "applied_targets": 688128,
+          "strict_pairs": {
+            "novel-bind": 25,
+            "novel-index": 28,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 53
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 1.1668875998793737e-07,
+            "optimizer/learning_rate": 0.00013451990225252976,
+            "train/loss": 9.934107462565104e-09,
+            "validation/loss": 12.776166469029018
+          },
+          "weights_sha256": "35f6da7a108f7591d99939e7faaa84a0324003f2b9785ea6bcd21ff14743ca2e",
+          "training_state_file_sha256": "20e61032f26e342a3670758fdcd4a98fd86dc7bb3e405cfb09965f40b66d4a25",
+          "native_exact_score_sha256": "7f45beb2021c1e56460ea56450dd795c78066560d986502379d689361f62ff74",
+          "checkpoint_sha256": "87d3f328a4ab08aed084f33645a8cddd981f4d734b00468de69396b8cd9c02a3"
+        },
+        "4096": {
+          "applied_targets": 786432,
+          "strict_pairs": {
+            "novel-bind": 23,
+            "novel-index": 28,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 51
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 5.663838820169076e-08,
+            "optimizer/learning_rate": 0.0001,
+            "train/loss": 6.20881716410319e-10,
+            "validation/loss": 12.802648141043527
+          },
+          "weights_sha256": "794911eb053a7472f02c1e2d482acd12a306d91cbeacc20b0ffb7fceecbcd25b",
+          "training_state_file_sha256": "68f194d363183869ed151a145993abd50428752f1a73c63852a5ef79fb8c5a6a",
+          "native_exact_score_sha256": "911a1e855c326c1b590d2fa3f190682607ced316ce1db7bdb6cf09a488af54af",
+          "checkpoint_sha256": "79d86f3bb6bf69d9ef93b5e02ec3d5aa75cde6576d568036f25d080c94640379"
+        }
+      },
+      "endpoint_ranking": {
+        "visible_candidates_unique_top": {
+          "novel-bind": 31,
+          "novel-index": 30,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 61
+        },
+        "expanded_candidates_unique_top": {
+          "novel-bind": 30,
+          "novel-index": 30,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 60
+        },
+        "native_fractional_pair_rank": {
+          "shared-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.823392330482602
+          },
+          "novel-bind": {
+            "pairs": 32,
+            "joint_accuracy": 0.9375,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 6.946422772493494
+          },
+          "shared-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.85585050471127
+          },
+          "novel-index": {
+            "pairs": 32,
+            "joint_accuracy": 0.9375,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.3207929550641015
+          }
+        }
+      },
+      "sustained_familiar": {
+        "first_pass_interval_exclusive_inclusive": [
+          1536,
+          2048
+        ],
+        "confirmed_at": 2560
+      }
+    },
+    "109-127": {
+      "training_verified": true,
+      "trace_sha256": "383c2c9e5f2a81031ab96d9279d891ce215e506921922fcac7734807b89d9d4e",
+      "trajectory": {
+        "0": {
+          "applied_targets": 0,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 0,
+            "familiar": 0,
+            "novel": 0
+          },
+          "native_metrics": {
+            "validation/loss": 7.085258353097098
+          },
+          "weights_sha256": "70d8473300a3c1bf18b83504e270a8da6b97bf1e2ed6cf2e31935fc3733d93f0",
+          "training_state_file_sha256": "3eeeec4aeee8efdaa21c4b96e0dc6d1d2136a7c19a5ce8927c2bca5b75f1b804",
+          "native_exact_score_sha256": "9a356e11ae30629aa435220a100f0e6aac2393d79e4c80c3fa38ec1350fb7b34",
+          "checkpoint_sha256": "2848188b711a3d0d2cb8bfaf6137f791104b6acb0ddd3ca29db1e850962a1d48"
+        },
+        "512": {
+          "applied_targets": 98304,
+          "strict_pairs": {
+            "novel-bind": 6,
+            "novel-index": 3,
+            "shared-bind": 28,
+            "shared-index": 30,
+            "familiar": 58,
+            "novel": 9
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.6759076118469238,
+            "optimizer/learning_rate": 0.0009675779904354586,
+            "train/loss": 0.13085697094599405,
+            "validation/loss": 8.962969229561942
+          },
+          "weights_sha256": "f732c24f3353ee09e8fee902b963f830500ed77ee6364aabafbf4dabd8e3e407",
+          "training_state_file_sha256": "748bf01c12cd8f84b3555d69a7d2859270def74cf50698d1ab45705ce95f1d92",
+          "native_exact_score_sha256": "197787418ebd9228a74edb5e3efaa9ea49a1cb25df3c09c5aa60dec1fb730be2",
+          "checkpoint_sha256": "1a07f7b9f2a59e6507f0b189ae0c3f81d80852fd46486e9741768b4ce33171c0"
+        },
+        "1024": {
+          "applied_targets": 196608,
+          "strict_pairs": {
+            "novel-bind": 21,
+            "novel-index": 20,
+            "shared-bind": 28,
+            "shared-index": 32,
+            "familiar": 60,
+            "novel": 41
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.3049364387989044,
+            "optimizer/learning_rate": 0.0008711245694852886,
+            "train/loss": 0.04778659840424856,
+            "validation/loss": 9.896532854352678
+          },
+          "weights_sha256": "2b3674fa6e4d514291bb3211a9a57e915f45d4b380b38ce7ce4b5b05d751e130",
+          "training_state_file_sha256": "ffe58af42e1a0864d4f5ec5fe636964f45b8780f8422df4210c79739d71d4761",
+          "native_exact_score_sha256": "d658ce622245188fc52af74ed25765c1c2428bd62906dab311aa88a2181156d0",
+          "checkpoint_sha256": "cf105af10b7d7ea24022abd9dbfe6a9d6326ac67f52d0c2dd588296b6494c47e"
+        },
+        "1536": {
+          "applied_targets": 294912,
+          "strict_pairs": {
+            "novel-bind": 23,
+            "novel-index": 23,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 46
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.001621667412109673,
+            "optimizer/learning_rate": 0.0007254036429817058,
+            "train/loss": 0.00017355626914650202,
+            "validation/loss": 11.080606166294643
+          },
+          "weights_sha256": "1484a0a31604d90c807e6318e991b4a74c6e0a8b3c124b3be814c574e1e5f322",
+          "training_state_file_sha256": "3e59195719e9e3871abc038c5e501afac34be5c10bb1bd8d78bc0e713ed58309",
+          "native_exact_score_sha256": "9de72b19215e5bfacca546665fc8f5f067369c51660dde9378ccbf58d9c4dff6",
+          "checkpoint_sha256": "da3e6b5a69a062c75bdca81f1640117259379e1b8e5ef075e0cb4995410043c8"
+        },
+        "2048": {
+          "applied_targets": 393216,
+          "strict_pairs": {
+            "novel-bind": 32,
+            "novel-index": 25,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 57
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.00014100124826654792,
+            "optimizer/learning_rate": 0.0005527719759871625,
+            "train/loss": 2.3853319968717795e-05,
+            "validation/loss": 11.365920628138952
+          },
+          "weights_sha256": "191bd1f300febf93c86c91526a3925503a05c491c3e6b8050cfd4fb4f4e0bf31",
+          "training_state_file_sha256": "8ee8f08fe74f0557ce2b08c24b3049d0c8f3b74bcb7d53e1fe6d2ad0d3699a1e",
+          "native_exact_score_sha256": "ba6ca2e2526e25de0ba5577b2669f1cb885f7ac7aff55a09d9994bd1f2ea84d0",
+          "checkpoint_sha256": "fb15f0b3f2a16ad02dd00a40ee0dadc36cbc8d0eb77aac43e0c36a55790afce6"
+        },
+        "2560": {
+          "applied_targets": 491520,
+          "strict_pairs": {
+            "novel-bind": 28,
+            "novel-index": 24,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 52
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 1.1657097275019623e-05,
+            "optimizer/learning_rate": 0.00037971502748096036,
+            "train/loss": 1.4280238550175757e-06,
+            "validation/loss": 12.730843026297434
+          },
+          "weights_sha256": "64e5b4d8cca1fba0aef6191b9556cf4e6612d0c6d3a5e52dec471e6c5b1de382",
+          "training_state_file_sha256": "45d9bda13c9c93f59880485eadbc8319d9c565c2a1ceacd94c701a3779551653",
+          "native_exact_score_sha256": "04df079d77325800c6adbc3fce3d48eda8e7581c7f8ad7090eba1b53a317b629",
+          "checkpoint_sha256": "5acdb928b7a19d878542d661b1069ee8edc723eae6b3a5de5baa539340973269"
+        },
+        "3072": {
+          "applied_targets": 589824,
+          "strict_pairs": {
+            "novel-bind": 28,
+            "novel-index": 24,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 52
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 1.0348048817832023e-07,
+            "optimizer/learning_rate": 0.00023278350389223384,
+            "train/loss": 8.071462313334147e-09,
+            "validation/loss": 13.581360473632813
+          },
+          "weights_sha256": "cd4919f07e8403c3a7f22b74d8d49d807ad23f8b690e6acc4431ee16e9212192",
+          "training_state_file_sha256": "a91a13c5f2f575cd6e415db0dcf2d5934834560eb279a3586296873f5961b7a9",
+          "native_exact_score_sha256": "7b23b6aaff408aab4538bbac4127eb39c858b04d4d42aada4772498878fc8ebd",
+          "checkpoint_sha256": "c5918d79f9410f9e293e82f88fd778b01ee099a6ad076dfdb0f56b3070fbd160"
+        },
+        "3584": {
+          "applied_targets": 688128,
+          "strict_pairs": {
+            "novel-bind": 29,
+            "novel-index": 24,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 53
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 5.5538972532076514e-08,
+            "optimizer/learning_rate": 0.00013451990225252976,
+            "train/loss": 6.20881716410319e-10,
+            "validation/loss": 13.775736955915178
+          },
+          "weights_sha256": "8a0c324d85821991d8e86d55cc7274f2284268dbdba9f590dce64c6edc81dae8",
+          "training_state_file_sha256": "099194b85799e8a9e747ba2db4b0d6478d1434e4d9390dc628e4badae24aa6fc",
+          "native_exact_score_sha256": "9ac9ec210ea3a1a59c89b37a0a32ffbb4db4e7f0b459298c04dd8e202acf2e1f",
+          "checkpoint_sha256": "9b205165a823b9927376246fcfbba0fd398d64a12b4bf6824dd981fbbffa3773"
+        },
+        "4096": {
+          "applied_targets": 786432,
+          "strict_pairs": {
+            "novel-bind": 29,
+            "novel-index": 24,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 53
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 5.1061601169521964e-08,
+            "optimizer/learning_rate": 0.0001,
+            "train/loss": 6.20881716410319e-10,
+            "validation/loss": 13.871562761579241
+          },
+          "weights_sha256": "f481a2cc73ee07ff66461c2232aecdff67449d3f1190a2a80afc62269f619d20",
+          "training_state_file_sha256": "48941e310c9d25b06d847c37a0e609bd01ee8a6d88db1605755e244d3b4ffe90",
+          "native_exact_score_sha256": "7cb2781732938dbbf623635adb1327e471db5ca1ec00f9f58f7b53a38146d37c",
+          "checkpoint_sha256": "f5b95787d045ecff1c7affdfb90f1c9b851d1aa206a732063a6dc62680760cee"
+        }
+      },
+      "endpoint_ranking": {
+        "visible_candidates_unique_top": {
+          "novel-bind": 32,
+          "novel-index": 32,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 64
+        },
+        "expanded_candidates_unique_top": {
+          "novel-bind": 30,
+          "novel-index": 31,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 61
+        },
+        "native_fractional_pair_rank": {
+          "shared-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.86239643022418
+          },
+          "novel-bind": {
+            "pairs": 32,
+            "joint_accuracy": 0.9375,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.36398658664191
+          },
+          "shared-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.864252090454102
+          },
+          "novel-index": {
+            "pairs": 32,
+            "joint_accuracy": 0.96875,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.298342998802311
+          }
+        }
+      },
+      "sustained_familiar": {
+        "first_pass_interval_exclusive_inclusive": [
+          0,
+          512
+        ],
+        "confirmed_at": 1024
+      }
+    },
+    "replay-101-113": {
+      "training_verified": true,
+      "trace_sha256": "234b58b471db6410a3c84a4c68f6a5a5e68a731c5ef0b5daed0ba935eca64e5a",
+      "trajectory": {
+        "0": {
+          "applied_targets": 0,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 0,
+            "shared-index": 0,
+            "familiar": 0,
+            "novel": 0
+          },
+          "native_metrics": {
+            "validation/loss": 6.988090384347098
+          },
+          "weights_sha256": "570e6ab6862d057d70056d5dc6683114e58f671706a4b4d1a4b33831413fc9fa",
+          "training_state_file_sha256": "b8e3fc1e9193d78a8f2d3b20ec0356d51cf1be336b7d2b058e7fc11808171119",
+          "native_exact_score_sha256": "38a8bef22d5c0789730488403a0c5ea50122fb808c221e36799fa1d5eb8fc068",
+          "checkpoint_sha256": "03df4161ae02e47bc6e142cc0061587f1fb5655d815c24d731679dec8b70ba29"
+        },
+        "512": {
+          "applied_targets": 98304,
+          "strict_pairs": {
+            "novel-bind": 1,
+            "novel-index": 0,
+            "shared-bind": 28,
+            "shared-index": 27,
+            "familiar": 55,
+            "novel": 1
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.7708032131195068,
+            "optimizer/learning_rate": 0.0009675779904354586,
+            "train/loss": 0.10507075985272725,
+            "validation/loss": 8.324812665666853
+          },
+          "weights_sha256": "0ad7c6f6301f399fd374252980905f19cb9886b4ef60bcaef882426ed2d88ce3",
+          "training_state_file_sha256": "c54ff58dd8e93473755c5e459ee636f55e0bbd689314467d95cb7046b0928f29",
+          "native_exact_score_sha256": "f42f9d69a7051d29797c3133dd2a7a5c40e214628423696c68d972ad81c8cfc5",
+          "checkpoint_sha256": "b48be75edccd5145817c51aea4f4cea94bf94f225cdbdc7ec8484f877a9c1283"
+        },
+        "1024": {
+          "applied_targets": 196608,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 29,
+            "shared-index": 32,
+            "familiar": 61,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.18183743953704834,
+            "optimizer/learning_rate": 0.0008711245694852886,
+            "train/loss": 0.0036463032787044844,
+            "validation/loss": 9.502716151646206
+          },
+          "weights_sha256": "c79624686166ad76cca39455c2ee997788a1f6e1fbc253cca82b79c433ff72ce",
+          "training_state_file_sha256": "8c32d0c4db6615fbbf47e1863821a30078167f7895db5572b757470a83477262",
+          "native_exact_score_sha256": "760b74c2fc3862cfe52649c15e9214b60a47be0ab79e43739e757355fc819d97",
+          "checkpoint_sha256": "cc079220aeb4cdba6c82e6753e974b2356342abb47f66a22b968fc0f6efe01b8"
+        },
+        "1536": {
+          "applied_targets": 294912,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 0,
+            "shared-bind": 31,
+            "shared-index": 32,
+            "familiar": 63,
+            "novel": 0
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.553013265132904,
+            "optimizer/learning_rate": 0.0007254036429817058,
+            "train/loss": 0.022875736157099407,
+            "validation/loss": 10.284854343959264
+          },
+          "weights_sha256": "9c2cd3aa2a03af4b6aa21423a35550d2a2d0ea3f3ac608cfc2187dd617c5cf0f",
+          "training_state_file_sha256": "c722866de19bcf6e8eb5df40115dfd3fa3d03ec22c8afbe3016151f8da573991",
+          "native_exact_score_sha256": "fb8c1295984d263ae7f2c5cd95fe3f24f04f301ad951b47af3069faacb7494f4",
+          "checkpoint_sha256": "a32dfdba1c873eb4e3448d0b6148c2e5f9edab6fc4aacf95f2c16a1a867f7f2e"
+        },
+        "2048": {
+          "applied_targets": 393216,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 1,
+            "shared-bind": 31,
+            "shared-index": 32,
+            "familiar": 63,
+            "novel": 1
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.06612488627433777,
+            "optimizer/learning_rate": 0.0005527719759871625,
+            "train/loss": 0.0016606001493831475,
+            "validation/loss": 9.845888977050782
+          },
+          "weights_sha256": "6b3bf49c2eab1384d9caa802d34a15380aef3d78afc752e5092a9bd971965df9",
+          "training_state_file_sha256": "076297df0934ef6e1cdf581e696e8687058827dce4b88fa5daa7cb4600b701d2",
+          "native_exact_score_sha256": "6f52507c52e25e0b2e1fc6c903eb34e72d558fef496c76eb8cca75eea8e96ccb",
+          "checkpoint_sha256": "dcad127278d2a3a7496d3ea47d11bb41e4e48fe9e74ad8ee50a5f85bb63d6f68"
+        },
+        "2560": {
+          "applied_targets": 491520,
+          "strict_pairs": {
+            "novel-bind": 1,
+            "novel-index": 0,
+            "shared-bind": 31,
+            "shared-index": 32,
+            "familiar": 63,
+            "novel": 1
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.02703344076871872,
+            "optimizer/learning_rate": 0.00037971502748096036,
+            "train/loss": 0.0005900256025294462,
+            "validation/loss": 10.175195530482702
+          },
+          "weights_sha256": "f27a553c20e2fa3cf702f0756c43bc8d8c767bff46d8e02f9af9ae427b49071e",
+          "training_state_file_sha256": "739abdf59167807c58f40042ac3852123245d9f2f8bc57b187eaa6f14f5ea125",
+          "native_exact_score_sha256": "8e89bda74b86e2a4aea945f637478ae536cd51735e191a5d13231cc2edea0a5b",
+          "checkpoint_sha256": "10ebc6e67955127d3e1fd058400eafd4c5df758879ec398311ad8a8a391cdb36"
+        },
+        "3072": {
+          "applied_targets": 589824,
+          "strict_pairs": {
+            "novel-bind": 2,
+            "novel-index": 1,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 3
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 0.0005065356963314116,
+            "optimizer/learning_rate": 0.00023278350389223384,
+            "train/loss": 9.613388707900109e-06,
+            "validation/loss": 11.444803379603794
+          },
+          "weights_sha256": "53924a0b2efdb0e407d8f61ab6fa9761181723a6d5489adaf95c713f116912e5",
+          "training_state_file_sha256": "b78e3a5944b4480cc9d9aecd0d979fd4f5b83a9e7928e3c01742c4ee33f9cf18",
+          "native_exact_score_sha256": "b5960b059f176bb3e5c07c1cb0fc98df8228a78bd39f8db57e91dd9360c1b8c8",
+          "checkpoint_sha256": "d1ae775b097936386bae9a43acc99d5096ca7b7c3efe33bd1c355488ca82f908"
+        },
+        "3584": {
+          "applied_targets": 688128,
+          "strict_pairs": {
+            "novel-bind": 2,
+            "novel-index": 1,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 3
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 5.618766181214596e-07,
+            "optimizer/learning_rate": 0.00013451990225252976,
+            "train/loss": 8.630253963322805e-08,
+            "validation/loss": 12.796460571289062
+          },
+          "weights_sha256": "d8cbfa1258cc36d079f2a6c100cca33b474bba3e7b3802f6b786feec42bfc5ba",
+          "training_state_file_sha256": "7ddbfdff06b8e6a877a57fb1f451d063fcb6d236d526c68638613fbdd2e33579",
+          "native_exact_score_sha256": "c5c6f4cf52acc32c35de5eeebc4841ced6984ef916b24a05a63401c49574bf15",
+          "checkpoint_sha256": "ecde83c2bbccef72338d86d6bbac4c7f72c5d1eca4a4ef6aa275bed31dd17212"
+        },
+        "4096": {
+          "applied_targets": 786432,
+          "strict_pairs": {
+            "novel-bind": 0,
+            "novel-index": 1,
+            "shared-bind": 32,
+            "shared-index": 32,
+            "familiar": 64,
+            "novel": 1
+          },
+          "native_metrics": {
+            "optimizer/grad_norm": 3.051947885523987e-07,
+            "optimizer/learning_rate": 0.0001,
+            "train/loss": 3.539025309843661e-08,
+            "validation/loss": 12.995855320521763
+          },
+          "weights_sha256": "da49c6e1d23d66af430dc35f3f30616f75b3eef92722fb6e0bc2a41bd420c2b4",
+          "training_state_file_sha256": "8dc0f114f764cf019c34a4e88674b5d76a01951f7e5503056d5d1ad300d33046",
+          "native_exact_score_sha256": "ca38ad596790bf083832e0586aaa34e28247d23fac09181fe9aa84365fc2d13e",
+          "checkpoint_sha256": "4106d73c69b96f13d96cca10a56c3f4b876c3a2ece149fe78d970fe384bd8577"
+        }
+      },
+      "endpoint_ranking": {
+        "visible_candidates_unique_top": {
+          "novel-bind": 25,
+          "novel-index": 20,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 45
+        },
+        "expanded_candidates_unique_top": {
+          "novel-bind": 19,
+          "novel-index": 8,
+          "shared-bind": 32,
+          "shared-index": 32,
+          "familiar": 64,
+          "novel": 27
+        },
+        "native_fractional_pair_rank": {
+          "shared-bind": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.410350739206504
+          },
+          "novel-bind": {
+            "pairs": 32,
+            "joint_accuracy": 0.59375,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 3.807034409660032
+          },
+          "shared-index": {
+            "pairs": 32,
+            "joint_accuracy": 1.0,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 7.744050541520126
+          },
+          "novel-index": {
+            "pairs": 32,
+            "joint_accuracy": 0.25,
+            "chance": 0.027777777777777776,
+            "mean_answer_margin": 3.680718329798277
+          }
+        }
+      },
+      "sustained_familiar": {
+        "first_pass_interval_exclusive_inclusive": [
+          0,
+          512
+        ],
+        "confirmed_at": 1024
+      }
+    }
+  },
+  "replay": {
+    "all_weights_equal": true,
+    "all_training_state_file_bytes_equal": false,
+    "all_exact_item_responses_equal": true,
+    "batch_traces_equal": true,
+    "same_named_state_fields": {
+      "step_00000000_gen_000001": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00000512_gen_000002": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00001024_gen_000003": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00001536_gen_000004": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00002048_gen_000005": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00002560_gen_000006": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00003072_gen_000007": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00003584_gen_000008": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      },
+      "step_00004096_gen_000009": {
+        "schedule": true,
+        "step": true,
+        "tokens_seen": true,
+        "cursor": true,
+        "optimizer": true,
+        "rng": true,
+        "scaler": true,
+        "optimizer_parameter_names": true,
+        "optimizer_updated_parameter_names": true
+      }
+    }
+  },
+  "decision": {
+    "familiar_gate": true,
+    "paired_novel_deltas": {
+      "101": -1,
+      "103": -41,
+      "107": -38,
+      "109": 2
+    },
+    "crossed_gate": false
+  },
+  "backend_bridge": {
+    "description": "Separate one-B70 bridge; excluded from ROCm gate.",
+    "cells": {
+      "113": {
+        "start": 103,
+        "step": 4096,
+        "targets": 786432,
+        "checkpoint_sha256": "5154acf1c7fdea6f7d099ace295a2c323097cbcc5161ee7359a136cb58ffd7ea",
+        "eval_sha256": "bbd51306c14b0066ecbaafe91090e30861701db547d3ba42561cded0fd4a779f",
+        "applied_batch_trace_sha256": "234b58b471db6410a3c84a4c68f6a5a5e68a731c5ef0b5daed0ba935eca64e5a",
+        "start_weight_sha256": "8c921aebaff21a58e241a66ef85d82219cb9183901745b1e8e17662398752edd",
+        "familiar": 64,
+        "novel": 28
+      },
+      "127": {
+        "start": 103,
+        "step": 4096,
+        "targets": 786432,
+        "checkpoint_sha256": "b430db32128b9cef31be1f75618be5c794f417ede8ae647d47dfb80245fa86c5",
+        "eval_sha256": "2038c52c894ff85feb1d28a7aa813b2a7b77812dba3bf5687c687900aa857ff1",
+        "applied_batch_trace_sha256": "383c2c9e5f2a81031ab96d9279d891ce215e506921922fcac7734807b89d9d4e",
+        "start_weight_sha256": "8c921aebaff21a58e241a66ef85d82219cb9183901745b1e8e17662398752edd",
+        "familiar": 64,
+        "novel": 21
+      }
+    }
+  }
+}
