@@ -19,6 +19,11 @@ Use this index for conclusions that change a decision. Keep detailed measurement
 | MOL-00-L11 | At matched labels, repeating the smallest face always lost to broad coverage under independent noise. A query-directed shell could beat broad coverage, but the pairwise advantage disappeared when repeated reads shared the same fixed label error. | [Noisy evidence](mol-00/noisy-evidence/RESULT.md) | Separate new measurements from repeated training exposures. Close cube variants until a real acquisition problem motivates one. |
 | MOL-07-L01 | In the retained inequality probe, identifying the requested operands was a bottleneck before composition could be tested. Preserving the trained atomic prompt restored both atomics to 192/192 worlds in seed 43; seed 47 did not qualify standalone. Exact projection plus AND is not learned conjunction. | [Predicate reuse and format control](mol-07/predicate-reuse/README.md#keep-the-trained-atomic-prompt-format) | Qualify single decisions and in-context operand selection before attributing failures to composition. Use a fresh capacity-trained control for confirmation. |
 | MOL-08-L01 | In a learned lookup, hiding the queried value rather than a neighbor reduced confidence, even with both candidate strings present elsewhere. The frozen margin policy missed the harder rejection gate in one seed. | [Lookup selectivity](mol-08/lookup-selectivity/README.md) | Keep as a positive control. Use exact binding where available; do not ship a generic confidence cutoff or train another lookup variant by default. |
+| MOL-08-L02 | Both fresh starts used a reliable visible choice cue on novel candidate pairs, reaching 64/64 strict quads by update 1,024. At 512, they differed (61/64 and 26/64). The four-way check includes an irrelevant edit. | [Reliable-hint qualification](methodology/rare-evidence-positive-result.md) | Use as a positive control. Keep cue use separate from retention of a rare relationship or justified abstention. |
+| MOL-08-L03 | Stable key training passed 64/64 groups in trained contexts but 0/64 on the frozen transfer panel. A one-token change to the unselected value broke all 226 and 218 cases that passed the original and same-class control in the two starts. | [Stable key and irrelevant neighbor](../lookup-stable-key/RESULT.md) | Audit component-level correlations even when held-out pairs are disjoint. Remove the suffix relationship under matched exposure before testing rarer facts. |
+| MOL-08-L04 | Balanced pairings at the same exposure changed strict transfer 68→256/256 in one start and 53→76/256 in another. The weaker checkpoint often generated the correct first component and the wrong full label. | [Matched balanced pairs](../lookup-stable-key/BALANCED-RESULT.md) | Keep both trajectories as controls, score complete binding, and stop the palette sweep without treating the one-seed rescue as general. |
+| MOL-08-L05 | Preserve both levels of acquisition. One start gives a scoped behavioral positive; another exposes the gap between selecting a first component and binding a complete answer. Each has a same-start structured control. | [Four reference trajectories](../lookup-stable-key/REFERENCE-SPECIMENS.md) | Compare matched checkpoints and interventions without retraining or assuming that the positive case reveals an internal mechanism. |
+| MOL-08-L06 | A visible-copy rule lifted balanced 281 from 68 to 220/224 strict groups when the first component identified one label. On randomized shared-prefix groups it stayed at zero with just two visible choices under teacher forcing, while 283 was perfect. | [Frozen readout](../lookup-stable-key/BINDING-READOUT.md) | Use deterministic reconstruction when the key uniquely identifies a value. Test whether intermediate states carry the missing selection signal before blaming only the last layer or proposing a memory design. |
 
 ## Learning paths and readout limits
 
@@ -91,6 +96,26 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   chronology effect itself survived. Close the norm-selection branch
   rather than fitting a new proxy to these endpoints.
   [Confirmation](../lookup-order-confirmation/DISPLACEMENT-RESULT.md).
+- **Batch grouping changed acquisition on a matched corpus.** The
+  grouped arm remained ahead after 2,224 identical updates. Two
+  qualified pairs improved +30/+36 novel on the primary panel and
+  +23/+38 on a fresh-value panel. The remaining interleaved arm failed
+  familiar lookup, so the frozen recipe-advancement gate did not pass.
+  Keep the qualified transfer evidence; merely regrouping a fixed
+  corpus is not adding observations.
+  [Grouping pilot](../lookup-batch-grouping/RESULT.md).
+- **Grouping's step-zero gradient effect was not task-specific.**
+  The raw means matched the same full-window gradient; the projected
+  variability fell more on a sham than on the held-out task in both
+  starts. This does not explain the earlier learning difference. The
+  source audit also showed the novel offsets were absent, not rare.
+  [Diagnostic and source audit](../lookup-batch-grouping/PROJECTION.md).
+- **Equal oracle accuracy concealed different evidence.** The rare
+  perfect and common weak hint channels both score 56.25% in the
+  exact source, but carry 0.125 and 0.01130 bits per row. Native
+  packed prefixes reproduce the source oracle. Use proper scores
+  and coverage, not pooled accuracy alone; no neural result yet.
+  [Calibration](methodology/rare-evidence-calibration.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96

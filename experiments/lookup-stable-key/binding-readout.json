@@ -1,0 +1,1902 @@
+{
+  "analysis": "archived-generation and frozen native ranking; exploratory",
+  "deterministic_source_reference": {
+    "balanced": {
+      "panels": {
+        "main": {
+          "groups": 256,
+          "items": 1024,
+          "strict": {
+            "groups": 256,
+            "items": 1024
+          }
+        },
+        "orig": {
+          "groups": 256,
+          "items": 1024,
+          "strict": {
+            "groups": 256,
+            "items": 1024
+          }
+        },
+        "swap": {
+          "groups": 256,
+          "items": 1024,
+          "strict": {
+            "groups": 256,
+            "items": 1024
+          }
+        }
+      },
+      "tag_to_side": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 1,
+        "E": 0,
+        "F": 1,
+        "G": 0,
+        "I": 1
+      },
+      "train_sha256": "37dbfef145fbb64572c0430c7f0fd929b7c25242bf40523a4e9f1ea0b2c46b1c"
+    },
+    "structured": {
+      "panels": {
+        "main": {
+          "groups": 256,
+          "items": 1024,
+          "strict": {
+            "groups": 256,
+            "items": 1024
+          }
+        },
+        "orig": {
+          "groups": 256,
+          "items": 1024,
+          "strict": {
+            "groups": 256,
+            "items": 1024
+          }
+        },
+        "swap": {
+          "groups": 256,
+          "items": 1024,
+          "strict": {
+            "groups": 256,
+            "items": 1024
+          }
+        }
+      },
+      "tag_to_side": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 1,
+        "E": 0,
+        "F": 1,
+        "G": 0,
+        "I": 1
+      },
+      "train_sha256": "75f0406a793a53476538c50de043c33371c1e704efc9ec834aa959eb67b09913"
+    }
+  },
+  "exact_and_reconstruction": {
+    "balanced-key-281": {
+      "1024": {
+        "applied_targets": 196608,
+        "checkpoint_sha256": "931e2970dc1a03845b25d191d568ec79d8f003f38e5fd80ee66758c1c069ea37",
+        "exact_receipt_sha256": "b10c14d75b283223a4223a464397a7a0d57076268a6f6a3aca9486f00a8d72bc",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 66,
+              "items": 495
+            },
+            "first_component_correct": {
+              "groups": 248,
+              "items": 1009
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 216,
+              "items": 881
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 15
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 59,
+              "items": 425
+            },
+            "first_component_correct": {
+              "groups": 216,
+              "items": 881
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 216,
+              "items": 881
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 15
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 7,
+              "items": 70
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 1024
+      },
+      "1536": {
+        "applied_targets": 294912,
+        "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+        "exact_receipt_sha256": "777ee26200c767da8b75761b08738ef7d367e7dc122bcc4e3260c8edc82c2c26",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 76,
+              "items": 481
+            },
+            "first_component_correct": {
+              "groups": 252,
+              "items": 1020
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 220,
+              "items": 892
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 4
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 68,
+              "items": 425
+            },
+            "first_component_correct": {
+              "groups": 220,
+              "items": 892
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 220,
+              "items": 892
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 4
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 8,
+              "items": 56
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 1536
+      },
+      "512": {
+        "applied_targets": 98304,
+        "checkpoint_sha256": "d6a4e639541dc78b1700b42dba15678b3de588aaae393baa526b56553bdf9092",
+        "exact_receipt_sha256": "3f79e4b242d5cf9e552113523d409b0bc552848b4450ab57577879bc99726ad6",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 4,
+              "items": 318
+            },
+            "first_component_correct": {
+              "groups": 57,
+              "items": 624
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 25,
+              "items": 496
+            },
+            "wrong_reconstructed": {
+              "groups": 1,
+              "items": 400
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 4,
+              "items": 254
+            },
+            "first_component_correct": {
+              "groups": 25,
+              "items": 496
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 25,
+              "items": 496
+            },
+            "wrong_reconstructed": {
+              "groups": 1,
+              "items": 400
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 0,
+              "items": 64
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 512
+      }
+    },
+    "balanced-key-283": {
+      "1024": {
+        "applied_targets": 196608,
+        "checkpoint_sha256": "7a9b5f1bb5d9e1c9aff80a9dc3ab8a07d553138c857a52322addfb4f922ca2be",
+        "exact_receipt_sha256": "d94cce0304a0ada140f5c0c80d8e722523fa8f8cbe98a22f214e340973548e06",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 256,
+              "items": 1024
+            },
+            "first_component_correct": {
+              "groups": 256,
+              "items": 1024
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 224,
+              "items": 896
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 224,
+              "items": 896
+            },
+            "first_component_correct": {
+              "groups": 224,
+              "items": 896
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 224,
+              "items": 896
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 32,
+              "items": 128
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 1024
+      },
+      "1536": {
+        "applied_targets": 294912,
+        "checkpoint_sha256": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+        "exact_receipt_sha256": "5fcb1bda360d4e70421ef24c61ae59fe8691e6b4ae8c1d57393c7d89991abef5",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 256,
+              "items": 1024
+            },
+            "first_component_correct": {
+              "groups": 256,
+              "items": 1024
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 224,
+              "items": 896
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 224,
+              "items": 896
+            },
+            "first_component_correct": {
+              "groups": 224,
+              "items": 896
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 224,
+              "items": 896
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 32,
+              "items": 128
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 1536
+      },
+      "512": {
+        "applied_targets": 98304,
+        "checkpoint_sha256": "ddbc5b6d63c36b137b5fcc3f3e0e5d5a3afa8fabe8104a9147d4fc8d2defc355",
+        "exact_receipt_sha256": "7158c3bc1d2a12442adf9ce62f65a64ec5d196fd0f93b2669f53bc4ca5c07636",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 256,
+              "items": 1024
+            },
+            "first_component_correct": {
+              "groups": 256,
+              "items": 1024
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 224,
+              "items": 896
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 224,
+              "items": 896
+            },
+            "first_component_correct": {
+              "groups": 224,
+              "items": 896
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 224,
+              "items": 896
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 32,
+              "items": 128
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 512
+      }
+    },
+    "stable-key-281-stable": {
+      "1024": {
+        "applied_targets": 196608,
+        "checkpoint_sha256": "e9b9a9f3823c4deca8678ee1ade44e32fbc76f50b07f767af288eee652f623e7",
+        "exact_receipt_sha256": "9deaf2647ad461388e7b873f7ba9d784063a0bee61879bc9cce5af3c189bf245",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 217,
+              "items": 884
+            },
+            "exact": {
+              "groups": 61,
+              "items": 408
+            },
+            "first_component_correct": {
+              "groups": 236,
+              "items": 986
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 204,
+              "items": 858
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 26
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 217,
+              "items": 884
+            },
+            "exact": {
+              "groups": 49,
+              "items": 344
+            },
+            "first_component_correct": {
+              "groups": 204,
+              "items": 858
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 204,
+              "items": 858
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 26
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 12,
+              "items": 64
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 1024
+      },
+      "1536": {
+        "applied_targets": 294912,
+        "checkpoint_sha256": "2f9ce18c0223ce8c5536e0ace226b87ff3cb40f005479c2c30b54f409abb353e",
+        "exact_receipt_sha256": "837be6cba373c47119dbdc2965582cbf287d56faa7247bbb201f28fc2d5ad51e",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 218,
+              "items": 884
+            },
+            "exact": {
+              "groups": 53,
+              "items": 407
+            },
+            "first_component_correct": {
+              "groups": 223,
+              "items": 963
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 191,
+              "items": 835
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 49
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 218,
+              "items": 884
+            },
+            "exact": {
+              "groups": 45,
+              "items": 375
+            },
+            "first_component_correct": {
+              "groups": 191,
+              "items": 835
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 191,
+              "items": 835
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 49
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 8,
+              "items": 32
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 1536
+      },
+      "512": {
+        "applied_targets": 98304,
+        "checkpoint_sha256": "eca48cb993628e16be42c8341a4b8d06dcff70c0f0625aa320dfec3d634d40f0",
+        "exact_receipt_sha256": "434795017184fe9f02812cafeba6d1787ed541ea981c4f73cd256b1d2c08bf5e",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 64,
+              "items": 376
+            },
+            "first_component_correct": {
+              "groups": 208,
+              "items": 935
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 176,
+              "items": 807
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 89
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 56,
+              "items": 344
+            },
+            "first_component_correct": {
+              "groups": 176,
+              "items": 807
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 176,
+              "items": 807
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 89
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 8,
+              "items": 32
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 512
+      }
+    },
+    "stable-key-283-stable": {
+      "1024": {
+        "applied_targets": 196608,
+        "checkpoint_sha256": "ba5a6453bec6b5dd02242c75c40d88316dd6dedd5629e103b3edf114abcd2824",
+        "exact_receipt_sha256": "7a308c2453f8142528766f010083c245115c49853d3e968164609f45a7d4caa9",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 65,
+              "items": 370
+            },
+            "first_component_correct": {
+              "groups": 211,
+              "items": 935
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 179,
+              "items": 807
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 89
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 57,
+              "items": 314
+            },
+            "first_component_correct": {
+              "groups": 179,
+              "items": 807
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 179,
+              "items": 807
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 89
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 8,
+              "items": 56
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 1024
+      },
+      "1536": {
+        "applied_targets": 294912,
+        "checkpoint_sha256": "78ea30bc38643e15d44e165daf4fee8ff17580a18d3c9330c62a266a0fd19f9d",
+        "exact_receipt_sha256": "ee43d8a3697c3369f7c1dd97ad146c460964dabb47fd2e7ff8ad38a4c500188f",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 68,
+              "items": 363
+            },
+            "first_component_correct": {
+              "groups": 218,
+              "items": 948
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 186,
+              "items": 820
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 76
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 60,
+              "items": 307
+            },
+            "first_component_correct": {
+              "groups": 186,
+              "items": 820
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 186,
+              "items": 820
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 76
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 8,
+              "items": 56
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 1536
+      },
+      "512": {
+        "applied_targets": 98304,
+        "checkpoint_sha256": "25487c2b1c1eae80208ce8606985e0b396e3fa46963f2d38874767cfb65f3e36",
+        "exact_receipt_sha256": "0579eaa2e8078622eb10e29f9d3ad1cc38c5e468c7fd4e6f4c8db3091e9ee2d0",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 60,
+              "items": 350
+            },
+            "first_component_correct": {
+              "groups": 217,
+              "items": 946
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 185,
+              "items": 818
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 78
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 224,
+              "items": 896
+            },
+            "exact": {
+              "groups": 52,
+              "items": 294
+            },
+            "first_component_correct": {
+              "groups": 185,
+              "items": 818
+            },
+            "groups": 224,
+            "items": 896,
+            "reconstructed": {
+              "groups": 185,
+              "items": 818
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 78
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 8,
+              "items": 56
+            },
+            "first_component_correct": {
+              "groups": 32,
+              "items": 128
+            },
+            "groups": 32,
+            "items": 128,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        },
+        "step": 512
+      }
+    }
+  },
+  "input_panels": {
+    "main": {
+      "group_sha256": "69e48935357d9e93afa1f4611fcd79394fb147442efb631fd6c9322599a9dd8e",
+      "panel_sha256": "01a7e1c8dfbae50cd1755a48ae1c20c2ac5b3296202ced92432bca2f385c1874"
+    },
+    "orig": {
+      "group_sha256": "43f92772fa12e687bd7f2509977b61043280951b07dccc9f7b3c35c370a24d5e",
+      "panel_sha256": "c4e9d963ea00073616bd30e60f6d1a0f688a9fc02f4074ccb4006f31928fa1f0"
+    },
+    "swap": {
+      "group_sha256": "43f92772fa12e687bd7f2509977b61043280951b07dccc9f7b3c35c370a24d5e",
+      "panel_sha256": "d61f08ccfcad37e64a43b136c93c1598f326be8e7486d0c80ede13026a29c57b"
+    }
+  },
+  "plan_sha256": "4c63fd97f97c2367bcc25d6441aeaee3c4334eec150da24facb96bf0d9c63e53",
+  "plan_text": "Exploratory frozen-checkpoint analysis. The existing suffix-foil panel determines all item and group IDs before scoring. Primary readouts: prefix-only exact reconstruction from unique visible match (abstain on shared/unmatched prefix), strict two-choice ranking, strict ranking within the correct first component against all seven familiar suffix foils, strict expanded ranking. Score exact generation and prefix-only reconstruction across all 12 saved nonzero checkpoints on the common development panel. Also score the two saved position swap panels for the balanced endpoints separately. On shared-first-component contexts, require the two different correct complete choices under the paired tags, separately under both hints; all four items must beat the competitor. In the conditional ranking the ground-truth prefix defines a diagnostic stratum and is not an inference algorithm. Check identical length and common token prefixes before claiming cancellation; suffix and any closing token remain jointly scored. Seed 283 balanced at the endpoint must pass at least 90% of both full and conditional strict groups for the scoring contrast to be interpretable. Note the integer denominator for each slice. Do not tune any threshold or claim internal mechanism. No training; source of truth and all candidates unchanged.\n",
+  "ranking": {
+    "balanced-key-281": {
+      "receipt_sha256": "776bad598283f62d20506e43d0fac1001277aaff99170439233dd049edaa6cd5",
+      "results": {
+        "all": {
+          "conditional_same_prefix": {
+            "groups": 20,
+            "items": 112
+          },
+          "expanded": {
+            "groups": 20,
+            "items": 112
+          },
+          "groups": 64,
+          "items": 256,
+          "visible_choice": {
+            "groups": 48,
+            "items": 223
+          }
+        },
+        "different": {
+          "conditional_same_prefix": {
+            "groups": 20,
+            "items": 104
+          },
+          "expanded": {
+            "groups": 20,
+            "items": 104
+          },
+          "groups": 60,
+          "items": 240,
+          "visible_choice": {
+            "groups": 48,
+            "items": 215
+          }
+        },
+        "shared": {
+          "conditional_same_prefix": {
+            "groups": 0,
+            "items": 8
+          },
+          "expanded": {
+            "groups": 0,
+            "items": 8
+          },
+          "groups": 4,
+          "items": 16,
+          "visible_choice": {
+            "groups": 0,
+            "items": 8
+          }
+        }
+      }
+    },
+    "balanced-key-283": {
+      "receipt_sha256": "f1112f7943c328d987302a38c6b6a9737b218b6b4238590e625d3df09c181f70",
+      "results": {
+        "all": {
+          "conditional_same_prefix": {
+            "groups": 64,
+            "items": 256
+          },
+          "expanded": {
+            "groups": 64,
+            "items": 256
+          },
+          "groups": 64,
+          "items": 256,
+          "visible_choice": {
+            "groups": 64,
+            "items": 256
+          }
+        },
+        "different": {
+          "conditional_same_prefix": {
+            "groups": 60,
+            "items": 240
+          },
+          "expanded": {
+            "groups": 60,
+            "items": 240
+          },
+          "groups": 60,
+          "items": 240,
+          "visible_choice": {
+            "groups": 60,
+            "items": 240
+          }
+        },
+        "shared": {
+          "conditional_same_prefix": {
+            "groups": 4,
+            "items": 16
+          },
+          "expanded": {
+            "groups": 4,
+            "items": 16
+          },
+          "groups": 4,
+          "items": 16,
+          "visible_choice": {
+            "groups": 4,
+            "items": 16
+          }
+        }
+      }
+    },
+    "stable-key-281-stable": {
+      "receipt_sha256": "3ec180dd8aeb92f4a1992a893b4241811835006309f23e1ca4fccac6fcb15585",
+      "results": {
+        "all": {
+          "conditional_same_prefix": {
+            "groups": 16,
+            "items": 104
+          },
+          "expanded": {
+            "groups": 16,
+            "items": 104
+          },
+          "groups": 64,
+          "items": 256,
+          "visible_choice": {
+            "groups": 36,
+            "items": 179
+          }
+        },
+        "different": {
+          "conditional_same_prefix": {
+            "groups": 16,
+            "items": 104
+          },
+          "expanded": {
+            "groups": 16,
+            "items": 104
+          },
+          "groups": 60,
+          "items": 240,
+          "visible_choice": {
+            "groups": 36,
+            "items": 179
+          }
+        },
+        "shared": {
+          "conditional_same_prefix": {
+            "groups": 0,
+            "items": 0
+          },
+          "expanded": {
+            "groups": 0,
+            "items": 0
+          },
+          "groups": 4,
+          "items": 16,
+          "visible_choice": {
+            "groups": 0,
+            "items": 0
+          }
+        }
+      }
+    },
+    "stable-key-283-stable": {
+      "receipt_sha256": "a77bb19012110e60b23ba941dc3b0825dded94e67647baca444d9971cbe6e71d",
+      "results": {
+        "all": {
+          "conditional_same_prefix": {
+            "groups": 24,
+            "items": 115
+          },
+          "expanded": {
+            "groups": 24,
+            "items": 115
+          },
+          "groups": 64,
+          "items": 256,
+          "visible_choice": {
+            "groups": 40,
+            "items": 184
+          }
+        },
+        "different": {
+          "conditional_same_prefix": {
+            "groups": 24,
+            "items": 115
+          },
+          "expanded": {
+            "groups": 24,
+            "items": 115
+          },
+          "groups": 60,
+          "items": 240,
+          "visible_choice": {
+            "groups": 40,
+            "items": 184
+          }
+        },
+        "shared": {
+          "conditional_same_prefix": {
+            "groups": 0,
+            "items": 0
+          },
+          "expanded": {
+            "groups": 0,
+            "items": 0
+          },
+          "groups": 4,
+          "items": 16,
+          "visible_choice": {
+            "groups": 0,
+            "items": 0
+          }
+        }
+      }
+    }
+  },
+  "ranking_panel_sha256": "c4132b4a41078412b1db3bae0d228d82d0eac0a9fcc5393ff2229f6a76282866",
+  "schema_version": 1,
+  "shared_prefix_followup": {
+    "declaration_sha256": "340cfa963ede2fc5b4a6fa51477e8b1d6d0530d317a308f573ef01763b903742",
+    "followup_plan_sha256": "a27ccf063626fc58f707473425a6511ebe45268c8bc654d5dc8ebb03ed553820",
+    "followup_plan_text": "Follow-up fixed after the 64-group exploratory readout. Use every already archived group in which the two visible labels share a first component: 32 main development quads, 12 independent random stress quads in each ordering (12 joint eight-item groups). Use source answer keys, frozen IDs and every familiar suffix on the shared component. Evaluate the two balanced endpoints and their two structured controls on main; evaluate the two balanced endpoints on both random orientations. Compute native two-visible and eight-suffix strict ranks and retained exact answers. In the same-context opposite-key pairs report whether both required directions hold; a context-independent suffix guess cannot pass a pair. Evidence of intact conditional output requires the 283 positive to pass at least 90% of groups per split and the 281 balanced endpoint to pass at least 75% with two candidates in every ordering; this qualitative gate routes subsequent work, does not establish a population rate. The panels are previously scored development inputs; there is no new training, new sample selection, or held-out confirmation of the discovery.\n",
+    "runs": {
+      "balanced-key-281": {
+        "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+        "score_sha256": "887c7190d0746fda3c2288ac299a52d2c98acbc8f42aeda7c527e20e45b14f23",
+        "shared_prefix": {
+          "joint": {
+            "greedy_quads": 0,
+            "groups": 12,
+            "items": 96,
+            "median_signed_visible_margin_nats": 1.4374979832414283,
+            "opposite_tag_pairs": 48,
+            "suffix_items": 48,
+            "suffix_quads": 0,
+            "visible_items": 48,
+            "visible_opposite_tag_pairs": 0,
+            "visible_quads": 0
+          },
+          "main": {
+            "greedy_quads": 8,
+            "groups": 32,
+            "items": 128,
+            "median_signed_visible_margin_nats": -1.3749861645669625,
+            "opposite_tag_pairs": 64,
+            "suffix_items": 56,
+            "suffix_quads": 8,
+            "visible_items": 56,
+            "visible_opposite_tag_pairs": 16,
+            "visible_quads": 8
+          },
+          "orig": {
+            "greedy_quads": 0,
+            "groups": 12,
+            "items": 48,
+            "median_signed_visible_margin_nats": 0.5156257371368156,
+            "opposite_tag_pairs": 24,
+            "suffix_items": 24,
+            "suffix_quads": 0,
+            "visible_items": 24,
+            "visible_opposite_tag_pairs": 0,
+            "visible_quads": 0
+          },
+          "swap": {
+            "greedy_quads": 0,
+            "groups": 12,
+            "items": 48,
+            "median_signed_visible_margin_nats": 1.8124973722983668,
+            "opposite_tag_pairs": 24,
+            "suffix_items": 24,
+            "suffix_quads": 0,
+            "visible_items": 24,
+            "visible_opposite_tag_pairs": 0,
+            "visible_quads": 0
+          }
+        }
+      },
+      "balanced-key-283": {
+        "checkpoint_sha256": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+        "score_sha256": "61965b488b5dd12938cd4bbca12921bec9b0a9df45b5b9d9bd7ed1c5bc74a29f",
+        "shared_prefix": {
+          "joint": {
+            "greedy_quads": 12,
+            "groups": 12,
+            "items": 96,
+            "median_signed_visible_margin_nats": 20.218749880790718,
+            "opposite_tag_pairs": 48,
+            "suffix_items": 96,
+            "suffix_quads": 12,
+            "visible_items": 96,
+            "visible_opposite_tag_pairs": 48,
+            "visible_quads": 12
+          },
+          "main": {
+            "greedy_quads": 32,
+            "groups": 32,
+            "items": 128,
+            "median_signed_visible_margin_nats": 19.70312494039536,
+            "opposite_tag_pairs": 64,
+            "suffix_items": 128,
+            "suffix_quads": 32,
+            "visible_items": 128,
+            "visible_opposite_tag_pairs": 64,
+            "visible_quads": 32
+          },
+          "orig": {
+            "greedy_quads": 12,
+            "groups": 12,
+            "items": 48,
+            "median_signed_visible_margin_nats": 19.74999994039536,
+            "opposite_tag_pairs": 24,
+            "suffix_items": 48,
+            "suffix_quads": 12,
+            "visible_items": 48,
+            "visible_opposite_tag_pairs": 24,
+            "visible_quads": 12
+          },
+          "swap": {
+            "greedy_quads": 12,
+            "groups": 12,
+            "items": 48,
+            "median_signed_visible_margin_nats": 20.21874994039536,
+            "opposite_tag_pairs": 24,
+            "suffix_items": 48,
+            "suffix_quads": 12,
+            "visible_items": 48,
+            "visible_opposite_tag_pairs": 24,
+            "visible_quads": 12
+          }
+        }
+      },
+      "stable-key-281-stable": {
+        "checkpoint_sha256": "2f9ce18c0223ce8c5536e0ace226b87ff3cb40f005479c2c30b54f409abb353e",
+        "score_sha256": "795382908372815512a970b2f6c4c80c22995317a52f80d984935b8f68cdec5e",
+        "shared_prefix": {
+          "main": {
+            "greedy_quads": 8,
+            "groups": 32,
+            "items": 128,
+            "median_signed_visible_margin_nats": -7.820312341893441,
+            "opposite_tag_pairs": 64,
+            "suffix_items": 32,
+            "suffix_quads": 8,
+            "visible_items": 40,
+            "visible_opposite_tag_pairs": 16,
+            "visible_quads": 8
+          }
+        }
+      },
+      "stable-key-283-stable": {
+        "checkpoint_sha256": "78ea30bc38643e15d44e165daf4fee8ff17580a18d3c9330c62a266a0fd19f9d",
+        "score_sha256": "eaf232294a45fe2105a7016b12388480d3574e50998ba7a3a60c4d449be3692e",
+        "shared_prefix": {
+          "main": {
+            "greedy_quads": 8,
+            "groups": 32,
+            "items": 128,
+            "median_signed_visible_margin_nats": -0.6562499999999993,
+            "opposite_tag_pairs": 64,
+            "suffix_items": 56,
+            "suffix_quads": 8,
+            "visible_items": 64,
+            "visible_opposite_tag_pairs": 24,
+            "visible_quads": 12
+          }
+        }
+      }
+    }
+  },
+  "source_archive_sha256": "41e8d45ce964a9327632372a7e217afcc10edab9fc8c4dfa62581e8ce0f413ba",
+  "swap": {
+    "balanced-key-281": {
+      "joint": {
+        "all": {
+          "covered": {
+            "groups": 244,
+            "items": 1952
+          },
+          "exact": {
+            "groups": 56,
+            "items": 1176
+          },
+          "first_component_correct": {
+            "groups": 249,
+            "items": 2041
+          },
+          "groups": 256,
+          "items": 2048,
+          "reconstructed": {
+            "groups": 237,
+            "items": 1945
+          },
+          "wrong_reconstructed": {
+            "groups": 0,
+            "items": 7
+          }
+        },
+        "different": {
+          "covered": {
+            "groups": 244,
+            "items": 1952
+          },
+          "exact": {
+            "groups": 56,
+            "items": 1128
+          },
+          "first_component_correct": {
+            "groups": 237,
+            "items": 1945
+          },
+          "groups": 244,
+          "items": 1952,
+          "reconstructed": {
+            "groups": 237,
+            "items": 1945
+          },
+          "wrong_reconstructed": {
+            "groups": 0,
+            "items": 7
+          }
+        },
+        "shared": {
+          "covered": {
+            "groups": 0,
+            "items": 0
+          },
+          "exact": {
+            "groups": 0,
+            "items": 48
+          },
+          "first_component_correct": {
+            "groups": 12,
+            "items": 96
+          },
+          "groups": 12,
+          "items": 96,
+          "reconstructed": {
+            "groups": 0,
+            "items": 0
+          },
+          "wrong_reconstructed": {
+            "groups": 0,
+            "items": 0
+          }
+        }
+      },
+      "orig": {
+        "exact_receipt_sha256": "dfb04ba06674f1f31882ee8c30c580f09ce2342270b924408d50dc3b60e37c15",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 244,
+              "items": 976
+            },
+            "exact": {
+              "groups": 84,
+              "items": 588
+            },
+            "first_component_correct": {
+              "groups": 249,
+              "items": 1017
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 237,
+              "items": 969
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 7
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 244,
+              "items": 976
+            },
+            "exact": {
+              "groups": 84,
+              "items": 564
+            },
+            "first_component_correct": {
+              "groups": 237,
+              "items": 969
+            },
+            "groups": 244,
+            "items": 976,
+            "reconstructed": {
+              "groups": 237,
+              "items": 969
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 7
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 0,
+              "items": 24
+            },
+            "first_component_correct": {
+              "groups": 12,
+              "items": 48
+            },
+            "groups": 12,
+            "items": 48,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        }
+      },
+      "swap": {
+        "exact_receipt_sha256": "5cdd7dafeaf5c7a9e1fc53d27418f77dd56d8f7c66a1da2bd833b577dd1b31a1",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 244,
+              "items": 976
+            },
+            "exact": {
+              "groups": 84,
+              "items": 588
+            },
+            "first_component_correct": {
+              "groups": 256,
+              "items": 1024
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 244,
+              "items": 976
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 244,
+              "items": 976
+            },
+            "exact": {
+              "groups": 84,
+              "items": 564
+            },
+            "first_component_correct": {
+              "groups": 244,
+              "items": 976
+            },
+            "groups": 244,
+            "items": 976,
+            "reconstructed": {
+              "groups": 244,
+              "items": 976
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 0,
+              "items": 24
+            },
+            "first_component_correct": {
+              "groups": 12,
+              "items": 48
+            },
+            "groups": 12,
+            "items": 48,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        }
+      }
+    },
+    "balanced-key-283": {
+      "joint": {
+        "all": {
+          "covered": {
+            "groups": 244,
+            "items": 1952
+          },
+          "exact": {
+            "groups": 256,
+            "items": 2048
+          },
+          "first_component_correct": {
+            "groups": 256,
+            "items": 2048
+          },
+          "groups": 256,
+          "items": 2048,
+          "reconstructed": {
+            "groups": 244,
+            "items": 1952
+          },
+          "wrong_reconstructed": {
+            "groups": 0,
+            "items": 0
+          }
+        },
+        "different": {
+          "covered": {
+            "groups": 244,
+            "items": 1952
+          },
+          "exact": {
+            "groups": 244,
+            "items": 1952
+          },
+          "first_component_correct": {
+            "groups": 244,
+            "items": 1952
+          },
+          "groups": 244,
+          "items": 1952,
+          "reconstructed": {
+            "groups": 244,
+            "items": 1952
+          },
+          "wrong_reconstructed": {
+            "groups": 0,
+            "items": 0
+          }
+        },
+        "shared": {
+          "covered": {
+            "groups": 0,
+            "items": 0
+          },
+          "exact": {
+            "groups": 12,
+            "items": 96
+          },
+          "first_component_correct": {
+            "groups": 12,
+            "items": 96
+          },
+          "groups": 12,
+          "items": 96,
+          "reconstructed": {
+            "groups": 0,
+            "items": 0
+          },
+          "wrong_reconstructed": {
+            "groups": 0,
+            "items": 0
+          }
+        }
+      },
+      "orig": {
+        "exact_receipt_sha256": "b804e8b0b942da32f30f21f287377aec8f8d973fcd3ba77a9a6d76fa131aeda8",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 244,
+              "items": 976
+            },
+            "exact": {
+              "groups": 256,
+              "items": 1024
+            },
+            "first_component_correct": {
+              "groups": 256,
+              "items": 1024
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 244,
+              "items": 976
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 244,
+              "items": 976
+            },
+            "exact": {
+              "groups": 244,
+              "items": 976
+            },
+            "first_component_correct": {
+              "groups": 244,
+              "items": 976
+            },
+            "groups": 244,
+            "items": 976,
+            "reconstructed": {
+              "groups": 244,
+              "items": 976
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 12,
+              "items": 48
+            },
+            "first_component_correct": {
+              "groups": 12,
+              "items": 48
+            },
+            "groups": 12,
+            "items": 48,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        }
+      },
+      "swap": {
+        "exact_receipt_sha256": "4419c815351eaa031885e4b78e93e105391527138fb898b010cc67f1fda066d9",
+        "results": {
+          "all": {
+            "covered": {
+              "groups": 244,
+              "items": 976
+            },
+            "exact": {
+              "groups": 256,
+              "items": 1024
+            },
+            "first_component_correct": {
+              "groups": 256,
+              "items": 1024
+            },
+            "groups": 256,
+            "items": 1024,
+            "reconstructed": {
+              "groups": 244,
+              "items": 976
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "different": {
+            "covered": {
+              "groups": 244,
+              "items": 976
+            },
+            "exact": {
+              "groups": 244,
+              "items": 976
+            },
+            "first_component_correct": {
+              "groups": 244,
+              "items": 976
+            },
+            "groups": 244,
+            "items": 976,
+            "reconstructed": {
+              "groups": 244,
+              "items": 976
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          },
+          "shared": {
+            "covered": {
+              "groups": 0,
+              "items": 0
+            },
+            "exact": {
+              "groups": 12,
+              "items": 48
+            },
+            "first_component_correct": {
+              "groups": 12,
+              "items": 48
+            },
+            "groups": 12,
+            "items": 48,
+            "reconstructed": {
+              "groups": 0,
+              "items": 0
+            },
+            "wrong_reconstructed": {
+              "groups": 0,
+              "items": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "verified_equal_candidate_token_counts": {
+    "5": 256
+  }
+}

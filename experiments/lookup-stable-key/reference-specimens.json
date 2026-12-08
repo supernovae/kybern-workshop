@@ -1,0 +1,434 @@
+{
+  "archive_copies": {
+    "backup": "existing owner-side ZFS research archive on the Intel workstation",
+    "payload_files_verified_per_copy": 274,
+    "primary": "existing owner-side capability research checkpoint store on the ROCm workstation",
+    "verified_at_utc": "2026-12-08T20:45:41Z",
+    "writable_entries_in_backup": 0
+  },
+  "archive_checksum_list_sha256": "41e8d45ce964a9327632372a7e217afcc10edab9fc8c4dfa62581e8ce0f413ba",
+  "archive_files": 274,
+  "archive_payload_bytes": 760294754,
+  "archive_store": "darkmatter-capability-research",
+  "archived_generations": 16,
+  "derived_component_receipt_sha256": "81d5ab09b0d666436459242e70a16e209a28d7015685ddb820f59cfd27e59394",
+  "item_generation_counts": {
+    "balanced-key-281": 5120,
+    "balanced-key-283": 5120,
+    "stable-key-281-stable": 5632,
+    "stable-key-283-stable": 5632
+  },
+  "model_lab_commit": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+  "native_tokenizer_canonical_sha256": "b8025d7530588e442f4558decdfbefb1005830ab49685a97ba20934921dc83fa",
+  "not_available": [
+    "historical per-batch trace",
+    "saved activation trajectories",
+    "raw per-update gradients",
+    "complete historical environment image",
+    "exact GPU driver version"
+  ],
+  "order_receipt_sha256": "c99958918067218787b79f0d02a6fa4a8fb061a372e0b82254264e4eb22b7145",
+  "relocated_endpoint_replay": {
+    "281-balanced": {
+      "answers_sha256": "d0f52259ad877bfb5b2c8335ea5b9311c63ecec2795fd8770e43d7efdbf43caa",
+      "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+      "matched_items": 1024,
+      "panel_sha256": "01a7e1c8dfbae50cd1755a48ae1c20c2ac5b3296202ced92432bca2f385c1874"
+    },
+    "281-structured": {
+      "answers_sha256": "ef548b72f608988ab2b217307d2e2bf5fecaee548ec10c51941374c0bb6aa445",
+      "checkpoint_sha256": "2f9ce18c0223ce8c5536e0ace226b87ff3cb40f005479c2c30b54f409abb353e",
+      "matched_items": 1024,
+      "panel_sha256": "01a7e1c8dfbae50cd1755a48ae1c20c2ac5b3296202ced92432bca2f385c1874"
+    },
+    "283-balanced": {
+      "answers_sha256": "2de64f2e9ed7a784d8a011e936c7558d1cdd9c17b8e9aa940cc7d42654cc9ea7",
+      "checkpoint_sha256": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+      "matched_items": 1024,
+      "panel_sha256": "01a7e1c8dfbae50cd1755a48ae1c20c2ac5b3296202ced92432bca2f385c1874"
+    },
+    "283-structured": {
+      "answers_sha256": "3f56eec76837599a1aacef03ac93ad2ae0277fbb0ec6309006bfbe794a714b54",
+      "checkpoint_sha256": "78ea30bc38643e15d44e165daf4fee8ff17580a18d3c9330c62a266a0fd19f9d",
+      "matched_items": 1024,
+      "panel_sha256": "01a7e1c8dfbae50cd1755a48ae1c20c2ac5b3296202ced92432bca2f385c1874"
+    }
+  },
+  "run_records": {
+    "balanced-key-281": {
+      "architecture_sha256": "96ed44a7728694533d3bd9a34171a1d28c04e410c5ee28f2f12a07ab6bff82bd",
+      "checkpoints": [
+        {
+          "applied_targets": 0,
+          "checkpoint_sha256": "dd70c5cd65ac5b75f9b6fab681f157ef7aa5ffa70cd6f0473fc77fb559672f60",
+          "cursor": [
+            0,
+            0
+          ],
+          "directory": "step_00000000_gen_000001",
+          "manifest_file_sha256": "c4f2f1ab07a0764ec8c5c08cbb541e7ab4790078602a45dddd3f21159a86c253",
+          "optimizer_state_entries": 0,
+          "state": "full",
+          "step": 0,
+          "training_state_sha256": "75113abef606e391a7aa4aac180317c77dd541e3b983bae94b3d613a87ccaa4e",
+          "weights_sha256": "1afe574ffde408ee78b0a83dcfc14c36f7e1cbcfdf3d26c274895fc52754066e"
+        },
+        {
+          "applied_targets": 98304,
+          "checkpoint_sha256": "d6a4e639541dc78b1700b42dba15678b3de588aaae393baa526b56553bdf9092",
+          "cursor": [
+            3,
+            4096
+          ],
+          "directory": "step_00000512_gen_000002",
+          "manifest_file_sha256": "a7c2369c50f95bbedb94fc392fe042c508bffe3c88d2b00479e5854be2ef0791",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 512,
+          "training_state_sha256": "31b6870c553972fb92ec3f7e88ccbc73f3837742f3afe128c65975d09f8412ad",
+          "weights_sha256": "f2dc3dc4a13e156b9b957f9240e5058232222c7aa5dac29cb02e641759c37daa"
+        },
+        {
+          "applied_targets": 196608,
+          "checkpoint_sha256": "931e2970dc1a03845b25d191d568ec79d8f003f38e5fd80ee66758c1c069ea37",
+          "cursor": [
+            7,
+            4096
+          ],
+          "directory": "step_00001024_gen_000003",
+          "manifest_file_sha256": "517f84953b3e26fe5fc8216c2b096d540929f20f5875b5ba2e64a7053eb6645b",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 1024,
+          "training_state_sha256": "8f408decc129f71b5c7f87a3340301c86a50fac1e34a3d091220c9efeca81a92",
+          "weights_sha256": "b85a85db319f74cd71fe076653116903b29dfbeef35c7d4c3038877574ea472b"
+        },
+        {
+          "applied_targets": 294912,
+          "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+          "cursor": [
+            11,
+            4096
+          ],
+          "directory": "step_00001536_gen_000004",
+          "manifest_file_sha256": "4c20da2ac4ac0637b39d8d46af69253579fa0dc31a7a0e5074e3c9a4cf707d2f",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 1536,
+          "training_state_sha256": "553ee0d47d9ecca2a0ca834194f27b91487e921bf67f56473c712b8bfd877e37",
+          "weights_sha256": "f3728aaa5722c7bb03cf2556f5b116642eedcf5d51320b551fe46ce6cb200f2e"
+        }
+      ],
+      "model_lab_package": null,
+      "packed": {
+        "train": {
+          "documents": 4096,
+          "mask_sha256": "26a3eb9144791c9087614dc4a6402955dadbe73db510e025196b74c7b58d0350",
+          "supervised_tokens": 24576,
+          "tokens_sha256": "f314e376686ab5227c894face405d5bd8f33fcfdb6c5ac7175e8e446ec06a7cb"
+        },
+        "validation": {
+          "documents": 2048,
+          "mask_sha256": "a3f6a17dde2694299b53b2be51d4dc86ba4df6644f1bf0bf9d57f8aa14c3391b",
+          "supervised_tokens": 12288,
+          "tokens_sha256": "75ae74f379d590165f5097d3cea390179833a8068f488a98b5e6bda2fd3da7f4"
+        }
+      },
+      "python": "3.14.4",
+      "run_config_sha256": "8924525ba0cd658d5f9d366ad9f477fad917b089705fc72b3ae37eee06999593",
+      "run_manifest_sha256": "512cb6781de602d1841e47d53ea0d063c53ed744d7784d744eaed0edbd97ecf2",
+      "runtime": {
+        "backend": "rocm",
+        "device_name": "AMD Radeon RX 7900 XTX",
+        "engine": "pytorch",
+        "framework_version": "2.15.0+rocm10.0",
+        "host_environment": "wsl2",
+        "runtime_version": "7.15.26333"
+      },
+      "seed": 281
+    },
+    "balanced-key-283": {
+      "architecture_sha256": "96ed44a7728694533d3bd9a34171a1d28c04e410c5ee28f2f12a07ab6bff82bd",
+      "checkpoints": [
+        {
+          "applied_targets": 0,
+          "checkpoint_sha256": "eb1d8f98ef0e2829797bcba1fa41f0d37c96c373d234173da4adadaf76ed1780",
+          "cursor": [
+            0,
+            0
+          ],
+          "directory": "step_00000000_gen_000001",
+          "manifest_file_sha256": "bf05d9def9b172abfa596439567dde17e17c00c18d0c86c16ede1c06c171a7c2",
+          "optimizer_state_entries": 0,
+          "state": "full",
+          "step": 0,
+          "training_state_sha256": "52f07a2002ed8f10f1df94a3b8d3e769e59f89a2e76510ee6f2c141a5e1c5ce0",
+          "weights_sha256": "53e5fd5fe32c3bea6843a6df7649a4ffeaed9af45e86f3e6a2d52c365461451a"
+        },
+        {
+          "applied_targets": 98304,
+          "checkpoint_sha256": "ddbc5b6d63c36b137b5fcc3f3e0e5d5a3afa8fabe8104a9147d4fc8d2defc355",
+          "cursor": [
+            3,
+            4096
+          ],
+          "directory": "step_00000512_gen_000002",
+          "manifest_file_sha256": "f6fd88de9b3054c9358734c5bcd051e2f8193abb79d95cf80df4d83cb1692ab2",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 512,
+          "training_state_sha256": "660a32e09c5c608e3a566a07d51d155e9c0dc40429a20311f70a5307ef233e7b",
+          "weights_sha256": "3f7693cd31272ab8cb91ae5e0400c45a76d1c1db4baaa0a6f7d07a7c8237789a"
+        },
+        {
+          "applied_targets": 196608,
+          "checkpoint_sha256": "7a9b5f1bb5d9e1c9aff80a9dc3ab8a07d553138c857a52322addfb4f922ca2be",
+          "cursor": [
+            7,
+            4096
+          ],
+          "directory": "step_00001024_gen_000003",
+          "manifest_file_sha256": "da28760b6e1e3b9f94ec3c4634f560d7d259a463eb4895bb72a3875e7b6ecc19",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 1024,
+          "training_state_sha256": "36ebdbfc5bc2243fe7e271a7bc70457db3832f54637dc360d2a99b9c379f1952",
+          "weights_sha256": "41d0ba5651d9e27d53a7ea876427cbc59f026789a1238dea04ac943d10749802"
+        },
+        {
+          "applied_targets": 294912,
+          "checkpoint_sha256": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+          "cursor": [
+            11,
+            4096
+          ],
+          "directory": "step_00001536_gen_000004",
+          "manifest_file_sha256": "08e6aa1b8d46a850fc1cb493b45f74821bb8a5c67d1541bb0693cc3e22e86142",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 1536,
+          "training_state_sha256": "a0ff99931f364e711a9bfcb1cae095d48f70408e7d72406abc195b850f3feda6",
+          "weights_sha256": "6cd8bedcd5f499a91c439011027b01a9717cb8d9dde44a828f3d197d446362bb"
+        }
+      ],
+      "model_lab_package": null,
+      "packed": {
+        "train": {
+          "documents": 4096,
+          "mask_sha256": "26a3eb9144791c9087614dc4a6402955dadbe73db510e025196b74c7b58d0350",
+          "supervised_tokens": 24576,
+          "tokens_sha256": "f314e376686ab5227c894face405d5bd8f33fcfdb6c5ac7175e8e446ec06a7cb"
+        },
+        "validation": {
+          "documents": 2048,
+          "mask_sha256": "a3f6a17dde2694299b53b2be51d4dc86ba4df6644f1bf0bf9d57f8aa14c3391b",
+          "supervised_tokens": 12288,
+          "tokens_sha256": "75ae74f379d590165f5097d3cea390179833a8068f488a98b5e6bda2fd3da7f4"
+        }
+      },
+      "python": "3.14.4",
+      "run_config_sha256": "cf0dcf63fceb00e110cbc0d7f2425bbfb05445ea48b6a975692f220ce717f656",
+      "run_manifest_sha256": "9c5edbae06eccfa2b01ad765124c7bfc441d2b21bc949a79bfe0dc69969f3a18",
+      "runtime": {
+        "backend": "rocm",
+        "device_name": "AMD Radeon RX 7900 XTX",
+        "engine": "pytorch",
+        "framework_version": "2.15.0+rocm10.0",
+        "host_environment": "wsl2",
+        "runtime_version": "7.15.26333"
+      },
+      "seed": 283
+    },
+    "stable-key-281-stable": {
+      "architecture_sha256": "96ed44a7728694533d3bd9a34171a1d28c04e410c5ee28f2f12a07ab6bff82bd",
+      "checkpoints": [
+        {
+          "applied_targets": 0,
+          "checkpoint_sha256": "334777562a14eb2299dfe9c4ca5319d63a7596dfada2aea1400ba5c507943ac8",
+          "cursor": [
+            0,
+            0
+          ],
+          "directory": "step_00000000_gen_000001",
+          "manifest_file_sha256": "84c09ab9736e2539ded42319366752ac0e1929b97fd7b84b2c7158825b0d54ad",
+          "optimizer_state_entries": 0,
+          "state": "full",
+          "step": 0,
+          "training_state_sha256": "412d485fc9b7934cb35f1f6fb038c71231613bed78939630c4ad4f7738aaa079",
+          "weights_sha256": "1afe574ffde408ee78b0a83dcfc14c36f7e1cbcfdf3d26c274895fc52754066e"
+        },
+        {
+          "applied_targets": 98304,
+          "checkpoint_sha256": "eca48cb993628e16be42c8341a4b8d06dcff70c0f0625aa320dfec3d634d40f0",
+          "cursor": [
+            3,
+            4096
+          ],
+          "directory": "step_00000512_gen_000002",
+          "manifest_file_sha256": "1e388fe0ab4901b861fc72592d038f0e996e3a140c72a01e4346606c0ca2e8d2",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 512,
+          "training_state_sha256": "c29652fa1e9ce34c76e78dccc245a37aa038493781081460d63cf07bd2c4caf8",
+          "weights_sha256": "539bc64dff88511ca4dc13e48a7571d6a1507d4e13c9c74cde4ee9e5d1402093"
+        },
+        {
+          "applied_targets": 196608,
+          "checkpoint_sha256": "e9b9a9f3823c4deca8678ee1ade44e32fbc76f50b07f767af288eee652f623e7",
+          "cursor": [
+            7,
+            4096
+          ],
+          "directory": "step_00001024_gen_000003",
+          "manifest_file_sha256": "aecca371b3a45b5616394b4889b83f762322c34d51387a429912c4176e029ba3",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 1024,
+          "training_state_sha256": "478190ab862e9aa961c0cfea1e98d9fb34aa5e371e4a469e30e1eb8a4c068c31",
+          "weights_sha256": "8bc73b6cb8c80ec80c6579ccd35419cb18b5ff8b4d202ebab45a6c98e2ca6934"
+        },
+        {
+          "applied_targets": 294912,
+          "checkpoint_sha256": "2f9ce18c0223ce8c5536e0ace226b87ff3cb40f005479c2c30b54f409abb353e",
+          "cursor": [
+            11,
+            4096
+          ],
+          "directory": "step_00001536_gen_000004",
+          "manifest_file_sha256": "1ad197629ef9dae0f082b6b46bf34ebeda7b0ddbd4b0c910e9d703d9c094e6b7",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 1536,
+          "training_state_sha256": "f3fc12b0129012cf6e25b12e8efca7094df8e155c1fa12ff0bd0869bace766db",
+          "weights_sha256": "750fd9e7a86bebd4ace261710989a88bb1574d31cd7526623c0364bc10544c4e"
+        }
+      ],
+      "model_lab_package": null,
+      "packed": {
+        "train": {
+          "documents": 4096,
+          "mask_sha256": "26a3eb9144791c9087614dc4a6402955dadbe73db510e025196b74c7b58d0350",
+          "supervised_tokens": 24576,
+          "tokens_sha256": "6d740afc4e442998502242be6302508b2de6f58403857d78f6182ee271a1d09d"
+        },
+        "validation": {
+          "documents": 2048,
+          "mask_sha256": "a3f6a17dde2694299b53b2be51d4dc86ba4df6644f1bf0bf9d57f8aa14c3391b",
+          "supervised_tokens": 12288,
+          "tokens_sha256": "75ae74f379d590165f5097d3cea390179833a8068f488a98b5e6bda2fd3da7f4"
+        }
+      },
+      "python": "3.14.4",
+      "run_config_sha256": "1eb2cf8550c552fb5fa66a30e96d5270c6999c865593f2898e8720fda73028db",
+      "run_manifest_sha256": "22692532bac3e36da346ce8410ba44cca97ad6490d07787924a0035acfa43000",
+      "runtime": {
+        "backend": "rocm",
+        "device_name": "AMD Radeon RX 7900 XTX",
+        "engine": "pytorch",
+        "framework_version": "2.15.0+rocm10.0",
+        "host_environment": "wsl2",
+        "runtime_version": "7.15.26333"
+      },
+      "seed": 281
+    },
+    "stable-key-283-stable": {
+      "architecture_sha256": "96ed44a7728694533d3bd9a34171a1d28c04e410c5ee28f2f12a07ab6bff82bd",
+      "checkpoints": [
+        {
+          "applied_targets": 0,
+          "checkpoint_sha256": "323fdce3b996766743dd86cb62a92e8e27bd4ff183dd442f07c7c799b227db0d",
+          "cursor": [
+            0,
+            0
+          ],
+          "directory": "step_00000000_gen_000001",
+          "manifest_file_sha256": "bc05af5be9ff519811b31a26daff40a7915f771c441bbeef7d5524d38a32f4ea",
+          "optimizer_state_entries": 0,
+          "state": "full",
+          "step": 0,
+          "training_state_sha256": "9366c91b1e6046276f70efaa63f75e63cddcba6f2489b19035fd3d45a8c53770",
+          "weights_sha256": "53e5fd5fe32c3bea6843a6df7649a4ffeaed9af45e86f3e6a2d52c365461451a"
+        },
+        {
+          "applied_targets": 98304,
+          "checkpoint_sha256": "25487c2b1c1eae80208ce8606985e0b396e3fa46963f2d38874767cfb65f3e36",
+          "cursor": [
+            3,
+            4096
+          ],
+          "directory": "step_00000512_gen_000002",
+          "manifest_file_sha256": "005bd546d0766afbc15119a152519cde96a7df90239c71f8df0a17cf98aec5f2",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 512,
+          "training_state_sha256": "5bc9fe187f7ad4d231a240af2b9b1d662bb7819dfed6eb4ae2d1b51effdfe5e5",
+          "weights_sha256": "2cfb1b9b90d72a7eedf72debe4102764d6b1110abe07b58033bb343d0c55b58f"
+        },
+        {
+          "applied_targets": 196608,
+          "checkpoint_sha256": "ba5a6453bec6b5dd02242c75c40d88316dd6dedd5629e103b3edf114abcd2824",
+          "cursor": [
+            7,
+            4096
+          ],
+          "directory": "step_00001024_gen_000003",
+          "manifest_file_sha256": "19aa50cc1793f308f65562d2ea52360bc23a5863a99cb3bbb32427eca83fddc6",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 1024,
+          "training_state_sha256": "8990f7d7ec8a66eb175839320ddfccb835c8efb13b86d39cf38b6cc610703e97",
+          "weights_sha256": "c885d17524caea650a78c83b55de7bbde4ae3485b3fe318e416789bdc0f1e8c0"
+        },
+        {
+          "applied_targets": 294912,
+          "checkpoint_sha256": "78ea30bc38643e15d44e165daf4fee8ff17580a18d3c9330c62a266a0fd19f9d",
+          "cursor": [
+            11,
+            4096
+          ],
+          "directory": "step_00001536_gen_000004",
+          "manifest_file_sha256": "0afd7a0491d74ac6c397904e474c23fa7227721b29ecf2640c7ff7ac54d76436",
+          "optimizer_state_entries": 47,
+          "state": "full",
+          "step": 1536,
+          "training_state_sha256": "34573544b028f5f27e6323faab08806192f7a0ff6cd3627d30f30aa3f92d9900",
+          "weights_sha256": "baf487c3802cd15e5033c1f7fa642aa80612d1c70545f2776e83b6fd19f63175"
+        }
+      ],
+      "model_lab_package": null,
+      "packed": {
+        "train": {
+          "documents": 4096,
+          "mask_sha256": "26a3eb9144791c9087614dc4a6402955dadbe73db510e025196b74c7b58d0350",
+          "supervised_tokens": 24576,
+          "tokens_sha256": "6d740afc4e442998502242be6302508b2de6f58403857d78f6182ee271a1d09d"
+        },
+        "validation": {
+          "documents": 2048,
+          "mask_sha256": "a3f6a17dde2694299b53b2be51d4dc86ba4df6644f1bf0bf9d57f8aa14c3391b",
+          "supervised_tokens": 12288,
+          "tokens_sha256": "75ae74f379d590165f5097d3cea390179833a8068f488a98b5e6bda2fd3da7f4"
+        }
+      },
+      "python": "3.14.4",
+      "run_config_sha256": "35bb3175e2e64e6a4f7e9e86c72be73ba47a7699276d133089ddcdbd5ba3ac4c",
+      "run_manifest_sha256": "cf28228a056ea611758202687e655cf2d4e6d6a0970094c355d752365d6e845c",
+      "runtime": {
+        "backend": "rocm",
+        "device_name": "AMD Radeon RX 7900 XTX",
+        "engine": "pytorch",
+        "framework_version": "2.15.0+rocm10.0",
+        "host_environment": "wsl2",
+        "runtime_version": "7.15.26333"
+      },
+      "seed": 283
+    }
+  },
+  "schema_version": 1,
+  "shared_tokenizer_file_sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0",
+  "specimen": "2026-12-08-learning-collider-stable-key-v1",
+  "workshop_protocol_commits": {
+    "balanced": "3656a1b95d5495ef01fcbfdc8b6cad0179d7469a",
+    "structured": "489e2f266ee285ca9dc38a7a96c772ab04c5bd18"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "frozen_commit": "489e2f266ee285ca9dc38a7a96c772ab04c5bd18",
+  "plan_sha256": "bf1fea7bc071cc698ba49d074b1964cb4531b6d5985eb563f6e825c5417146dc",
+  "starts": {
+    "281": {
+      "stable": [
+        {
+          "step": 512,
+          "applied_targets": 98304,
+          "exact_items": 0,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "eca48cb993628e16be42c8341a4b8d06dcff70c0f0625aa320dfec3d634d40f0",
+          "score_sha256": "877aeb45ca5b3406edd9e935081b6b55fbdab638141e839488524a94ec6a44e1"
+        },
+        {
+          "step": 1024,
+          "applied_targets": 196608,
+          "exact_items": 24,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "e9b9a9f3823c4deca8678ee1ade44e32fbc76f50b07f767af288eee652f623e7",
+          "score_sha256": "5f3cfefbd4ba381113b50536eb6690a73ab8ba464edbaf4f54967f017aba4667"
+        },
+        {
+          "step": 1536,
+          "applied_targets": 294912,
+          "exact_items": 0,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "2f9ce18c0223ce8c5536e0ace226b87ff3cb40f005479c2c30b54f409abb353e",
+          "score_sha256": "8f4ce4eef26736fbc013da2622a5f0b6a2e3f740a75b7ee693f10778bb653f19"
+        }
+      ],
+      "volatile": [
+        {
+          "step": 512,
+          "applied_targets": 98304,
+          "exact_items": 64,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "0bd98a52ec90ad1e897064d5183f689b8e797b8fa8ff2f9e5654cfd67e648e19",
+          "score_sha256": "fb793785423ac496dedf8e348ef8d775424bec5d175d569ecbde044616e89392"
+        },
+        {
+          "step": 1024,
+          "applied_targets": 196608,
+          "exact_items": 64,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "e583069feed43a5a8cb3b30d5aca945d3f1e43dc7cb94048e9f7bb6587a8fbc0",
+          "score_sha256": "82a1729ca8738c24fa85072f56f5afa27de30ca42df42a0dfcdb6df38fb97909"
+        },
+        {
+          "step": 1536,
+          "applied_targets": 294912,
+          "exact_items": 56,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "44aac0ea66e076b97f4c543edfc4ac6360243c3a1540912c567ad3d79228568b",
+          "score_sha256": "63c495f76ebf370464746e3e65f0d4783d898b95d7c18691939817b3dd6b8eec"
+        }
+      ],
+      "same_init_weights_sha256": "1afe574ffde408ee78b0a83dcfc14c36f7e1cbcfdf3d26c274895fc52754066e",
+      "pass": false
+    },
+    "283": {
+      "stable": [
+        {
+          "step": 512,
+          "applied_targets": 98304,
+          "exact_items": 0,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "25487c2b1c1eae80208ce8606985e0b396e3fa46963f2d38874767cfb65f3e36",
+          "score_sha256": "6efadd496475c727a3f91ba6f865a92e5bce8684b71499dcbfc9ce7e460e7ae7"
+        },
+        {
+          "step": 1024,
+          "applied_targets": 196608,
+          "exact_items": 0,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "ba5a6453bec6b5dd02242c75c40d88316dd6dedd5629e103b3edf114abcd2824",
+          "score_sha256": "be755cce7c8a38591107834ee9494ff35eaf824d9ae86f1fa62772fa06e27c4b"
+        },
+        {
+          "step": 1536,
+          "applied_targets": 294912,
+          "exact_items": 0,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "78ea30bc38643e15d44e165daf4fee8ff17580a18d3c9330c62a266a0fd19f9d",
+          "score_sha256": "3eeba87ce56b42f5c631dd3614e458320a87a1bb3c31363653e6b11809fbd4c7"
+        }
+      ],
+      "volatile": [
+        {
+          "step": 512,
+          "applied_targets": 98304,
+          "exact_items": 48,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "2972ecc80be32e7cdf94018d1f15671de30cf12916c0e1e82cc25397620ffd28",
+          "score_sha256": "053817887a94c8e6042c582a3190c7ff33d4e4988fb6dffbc7986f932463d533"
+        },
+        {
+          "step": 1024,
+          "applied_targets": 196608,
+          "exact_items": 32,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "d96081d64829d240d253bf44d677dd036037783b80af74f2bc3a724304655fe5",
+          "score_sha256": "9db10bca69fcc3001fc8c22437b33eb829ecb9639ba3d074c172a293eac71ca7"
+        },
+        {
+          "step": 1536,
+          "applied_targets": 294912,
+          "exact_items": 16,
+          "strict_quads": 0,
+          "per_key_pair": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "checkpoint_sha256": "c48ee1b1a73989898e9053abcaa3b877d2f7640cf7e0ec7d08c7b1eb3a617587",
+          "score_sha256": "15994b19ce13ac7924431267a2149cde14257dab1c7a0c4dc3beaa564b0d59b4"
+        }
+      ],
+      "same_init_weights_sha256": "53e5fd5fe32c3bea6843a6df7649a4ffeaed9af45e86f3e6a2d52c365461451a",
+      "pass": false
+    }
+  },
+  "qualified": false
+}

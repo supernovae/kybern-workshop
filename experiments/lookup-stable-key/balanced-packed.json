@@ -1,0 +1,14 @@
+{
+  "281": {
+    "byte_equal_validation": true,
+    "equal_to_structured_targets_and_masks": true,
+    "prepared_masks_sha256": "d8bea91b05ebb1cd4f4e8b095b56842829576bbad10ada72fc210982a531787d",
+    "prepared_tokens_sha256": "12ef02c5e19d9552b13f536dca7b82df881b059e2d07c205ad9425337b74717c"
+  },
+  "283": {
+    "byte_equal_validation": true,
+    "equal_to_structured_targets_and_masks": true,
+    "prepared_masks_sha256": "d8bea91b05ebb1cd4f4e8b095b56842829576bbad10ada72fc210982a531787d",
+    "prepared_tokens_sha256": "12ef02c5e19d9552b13f536dca7b82df881b059e2d07c205ad9425337b74717c"
+  }
+}

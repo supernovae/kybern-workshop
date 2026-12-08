@@ -1,26 +1,64 @@
 # Current research status
 
-## Active question: does grouping related examples within updates alter transfer?
+## Current decision: separate partial selection from reliable binding
 
-The [displacement confirmation](../lookup-order-confirmation/DISPLACEMENT-RESULT.md)
-closed the early weight-norm branch. Lower displacement picked one of
-four winners on both exact panels and lost 63 novel pairs on each,
-versus 30/35 for always taking the reference. The sign of the order
-effect itself agreed across both panels. The full-answer margin had
-already missed its gate. Do not tune norms or build a detector here.
+The [batch-grouping pilot](../lookup-batch-grouping/RESULT.md) found
+earlier and lasting learning on the selected assay. On the two starts
+where both arms qualified, grouping raised novel accuracy by +30/+36
+on the primary panel and +23/+38 on the secondary. At start 79 the
+interleaved arm failed familiar lookup. The recipe is not promoted.
 
-The next comparison is a deliberately grouped vs interleaved batch
-recipe, not another arbitrary shuffle. The proposed CPU preflight
-matches the rows of every eight-update window and each update's
-task, query and supervised token histogram while changing whether
-members of the same generator block share an optimizer update.
-Verify the native batches before launching. Keep rate, data,
-architecture and budget fixed; measure exact familiar and novel
-capability through acquisition. A reproducible effect would justify
-a recipe-specific batching perturbation, not explain the earlier
-intact-batch chronology results. A null or mixed effect argues
-against promoting this form of grouping. No scaling policy or
-architecture change follows yet.
+The [frozen-weight diagnostic](../lookup-batch-grouping/PROJECTION.md)
+verified equal window means. Variability along the lookup direction
+did not fall more than matched sham directions at step zero.
+Do not turn this into an AdamW mechanism or run another schedule,
+optimizer or norm sweep on this evidence. Retain the demonstrated
+chronology and grouping effects separately.
+
+The [rare-evidence source](methodology/rare-evidence-calibration.md)
+passed the exact oracle and native packing checks. Its
+[reliable-hint positive](methodology/rare-evidence-positive-result.md)
+passed in both ROCm starts: 64/64 strict quads by update 1,024 and again
+at 1,536. This qualifies visible cue use. Keep these endpoints as
+controls; neither their success nor the source oracle measures a
+rare relationship stored in weights.
+
+The [stable-key control](../lookup-stable-key/RESULT.md) did not qualify
+for a rarity experiment. Both stable starts got 0/64 strict groups on
+the frozen novel test. The same weights fit training prompts and partly
+transferred when training and validation shared a suffix relation. In a
+paired diagnostic, changing the unselected candidate's suffix broke
+all 226/226 and 218/218 cases that passed the original and same-class
+one-token edit. The correct answer did not change.
+
+The [balanced-pair comparison](../lookup-stable-key/BALANCED-RESULT.md)
+kept model and token budget fixed. Seed 283 went from 68/256 to 256/256
+strict groups; seed 281 went from 53/256 to 76/256. For seed 281,
+449 of 467 out-of-list answers started with the correct first
+component. The recipe missed the two-start gate. Keep the successful
+checkpoint and the partial success as known-world diagnostics; do not
+run another palette or rarity sweep.
+
+The [frozen output readout](../lookup-stable-key/BINDING-READOUT.md)
+restored balanced 281 from 68 to 220/224 different-prefix groups by
+copying the unique visible match. Both randomized orientations still
+gave 0/24 reciprocal tag pairs on shared prefixes under two-choice
+teacher forcing. Balanced 283 got 24/24 each. Strong prefix selection
+sometimes suffices for an interface; it does not imply a reliable
+complete association in the model output.
+
+**Next research question:** Is the missing same-prefix selection
+readable before the output head? If a frozen readout can be qualified
+on the 283 reference, compare a fixed-capacity readout of the selected
+suffix in 281 with output ranks on new same-prefix contexts, holding
+out suffix-pair families and balancing tag, hint and orientation.
+A side-only readout might just decode the tag. Use tag-only,
+candidate-only and within-pair shuffled labels as baselines.
+The randomized evidence so far covers three candidate contexts;
+treat it as a diagnostic, not a population estimate. Do not infer an
+internal causal mechanism from decodability. Do not
+repeat training or start a compiled-memory program. A rare-exception
+study still requires a separately qualified ordinary-default control.
 
 ## Earlier lookup and predicate results
 

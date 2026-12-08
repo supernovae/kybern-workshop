@@ -1,0 +1,65 @@
+{
+  "panel_sha256": "49db3bc690520213ce78c65a593ec8111dab8996e965f1660d50479c405ed322",
+  "starts": {
+    "281": {
+      "by_hop": {
+        "hop-1": {
+          "exact": 256,
+          "quads": 64,
+          "stopped": 256
+        },
+        "hop-21": {
+          "component_mix": 24,
+          "exact": 230,
+          "off_list": 26,
+          "quads": 51,
+          "stopped": 256
+        },
+        "hop-27": {
+          "component_mix": 220,
+          "off_list": 224,
+          "quads": 0,
+          "stopped": 256,
+          "wrong_visible": 32
+        },
+        "hop-5": {
+          "exact": 256,
+          "quads": 64,
+          "stopped": 256
+        }
+      },
+      "checkpoint_sha256": "2f9ce18c0223ce8c5536e0ace226b87ff3cb40f005479c2c30b54f409abb353e",
+      "score_sha256": "4b66d0bc6a3ed629b5b612a1ffb2c775ad485847d10ac60d57a76c90071435e8"
+    },
+    "283": {
+      "by_hop": {
+        "hop-1": {
+          "exact": 256,
+          "quads": 64,
+          "stopped": 256
+        },
+        "hop-21": {
+          "component_mix": 38,
+          "exact": 218,
+          "off_list": 38,
+          "quads": 45,
+          "stopped": 256
+        },
+        "hop-27": {
+          "component_mix": 208,
+          "off_list": 208,
+          "quads": 0,
+          "stopped": 256,
+          "wrong_visible": 48
+        },
+        "hop-5": {
+          "exact": 256,
+          "quads": 64,
+          "stopped": 256
+        }
+      },
+      "checkpoint_sha256": "78ea30bc38643e15d44e165daf4fee8ff17580a18d3c9330c62a266a0fd19f9d",
+      "score_sha256": "eb96cd5dca16b1b0cccbf42823f5e95bc487d7a5949b70ab60e34b07f72656a9"
+    }
+  }
+}

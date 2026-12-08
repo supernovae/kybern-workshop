@@ -27,6 +27,8 @@ proxy search. These results do not promote the original population
 screen or justify an architecture change. The modular-addition
 recipe remains closed in its tested regime.
 
+The [four retained stable-key trajectories](../../lookup-stable-key/REFERENCE-SPECIMENS.md) provide matched starts, exposure-aligned snapshots, and partial versus reliable transfer for future sensor checks. They are a reference set, not independent validation of a predictor.
+
 ## Question
 
 Can populations of independently trained small networks reveal reproducible acquisition regimes or internal signatures that single trajectories obscure? The strongest result would predict **when a new model acquires a specific capability**, or identify a training intervention that moves that distribution at matched cost. A null result can favor the simpler explanation: exposure, ordinary training loss, or conventional scaling already predicts as well.
