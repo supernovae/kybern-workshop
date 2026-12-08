@@ -36,6 +36,8 @@ between schedules 113 and 127.
 
 ## Next: permute complete batches without changing their contents
 
+See the exact [chronology reproduction commands](CHRONOLOGY-REPRODUCE.md).
+
 Schedule 113 is a common reference because 113→127 was the swap that
 crossed. Materialize all 4,096 applied batches in order 113, with each
 batch's examples, masks and row order fixed. Repack them into one stream
