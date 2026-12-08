@@ -38,6 +38,12 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   exact behavior at update 512. Do not choose an early training path
   from a single loss/behavior snapshot or treat devices as exchangeable.
   [Confirmation and replay](../lookup-order-confirmation/RESULT.md).
+- **A selected old order contrast replays from public inputs.** For
+  start 79, both order-specific final weights and answers exactly match
+  the original endpoints, including the 35→64/64 novel gain. Public
+  reconstruction and the new save cadence reproduce that old effect;
+  this is not evidence about its frequency across unseen starts.
+  [Positive anchor](../lookup-order-confirmation/POSITIVE-ANCHOR.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96

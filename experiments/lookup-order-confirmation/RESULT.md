@@ -75,15 +75,9 @@ validated on unseen trajectories.
 The public rebuild reproduced the original source bytes, both tokenizer
 files, and all four packed arrays. No new Model Lab engine was needed.
 
-## Next discriminating test
+## Follow-up
 
-Before changing batch chronology or expanding the population, replay
-the original positive order contrast (start 79, orders 83 and 89) on
-the current public recipe, exact data and common save schedule. First
-verify the recreated step-zero weights against the pilot. This tests
-whether the earlier positive phenotype itself can be recreated, rather
-than assuming new seeds, schedules, or runtime changes are equivalent.
-If it survives, compare both sets of schedules on fresh matched starts;
-if not, reconcile the runtime/data-path difference before increasing
-the number of models. This is not an architecture recommendation for
-DarkMatter.
+The [original positive-anchor replay](POSITIVE-ANCHOR.md) exactly recreated
+both archived endpoints and recovered the +29/64 gain. Run the four
+missing cells to put the old and new schedule pairs under both starts.
+This is not an architecture recommendation for DarkMatter.

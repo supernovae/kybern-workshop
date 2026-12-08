@@ -2,10 +2,10 @@
 
 **Status:** The [crossed lookup confirmation](../../lookup-order-confirmation/RESULT.md)
 reproduced large order effects, not the sign reversal. Its single-B70
-bridge also reduced the size of the effect. A new [positive-anchor
-replay](../STATUS.md) tests whether the old improving order swap survives
-the current public recipe before a chronology intervention or larger
-population. The modular-addition recipe remains closed in its tested
+bridge also reduced the size of the effect. The [positive-anchor replay](../../lookup-order-confirmation/POSITIVE-ANCHOR.md)
+recreated both endpoints exactly. Crossing the old and new schedules on
+both starts is the next local test; do not assume chronology alone is
+responsible or enlarge the population until it earns the work. The modular-addition recipe remains closed in its tested
 regime.
 
 ## Question

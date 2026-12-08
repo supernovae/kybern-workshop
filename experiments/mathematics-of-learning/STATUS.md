@@ -1,23 +1,20 @@
 # Current research status
 
-## Active question: does the original positive order contrast replay on today's public recipe?
+## Active question: does the order effect follow the starting weights or the schedules?
 
 The [eight-cell confirmation](../lookup-order-confirmation/RESULT.md)
-found large path effects but missed the locked crossover threshold.
-All familiar controls passed; the novel changes from order 113 to 127
-were −1, −41, −38 and +2 pairs out of 64 across four new starts.
-The same inputs and starting weights were used in each pair. In a
-separate one-B70 bridge, the start-103 change shrank from −41 to −7.
-Do not pool hardware as if this were another seed.
+reproduced large path effects, not the locked crossover: −1, −41, −38
+and +2 novel pairs out of 64 across four new starts. All familiar
+controls passed. The exact same-cell replay passed; the separate
+B70 comparison had a smaller effect and should not be pooled with ROCm.
 
-The archived pilot still reverses on the confirmation panel. The next
-test replays the original **positive** arm pair (start 79 with orders
-83 and 89) under the current public native recipe, matching its
-step-zero weights and verifying actual applied batches. This checks
-whether a positive trajectory survives today's runtime and save schedule.
-The batch-chronology experiment was staged but not launched.
-No population expansion or DarkMatter architecture change is justified
-by the failed sign-reversal gate alone.
+The [positive-anchor replay](../lookup-order-confirmation/POSITIVE-ANCHOR.md)
+recreated both old endpoints byte for byte: start 79 again rose from
+35/64 to 64/64 when switching orders 83→89. The active test fills the
+four missing conditions so each of starts 79 and 103 sees both the old
+and new order pairs. This distinguishes the two influences locally.
+Chronology alone, population frequencies, and DarkMatter changes remain
+unresolved.
 
 ## Earlier lookup and predicate results
 
