@@ -67,7 +67,9 @@ got **24/48 individual items** right, but **0/24** opposite-tag pairs
 and **0/12** full groups, even with just the two visible labels.
 Seed 283 balanced passed **32/32** primary and **12/12** in each
 orientation under both ranking rules, just as in exact generation.
-The two orientations share worlds and are not separate replications.
+Those 12 randomized groups cover only three candidate contexts, each
+crossed with four opposite-tag pairs. The orientations reuse those
+contexts; neither the pairs nor the orientations are independent trials.
 
 **Decision:** Copying a uniquely identified visible value is a useful
 interface on this task; generic wider decoding did not recover the
@@ -84,7 +86,11 @@ readout alone.
 checkpoint and native score identities. Use Model Lab
 `6b488cbdbc7796ed57d0d386e35608e60de0acbe` and follow the [archive
 replay instructions](REFERENCE-SPECIMENS.md#native-replay) to create
-writable `$COPY/runs`. For the original 64 groups reuse the archived
+writable `$COPY/runs`. Seven new native CPU ranking calls took about
+221 seconds in total on the ROCm workstation's host CPU (4 or 8
+configured math-library threads); the eighth score file and all greedy
+outputs were reused. This is command wall time, excluding the earlier
+training, archive transfer and aggregation. For the original 64 groups reuse the archived
 `$SPECIMEN/balanced/balanced-prefix-foils.ranking.json`. The full
 shared-prefix panel is [checked in](shared-prefix.ranking.json).
 

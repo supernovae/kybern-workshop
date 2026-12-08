@@ -50,9 +50,13 @@ complete association in the model output.
 **Next research question:** Is the missing same-prefix selection
 readable before the output head? If a frozen readout can be qualified
 on the 283 reference, compare a fixed-capacity readout of the selected
-side in 281 with output ranks, using disjoint pair families, each tag
-and orientation balanced, and tag-only and shuffled-label baselines.
-Do not infer an internal causal mechanism from decodability. Do not
+suffix in 281 with output ranks on new same-prefix contexts, holding
+out suffix-pair families and balancing tag, hint and orientation.
+A side-only readout might just decode the tag. Use tag-only,
+candidate-only and within-pair shuffled labels as baselines.
+The randomized evidence so far covers three candidate contexts;
+treat it as a diagnostic, not a population estimate. Do not infer an
+internal causal mechanism from decodability. Do not
 repeat training or start a compiled-memory program. A rare-exception
 study still requires a separately qualified ordinary-default control.
 
