@@ -1,0 +1,60 @@
+schema_version: 2
+name: mol-mod13-oracle
+seed: 17
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+model:
+  vocab_size: 288
+  hidden_dim: 256
+  num_layers: 2
+  num_heads: 8
+  ffn_dim: 768
+  max_seq_len: 32
+  tie_embeddings: true
+tokenizer:
+  path: work/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: chatml
+  chat_packing: isolated
+  cache_dir: work/oracle/data
+  train_max_documents: 117
+  validation_max_documents: 26
+  train_max_tokens: 3745
+  validation_max_tokens: 833
+  train_path: work/oracle/chat/train.jsonl
+  validation_path: work/oracle/chat/validation.jsonl
+  license: Apache-2.0
+training:
+  micro_batch_size: 32
+  gradient_accumulation: 1
+  seq_len: 32
+  max_steps: 4096
+  max_tokens: 4194304
+  grad_clip_norm: 1.0
+  deterministic: true
+optimizer:
+  name: adamw
+  peak: 0.001
+  floor: 0.001
+  warmup_steps: 16
+  weight_decay: 0.5
+  betas: [0.9, 0.98]
+attention:
+  kind: dense
+evaluation:
+  every_steps: 512
+  max_batches: 4
+  batch_size: 8
+checkpoint:
+  every_steps: 512
+  keep_periodic: true
+staging:
+  smoke_steps: 2
+  warmup_steps: 5
+logging:
+  root_dir: work/runs
+  every_steps: 32

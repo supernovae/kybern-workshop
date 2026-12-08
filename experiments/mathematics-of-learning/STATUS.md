@@ -1,5 +1,19 @@
 # Current research status
 
+## Active question: what changes the time to a learned capability?
+
+The [modular-addition qualification](../modular-addition-qualification/RESULT.md)
+fit 117/117 seen cases but passed 0/13 strict held-out groups throughout.
+Do not cross initialization and order on that assay. Use the
+[already learned copy/binding regime](../darkmatter/capability-directed/iterator-state/README.md#whole-label-diversity-recognizing-a-value-is-not-the-same-as-emitting-it)
+to compare two fresh saved initializations crossed with two orders of the
+same prepared examples. Measure time to sustained exact generation on fresh
+programs and report recombined-label and renamed slices separately. This is
+a bounded pilot to validate measurement and surface leads, not a population
+claim. No DarkMatter change is justified yet.
+
+## Closed assay history
+
 - **Closed calibration branch (T1/T4/T5):** The cube distinguishes full-rule identification, one-query evidence, and noise-sensitive acquisition. This does not establish a neural data-efficiency gain.
 - **Evidence:** [MOL-00.1](mol-00/results/2026-12-07.md) qualified the analytical instrument. [MOL-00.2](mol-00/rank-curve/RESULT.md) separated correct predictions from coefficient identification. [MOL-00.3](mol-00/rank-screen/RESULT.md) got 8/8 full-rank recoveries with rank-screened uniform at 23 labels vs. 4/8 first draws. [MOL-00.4](mol-00/neural-positive/RESULT.md) failed the neural positive control even under forced-choice digit scoring.
 - **Resolved / pruned:** Stop noiseless rank and intermediate-budget sweeps; no bespoke greedy sampler for this setting. Greedy's conditional noise advantage stays a separate lead. Combine the first MOL-01/02 acquisition checks; defer model-shape, memory, retention and cross-family variants until the assay is interpretable.
