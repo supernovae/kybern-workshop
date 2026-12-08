@@ -1,0 +1,344 @@
+{
+  "input_audit": {
+    "rendered_rows": 96,
+    "changed_questions": 48,
+    "supervision_mask_identical": true,
+    "supervised_tokens_identical": true,
+    "packed_array_shape": [
+      24577
+    ],
+    "validation_sha256": "69a21ade9ea42fba549ff14e0e6ba4d0e148f38866d81947707dcd0984b02684",
+    "eligible_labels": {
+      "B": 48,
+      "A": 48
+    }
+  },
+  "arms": {
+    "repetition": {
+      "train_invocation_seconds": 65.56,
+      "initial_weights_sha256": "5a9a32d5b251bb4d75d729c10321dc4b720c697c0bf016cc824cf948c4315f98",
+      "training_declarations_sha256": "0f99365fa3283bae99f16c26cf45861233cc2080af4fdfc0d453ad728682f3fd",
+      "development_sha256": "f3a2e64e46ee1e18d7ca35bfcf98c17f996ec9210275de10857449134d78d955",
+      "development": [
+        {
+          "step": 256,
+          "supervised_targets": 32768,
+          "checkpoint_sha256": "0c4b4c445ba9a46295fb6dcd7268d81abd096473b6a86e3421a85d51d09a97a3",
+          "pairs": {
+            "capacity-development-1": [
+              0,
+              8
+            ],
+            "capacity-development-2": [
+              0,
+              8
+            ],
+            "capacity-development-3": [
+              0,
+              8
+            ],
+            "capacity-development-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        },
+        {
+          "step": 512,
+          "supervised_targets": 65536,
+          "checkpoint_sha256": "4882f53c8db46fa44c7dd618c10a28c13193fda171f26ff272350b1ba513f8ca",
+          "pairs": {
+            "capacity-development-1": [
+              0,
+              8
+            ],
+            "capacity-development-2": [
+              0,
+              8
+            ],
+            "capacity-development-3": [
+              0,
+              8
+            ],
+            "capacity-development-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        },
+        {
+          "step": 1024,
+          "supervised_targets": 131072,
+          "checkpoint_sha256": "f54357d21915d625a6d9963849f6f513cb39e581a93f54a240713062f6d88334",
+          "pairs": {
+            "capacity-development-1": [
+              1,
+              8
+            ],
+            "capacity-development-2": [
+              1,
+              8
+            ],
+            "capacity-development-3": [
+              1,
+              8
+            ],
+            "capacity-development-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        }
+      ],
+      "source_identity_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+      "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705",
+      "confirmation_sha256": "d0d6690b1b02665d09f5234739a81a2cee95f6116225a507c909867053fd4228",
+      "confirmation": [
+        {
+          "step": 256,
+          "supervised_targets": 32768,
+          "checkpoint_sha256": "0c4b4c445ba9a46295fb6dcd7268d81abd096473b6a86e3421a85d51d09a97a3",
+          "pairs": {
+            "capacity-confirmation-1": [
+              0,
+              8
+            ],
+            "capacity-confirmation-2": [
+              0,
+              8
+            ],
+            "capacity-confirmation-3": [
+              0,
+              8
+            ],
+            "capacity-confirmation-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        },
+        {
+          "step": 512,
+          "supervised_targets": 65536,
+          "checkpoint_sha256": "4882f53c8db46fa44c7dd618c10a28c13193fda171f26ff272350b1ba513f8ca",
+          "pairs": {
+            "capacity-confirmation-1": [
+              0,
+              8
+            ],
+            "capacity-confirmation-2": [
+              0,
+              8
+            ],
+            "capacity-confirmation-3": [
+              0,
+              8
+            ],
+            "capacity-confirmation-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        },
+        {
+          "step": 1024,
+          "supervised_targets": 131072,
+          "checkpoint_sha256": "f54357d21915d625a6d9963849f6f513cb39e581a93f54a240713062f6d88334",
+          "pairs": {
+            "capacity-confirmation-1": [
+              0,
+              8
+            ],
+            "capacity-confirmation-2": [
+              0,
+              8
+            ],
+            "capacity-confirmation-3": [
+              0,
+              8
+            ],
+            "capacity-confirmation-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        }
+      ]
+    },
+    "coverage": {
+      "train_invocation_seconds": 65.25,
+      "initial_weights_sha256": "5a9a32d5b251bb4d75d729c10321dc4b720c697c0bf016cc824cf948c4315f98",
+      "training_declarations_sha256": "21fb5bf05862b45150565a1699fe4586eecb5b12dc644423cca2cf1f3efe1d70",
+      "development_sha256": "f3a2e64e46ee1e18d7ca35bfcf98c17f996ec9210275de10857449134d78d955",
+      "development": [
+        {
+          "step": 256,
+          "supervised_targets": 32768,
+          "checkpoint_sha256": "f339bfc5698b7902542941e1d8407a125421215be9fd09f0aa48f1421f887f33",
+          "pairs": {
+            "capacity-development-1": [
+              0,
+              8
+            ],
+            "capacity-development-2": [
+              0,
+              8
+            ],
+            "capacity-development-3": [
+              0,
+              8
+            ],
+            "capacity-development-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        },
+        {
+          "step": 512,
+          "supervised_targets": 65536,
+          "checkpoint_sha256": "cc8f5ca47b73ab0e54cb26b0400f10a49d9546ebfc0c077c254b1249aa0d4cdf",
+          "pairs": {
+            "capacity-development-1": [
+              0,
+              8
+            ],
+            "capacity-development-2": [
+              0,
+              8
+            ],
+            "capacity-development-3": [
+              0,
+              8
+            ],
+            "capacity-development-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        },
+        {
+          "step": 1024,
+          "supervised_targets": 131072,
+          "checkpoint_sha256": "aa48e5e1ce73ef091059e5bd9bd1373a7ffba4dd8f1b941ed1dd982f8363210c",
+          "pairs": {
+            "capacity-development-1": [
+              0,
+              8
+            ],
+            "capacity-development-2": [
+              0,
+              8
+            ],
+            "capacity-development-3": [
+              0,
+              8
+            ],
+            "capacity-development-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        }
+      ],
+      "source_identity_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+      "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705",
+      "confirmation_sha256": "d0d6690b1b02665d09f5234739a81a2cee95f6116225a507c909867053fd4228",
+      "confirmation": [
+        {
+          "step": 256,
+          "supervised_targets": 32768,
+          "checkpoint_sha256": "f339bfc5698b7902542941e1d8407a125421215be9fd09f0aa48f1421f887f33",
+          "pairs": {
+            "capacity-confirmation-1": [
+              0,
+              8
+            ],
+            "capacity-confirmation-2": [
+              0,
+              8
+            ],
+            "capacity-confirmation-3": [
+              0,
+              8
+            ],
+            "capacity-confirmation-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        },
+        {
+          "step": 512,
+          "supervised_targets": 65536,
+          "checkpoint_sha256": "cc8f5ca47b73ab0e54cb26b0400f10a49d9546ebfc0c077c254b1249aa0d4cdf",
+          "pairs": {
+            "capacity-confirmation-1": [
+              0,
+              8
+            ],
+            "capacity-confirmation-2": [
+              0,
+              8
+            ],
+            "capacity-confirmation-3": [
+              0,
+              8
+            ],
+            "capacity-confirmation-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        },
+        {
+          "step": 1024,
+          "supervised_targets": 131072,
+          "checkpoint_sha256": "aa48e5e1ce73ef091059e5bd9bd1373a7ffba4dd8f1b941ed1dd982f8363210c",
+          "pairs": {
+            "capacity-confirmation-1": [
+              0,
+              8
+            ],
+            "capacity-confirmation-2": [
+              0,
+              8
+            ],
+            "capacity-confirmation-3": [
+              0,
+              8
+            ],
+            "capacity-confirmation-7": [
+              0,
+              8
+            ]
+          },
+          "passes_at_this_checkpoint": false,
+          "checkpoint_verified": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "step": 0,
+    "supervised_targets": 0,
+    "checkpoint_sha256": "4373d70b91a74498b1c884e7dea29b431fc0ed1b722e8df6f1bd306f0ce5711d",
+    "pairs": {
+      "capacity-development-1": [
+        0,
+        8
+      ],
+      "capacity-development-2": [
+        0,
+        8
+      ],
+      "capacity-development-3": [
+        0,
+        8
+      ],
+      "capacity-development-7": [
+        0,
+        8
+      ]
+    },
+    "passes_at_this_checkpoint": false
+  },
+  {
+    "step": 256,
+    "supervised_targets": 32768,
+    "checkpoint_sha256": "79efcdeb5feba063703803ca9612f1b964272a95f7f6519dbf1f59030bd49791",
+    "pairs": {
+      "capacity-development-1": [
+        0,
+        8
+      ],
+      "capacity-development-2": [
+        0,
+        8
+      ],
+      "capacity-development-3": [
+        0,
+        8
+      ],
+      "capacity-development-7": [
+        0,
+        8
+      ]
+    },
+    "passes_at_this_checkpoint": false
+  },
+  {
+    "step": 512,
+    "supervised_targets": 65536,
+    "checkpoint_sha256": "ecf648a653096603900a516bd671d74255f5153c372a07c9b4127e0f24b1c5a1",
+    "pairs": {
+      "capacity-development-1": [
+        0,
+        8
+      ],
+      "capacity-development-2": [
+        0,
+        8
+      ],
+      "capacity-development-3": [
+        0,
+        8
+      ],
+      "capacity-development-7": [
+        0,
+        8
+      ]
+    },
+    "passes_at_this_checkpoint": false
+  },
+  {
+    "step": 1024,
+    "supervised_targets": 131072,
+    "checkpoint_sha256": "8aa64a05c7646791dd785fc77780692d567a7e141638c812ff36058e98d7cd9f",
+    "pairs": {
+      "capacity-development-1": [
+        1,
+        8
+      ],
+      "capacity-development-2": [
+        1,
+        8
+      ],
+      "capacity-development-3": [
+        1,
+        8
+      ],
+      "capacity-development-7": [
+        0,
+        8
+      ]
+    },
+    "passes_at_this_checkpoint": false
+  }
+]

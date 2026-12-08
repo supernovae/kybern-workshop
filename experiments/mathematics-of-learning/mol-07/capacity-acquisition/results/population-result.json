@@ -1,0 +1,1347 @@
+{
+  "schema_version": 1,
+  "seeds": [
+    59,
+    61,
+    67,
+    71
+  ],
+  "input_audit_sha256": "95b91e9d481ff729630f56a4f84ff8e1281ca84cf5fd350f4ceaff60bd386de9",
+  "panel_sha256": {
+    "development": "f3a2e64e46ee1e18d7ca35bfcf98c17f996ec9210275de10857449134d78d955",
+    "confirmation": "d0d6690b1b02665d09f5234739a81a2cee95f6116225a507c909867053fd4228"
+  },
+  "pairs": [
+    {
+      "seed": 59,
+      "repetition": {
+        "initial_weights_sha256": "6728688838b1092e7359824e76725d11f409a94266a4662decb8c3b1dab42852",
+        "train_invocation_seconds": 65.95,
+        "development": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "21c40c23f8f614a14aad4cf912d5258be7a15d053bd7e58200650649130c261d",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "abca09f20917d90450462fc0cf126212d284ec84f75ac486b9670cd5f1e85162",
+            "pairs": {
+              "capacity-development-1": [
+                1,
+                8
+              ],
+              "capacity-development-2": [
+                1,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 2,
+            "native_item_accuracy": 0.234375
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "703e46ea5e499e90de817b658e57f04df6a596dae901f7d87bbdd5dc00b663e7",
+            "pairs": {
+              "capacity-development-1": [
+                2,
+                8
+              ],
+              "capacity-development-2": [
+                2,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 4,
+            "native_item_accuracy": 0.25
+          }
+        ],
+        "confirmation": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "21c40c23f8f614a14aad4cf912d5258be7a15d053bd7e58200650649130c261d",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "abca09f20917d90450462fc0cf126212d284ec84f75ac486b9670cd5f1e85162",
+            "pairs": {
+              "capacity-confirmation-1": [
+                2,
+                8
+              ],
+              "capacity-confirmation-2": [
+                2,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 4,
+            "native_item_accuracy": 0.1875
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "703e46ea5e499e90de817b658e57f04df6a596dae901f7d87bbdd5dc00b663e7",
+            "pairs": {
+              "capacity-confirmation-1": [
+                1,
+                8
+              ],
+              "capacity-confirmation-2": [
+                1,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 2,
+            "native_item_accuracy": 0.15625
+          }
+        ]
+      },
+      "coverage": {
+        "initial_weights_sha256": "6728688838b1092e7359824e76725d11f409a94266a4662decb8c3b1dab42852",
+        "train_invocation_seconds": 66.08,
+        "development": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "c7220b9b749dd077c68e7f448c4d7843662a8cd45d6aaf5eb875c3f234f0b6e4",
+            "pairs": {
+              "capacity-development-1": [
+                2,
+                8
+              ],
+              "capacity-development-2": [
+                2,
+                8
+              ],
+              "capacity-development-3": [
+                2,
+                8
+              ],
+              "capacity-development-7": [
+                2,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 8,
+            "native_item_accuracy": 0.25
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "d51269bc615e00a0ae63fce966739a6900619034245a64eb3a06ff5cfc88a16b",
+            "pairs": {
+              "capacity-development-1": [
+                2,
+                8
+              ],
+              "capacity-development-2": [
+                2,
+                8
+              ],
+              "capacity-development-3": [
+                2,
+                8
+              ],
+              "capacity-development-7": [
+                2,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 8,
+            "native_item_accuracy": 0.3125
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "cc4f617a1668093f3c75b32bc1668b2d306e233087349a2d1d626696f3f14f77",
+            "pairs": {
+              "capacity-development-1": [
+                2,
+                8
+              ],
+              "capacity-development-2": [
+                2,
+                8
+              ],
+              "capacity-development-3": [
+                2,
+                8
+              ],
+              "capacity-development-7": [
+                2,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 8,
+            "native_item_accuracy": 0.3125
+          }
+        ],
+        "confirmation": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "c7220b9b749dd077c68e7f448c4d7843662a8cd45d6aaf5eb875c3f234f0b6e4",
+            "pairs": {
+              "capacity-confirmation-1": [
+                2,
+                8
+              ],
+              "capacity-confirmation-2": [
+                2,
+                8
+              ],
+              "capacity-confirmation-3": [
+                2,
+                8
+              ],
+              "capacity-confirmation-7": [
+                2,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 8,
+            "native_item_accuracy": 0.25
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "d51269bc615e00a0ae63fce966739a6900619034245a64eb3a06ff5cfc88a16b",
+            "pairs": {
+              "capacity-confirmation-1": [
+                2,
+                8
+              ],
+              "capacity-confirmation-2": [
+                2,
+                8
+              ],
+              "capacity-confirmation-3": [
+                2,
+                8
+              ],
+              "capacity-confirmation-7": [
+                2,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 8,
+            "native_item_accuracy": 0.3125
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "cc4f617a1668093f3c75b32bc1668b2d306e233087349a2d1d626696f3f14f77",
+            "pairs": {
+              "capacity-confirmation-1": [
+                2,
+                8
+              ],
+              "capacity-confirmation-2": [
+                2,
+                8
+              ],
+              "capacity-confirmation-3": [
+                2,
+                8
+              ],
+              "capacity-confirmation-7": [
+                2,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 8,
+            "native_item_accuracy": 0.3125
+          }
+        ]
+      },
+      "strict_confirmation_endpoint_delta": 6
+    },
+    {
+      "seed": 61,
+      "repetition": {
+        "initial_weights_sha256": "59a23e31b81500d27b9d0cc01e197e8a6295d8b091147a11697bc75e2637af41",
+        "train_invocation_seconds": 64.76,
+        "development": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "2973db0297c5e73d9a4752f0893e059263f82c340b5f68fa4414a37de3c010e8",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "e23eca9b9bc8a10af326baa228b7f78027c84d83ac134ec81dcdd3343a24c3d5",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "7eed61fee0091a9e19f87e63b61f2c1e4019907865600a505295fb29ccb37a82",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          }
+        ],
+        "confirmation": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "2973db0297c5e73d9a4752f0893e059263f82c340b5f68fa4414a37de3c010e8",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "e23eca9b9bc8a10af326baa228b7f78027c84d83ac134ec81dcdd3343a24c3d5",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "7eed61fee0091a9e19f87e63b61f2c1e4019907865600a505295fb29ccb37a82",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          }
+        ]
+      },
+      "coverage": {
+        "initial_weights_sha256": "59a23e31b81500d27b9d0cc01e197e8a6295d8b091147a11697bc75e2637af41",
+        "train_invocation_seconds": 64.76,
+        "development": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "7901a8982aed414835ddf5653e861fb88c3e7361fc1d209e4feb0cf61124f7c6",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "9b00a2df00ef353b63d12364db35490c09730e4d7a1523f38145dfc06abdc17e",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "931c33a549849e7b840a2e27dca5a6977d7e88da90118dba951e1a49ee25bb8f",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          }
+        ],
+        "confirmation": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "7901a8982aed414835ddf5653e861fb88c3e7361fc1d209e4feb0cf61124f7c6",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "9b00a2df00ef353b63d12364db35490c09730e4d7a1523f38145dfc06abdc17e",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "931c33a549849e7b840a2e27dca5a6977d7e88da90118dba951e1a49ee25bb8f",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          }
+        ]
+      },
+      "strict_confirmation_endpoint_delta": 0
+    },
+    {
+      "seed": 67,
+      "repetition": {
+        "initial_weights_sha256": "f8785834785f7d01e4bde272a8f609a0cdc4e5c0bcaea2c27e1f1950f746857d",
+        "train_invocation_seconds": 64.5,
+        "development": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "1efc2d4a17e978f8bf31e0a33ec33c068e4aa755e9d33ee2ecf38a9e1ba0dcd2",
+            "pairs": {
+              "capacity-development-1": [
+                2,
+                8
+              ],
+              "capacity-development-2": [
+                2,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                2,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 6,
+            "native_item_accuracy": 0.21875
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "50d3c5f2a09f3325570e13fe1911cad7ef6d2fc3ffecdc50164e2599ce9cf061",
+            "pairs": {
+              "capacity-development-1": [
+                2,
+                8
+              ],
+              "capacity-development-2": [
+                2,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                2,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 6,
+            "native_item_accuracy": 0.21875
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "dde71252030e9587b811dfb23231d2337d7a801cf64da6c2d97cf9a3a77be9b1",
+            "pairs": {
+              "capacity-development-1": [
+                2,
+                8
+              ],
+              "capacity-development-2": [
+                2,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 4,
+            "native_item_accuracy": 0.1875
+          }
+        ],
+        "confirmation": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "1efc2d4a17e978f8bf31e0a33ec33c068e4aa755e9d33ee2ecf38a9e1ba0dcd2",
+            "pairs": {
+              "capacity-confirmation-1": [
+                2,
+                8
+              ],
+              "capacity-confirmation-2": [
+                2,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                2,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 6,
+            "native_item_accuracy": 0.21875
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "50d3c5f2a09f3325570e13fe1911cad7ef6d2fc3ffecdc50164e2599ce9cf061",
+            "pairs": {
+              "capacity-confirmation-1": [
+                2,
+                8
+              ],
+              "capacity-confirmation-2": [
+                2,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                1,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 5,
+            "native_item_accuracy": 0.203125
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "dde71252030e9587b811dfb23231d2337d7a801cf64da6c2d97cf9a3a77be9b1",
+            "pairs": {
+              "capacity-confirmation-1": [
+                2,
+                8
+              ],
+              "capacity-confirmation-2": [
+                2,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 4,
+            "native_item_accuracy": 0.25
+          }
+        ]
+      },
+      "coverage": {
+        "initial_weights_sha256": "f8785834785f7d01e4bde272a8f609a0cdc4e5c0bcaea2c27e1f1950f746857d",
+        "train_invocation_seconds": 65.59,
+        "development": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "12c9beac551a531aff03d81620f7be51f64cbbc9ff4c9e9818e9f2561fa88fd7",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.4375
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "07a09d3a688941d293cdec3da38b2b7c80fd10545e566d63258ece0f72557d51",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.34375
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "bc323f6a8294aabeab9a88e69b9b8ba49fa9f2636922d5720e3dbec9e9b271a0",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.4375
+          }
+        ],
+        "confirmation": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "12c9beac551a531aff03d81620f7be51f64cbbc9ff4c9e9818e9f2561fa88fd7",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.328125
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "07a09d3a688941d293cdec3da38b2b7c80fd10545e566d63258ece0f72557d51",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.3125
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "bc323f6a8294aabeab9a88e69b9b8ba49fa9f2636922d5720e3dbec9e9b271a0",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.390625
+          }
+        ]
+      },
+      "strict_confirmation_endpoint_delta": -4
+    },
+    {
+      "seed": 71,
+      "repetition": {
+        "initial_weights_sha256": "f01b984197b3a08f87c5c887055c1c3c87df8d062cf4d596f2adf4fca6797496",
+        "train_invocation_seconds": 65.57,
+        "development": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "431a3cdd14f8decdbfcb989e2b4e0c08de312286bf6feb5b51ec391285ca2c5d",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "850b883872cec7e42552ec8c4c1c34b1ef9d7c5aa5009d7f834636edb63ad098",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.1875
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "16416884855cd51a04ac10838ade33f39e2b78d588fff573fa54127a85333006",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.40625
+          }
+        ],
+        "confirmation": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "431a3cdd14f8decdbfcb989e2b4e0c08de312286bf6feb5b51ec391285ca2c5d",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "850b883872cec7e42552ec8c4c1c34b1ef9d7c5aa5009d7f834636edb63ad098",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.25
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "16416884855cd51a04ac10838ade33f39e2b78d588fff573fa54127a85333006",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.53125
+          }
+        ]
+      },
+      "coverage": {
+        "initial_weights_sha256": "f01b984197b3a08f87c5c887055c1c3c87df8d062cf4d596f2adf4fca6797496",
+        "train_invocation_seconds": 64.36,
+        "development": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "216b9084b712bd69f1ab95725e086629a3e2d1e3fd6e2269c591e5ed94909edc",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "51c4b57cdab3dc8a4124ba9f7ce198a381bd9e23f86ed709440a42af1bb4152b",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "32612688f52cd3c84ba8a08287eea50fb38388ea26ba49290238f7a285775e73",
+            "pairs": {
+              "capacity-development-1": [
+                0,
+                8
+              ],
+              "capacity-development-2": [
+                0,
+                8
+              ],
+              "capacity-development-3": [
+                0,
+                8
+              ],
+              "capacity-development-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.75
+          }
+        ],
+        "confirmation": [
+          {
+            "step": 256,
+            "supervised_targets": 32768,
+            "checkpoint_sha256": "216b9084b712bd69f1ab95725e086629a3e2d1e3fd6e2269c591e5ed94909edc",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 512,
+            "supervised_targets": 65536,
+            "checkpoint_sha256": "51c4b57cdab3dc8a4124ba9f7ce198a381bd9e23f86ed709440a42af1bb4152b",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.5
+          },
+          {
+            "step": 1024,
+            "supervised_targets": 131072,
+            "checkpoint_sha256": "32612688f52cd3c84ba8a08287eea50fb38388ea26ba49290238f7a285775e73",
+            "pairs": {
+              "capacity-confirmation-1": [
+                0,
+                8
+              ],
+              "capacity-confirmation-2": [
+                0,
+                8
+              ],
+              "capacity-confirmation-3": [
+                0,
+                8
+              ],
+              "capacity-confirmation-7": [
+                0,
+                8
+              ]
+            },
+            "passes_at_this_checkpoint": false,
+            "strict_total": 0,
+            "native_item_accuracy": 0.75
+          }
+        ]
+      },
+      "strict_confirmation_endpoint_delta": 0
+    }
+  ],
+  "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+  "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705",
+  "median_paired_delta": 0.0
+}

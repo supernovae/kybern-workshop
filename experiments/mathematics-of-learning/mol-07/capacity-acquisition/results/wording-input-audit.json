@@ -1,0 +1,14 @@
+{
+  "rendered_rows": 96,
+  "changed_questions": 48,
+  "supervision_mask_identical": true,
+  "supervised_tokens_identical": true,
+  "packed_array_shape": [
+    24577
+  ],
+  "validation_sha256": "69a21ade9ea42fba549ff14e0e6ba4d0e148f38866d81947707dcd0984b02684",
+  "eligible_labels": {
+    "B": 48,
+    "A": 48
+  }
+}
