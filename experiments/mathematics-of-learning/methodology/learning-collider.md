@@ -6,8 +6,12 @@ bridge also reduced the size of the effect. The [positive-anchor replay](../../l
 recreated both endpoints exactly. The [reciprocal schedule
 test](../../lookup-order-confirmation/SCHEDULE-BRIDGE.md) found a local
 reversal on the same 113→127 swap with both familiar controls intact.
-Test whole-batch chronology next; that result does not promote the
-original population screen or justify an architecture change. The modular-addition recipe remains closed in its tested
+The [whole-batch chronology
+test](../../lookup-order-confirmation/CHRONOLOGY-RESULT.md) moved novel
+scores in opposite directions without changing batch membership.
+A flat-rate control now checks whether batch-specific scheduled
+learning rates are necessary. Neither local result promotes the
+original population screen or justifies an architecture change. The modular-addition recipe remains closed in its tested
 regime.
 
 ## Question

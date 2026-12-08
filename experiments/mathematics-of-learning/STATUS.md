@@ -1,22 +1,22 @@
 # Current research status
 
-## Active question: can reordering unchanged optimizer batches alter lookup?
+## Active question: do different batch-specific rates explain the chronology effect?
 
-The [eight-cell confirmation](../lookup-order-confirmation/RESULT.md)
-reproduced large path effects, not the preset crossover across four new
-starts. The [positive-anchor replay](../lookup-order-confirmation/POSITIVE-ANCHOR.md)
-recreated both archive endpoints exactly. The
-[reciprocal test](../lookup-order-confirmation/SCHEDULE-BRIDGE.md) then
-found a local reversal: the same 113→127 switch improved novel lookup
-19→44/64 at start 79 but reduced it 64→23/64 at start 103. Both
-starts improved under 83→89; every familiar endpoint was 64/64.
+The [reciprocal schedule test](../lookup-order-confirmation/SCHEDULE-BRIDGE.md)
+found opposite responses to the same swap. The follow-up kept every
+optimizer batch intact, held warmup fixed, and permuted the remaining
+batches within small windows. It again reversed: novel exact lookup
+rose 19→56/64 at start 79 and fell 64→1/64 at start 103, with all
+familiar endpoints at 64/64. Both repacked references matched
+all nine original schedule-113 weight files.
+[Intact-batch test](../lookup-order-confirmation/CHRONOLOGY-RESULT.md).
 
-The active test preserves every optimizer batch from schedule 113,
-fixes the warmup, and rearranges whole batches in bounded windows.
-It checks chronology as an intervention separately from batch
-membership. Running it at the two selected starts cannot estimate
-prevalence. No population scaling or DarkMatter architecture change
-follows from these results alone.
+The active two-run control repeats both schedules at start 79 with the
+same warmup and constant learning rate thereafter. It asks whether
+the effect can persist when batches cannot move to a different
+scheduled rate. The four-start population screen remains a missed
+gate; this local result does not estimate prevalence or justify changing
+DarkMatter or launching dozens of runs.
 
 ## Earlier lookup and predicate results
 

@@ -50,6 +50,14 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   performance stayed 64/64. This confirms an interaction on these
   controls, not its frequency across starting weights or its mechanism.
   [Reciprocal test](../lookup-order-confirmation/SCHEDULE-BRIDGE.md).
+- **Intact optimizer batches can produce opposite outcomes when moved.**
+  With batch membership, within-window exposures, and warmup fixed,
+  a shared batch permutation moved novel pairs by +37 and −63 at the
+  two selected starts, with familiar controls at 64/64. Reference
+  repacking preserved byte-for-byte checkpoints. The intervention
+  still allowed batch-specific learning-rate placement to change;
+  no optimizer-state mechanism has yet been identified.
+  [Chronology test](../lookup-order-confirmation/CHRONOLOGY-RESULT.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96
