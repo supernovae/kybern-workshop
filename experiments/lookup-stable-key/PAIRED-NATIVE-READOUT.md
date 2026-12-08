@@ -133,3 +133,48 @@ digest and otherwise following the same held-panel measurement.
 checkpoints, counts by suffix family, and native parity. Six additional
 CPU readouts took about 112 seconds of summed run time, measured
 on two concurrent four-thread processes. No training ran.
+
+## A cue can move both orders in the right direction and still lose
+
+The aggregate cross sums the movements under the two choice orders.
+It can pass when only one order reacts correctly. To separate the
+effects, hold choices and hint fixed within each order. Let
+`m_L` and `m_R` be displayed-left-minus-right score margins under
+the tags selecting the left and right choices respectively. Then
+`d = (m_L − m_R) / 2` is the response to the tag and
+`b = (m_L + m_R) / 2` is the average preference in those two prompts.
+Substitute `m_L = b + d` and `m_R = b − d` into the native strict
+choice inequalities: both answers win exactly when
+`d > |b| + 0.000001` nats. Correct movement alone only requires
+`d > 0.000001`. The cross direction score is twice the sum of
+the two order-specific `d` values.
+
+| Seed / update | Crosses moving correctly in aggregate | Of those, one order moved correctly | Of those, both orders moved correctly | All four native decisions correct |
+| --- | ---: | ---: | ---: | ---: |
+| 281 / 1,024 | 350 | 209 | 141 | 0 |
+| 281 / 1,536 | 457 | 200 | 257 | 40 |
+| 283 / 512 | 488 | 0 | 488 | 488 |
+
+At 1,024, most of 281's positive crosses got their direction from one
+choice order. At 1,536, both orders moved the right way on 257 crosses,
+but on **217 of those 257** the effect still failed to beat the
+score preference in at least one order. The strong checkpoint cleared
+both conditions across all 488. The average preference is a property
+of these paired outputs, not evidence of a global bias or a known
+internal circuit.
+
+At the 281 endpoint, both orders moved correctly in all eight crosses
+in 32/61 worlds; 283 did so in 61/61. The
+[receipt](paired-native-margin-gap.json) reports per-family counts and
+the 3×3 crossing of order-specific outcomes. Its rows and columns
+are AB and BA, with bins no correct movement beyond tolerance,
+positive movement too small to win both tags, and both tags correct.
+Repeated observations on this held panel are diagnostic; do not
+tune a correction on it and call that independent validation.
+
+Replay the same native FP32 scorer and grouping on the three exact
+checkpoints above. Compare `d > |b| + epsilon` with native strict pair
+decisions and require item-level agreement. All three reruns also
+reproduced the prior native and suffix-only receipts and FP32
+parity checks. The three reads took about 50 seconds of summed
+CPU run time excluding startup. No weights were changed.

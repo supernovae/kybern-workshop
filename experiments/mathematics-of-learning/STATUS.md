@@ -71,16 +71,22 @@ shows both gates already passed at update 512 in seed 283. Seed
 it passed direction only at 1,536. Time resolution is the saved
 checkpoint interval and there is no new association fit.
 
-**Next discriminating step:** Measure whether seed 281's native
-direction is consistently present within each order but too small
-to beat an answer preference, or is mostly a one-order effect.
-For the two opposite tags in a fixed order, decompose the two
-margins into the midpoint and the half-difference. Compare 281 at
-updates 1,024 and 1,536 against 283's first qualified update (512).
-This is an algebraic native-score diagnostic, not a repair or
-a recommendation to modify architecture. No new training, memory
-mechanism or layer sweep. A rare-exception study still requires
-a separately qualified ordinary-default control.
+The [per-order margin decomposition](../lookup-stable-key/PAIRED-NATIVE-READOUT.md#a-cue-can-move-both-orders-in-the-right-direction-and-still-lose)
+distinguishes two failures at the 281 endpoint. Of 457 crosses with
+correct aggregate movement, 200 had it in one order only. Of the
+257 correct in both orders, 217 still failed to overturn the score
+preference in at least one order. At 1,024, one-order movement
+accounted for most aggregate positives. The qualified 283 checkpoint
+moved correctly and ranked both tags right in both orders throughout.
+
+**Decision:** Close the retained-checkpoint measurement on this panel.
+Use strict counterfactual choices and per-order score movements as
+separate metrics. A new training comparison needs untouched worlds
+and a learnable baseline. Separate answer-changing coverage from
+extra surface wordings at matched exposure, with predeclared
+controls. Do not tune a correction on the diagnostic panel, infer
+a hidden mechanism, or add memory on this evidence. A rare-exception
+study still requires a separately qualified ordinary-default control.
 
 ## Earlier lookup and predicate results
 
