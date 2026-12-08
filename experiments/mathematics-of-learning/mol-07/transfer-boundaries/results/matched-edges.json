@@ -1,0 +1,62 @@
+{
+  "512": {
+    "source": {
+      "decisive": {
+        "n": 26,
+        "change": 5,
+        "correct_both": 4,
+        "ties": 1
+      },
+      "irrelevant": {
+        "n": 26,
+        "change": 7,
+        "correct_both": 10,
+        "ties": 1
+      }
+    },
+    "destination": {
+      "decisive": {
+        "n": 26,
+        "change": 18,
+        "correct_both": 18,
+        "ties": 0
+      },
+      "irrelevant": {
+        "n": 26,
+        "change": 4,
+        "correct_both": 20,
+        "ties": 0
+      }
+    }
+  },
+  "1024": {
+    "source": {
+      "decisive": {
+        "n": 26,
+        "change": 17,
+        "correct_both": 16,
+        "ties": 0
+      },
+      "irrelevant": {
+        "n": 26,
+        "change": 5,
+        "correct_both": 18,
+        "ties": 0
+      }
+    },
+    "destination": {
+      "decisive": {
+        "n": 26,
+        "change": 21,
+        "correct_both": 21,
+        "ties": 1
+      },
+      "irrelevant": {
+        "n": 26,
+        "change": 4,
+        "correct_both": 21,
+        "ties": 1
+      }
+    }
+  }
+}

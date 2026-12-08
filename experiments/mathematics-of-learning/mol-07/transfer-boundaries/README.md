@@ -48,6 +48,16 @@ do not establish what the model represents. We did not run joint scoring
 or increase model size. Checkpoint and cell counts are in
 [the result](results/qualification.json).
 
+### What changed on the matched edits?
+
+At the endpoint, the models gave both correct answers on 16/26 source
+and 21/26 destination decisive edits. The predictions also changed on
+5/26 and 4/26 irrelevant edits respectively (an additional destination edge
+was tied). The source rule is both less sensitive to some changes that
+matter and too sensitive to some changes that should not. These counts
+separate two failure modes; they do not identify the internal cause.
+[Per-checkpoint edge counts](results/matched-edges.json).
+
 ## Inspect, challenge or replay
 
 - [Atomic panel](eval/atomic.ranking.json): exact prompts, candidates and
