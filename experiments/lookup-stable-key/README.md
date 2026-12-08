@@ -6,6 +6,9 @@ showed that the model can apply an explicit answer cue. This experiment
 keeps the surface format and replaces the answer cue with an arbitrary
 key-to-side relationship that must be learned from examples.
 
+**Result:** [Both arms missed the strict transfer gate; a one-token
+neighbor edit isolated a shortcut](RESULT.md).
+
 ## What is held fixed
 
 Each candidate pair is crossed with eight keys, both L/R hint values,

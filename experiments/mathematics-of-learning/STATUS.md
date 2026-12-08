@@ -23,16 +23,22 @@ at 1,536. This qualifies visible cue use. Keep these endpoints as
 controls; neither their success nor the source oracle measures a
 rare relationship stored in weights.
 
-**Next discriminant:** [Stable key binding](../lookup-stable-key/README.md) uses a stable, balanced key-to-side mapping
-that can be learned only from repeated observations of the key, and a
-matched control in which the key has no stable mapping. Change the
-candidate pair across observations and hold out whole candidate
-contexts. Both arms have matched packed prefixes, masks and label marginals;
-removing the key leaves every candidate pair and hint balanced. Require an ordinary-frequency binding control
-before testing rare keys against the common default. Count distinct
-observations separately from replay and report both exception recall
-and untouched ordinary lookup. Defer noisy visible-hint training; it
-would answer a calibration question rather than this one.
+The [stable-key control](../lookup-stable-key/RESULT.md) did not qualify
+for a rarity experiment. Both stable starts got 0/64 strict groups on
+the frozen novel test. The same weights fit training prompts and partly
+transferred when training and validation shared a suffix relation. In a
+paired diagnostic, changing the unselected candidate's suffix broke
+all 226/226 and 218/218 cases that passed the original and same-class
+one-token edit. The correct answer did not change.
+
+**Next discriminant:** Remove the predictable suffix relation from the
+training pairs at the same 128 distinct contexts, model, optimizer and
+target budget. Balance both candidate positions, use independently held
+out ordered pairs and match the two arms on the stable key assignments.
+Score a fresh frozen panel in both arms, including the wrong visible
+and out-of-list error slices. This determines whether the failure is
+specific to this training-pair design before testing low-frequency
+overrides. No size, noise or rare-fact sweep is warranted yet.
 
 ## Earlier lookup and predicate results
 
