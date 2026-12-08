@@ -57,3 +57,5 @@ interference or reinforcement plausible, not established.
   closed wording, tag, capacity, and modular-addition studies stay closed.
 
 [Reproduce the data, run, and scoring](REPRODUCE.md).
+
+[Verified results and decision](RESULT.md).

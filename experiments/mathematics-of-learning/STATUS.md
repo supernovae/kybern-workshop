@@ -1,26 +1,28 @@
 # Current research status
 
-## Active question: does grouping related examples within updates alter transfer?
+## Active question: did grouping change task-aligned gradient variability?
+
+The [batch-grouping pilot](../lookup-batch-grouping/RESULT.md) found
+earlier and lasting learning on the selected assay. On the two starts
+where both arms qualified, grouping raised novel accuracy by +30/+36
+on the primary panel and +23/+38 on the secondary. At start 79 the
+interleaved arm failed familiar lookup. The frozen gate therefore
+failed; do not promote the grouping recipe or run a scale sweep.
+
+A bounded, read-only diagnostic can distinguish a change in variance
+along a fixed held-out task direction from an average-gradient change
+(which should be absent at fixed weights with equal row and token
+weights). Use preselected full matched windows, the same frozen
+weights, raw unclipped gradients and a separate matched sham. The
+intervention must first reproduce the mean; a computed dispersion
+difference alone is not an AdamW mechanism. If the assay cannot be
+calibrated, or if sham and task respond comparably, stop this
+mechanism branch. No new optimizer, training population, or norm
+search is justified by the pilot.
 
 The [displacement confirmation](../lookup-order-confirmation/DISPLACEMENT-RESULT.md)
-closed the early weight-norm branch. Lower displacement picked one of
-four winners on both exact panels and lost 63 novel pairs on each,
-versus 30/35 for always taking the reference. The sign of the order
-effect itself agreed across both panels. The full-answer margin had
-already missed its gate. Do not tune norms or build a detector here.
-
-The [frozen grouping pilot](../lookup-batch-grouping/README.md)
-uses a grouped vs interleaved batch recipe. The completed CPU preflight
-matches the rows of every eight-update window and each update's
-task, query and supervised token histogram while changing whether
-members of the same generator block share an optimizer update.
-Native packing matches each expected batch in both streams. Keep rate, data,
-architecture and budget fixed; measure exact familiar and novel
-capability through acquisition. A reproducible effect would justify
-a recipe-specific batching perturbation, not explain the earlier
-intact-batch chronology results. A null or mixed effect argues
-against promoting this form of grouping. No scaling policy or
-architecture change follows yet.
+closed that earlier predictor. Retain the measured chronology effects
+without treating them as a universal training schedule.
 
 ## Earlier lookup and predicate results
 

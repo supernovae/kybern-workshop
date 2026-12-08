@@ -91,6 +91,14 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   chronology effect itself survived. Close the norm-selection branch
   rather than fitting a new proxy to these endpoints.
   [Confirmation](../lookup-order-confirmation/DISPLACEMENT-RESULT.md).
+- **Batch grouping changed acquisition on a matched corpus.** The
+  grouped arm remained ahead after 2,224 identical updates. Two
+  qualified pairs improved +30/+36 novel on the primary panel and
+  +23/+38 on a fresh-value panel. The remaining interleaved arm failed
+  familiar lookup, so the frozen recipe-advancement gate did not pass.
+  Keep the qualified transfer evidence; merely regrouping a fixed
+  corpus is not adding observations.
+  [Grouping pilot](../lookup-batch-grouping/RESULT.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96
