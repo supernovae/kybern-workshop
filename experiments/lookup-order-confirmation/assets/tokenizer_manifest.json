@@ -1,0 +1,37 @@
+{
+  "content_digest_sha256": "ee14f37560edaa9c0a65ed2b416331b104a45018cda16b5282f367210edd4a97",
+  "decoder": "ByteLevel",
+  "input_byte_budget_utf8": 16777216,
+  "license": "CPython PSF-2.0 and study-authored iterator primers",
+  "normalizer": null,
+  "pre_tokenizer": "ByteLevel(add_prefix_space=False)",
+  "requested_vocab_size": 1024,
+  "revision": null,
+  "selected_documents": 4016,
+  "selected_input_bytes_utf8": 2518673,
+  "sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0",
+  "source": "local_text",
+  "source_manifest_sha256": null,
+  "special_ids": {
+    "<bos>": 2,
+    "<eos>": 3,
+    "<pad>": 0,
+    "<unk>": 1
+  },
+  "split": "train",
+  "tokenizers_version": "0.22.2",
+  "training_contract": {
+    "acquired_documents": 4016,
+    "content_digest_sha256": "ee14f37560edaa9c0a65ed2b416331b104a45018cda16b5282f367210edd4a97",
+    "input_byte_budget_utf8": 16777216,
+    "max_documents": 5000,
+    "min_frequency": 1,
+    "revision": null,
+    "selected_input_bytes_utf8": 2518673,
+    "source": "local_text",
+    "source_manifest_sha256": null,
+    "stop_reason": "source_exhausted",
+    "vocab_size": 1024
+  },
+  "vocab_size": 1024
+}

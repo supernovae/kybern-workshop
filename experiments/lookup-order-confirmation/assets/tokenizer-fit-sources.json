@@ -1,0 +1,181 @@
+{
+  "cpython_revision": "df793163d5821791d4e7caf88885a2c11a107986",
+  "files": [
+    {
+      "path": "Lib/pprint.py",
+      "sha256": "0b807d4a62c4292ead5b64e1b455f98b0ba225667ff3ee74bd7e0b873620402d"
+    },
+    {
+      "path": "Lib/asyncio/base_tasks.py",
+      "sha256": "56efac65b63db927af336fa55eb5bda93c97a2defa4734ea8d695ed20fd6712a"
+    },
+    {
+      "path": "Lib/email/headerregistry.py",
+      "sha256": "fada56c25b6a457c6a62af43f9f929bbc29424103ce65f40f114adb4fdf3d39f"
+    },
+    {
+      "path": "Lib/xml/parsers/__init__.py",
+      "sha256": "b88497adc30d5d5eda7789c25a2206ee9270c932d584d7ac42680325651da45c"
+    },
+    {
+      "path": "Lib/encodings/cp850.py",
+      "sha256": "257e29f235e2a8790dd68cee45668776648bab809ce8584f893cdd8fd007993c"
+    },
+    {
+      "path": "Lib/__phello__/spam.py",
+      "sha256": "56f7ed595e767c558ded05def14b682893105daf504500c3443b458ca2431bc6"
+    },
+    {
+      "path": "Lib/email/base64mime.py",
+      "sha256": "f9afd67a21d496a2cb571595ecbf79db1f1d4140e6b8b453a569a7eb8a688822"
+    },
+    {
+      "path": "Doc/howto/gdb_helpers.rst",
+      "sha256": "aff3210b873e4f32bb40c8859abcfd3b214ec23f802d2eef834835014c4c5ee7"
+    },
+    {
+      "path": "Lib/contextlib.py",
+      "sha256": "c1e0d67b2007de11ae93cd36cf6faf38d9ab32656a832d592a49325eec579f96"
+    },
+    {
+      "path": "Lib/encodings/iso8859_11.py",
+      "sha256": "ed5a964470a241b4da7a6cfb718e4149d09644933af38f0497602baab6e563ef"
+    },
+    {
+      "path": "Lib/xml/dom/minidom.py",
+      "sha256": "6c18480e96c314597a80b88d38bbda39ff202bf6892add11e78cbb6b408a105b"
+    },
+    {
+      "path": "Lib/asyncio/proactor_events.py",
+      "sha256": "aeb149ee0ac2f27fddbfe79d8085a7cde881bd5f5d048e5c9c2f5b8f3b64a971"
+    },
+    {
+      "path": "Lib/optparse.py",
+      "sha256": "4b1ef880a6d0a017ee2844794865fb1bfa86f1bf71ba00609ec3f955c300eb6f"
+    },
+    {
+      "path": "Lib/_pyrepl/types.py",
+      "sha256": "f7aa0bd36205ea53a7c4237df213767a177d683887f467e06b6e4b31c48f9aa7"
+    },
+    {
+      "path": "Lib/doctest.py",
+      "sha256": "3e1c718783b5d9b9b9e95ffa13c2ecc221b58f8a1651732ff4b3484a6bceca60"
+    },
+    {
+      "path": "Lib/asyncio/taskgroups.py",
+      "sha256": "df0ea4f0911ea9c1006b4dec45557e0862a09d7a411c63259943731df8c41dda"
+    },
+    {
+      "path": "Lib/multiprocessing/queues.py",
+      "sha256": "2749328cec74ac7abfb2f1b06df3eb70955d3951ea9c90aea21f25a729369cc7"
+    },
+    {
+      "path": "Lib/encodings/base64_codec.py",
+      "sha256": "cf9ac7a464f541492486241d1b4bf33e37b45c6499275cc4d69c5a8e564e5976"
+    },
+    {
+      "path": "Lib/importlib/metadata/_text.py",
+      "sha256": "1c2b0592c66924b7933f734493f9e0ac079755146d4ebb7287d78e001a113f80"
+    },
+    {
+      "path": "Doc/howto/free-threading-python.rst",
+      "sha256": "35501a1fb89c6c44ad05d3ea4aae31a33be84b08c9322dcca1edf572c57b324a"
+    },
+    {
+      "path": "Lib/turtledemo/rosette.py",
+      "sha256": "eebe6795eecfec4fb6432bf3761d937cc62bdfc57e1426d16a92f33940c2d65f"
+    },
+    {
+      "path": "Lib/re/_compiler.py",
+      "sha256": "d49f30cf9a1dbae33b200ed8befd9d0ce3ac612783a10ac35196536f98923e91"
+    },
+    {
+      "path": "Lib/tracemalloc.py",
+      "sha256": "c2cc84a05b824df79840c98729a0e94ef8909b11c528a1b2c5a00aa436b97b25"
+    },
+    {
+      "path": "Lib/bz2.py",
+      "sha256": "368b9ee55f0b6dbfc81b15e1a17c51cccddb009389eae8e9a7acf2402ca4109a"
+    },
+    {
+      "path": "Lib/encodings/cp875.py",
+      "sha256": "2fe72632015db2cba2bb4367055551da6fe22051b96d170c7b96fa271c46b257"
+    },
+    {
+      "path": "Lib/asyncio/threads.py",
+      "sha256": "39d37295383641565f0c08bd992e2f661dc8051eb17e890b834fce96bde0910e"
+    },
+    {
+      "path": "Lib/urllib/request.py",
+      "sha256": "6e2822d5fe355bd50960e9c75fdded7cbbd9a45d26dd93bf37852546825badbb"
+    },
+    {
+      "path": "Lib/encodings/idna.py",
+      "sha256": "ea8d7f01422af0ad138e4bf58d4ae63112f3ceb68833c486d6c4d18252610fd8"
+    },
+    {
+      "path": "Lib/turtledemo/penrose.py",
+      "sha256": "05738c513650f1d62857664da7fd35af2f4d90cd1cabc44b3562e2a5d10ced3b"
+    },
+    {
+      "path": "Lib/dbm/gnu.py",
+      "sha256": "36cd4904f50e00c4df4ad9d450b3970e150957425f47c00cf979ba73eff49778"
+    },
+    {
+      "path": "Lib/compression/zlib.py",
+      "sha256": "421ce16560784b698eeda5052235308e80807889847393845eeec9ffc4f4f7d7"
+    },
+    {
+      "path": "Lib/turtledemo/lindenmayer.py",
+      "sha256": "7dbf445991815f465303d61dcd1878bde5655f681cb6f22c8e3fe9435364bc23"
+    },
+    {
+      "path": "Doc/howto/cporting.rst",
+      "sha256": "a7957ece975d1deb17f51a9f4b4fae1c7c966ed6538699c3242ca4a75f1fdb04"
+    },
+    {
+      "path": "Lib/importlib/metadata/__init__.py",
+      "sha256": "5476c7c22a65f9e8b5a07b799336d87fa70e792758fd95b161b53b530e3b2654"
+    },
+    {
+      "path": "Lib/xml/dom/__init__.py",
+      "sha256": "e7139ed583a7f60fbbc750044df4f1e3655371d8b8c4f80a43bff4aa3ba97857"
+    },
+    {
+      "path": "Lib/poplib.py",
+      "sha256": "527e714523264093910a0a0b1a55c6583f952835c89061537fc40ad98c347056"
+    },
+    {
+      "path": "Doc/howto/isolating-extensions.rst",
+      "sha256": "23633d0644a892e2c66a8002e9cd5a48ef7297993c3f18a8db3b26cd520c163b"
+    },
+    {
+      "path": "Lib/email/charset.py",
+      "sha256": "37f291f2390447e43314229202ed7aee2251420ad47e2fb1aa51b3b5b90c1054"
+    },
+    {
+      "path": "Lib/tkinter/font.py",
+      "sha256": "a73482badacc4a69ff7fae9445793a4d858212fdef103360a478bbfd6ed2f496"
+    },
+    {
+      "path": "Lib/encodings/utf_16_le.py",
+      "sha256": "3aedaf3eb49769282daef1eaedfd4fa1c31fe5eebeff67fe2307c89dc2e2fd80"
+    },
+    {
+      "path": "Lib/encodings/cp1140.py",
+      "sha256": "3379d78b244aa905ffe1171a968caaf41b9a0154d1ddc76c05a2abaca2b289fd"
+    },
+    {
+      "path": "Lib/concurrent/interpreters/_crossinterp.py",
+      "sha256": "029fa98334c0dd71aead1cb3662a661f292aee5c9960fd71a15c1ac7a941cc72"
+    },
+    {
+      "path": "Lib/importlib/metadata/_collections.py",
+      "sha256": "089d0e4c21c88d6034648552e2fa0e440b27d91e11d9c40112d3ec6442690126"
+    },
+    {
+      "path": "Lib/email/_header_value_parser.py",
+      "sha256": "cb79aaf3b57072daa004339a824db51e7029539afb1b07d1d807bdbd30495ca1"
+    }
+  ]
+}

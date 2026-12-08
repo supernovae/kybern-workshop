@@ -1,6 +1,9 @@
 # Learning Collider: statistical ensembles of learning dynamics
 
-**Status:** Methodology candidate. No new run is scheduled by this proposal, and it does not replace the active work in [STATUS.md](../STATUS.md). The experiment belongs to the [Mathematics of Learning program](../README.md); use its [experiment card](../EXPERIMENT-CARD.md) before execution.
+**Status:** Active candidate: the [crossed lookup confirmation](../../lookup-order-confirmation/README.md).
+Use [current status](../STATUS.md) and the [experiment card](../EXPERIMENT-CARD.md)
+for the decision gate. The modular-addition recipe did not qualify and
+remains closed within its tested regime.
 
 ## Question
 
@@ -8,13 +11,55 @@ Can populations of independently trained small networks reveal reproducible acqu
 
 Borrow the experimental discipline, not the physical mechanism, from particle physics: define the conditions, repeat independent events, calibrate the detectors on known outcomes, compare distributions to competing explanations, and confirm on independently generated events. Here one complete independently initialized and trained model is one event. A checkpoint is a repeated observation of that event, not another independent model.
 
-## First candidate experiment
+## First candidate: learning path dependence in lookup
 
-1. **Qualify one controlled task natively.** Start with held-out modular addition, using an exact modular arithmetic oracle and a known learnable small-transformer regime. Pin the modulus, split, representation, optimizer, budget and reference recipe. Use the oracle, untrained model, and a frequency-matched shortcut or shuffled-label negative control to calibrate the scoring. The positive control must reach a prespecified held-out threshold while preserving seen-task accuracy; otherwise repair or replace the assay before collecting a population. The earlier Workshop assays that only fit seen inputs are not qualified positives.
-2. **Run a small native population first.** After qualification, start with roughly eight independent initializations at one fixed setting. Keep data and batches fixed to isolate initialization; use separately addressed random streams for initialization, data order and model stochasticity. Pin harvest times, a fixed early prediction cutoff, the exact acquisition threshold and sustained-pass rule. Report failures to acquire within budget as right-censored and crossings between saves as interval-censored. Eight runs calibrate variance and feasibility; they do not identify a universal law. Scale only after estimating how many independent trajectories can resolve a decision-relevant effect.
-3. **Predeclare a single candidate prediction and test it prospectively.** For modular addition, one candidate is whether early task-aligned Fourier energy in the model's output function predicts targets to sustained held-out accuracy better than step, exposure, training loss and simple norm baselines. Measure the diagnostic on training-side or separate calibration inputs, not the endpoint's held-out answers. Freeze the feature, prediction rule and cutoff after discovery; test once on fresh whole trajectories, with no seed or checkpoint shared between discovery and confirmation. In a later phase, confirm on an independent task split or a controlled architecture/data change before transferring to DarkMatter. A plot or prediction from within-run interpolation is not confirmation.
+1. **Confirm the crossed pilot.** The ROCm pilot showed the order effect
+   going in opposite directions across two starts at equal corpus and
+   budgets. Fresh prompts checked the readout, not independent training
+   replication. The confirmation crosses four new initializations and two
+   new orders, with exact public inputs, audited optimizer batches, fixed
+   save intervals and same-cell runtime replay. Apply the
+   [frozen gate](../../lookup-order-confirmation/README.md#frozen-decision-rule).
+2. **Separate membership from chronology.** If the reversal reproduces,
+   permute identical audited batches without changing their contents,
+   multiplicity or internal row order. Keep warmup batches fixed. Hold
+   learning rates constant for a local mechanism probe and report the
+   scheduled-LR chronology effect separately. Match start weights,
+   moments, state counters, applied targets and holdouts. If chronology
+   suffices, that does not make membership irrelevant; a negative
+   chronology result does not establish that membership is causal.
+3. **Measure before scaling the population.** Start with one candidate:
+   early alignment of the capability gradient and actual optimizer
+   displacement, averaged over a fixed window on a separate calibration
+   pool. Test incremental prediction beyond step, applied targets,
+   ordinary loss, gradient and update norms, and calibration-probe loss
+   or margin. Predict later strict-pair score or sustained generalization;
+   reserve whole starts and schedules, not checkpoints within a run.
+   Use separate discovery and confirmation populations. A bounded 32–64
+   native trajectories may be worthwhile if the assay repeats. If using
+   B70 and ROCm, bridge with duplicate cells and block by backend. Never
+   assign treatments by backend.
 
-Only after the assay and readout qualify should the program vary architecture, information structure or exposure one factor at a time. Pair seeds across treatments where useful, report paired effects, and retain the true number of independent seeds and task instances. If a signature predicts a held-out outcome but a targeted intervention and its matched sham behave alike, treat it as predictive, not causal.
+The first eligible mechanism probe is same-state native AB/BA: clone
+weights, moments, step counters and random state, and apply the same two
+batches in opposite order. Measure signed change in a prespecified
+correct-versus-foil margin, not only weight distance. For smooth plain
+SGD with common small step size η, the parameter difference AB minus BA
+starts at η²(H_B g_A − H_A g_B), with g and H evaluated at the common
+start. This is not an AdamW explanation. Even with frozen gradients,
+Adam's first moments differ by (1−β₁)²(g_B−g_A), and second moments
+have the analogous identity for squared gradients. Native recomputation,
+frozen-gradient AdamW, equal-step SGD and shams help distinguish local
+curvature, optimizer history and timing. Call a signal causal only after
+a matched intervention changes behavior and the result repeats.
+
+Separate free emission from ranking among displayed answers.
+[MOL-02](../mol-02/reciprocal-query-coverage/README.md#can-the-novel-answer-beat-familiar-completions)
+showed that adding familiar out-of-context candidates reduced strict
+ranking from 93/96 to 3/96 (repeat) and 95/96 to 0/96 (second query).
+Greedy decoding alone is insufficient to explain this gap. Keep wording,
+operand-tag, capacity and modular addition closed in their tested
+regimes; failed controls are not universal capacity limits.
 
 ## Calibrate the detectors
 

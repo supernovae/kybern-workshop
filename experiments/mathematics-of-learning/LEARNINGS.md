@@ -20,6 +20,22 @@ Use this index for conclusions that change a decision. Keep detailed measurement
 | MOL-07-L01 | In the retained inequality probe, identifying the requested operands was a bottleneck before composition could be tested. Preserving the trained atomic prompt restored both atomics to 192/192 worlds in seed 43; seed 47 did not qualify standalone. Exact projection plus AND is not learned conjunction. | [Predicate reuse and format control](mol-07/predicate-reuse/README.md#keep-the-trained-atomic-prompt-format) | Qualify single decisions and in-context operand selection before attributing failures to composition. Use a fresh capacity-trained control for confirmation. |
 | MOL-08-L01 | In a learned lookup, hiding the queried value rather than a neighbor reduced confidence, even with both candidate strings present elsewhere. The frozen margin policy missed the harder rejection gate in one seed. | [Lookup selectivity](mol-08/lookup-selectivity/README.md) | Keep as a positive control. Use exact binding where available; do not ship a generic confidence cutoff or train another lookup variant by default. |
 
+## Learning paths and readout limits
+
+- **Lookup crossover (pilot).** At equal corpus and endpoint budget, the
+  same order switch moved fresh novel strict scores 64→8/64 for one
+  initialization and 37→64/64 for another. Familiar scores were near
+  ceiling. These were fresh prompts on the same four trained models,
+  not independent trajectory evidence.
+  [Pilot](../lookup-learning-order/RESULT.md) ·
+  [Crossed confirmation](../lookup-order-confirmation/README.md).
+- **Foils distinguish ranking from expression.** On the frozen MOL-02
+  seed-47 endpoints, adding familiar values absent from the prompt
+  collapsed strict ranking from 93→3/96 (repeat) and 95→0/96
+  (second query). The correct answer is usually outranked in the larger
+  set, so greedy decoding alone cannot account for the gap.
+  [MOL-02](mol-02/reciprocal-query-coverage/README.md#can-the-novel-answer-beat-familiar-completions).
+
 ## Learnability watchlist
 
 Measure the boundary for a specified task, representation, architecture and

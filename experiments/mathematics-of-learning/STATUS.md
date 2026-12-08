@@ -4,7 +4,7 @@
 
 The [ROCm lookup pilot](../lookup-learning-order/RESULT.md) found a late
 crossing in one of four cells. At the same 786,432-target endpoint all
-four approached the familiar-format ceiling (2S24/24), but strict
+four approached the familiar-format ceiling (2S–24/24), but strict
 transfer to new label combinations ranged from 4/24 to 24/24. The effect
 of swapping the order reversed across the two starts on that slice.
 The [modular-addition assay](../modular-addition-qualification/RESULT.md)
@@ -13,9 +13,11 @@ did not qualify and remains closed.
 A fresh, prompt-disjoint panel on the same weights reproduced both
 directions: 64-to-8 and 37-to-64 on recombined labels. This is evidence
 against an artifact confined to the old panel, not independence across
-training runs. The [next test](../lookup-learning-order/NEXT.md) is a
-bounded crossed confirmation with new starts and orders and a recipe
-another operator can rebuild. No DarkMatter change is justified yet.
+training runs. The [crossed confirmation](../lookup-order-confirmation/README.md)
+runs four new starts against two new orders on ROCm, with audited batches,
+a fixed save cadence and a duplicate run. The next discriminating test
+after a replicated reversal is to rearrange whole optimizer batches, not
+their contents. No DarkMatter change is justified yet.
 
 ## Earlier lookup and predicate results
 
