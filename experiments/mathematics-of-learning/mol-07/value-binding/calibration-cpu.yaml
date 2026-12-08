@@ -1,0 +1,50 @@
+schema_version: 2
+name: typed-value-binding-calibration
+seed: 43
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32
+model:
+  vocab_size: 512
+  hidden_dim: 128
+  num_layers: 2
+  num_heads: 4
+  ffn_dim: 384
+  max_seq_len: 256
+  tie_embeddings: true
+tokenizer:
+  path: work/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: chatml
+  chat_packing: isolated
+  train_path: work/decision-chat/train.jsonl
+  validation_path: work/decision-chat/validation.jsonl
+  cache_dir: work/data
+  license: Apache-2.0
+  train_max_documents: 384
+  validation_max_documents: 96
+  train_max_tokens: 98305
+  validation_max_tokens: 24577
+training:
+  seq_len: 256
+  max_steps: 32
+  max_tokens: 8192
+  micro_batch_size: 8
+  gradient_accumulation: 1
+optimizer:
+  name: adamw
+  peak: 0.001
+  floor: 0.0001
+  warmup_steps: 4
+  weight_decay: 0.0
+evaluation:
+  every_steps: 32
+  max_batches: 8
+  batch_size: 8
+checkpoint:
+  every_steps: 32
+logging:
+  root_dir: work/runs
+  every_steps: 8

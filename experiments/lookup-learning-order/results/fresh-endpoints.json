@@ -1,0 +1,145 @@
+{
+  "cells": {
+    "73-83": {
+      "checkpoint_sha256": "361545f7c5fa5f9cad0c30b2fe384f3a7c966b51d38e95b767e7529a36faec28",
+      "counts": {
+        "novel": {
+          "bind": 32,
+          "index": 32
+        },
+        "shared": {
+          "bind": 32,
+          "index": 32
+        }
+      },
+      "score_receipt_sha256": "16941ec2df80fc84764e5c983dc340b26292975e8defbe1dffaeabda25c18c53",
+      "totals": {
+        "novel": 64,
+        "shared": 64
+      }
+    },
+    "73-89": {
+      "checkpoint_sha256": "5894739e69e1c417bdac5047812cadd0c9045ec4d330ece3c0a6215fe4dbb7eb",
+      "counts": {
+        "novel": {
+          "bind": 4,
+          "index": 4
+        },
+        "shared": {
+          "bind": 30,
+          "index": 32
+        }
+      },
+      "score_receipt_sha256": "cb8039cf64441ad5d1954dfc06de5f8017b0f0dbbcbae060ecda9448de885fab",
+      "totals": {
+        "novel": 8,
+        "shared": 62
+      }
+    },
+    "79-83": {
+      "checkpoint_sha256": "19db0f688242f8923f41f1a3d24f2762b93383b2310ff94e4e687701b2f99a8c",
+      "counts": {
+        "novel": {
+          "bind": 21,
+          "index": 16
+        },
+        "shared": {
+          "bind": 32,
+          "index": 32
+        }
+      },
+      "score_receipt_sha256": "2ece4d5649d427ef9231187f60095c0098a6fd00ecd04a21051faa6a87714cfa",
+      "totals": {
+        "novel": 37,
+        "shared": 64
+      }
+    },
+    "79-89": {
+      "checkpoint_sha256": "9f60c9216ac097ea1273087e001021a6cff25cba1acdbf1fe2f40f607133923e",
+      "counts": {
+        "novel": {
+          "bind": 32,
+          "index": 32
+        },
+        "shared": {
+          "bind": 32,
+          "index": 32
+        }
+      },
+      "score_receipt_sha256": "3a558dd8781e42dc416a44c158364a1db6dcd5e050426de147e1c21c037c946a",
+      "totals": {
+        "novel": 64,
+        "shared": 64
+      }
+    }
+  },
+  "crossover_gate_passed": true,
+  "inputs": {
+    "answer_sha256": "daf2814dc8e40002ae2dde26607ff43a69e637353f59b129059921a52abb14e8",
+    "cases": 256,
+    "gate_sha256": "a7307f9ecbf883e7b2a641de65aa9a4a3c7c20c2ba248c87b909d7592120f4a2",
+    "old_panel_prompt_overlap": 0,
+    "old_panel_sha256": "08c4b6bd312b0cb3f5ed3ec61a04edc6cf4f70848250f2311e86546985524a7e",
+    "pair_sha256": "ce5f76f728150bfb696b89b95c52eb8b2e503b4ac5d3caf8e36458352c3fa12d",
+    "pairs": 128,
+    "train_sha256": "f688f6142c5496e1c23d89660c083f02ffc1cf17b1ea112c413f9bf79a8d2a0a",
+    "training_prompt_overlap": 0
+  },
+  "order_89_minus_83": {
+    "73": {
+      "novel": -56,
+      "shared": -2
+    },
+    "79": {
+      "novel": 27,
+      "shared": 0
+    }
+  },
+  "paired_discordance": {
+    "73": {
+      "novel": {
+        "bind": {
+          "gained": 0,
+          "lost": 28
+        },
+        "index": {
+          "gained": 0,
+          "lost": 28
+        }
+      },
+      "shared": {
+        "bind": {
+          "gained": 0,
+          "lost": 2
+        },
+        "index": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "79": {
+      "novel": {
+        "bind": {
+          "gained": 11,
+          "lost": 0
+        },
+        "index": {
+          "gained": 16,
+          "lost": 0
+        }
+      },
+      "shared": {
+        "bind": {
+          "gained": 0,
+          "lost": 0
+        },
+        "index": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "protocol": "Freeze before scoring. Check all four existing update-4096 endpoints.\nTwo slices (all names familiar), disjoint train/old panel prompts:\nshared label format and recombined label format. Each has 64 exact pairs\n(32 variable binding + 32 constant list index, balanced over four query slots).\nPrimary screen for carrying crossover to independent training starts:\nmoving from order 83 to 89 must decrease novel-label score by at least\n7/64 at start 73 and increase it by at least 7/64 at start 79. Report both\nsame-weight-set contrasts and each task separately. Shared score is a\ndescriptive control. No training, model selection, checkpoint cherry-picking\nor claim this extrapolates beyond the four fixed trajectories. Training-side\nnames and values follow the archived study, only the cases are newly drawn.\n"
+}

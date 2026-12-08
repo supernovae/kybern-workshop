@@ -1,6 +1,23 @@
 # Current research status
 
-## Current decision
+## Active question: does the initialization-by-order interaction repeat?
+
+The [ROCm lookup pilot](../lookup-learning-order/RESULT.md) found a late
+crossing in one of four cells. At the same 786,432-target endpoint all
+four approached the familiar-format ceiling (2S24/24), but strict
+transfer to new label combinations ranged from 4/24 to 24/24. The effect
+of swapping the order reversed across the two starts on that slice.
+The [modular-addition assay](../modular-addition-qualification/RESULT.md)
+did not qualify and remains closed.
+
+A fresh, prompt-disjoint panel on the same weights reproduced both
+directions: 64-to-8 and 37-to-64 on recombined labels. This is evidence
+against an artifact confined to the old panel, not independence across
+training runs. The [next test](../lookup-learning-order/NEXT.md) is a
+bounded crossed confirmation with new starts and orders and a recipe
+another operator can rebuild. No DarkMatter change is justified yet.
+
+## Earlier lookup and predicate results
 
 - **MOL-08 lookup diagnostic complete.** [Frozen-checkpoint result](mol-08/lookup-selectivity/README.md): the same-length decisive and sham edits leave the known task intact. Simple confidence gating passed first, but missed the two-seed bar after both candidate answers were visible as distractors. The exact parser was perfect on the scoped task. This measures a usable signal, not native refusal.
 - **Prune:** No training for another abstention-marker variant, generic score threshold, or Model Lab feature is justified by this result. Keep the lookup as a positive control and move on rather than searching for a favorable threshold.
@@ -9,7 +26,7 @@
 - **Early four-way scoring complete.** At 98,304 targets, seed 47 ranked 86/96 and 91/96 strict pairs correctly across all four visible values with 0/96 free-emission pairs; seed 43 got 14/96 and 23/96 constrained. At 196,608 targets the corresponding four-way counts were 91/96, 94/96, 44/96 and 69/96. The early separation is real for seed 47, not just a two-choice artifact or a universal acquisition threshold.
 - **Surface check complete:** On the same frozen repeat endpoints and token-matched prompts, tuple syntax retained 79/96 and 77/96 strict pairs. Against comma-list controls, the losses were 5/96 and 16/96, so the preset large two-seed penalty did not replicate. Keep the readout distinction; skip more delimiter sweeps.
 - **Predicate reuse diagnosis complete:** [MOL-07 truth table](mol-07/predicate-reuse/README.md). Seed 43's 144/192 direct joint was always-zero, and seed 47 missed standalone qualification. Preserving the trained atomic suffix while both pairs were visible recovered both atoms on 192/192 worlds for seed 43 (114/192 for seed 47). This identifies a prompt/operand-selection problem before composition can be isolated; skip depth and scale sweeps off this result.
-- **Active question:** Can we qualify two independent transfer constraints under one stable prompt format? The [published Microlab fixture](../../examples/relational-knowledge-microlab/counterfactuals/README.md) replayed all 24 oracle worlds through native CPU tools (audit SHA-256 `cf9c8d6938e2bb008af17d3873bc58ad2b0b811ace7ed1d358d1b3ea4cc87027`). Use the simulator and isolated single-boundary development cases to choose and preflight a learnable model, then reserve a matched pair-of-constraints evaluation with each primitive also scored in the identical context. The public counterfactual development suite is historical; freeze new untouched families before model selection. No repeat of missing capacity checkpoints or an architecture/depth claim until those controls qualify.
+- **Earlier proposed transfer check:** Can we qualify two independent transfer constraints under one stable prompt format? The [published Microlab fixture](../../examples/relational-knowledge-microlab/counterfactuals/README.md) replayed all 24 oracle worlds through native CPU tools (audit SHA-256 `cf9c8d6938e2bb008af17d3873bc58ad2b0b811ace7ed1d358d1b3ea4cc87027`). Use the simulator and isolated single-boundary development cases to choose and preflight a learnable model, then reserve a matched pair-of-constraints evaluation with each primitive also scored in the identical context. The public counterfactual development suite is historical; freeze new untouched families before model selection. No repeat of missing capacity checkpoints or an architecture/depth claim until those controls qualify.
 - **Deferred:** Preserve the PKM native-write and reader receipts without launching further PKM runs while neural acquisition is the active priority.
 - **DarkMatter application:** Prefer exact binding where state is typed. Do not substitute a confidence threshold for verified run state or infer that a lower loss conferred evidence sensitivity.
 

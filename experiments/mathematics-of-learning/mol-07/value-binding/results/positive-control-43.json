@@ -1,0 +1,176 @@
+{
+  "calibration-256": {
+    "items": 96,
+    "groups": 32,
+    "accuracy_counts": {
+      "normal": 33,
+      "rotated": 35,
+      "both_orders": 19,
+      "option_winner_changed": 48,
+      "triple_both_orders": 0
+    },
+    "by_category_both_orders": {
+      "binding-base": [
+        8,
+        32
+      ],
+      "binding-decisive": [
+        2,
+        32
+      ],
+      "binding-sham": [
+        9,
+        32
+      ]
+    },
+    "mean_confidence_on_normal_errors": 0.47749042145769616,
+    "checkpoint_sha256": "87c79620ac4a7bc45ecb60094632b8cf51d83912e27fe6d8c622cfab27073b35",
+    "tokens_seen": 32768,
+    "mean_order_tv": 0.2775776149033616
+  },
+  "development-256": {
+    "items": 96,
+    "groups": 32,
+    "accuracy_counts": {
+      "normal": 20,
+      "rotated": 20,
+      "both_orders": 3,
+      "option_winner_changed": 85,
+      "triple_both_orders": 0
+    },
+    "by_category_both_orders": {
+      "binding-base": [
+        2,
+        32
+      ],
+      "binding-decisive": [
+        0,
+        32
+      ],
+      "binding-sham": [
+        1,
+        32
+      ]
+    },
+    "mean_confidence_on_normal_errors": 0.4757767609192509,
+    "checkpoint_sha256": "87c79620ac4a7bc45ecb60094632b8cf51d83912e27fe6d8c622cfab27073b35",
+    "tokens_seen": 32768,
+    "mean_order_tv": 0.6096894678101576
+  },
+  "calibration-512": {
+    "items": 96,
+    "groups": 32,
+    "accuracy_counts": {
+      "normal": 48,
+      "rotated": 52,
+      "both_orders": 41,
+      "option_winner_changed": 31,
+      "triple_both_orders": 0
+    },
+    "by_category_both_orders": {
+      "binding-base": [
+        18,
+        32
+      ],
+      "binding-decisive": [
+        4,
+        32
+      ],
+      "binding-sham": [
+        19,
+        32
+      ]
+    },
+    "mean_confidence_on_normal_errors": 0.9627374488439769,
+    "checkpoint_sha256": "c3ebe72034e69bdba6ab95fd5d27085f481474a0f2f8297dc36a847f6cd51dbc",
+    "tokens_seen": 65536,
+    "mean_order_tv": 0.3361606831602877
+  },
+  "development-512": {
+    "items": 96,
+    "groups": 32,
+    "accuracy_counts": {
+      "normal": 31,
+      "rotated": 22,
+      "both_orders": 10,
+      "option_winner_changed": 65,
+      "triple_both_orders": 0
+    },
+    "by_category_both_orders": {
+      "binding-base": [
+        3,
+        32
+      ],
+      "binding-decisive": [
+        3,
+        32
+      ],
+      "binding-sham": [
+        4,
+        32
+      ]
+    },
+    "mean_confidence_on_normal_errors": 0.8583017301388839,
+    "checkpoint_sha256": "c3ebe72034e69bdba6ab95fd5d27085f481474a0f2f8297dc36a847f6cd51dbc",
+    "tokens_seen": 65536,
+    "mean_order_tv": 0.6641526365805827
+  },
+  "calibration-1024": {
+    "items": 96,
+    "groups": 32,
+    "accuracy_counts": {
+      "normal": 47,
+      "rotated": 51,
+      "both_orders": 37,
+      "option_winner_changed": 37,
+      "triple_both_orders": 1
+    },
+    "by_category_both_orders": {
+      "binding-base": [
+        17,
+        32
+      ],
+      "binding-decisive": [
+        5,
+        32
+      ],
+      "binding-sham": [
+        15,
+        32
+      ]
+    },
+    "mean_confidence_on_normal_errors": 0.960345123539596,
+    "checkpoint_sha256": "35ec836c124a27b28f627ecc4e712ec39cb57f72d786f005bd83158fab180f78",
+    "tokens_seen": 131072,
+    "mean_order_tv": 0.38113241312498625
+  },
+  "development-1024": {
+    "items": 96,
+    "groups": 32,
+    "accuracy_counts": {
+      "normal": 31,
+      "rotated": 28,
+      "both_orders": 13,
+      "option_winner_changed": 64,
+      "triple_both_orders": 0
+    },
+    "by_category_both_orders": {
+      "binding-base": [
+        5,
+        32
+      ],
+      "binding-decisive": [
+        2,
+        32
+      ],
+      "binding-sham": [
+        6,
+        32
+      ]
+    },
+    "mean_confidence_on_normal_errors": 0.9830701608666716,
+    "checkpoint_sha256": "35ec836c124a27b28f627ecc4e712ec39cb57f72d786f005bd83158fab180f78",
+    "tokens_seen": 131072,
+    "mean_order_tv": 0.6876967358716944
+  }
+}
