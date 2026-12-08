@@ -1,4 +1,11 @@
 {
+  "archive_copies": {
+    "backup": "existing owner-side ZFS research archive on the Intel workstation",
+    "payload_files_verified_per_copy": 274,
+    "primary": "existing owner-side capability research checkpoint store on the ROCm workstation",
+    "verified_at_utc": "2026-12-08T20:45:41Z",
+    "writable_entries_in_backup": 0
+  },
   "archive_checksum_list_sha256": "41e8d45ce964a9327632372a7e217afcc10edab9fc8c4dfa62581e8ce0f413ba",
   "archive_files": 274,
   "archive_payload_bytes": 760294754,

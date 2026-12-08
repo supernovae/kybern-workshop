@@ -21,10 +21,13 @@ recognizing a component from reconstructing the full answer.
 
 ## Retrieve and verify
 
-Find `2026-12-08-learning-collider-stable-key-v1` in the existing
-`darkmatter-capability-research` checkpoint store on the ROCm workstation.
-Set `SPECIMEN` to the local root of the retained directory. This is an
-owner-side archive, not a Git or public checkpoint download. The
+Find `2026-12-08-learning-collider-stable-key-v1` in either owner-side
+store: the `darkmatter-capability-research` checkpoint store on the ROCm
+workstation (primary), or the existing ZFS research archive on the Intel
+workstation (backup). On 2026-12-08 both read-only copies matched all
+274 payload hashes against the same checksum list. The backups remain
+outside Git and are not public downloads. Set `SPECIMEN` to either local
+archive root and verify its digest before copying or using it. The
 [reference receipt](reference-specimens.json) pins the archive checksum
 list, exact Model Lab and Workshop commits, per-generation weights and
 training-state hashes, and the verified replay.
@@ -67,6 +70,15 @@ for cp in "$SPECIMEN"/runs/*/checkpoints/step_*_gen_*; do
   klab checkpoint verify "$cp" --json || exit 1
 done
 ~~~
+
+## Restore a working copy
+
+If the primary is unavailable, copy the backup directory (including
+`SHA256SUMS`) to a new directory on the target machine with `cp -a`
+or `rsync -a`. Run the checks above against the copy before choosing a
+checkpoint. Keep the archive read-only; enable owner writes only in a
+new scratch run store for replay. A verified state does not recreate
+the original software image or any of the unrecorded training traces.
 
 ## Native replay
 

@@ -39,10 +39,22 @@ component. The recipe missed the two-start gate. Keep the successful
 checkpoint and the partial success as known-world diagnostics; do not
 run another palette or rarity sweep.
 
-**Next research decision:** Distinguish complete output binding from
-partial selection when a model's answers share components. A new
-neural test of rare exceptions requires a separately qualified
-ordinary-default control; do not assume one from this result.
+The [frozen output readout](../lookup-stable-key/BINDING-READOUT.md)
+restored balanced 281 from 68 to 220/224 different-prefix groups by
+copying the unique visible match. Both randomized orientations still
+gave 0/24 reciprocal tag pairs on shared prefixes under two-choice
+teacher forcing. Balanced 283 got 24/24 each. Strong prefix selection
+sometimes suffices for an interface; it does not imply a reliable
+complete association in the model output.
+
+**Next research question:** Is the missing same-prefix selection
+readable before the output head? If a frozen readout can be qualified
+on the 283 reference, compare a fixed-capacity readout of the selected
+side in 281 with output ranks, using disjoint pair families, each tag
+and orientation balanced, and tag-only and shuffled-label baselines.
+Do not infer an internal causal mechanism from decodability. Do not
+repeat training or start a compiled-memory program. A rare-exception
+study still requires a separately qualified ordinary-default control.
 
 ## Earlier lookup and predicate results
 

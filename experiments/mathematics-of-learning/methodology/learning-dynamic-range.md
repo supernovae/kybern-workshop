@@ -51,6 +51,10 @@ known answers and on a control that cannot contain the signal.
   scoring](../mol-02/reciprocal-query-coverage/README.md#can-the-novel-answer-beat-familiar-completions)
   also showed why restricted ranking isn't proof of access in generation.
 
+For relationships that a source already determines, [compiled conditional
+memory](compiled-conditional-memory.md) separates fixed payloads from
+learned access, interpretation and reconstruction.
+
 ## Prior work and limits
 
 [Equitz and Cover](https://research.ibm.com/publications/successive-refinement-of-information)

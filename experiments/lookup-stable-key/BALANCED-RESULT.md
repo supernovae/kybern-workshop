@@ -79,6 +79,10 @@ log scores: a strict item beats every competitor in the selected set;
 a group passes all four items. This is exploratory and leaves the
 frozen exact gate unchanged.
 
+[Frozen output readout](BINDING-READOUT.md) separates what a partial
+answer can identify from what it can emit, including all shared-prefix
+groups and both randomized orientations.
+
 **Decision:** Keep seed 283 as a useful positive checkpoint and 281 as
 a partially learned counterexample. Close the palette/pairing sweep
 and do not start a rarity comparison on this assay. A fresh experiment
