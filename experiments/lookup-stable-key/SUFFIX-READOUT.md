@@ -56,7 +56,7 @@ for opposite tags on the *same* prompt and shuffles the resulting
 signed suffix contrasts. Their target mean is zero under fair sign
 flips; check the result on exact shortcut and positive fixtures before
 using a weak neural checkpoint. This tests paired access, not open
-single-prompt generation.
+single-prompt generation. The [follow-up calibration and native margin check](PAIRED-NATIVE-READOUT.md) records what happened next.
 
 ## Rebuild the panels
 

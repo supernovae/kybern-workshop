@@ -56,16 +56,22 @@ work even with its labels flipped. We did not evaluate 281 or change
 the gate. The behavioral result is valid; the internal contrast is
 unqualified.
 
-**Next discriminating step:** Calibrate a paired hidden-state contrast
-against exact source-only and sign-flip controls before any further
-frozen neural readout. Subtract the two tag interventions on the same
-visible candidate pair; subtract the corresponding suffix targets so
-shared candidate mass cancels. Require no progress on candidate-only
-and tag-only shortcuts, and readout of the known signed association
-on held families. Use the retained models only if this control
-qualifies. Do not repeat training or start a compiled-memory
-program. A rare-exception study still requires a separately
-qualified ordinary-default control.
+The [signed fixture and native margin check](../lookup-stable-key/PAIRED-NATIVE-READOUT.md)
+rejected another fitted null before using neural states: a perfect
+signed source fixture could not beat four perfect shuffles. A
+separate no-fit result on the two balanced endpoints shows seed 281
+moved its native scores in the correct joint direction in 457/488
+crosses while winning all four native decisions in only 40/488.
+Seed 283 passed both in 488/488. This is observable response to the
+evidence, not proof of a hidden mechanism or corrected output.
+
+**Next discriminating step:** Use the same fixed native contrasts at
+preserved updates 0, 512, and 1,024 for the two balanced starts.
+Ask whether the directional response arrives before dependable joint
+decisions. Report matched exposure and the world-level separation;
+do not fit a new hidden probe, search layers, train, or introduce
+a memory mechanism on this evidence. A rare-exception study still
+requires a separately qualified ordinary-default control.
 
 ## Earlier lookup and predicate results
 
