@@ -9,12 +9,12 @@ versus 30/35 for always taking the reference. The sign of the order
 effect itself agreed across both panels. The full-answer margin had
 already missed its gate. Do not tune norms or build a detector here.
 
-The next comparison is a deliberately grouped vs interleaved batch
-recipe, not another arbitrary shuffle. The proposed CPU preflight
+The [frozen grouping pilot](../lookup-batch-grouping/README.md)
+uses a grouped vs interleaved batch recipe. The completed CPU preflight
 matches the rows of every eight-update window and each update's
 task, query and supervised token histogram while changing whether
 members of the same generator block share an optimizer update.
-Verify the native batches before launching. Keep rate, data,
+Native packing matches each expected batch in both streams. Keep rate, data,
 architecture and budget fixed; measure exact familiar and novel
 capability through acquisition. A reproducible effect would justify
 a recipe-specific batching perturbation, not explain the earlier
