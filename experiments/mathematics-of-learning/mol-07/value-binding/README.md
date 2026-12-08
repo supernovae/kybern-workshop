@@ -70,3 +70,38 @@ For a literal-trained run, use the same three literal panels via
 `klab eval --answers` or `klab eval --ranking` with its own run and
 checkpoint. Require a changed answer on the decisive edit and the
 unchanged correct answer on the sham, not just a high average.
+
+## Can the larger control learn the binding rule?
+
+One B70, seed 43, 384-wide five-layer decoder and the same data and
+tokenizer. The pre-result gate required at least 77/96 development
+items and 24/32 complete groups correct in **both** option orders.
+
+| Applied targets | Canonical calibration, both orders /96 | Held-out worlds, both orders /96 | Held-out complete groups /32 |
+| ---: | ---: | ---: | ---: |
+| 32,768 | 19 | 3 | 0 |
+| 65,536 | 41 | 10 | 0 |
+| 131,072 | 37 | 13 | 0 |
+
+At the endpoint the model was wrong on 65/96 development items in
+the original order, with mean confidence 98.3% on those errors.
+That confidence normalizes over the four legal choices. It is not
+evidence of knowing the rule.
+
+The low calibration score mixes two kinds of inputs. Only 21 of
+96 canonical calibration option orders were actually used in training.
+With the [exact trained option orders](eval/exact-seen-order.decisions.jsonl),
+the model got **96/96** in both cyclic orders. When the same familiar
+values and option orders were kept but assigned to
+[new keys](eval/known-values-novel-map.decisions.jsonl), it got **3/32**
+in both orders. That isolates failure on fresh bindings without
+requiring any novel value spelling. The assay did not qualify;
+additional steps or model size are not justified by this result.
+
+See [trajectory](results/positive-control-43.json),
+[frozen-checkpoint diagnosis](results/frozen-prompt-diagnosis.json) and
+[the training declaration](positive-b70.yaml). Build the same data and
+tokenizer as above, then use `klab data prepare positive-b70.yaml`
+and `klab train positive-b70.yaml --require-prepared --run-id binding-positive-43 --runtime "$XPU_RUNTIME"`.
+Run the same native decision eval on each diagnostic declaration and
+checkpoint. This is a letter-selection result, not free-emission evidence.
