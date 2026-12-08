@@ -1,0 +1,20 @@
+{
+  "calibration_answer_sha256": "a1739a8ca187b7b4ee4c4b750ae7f0ef37b146b32f462dce66ed83920607b59c",
+  "calibration_pairs_sha256": "f1368647e1f994d257fb3d7226f9a22753577274ed9fba34d92330fa59f733be",
+  "calibration_prompts": 128,
+  "calibration_value_sets": 64,
+  "final_answer_sha256": "9beee9185237e7b8ed38c34a879bd6e706763f7fa09eddbd87f6e3ae4ea96538",
+  "final_value_set_overlap": 0,
+  "prompt_overlap": 0,
+  "schema_version": 1,
+  "scope": "one ROCm backend",
+  "seed": 2026120817,
+  "starts": [
+    211,
+    223,
+    227,
+    229
+  ],
+  "train_sha256": "f688f6142c5496e1c23d89660c083f02ffc1cf17b1ea112c413f9bf79a8d2a0a",
+  "validation_sha256": "b7710934a15427c85b35a7a8000a138beb27624333a84e6a62b327fe3fafec98"
+}

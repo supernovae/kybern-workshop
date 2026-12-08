@@ -15,8 +15,9 @@ which order to keep before committing most of the budget?
   same checkpoint cadence. A start is one paired observation.
 - At update 1,024 (196,608 targets), measure the median over
   calibration pairs of the worse of their two answer margins.
-  A margin is the sum of correct-answer token log probabilities
-  minus the best wrong value from a fixed 64-label candidate set
+  A margin is the native mean answer-token log probability of
+  the correct answer minus that of the best wrong value from a
+  fixed 64-label candidate set
   (the eight-by-eight label grammar). All candidates are the same
   for both conditions and chosen independently of output. This
   is a choice signal, not calibrated confidence or proof of
@@ -51,3 +52,16 @@ The original four-start crossover gate remains a separate, failed
 test. This screen is about whether a cheap test can guide one
 decision. It cannot estimate an architecture- or backend-wide effect.
 
+
+## Prepared calibration declaration
+
+[Calibration prompts and oracle answers](assets/early-choice/answers.json),
+[exact pairs](assets/early-choice/pairs.json) and
+[input fingerprints and overlap audit](assets/early-choice/contract.json)
+were committed before any new starts. Keep the candidate set fixed.
+Native ranking accepts up to 16 choices per item, so score five
+chunks for each calibration prompt. Include the correct label in
+each chunk and partition the other 63 labels into chunks of up to
+15, in ascending first-then-last-letter order. Check the repeated
+correct score agrees, then combine the 64 scores before taking
+the strongest foil and the minimum of the two member margins.
