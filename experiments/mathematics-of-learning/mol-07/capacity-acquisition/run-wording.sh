@@ -15,6 +15,7 @@ for arm in repetition coverage; do
   "$K" data prepare "$cfg" > "work/$arm/prepare.log" 2>&1
 done
 "$PY" audit-wording.py > work/input-audit.json
+if [[ ${1:-} == --prepare-only ]]; then exit 0; fi
 if pgrep -f '[k]lab.*train|[t]orchrun' > work/compute-owners.txt; then
   echo 'Compute busy; no training launched' >&2
   exit 1

@@ -79,3 +79,5 @@ a local replay on the same B70, not a cross-hardware claim.
 [Matched scores and checkpoint receipt](results/wording-result.json) |
 [Exact input audit](results/wording-input-audit.json) |
 [Public B70 replay](results/public-b70-replay.json).
+
+The [paired wording population](POPULATION.md) tests this intervention across fresh seeds.
