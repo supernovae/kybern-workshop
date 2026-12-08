@@ -47,18 +47,25 @@ teacher forcing. Balanced 283 got 24/24 each. Strong prefix selection
 sometimes suffices for an interface; it does not imply a reliable
 complete association in the model output.
 
-**Next research question:** Is the missing same-prefix selection
-readable before the output head? If a frozen readout can be qualified
-on the 283 reference, compare a fixed-capacity readout of the selected
-suffix in 281 with output ranks on new same-prefix contexts, holding
-out suffix-pair families and balancing tag, hint and orientation.
-A side-only readout might just decode the tag. Use tag-only,
-candidate-only and within-pair shuffled labels as baselines.
-The randomized evidence so far covers three candidate contexts;
-treat it as a diagnostic, not a population estimate. Do not infer an
-internal causal mechanism from decodability. Do not
-repeat training or start a compiled-memory program. A rare-exception
-study still requires a separately qualified ordinary-default control.
+The [suffix readout calibration](../lookup-stable-key/SUFFIX-READOUT.md)
+confirmed balanced 283 on 61 new same-prefix contexts. The linear
+readout passed 976/976 paired decisions, but the strongest shuffled
+fit got 862/976 and missed the required null separation. A
+family-held-out support counterexample explains why the shuffle can
+work even with its labels flipped. We did not evaluate 281 or change
+the gate. The behavioral result is valid; the internal contrast is
+unqualified.
+
+**Next discriminating step:** Calibrate a paired hidden-state contrast
+against exact source-only and sign-flip controls before any further
+frozen neural readout. Subtract the two tag interventions on the same
+visible candidate pair; subtract the corresponding suffix targets so
+shared candidate mass cancels. Require no progress on candidate-only
+and tag-only shortcuts, and readout of the known signed association
+on held families. Use the retained models only if this control
+qualifies. Do not repeat training or start a compiled-memory
+program. A rare-exception study still requires a separately
+qualified ordinary-default control.
 
 ## Earlier lookup and predicate results
 
