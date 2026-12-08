@@ -1,0 +1,659 @@
+{
+  "schema_version": 1,
+  "kind": "evaluation_distribution",
+  "manifest_sha256": "ca876f00ca14f1f33a7a7392aa0669eb2f77b5c4b31e639179281e3826859333",
+  "evaluation": "decisions",
+  "evaluation_contract": {
+    "panel_sha256": "d0d6690b1b02665d09f5234739a81a2cee95f6116225a507c909867053fd4228",
+    "protocol": "chatml-single-token-v1",
+    "evaluation_runtime": {
+      "engine": "pytorch",
+      "backend": "cpu",
+      "precision": "fp32",
+      "framework_version": "2.15.0+cpu"
+    },
+    "temperature": 1.0,
+    "calibration": null,
+    "option_projection_precision": "fp32"
+  },
+  "metric": [
+    "overall",
+    "accuracy"
+  ],
+  "threshold": 0.875,
+  "direction": "at_least",
+  "baseline": "repetition",
+  "candidate": "coverage",
+  "paired_by_seed": true,
+  "budgets": [
+    {
+      "targets": 32768,
+      "cohorts": {
+        "repetition": {
+          "empirical_cdf": [
+            {
+              "value": 0.21875,
+              "count_at_or_below": 1,
+              "fraction_at_or_below": 0.25
+            },
+            {
+              "value": 0.5,
+              "count_at_or_below": 4,
+              "fraction_at_or_below": 1.0
+            }
+          ],
+          "n": 4,
+          "median": 0.5,
+          "min": 0.21875,
+          "max": 0.5,
+          "total_runs": 4,
+          "passing_runs": 0
+        },
+        "coverage": {
+          "empirical_cdf": [
+            {
+              "value": 0.25,
+              "count_at_or_below": 1,
+              "fraction_at_or_below": 0.25
+            },
+            {
+              "value": 0.328125,
+              "count_at_or_below": 2,
+              "fraction_at_or_below": 0.5
+            },
+            {
+              "value": 0.5,
+              "count_at_or_below": 4,
+              "fraction_at_or_below": 1.0
+            }
+          ],
+          "n": 4,
+          "median": 0.4140625,
+          "min": 0.25,
+          "max": 0.5,
+          "total_runs": 4,
+          "passing_runs": 0
+        }
+      },
+      "paired_candidate_minus_baseline": {
+        "empirical_cdf": [
+          {
+            "value": -0.25,
+            "count_at_or_below": 1,
+            "fraction_at_or_below": 0.25
+          },
+          {
+            "value": 0.0,
+            "count_at_or_below": 3,
+            "fraction_at_or_below": 0.75
+          },
+          {
+            "value": 0.109375,
+            "count_at_or_below": 4,
+            "fraction_at_or_below": 1.0
+          }
+        ],
+        "n": 4,
+        "median": 0.0,
+        "min": -0.25,
+        "max": 0.109375,
+        "total_pairs": 4,
+        "missing_pairs": 0,
+        "threshold_transitions": {
+          "fail_to_fail": 4,
+          "fail_to_pass": 0,
+          "pass_to_fail": 0,
+          "pass_to_pass": 0
+        },
+        "by_seed": [
+          {
+            "seed": 59,
+            "delta": -0.25
+          },
+          {
+            "seed": 61,
+            "delta": 0.0
+          },
+          {
+            "seed": 67,
+            "delta": 0.109375
+          },
+          {
+            "seed": 71,
+            "delta": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "targets": 65536,
+      "cohorts": {
+        "repetition": {
+          "empirical_cdf": [
+            {
+              "value": 0.1875,
+              "count_at_or_below": 1,
+              "fraction_at_or_below": 0.25
+            },
+            {
+              "value": 0.203125,
+              "count_at_or_below": 2,
+              "fraction_at_or_below": 0.5
+            },
+            {
+              "value": 0.25,
+              "count_at_or_below": 3,
+              "fraction_at_or_below": 0.75
+            },
+            {
+              "value": 0.5,
+              "count_at_or_below": 4,
+              "fraction_at_or_below": 1.0
+            }
+          ],
+          "n": 4,
+          "median": 0.2265625,
+          "min": 0.1875,
+          "max": 0.5,
+          "total_runs": 4,
+          "passing_runs": 0
+        },
+        "coverage": {
+          "empirical_cdf": [
+            {
+              "value": 0.3125,
+              "count_at_or_below": 2,
+              "fraction_at_or_below": 0.5
+            },
+            {
+              "value": 0.5,
+              "count_at_or_below": 4,
+              "fraction_at_or_below": 1.0
+            }
+          ],
+          "n": 4,
+          "median": 0.40625,
+          "min": 0.3125,
+          "max": 0.5,
+          "total_runs": 4,
+          "passing_runs": 0
+        }
+      },
+      "paired_candidate_minus_baseline": {
+        "empirical_cdf": [
+          {
+            "value": 0.0,
+            "count_at_or_below": 1,
+            "fraction_at_or_below": 0.25
+          },
+          {
+            "value": 0.109375,
+            "count_at_or_below": 2,
+            "fraction_at_or_below": 0.5
+          },
+          {
+            "value": 0.125,
+            "count_at_or_below": 3,
+            "fraction_at_or_below": 0.75
+          },
+          {
+            "value": 0.25,
+            "count_at_or_below": 4,
+            "fraction_at_or_below": 1.0
+          }
+        ],
+        "n": 4,
+        "median": 0.1171875,
+        "min": 0.0,
+        "max": 0.25,
+        "total_pairs": 4,
+        "missing_pairs": 0,
+        "threshold_transitions": {
+          "fail_to_fail": 4,
+          "fail_to_pass": 0,
+          "pass_to_fail": 0,
+          "pass_to_pass": 0
+        },
+        "by_seed": [
+          {
+            "seed": 59,
+            "delta": 0.125
+          },
+          {
+            "seed": 61,
+            "delta": 0.0
+          },
+          {
+            "seed": 67,
+            "delta": 0.109375
+          },
+          {
+            "seed": 71,
+            "delta": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "targets": 131072,
+      "cohorts": {
+        "repetition": {
+          "empirical_cdf": [
+            {
+              "value": 0.15625,
+              "count_at_or_below": 1,
+              "fraction_at_or_below": 0.25
+            },
+            {
+              "value": 0.25,
+              "count_at_or_below": 2,
+              "fraction_at_or_below": 0.5
+            },
+            {
+              "value": 0.5,
+              "count_at_or_below": 3,
+              "fraction_at_or_below": 0.75
+            },
+            {
+              "value": 0.53125,
+              "count_at_or_below": 4,
+              "fraction_at_or_below": 1.0
+            }
+          ],
+          "n": 4,
+          "median": 0.375,
+          "min": 0.15625,
+          "max": 0.53125,
+          "total_runs": 4,
+          "passing_runs": 0
+        },
+        "coverage": {
+          "empirical_cdf": [
+            {
+              "value": 0.3125,
+              "count_at_or_below": 1,
+              "fraction_at_or_below": 0.25
+            },
+            {
+              "value": 0.390625,
+              "count_at_or_below": 2,
+              "fraction_at_or_below": 0.5
+            },
+            {
+              "value": 0.5,
+              "count_at_or_below": 3,
+              "fraction_at_or_below": 0.75
+            },
+            {
+              "value": 0.75,
+              "count_at_or_below": 4,
+              "fraction_at_or_below": 1.0
+            }
+          ],
+          "n": 4,
+          "median": 0.4453125,
+          "min": 0.3125,
+          "max": 0.75,
+          "total_runs": 4,
+          "passing_runs": 0
+        }
+      },
+      "paired_candidate_minus_baseline": {
+        "empirical_cdf": [
+          {
+            "value": 0.0,
+            "count_at_or_below": 1,
+            "fraction_at_or_below": 0.25
+          },
+          {
+            "value": 0.140625,
+            "count_at_or_below": 2,
+            "fraction_at_or_below": 0.5
+          },
+          {
+            "value": 0.15625,
+            "count_at_or_below": 3,
+            "fraction_at_or_below": 0.75
+          },
+          {
+            "value": 0.21875,
+            "count_at_or_below": 4,
+            "fraction_at_or_below": 1.0
+          }
+        ],
+        "n": 4,
+        "median": 0.1484375,
+        "min": 0.0,
+        "max": 0.21875,
+        "total_pairs": 4,
+        "missing_pairs": 0,
+        "threshold_transitions": {
+          "fail_to_fail": 4,
+          "fail_to_pass": 0,
+          "pass_to_fail": 0,
+          "pass_to_pass": 0
+        },
+        "by_seed": [
+          {
+            "seed": 59,
+            "delta": 0.15625
+          },
+          {
+            "seed": 61,
+            "delta": 0.0
+          },
+          {
+            "seed": 67,
+            "delta": 0.140625
+          },
+          {
+            "seed": 71,
+            "delta": 0.21875
+          }
+        ]
+      }
+    }
+  ],
+  "trajectories": {
+    "repetition": [
+      {
+        "seed": 59,
+        "run_id": "capacity-population-repetition-59",
+        "points": [
+          {
+            "checkpoint_sha256": "21c40c23f8f614a14aad4cf912d5258be7a15d053bd7e58200650649130c261d",
+            "receipt_sha256": "974634a2f8c507e9367516646d24bf9689478c39f59fcabfd5ac0719925f9b4b",
+            "step": 256,
+            "targets": 32768,
+            "value": 0.5,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "abca09f20917d90450462fc0cf126212d284ec84f75ac486b9670cd5f1e85162",
+            "receipt_sha256": "3bc00e82f069d8692a8caac109163999d32b56dbf0dfeb28eb5f2c8354ace75a",
+            "step": 512,
+            "targets": 65536,
+            "value": 0.1875,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "703e46ea5e499e90de817b658e57f04df6a596dae901f7d87bbdd5dc00b663e7",
+            "receipt_sha256": "311158109629c399676697a4ec0f5580fbd270712d8dd9d29a2b1e60a59dded6",
+            "step": 1024,
+            "targets": 131072,
+            "value": 0.15625,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          }
+        ],
+        "acquisition": {
+          "status": "not_sustained_by_horizon",
+          "last_observed_targets": 131072
+        }
+      },
+      {
+        "seed": 61,
+        "run_id": "capacity-population-repetition-61",
+        "points": [
+          {
+            "checkpoint_sha256": "2973db0297c5e73d9a4752f0893e059263f82c340b5f68fa4414a37de3c010e8",
+            "receipt_sha256": "7f1781c9e36f1a20e5af5df91681da5202a822f91aaac3855c8b87339f4e6431",
+            "step": 256,
+            "targets": 32768,
+            "value": 0.5,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "e23eca9b9bc8a10af326baa228b7f78027c84d83ac134ec81dcdd3343a24c3d5",
+            "receipt_sha256": "1e36ffd639e383461dd7f8adfc127b80fe5a1407cbb77f73226456fd06eb6c4d",
+            "step": 512,
+            "targets": 65536,
+            "value": 0.5,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "7eed61fee0091a9e19f87e63b61f2c1e4019907865600a505295fb29ccb37a82",
+            "receipt_sha256": "7be972e187a2cd455dab16664891942ad222066938562c26fe29788b78c8ff15",
+            "step": 1024,
+            "targets": 131072,
+            "value": 0.5,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          }
+        ],
+        "acquisition": {
+          "status": "not_sustained_by_horizon",
+          "last_observed_targets": 131072
+        }
+      },
+      {
+        "seed": 67,
+        "run_id": "capacity-population-repetition-67",
+        "points": [
+          {
+            "checkpoint_sha256": "1efc2d4a17e978f8bf31e0a33ec33c068e4aa755e9d33ee2ecf38a9e1ba0dcd2",
+            "receipt_sha256": "ea7f4cd9e9dc7888e00508f2070aee6375965007d4d6d4ec99e7af715d0e03ef",
+            "step": 256,
+            "targets": 32768,
+            "value": 0.21875,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "50d3c5f2a09f3325570e13fe1911cad7ef6d2fc3ffecdc50164e2599ce9cf061",
+            "receipt_sha256": "fa9a0a4101023cee061a231deb0dfdaf663a3df19ddff422652114f589a0dfa4",
+            "step": 512,
+            "targets": 65536,
+            "value": 0.203125,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "dde71252030e9587b811dfb23231d2337d7a801cf64da6c2d97cf9a3a77be9b1",
+            "receipt_sha256": "4a4f0a11591a27a561efba059c1a334abfb2c2e16c940cf0ca1f974654d8088d",
+            "step": 1024,
+            "targets": 131072,
+            "value": 0.25,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          }
+        ],
+        "acquisition": {
+          "status": "not_sustained_by_horizon",
+          "last_observed_targets": 131072
+        }
+      },
+      {
+        "seed": 71,
+        "run_id": "capacity-population-repetition-71",
+        "points": [
+          {
+            "checkpoint_sha256": "431a3cdd14f8decdbfcb989e2b4e0c08de312286bf6feb5b51ec391285ca2c5d",
+            "receipt_sha256": "77d22f0f77e1e0666317b0c0ae28476e18f30e10f5f2527e6a513a7e067e0963",
+            "step": 256,
+            "targets": 32768,
+            "value": 0.5,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "850b883872cec7e42552ec8c4c1c34b1ef9d7c5aa5009d7f834636edb63ad098",
+            "receipt_sha256": "257556a5e461b25b571bb553f8e6de0512ece52a54bb81b092b0a7cb618b2dda",
+            "step": 512,
+            "targets": 65536,
+            "value": 0.25,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "16416884855cd51a04ac10838ade33f39e2b78d588fff573fa54127a85333006",
+            "receipt_sha256": "866966d09b290349eceef776170ee331e83e20de7ead35e5d96d5820d94b7862",
+            "step": 1024,
+            "targets": 131072,
+            "value": 0.53125,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          }
+        ],
+        "acquisition": {
+          "status": "not_sustained_by_horizon",
+          "last_observed_targets": 131072
+        }
+      }
+    ],
+    "coverage": [
+      {
+        "seed": 59,
+        "run_id": "capacity-population-coverage-59",
+        "points": [
+          {
+            "checkpoint_sha256": "c7220b9b749dd077c68e7f448c4d7843662a8cd45d6aaf5eb875c3f234f0b6e4",
+            "receipt_sha256": "dd91e26c11dc59710ec57575917a86924b0523531bf0c85ba47a9b5300b5fcfc",
+            "step": 256,
+            "targets": 32768,
+            "value": 0.25,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "d51269bc615e00a0ae63fce966739a6900619034245a64eb3a06ff5cfc88a16b",
+            "receipt_sha256": "ce13c4aee8bc35cfc1e479f1b0923d7e6463d2015476f9b515ecf77cf80a1372",
+            "step": 512,
+            "targets": 65536,
+            "value": 0.3125,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "cc4f617a1668093f3c75b32bc1668b2d306e233087349a2d1d626696f3f14f77",
+            "receipt_sha256": "448a55da6c11cec74e396468a496cb31ee000a6263d7b869483f1d75138c7743",
+            "step": 1024,
+            "targets": 131072,
+            "value": 0.3125,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          }
+        ],
+        "acquisition": {
+          "status": "not_sustained_by_horizon",
+          "last_observed_targets": 131072
+        }
+      },
+      {
+        "seed": 61,
+        "run_id": "capacity-population-coverage-61",
+        "points": [
+          {
+            "checkpoint_sha256": "7901a8982aed414835ddf5653e861fb88c3e7361fc1d209e4feb0cf61124f7c6",
+            "receipt_sha256": "f17cf0245cc8269b0cc8be91ea06e4a9e4d3d22295e5d231a51aa6076c241e2d",
+            "step": 256,
+            "targets": 32768,
+            "value": 0.5,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "9b00a2df00ef353b63d12364db35490c09730e4d7a1523f38145dfc06abdc17e",
+            "receipt_sha256": "368c40e36ba3abd34fcbbfe6cd3ac4c1a10cda8a361a36e090ec74c0a738dcdd",
+            "step": 512,
+            "targets": 65536,
+            "value": 0.5,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "931c33a549849e7b840a2e27dca5a6977d7e88da90118dba951e1a49ee25bb8f",
+            "receipt_sha256": "9676ab10eff8bdcf2e61b4fc42f538203b56b9a1497c03d4817b696eb0908ccb",
+            "step": 1024,
+            "targets": 131072,
+            "value": 0.5,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          }
+        ],
+        "acquisition": {
+          "status": "not_sustained_by_horizon",
+          "last_observed_targets": 131072
+        }
+      },
+      {
+        "seed": 67,
+        "run_id": "capacity-population-coverage-67",
+        "points": [
+          {
+            "checkpoint_sha256": "12c9beac551a531aff03d81620f7be51f64cbbc9ff4c9e9818e9f2561fa88fd7",
+            "receipt_sha256": "2e056554ef4a95e63b368abc8808cf6fbc0b89d8b679ec7bdb20c7676542a459",
+            "step": 256,
+            "targets": 32768,
+            "value": 0.328125,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "07a09d3a688941d293cdec3da38b2b7c80fd10545e566d63258ece0f72557d51",
+            "receipt_sha256": "528baa9ec7cb64ed2b049134accfdb5faa92055516692f0453182d79e5354c5a",
+            "step": 512,
+            "targets": 65536,
+            "value": 0.3125,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "bc323f6a8294aabeab9a88e69b9b8ba49fa9f2636922d5720e3dbec9e9b271a0",
+            "receipt_sha256": "7a0c56898c9609dea11de29918ef749b9db0ae1ad4ede55b8abc1b5676288559",
+            "step": 1024,
+            "targets": 131072,
+            "value": 0.390625,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          }
+        ],
+        "acquisition": {
+          "status": "not_sustained_by_horizon",
+          "last_observed_targets": 131072
+        }
+      },
+      {
+        "seed": 71,
+        "run_id": "capacity-population-coverage-71",
+        "points": [
+          {
+            "checkpoint_sha256": "216b9084b712bd69f1ab95725e086629a3e2d1e3fd6e2269c591e5ed94909edc",
+            "receipt_sha256": "e475f3368b9e425d2a456a993e773037dc7e855ef120b86c7416e6157479277b",
+            "step": 256,
+            "targets": 32768,
+            "value": 0.5,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "51c4b57cdab3dc8a4124ba9f7ce198a381bd9e23f86ed709440a42af1bb4152b",
+            "receipt_sha256": "953a1b94f3ee48130994dc51a55fcfa55c2b52d8b5d36b217ab36850e9cb62fe",
+            "step": 512,
+            "targets": 65536,
+            "value": 0.5,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          },
+          {
+            "checkpoint_sha256": "32612688f52cd3c84ba8a08287eea50fb38388ea26ba49290238f7a285775e73",
+            "receipt_sha256": "094751827846912f4504f37e2cd03632bda73f832022246648e6d52138f75d41",
+            "step": 1024,
+            "targets": 131072,
+            "value": 0.75,
+            "training_source_sha256": "e0506b91ae00319e1248437ba5c288613a20ae36d609d0e02bd8375013e8d280",
+            "tokenizer_sha256": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+          }
+        ],
+        "acquisition": {
+          "status": "not_sustained_by_horizon",
+          "last_observed_targets": 131072
+        }
+      }
+    ]
+  }
+}
