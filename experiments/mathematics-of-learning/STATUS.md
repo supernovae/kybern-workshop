@@ -65,13 +65,22 @@ crosses while winning all four native decisions in only 40/488.
 Seed 283 passed both in 488/488. This is observable response to the
 evidence, not proof of a hidden mechanism or corrected output.
 
-**Next discriminating step:** Use the same fixed native contrasts at
-preserved updates 0, 512, and 1,024 for the two balanced starts.
-Ask whether the directional response arrives before dependable joint
-decisions. Report matched exposure and the world-level separation;
-do not fit a new hidden probe, search layers, train, or introduce
-a memory mechanism on this evidence. A rare-exception study still
-requires a separately qualified ordinary-default control.
+The [matched-exposure replay](../lookup-stable-key/PAIRED-NATIVE-READOUT.md#at-matched-exposure-the-two-starts-learned-at-different-rates)
+shows both gates already passed at update 512 in seed 283. Seed
+281 had 350 correct directions and zero strict crosses at 1,024;
+it passed direction only at 1,536. Time resolution is the saved
+checkpoint interval and there is no new association fit.
+
+**Next discriminating step:** Measure whether seed 281's native
+direction is consistently present within each order but too small
+to beat an answer preference, or is mostly a one-order effect.
+For the two opposite tags in a fixed order, decompose the two
+margins into the midpoint and the half-difference. Compare 281 at
+updates 1,024 and 1,536 against 283's first qualified update (512).
+This is an algebraic native-score diagnostic, not a repair or
+a recommendation to modify architecture. No new training, memory
+mechanism or layer sweep. A rare-exception study still requires
+a separately qualified ordinary-default control.
 
 ## Earlier lookup and predicate results
 

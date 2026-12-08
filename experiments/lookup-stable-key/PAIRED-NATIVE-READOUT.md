@@ -97,3 +97,39 @@ of usable independent predictions.
 The two CPU loads and readouts took about **26.5 seconds** together,
 excluding process startup. No GPU training, fitted analysis on
 neural states, new dataset, or inference-time correction ran.
+
+## At matched exposure, the two starts learned at different rates
+
+The same fixed measurement was rerun at updates 0, 512 and 1,024;
+the terminal entries above are reused. Before replay, each capability
+gate was set to 80% of crosses and 50% of worlds for its own metric.
+
+| Seed | Update | Applied targets | Correct direction | Strict native decisions | All-direction worlds | Strict native worlds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 281 | 0 | 0 | 275/488 | 0/488 | 2/61 | 0/61 |
+| 281 | 512 | 98,304 | 223/488 | 0/488 | 10/61 | 0/61 |
+| 281 | 1,024 | 196,608 | 350/488 | 0/488 | 41/61 | 0/61 |
+| 281 | 1,536 | 294,912 | 457/488 | 40/488 | 57/61 | 4/61 |
+| 283 | 0 | 0 | 204/488 | 0/488 | 0/61 | 0/61 |
+| 283 | 512 | 98,304 | 488/488 | 488/488 | 61/61 | 61/61 |
+| 283 | 1,024 | 196,608 | 488/488 | 488/488 | 61/61 | 61/61 |
+| 283 | 1,536 | 294,912 | 488/488 | 488/488 | 61/61 | 61/61 |
+
+Seed 283 passed both gates between updates 0 and 512 and stayed
+perfect on this panel. We cannot order the two acquisitions inside
+that interval. Seed 281 passed the direction gate between 1,024 and
+1,536, and never passed the strict gate at a retained checkpoint.
+At update 1,024 its correct direction already covered 350 crosses and
+41 entire worlds, while none of those four-choice crosses were jointly
+correct. Near-zero signed margins can have either sign: at update 0
+the median cross margin was below 0.0001 in magnitude for both starts,
+and neither passed the direction gate. The threshold is operational,
+not an assertion of a sharp transition.
+
+These are two selected starts, not a population estimate. Replay by
+selecting each named checkpoint in the reference manifest with its
+digest and otherwise following the same held-panel measurement.
+[Trajectory receipt](paired-native-trajectory.json) records the exact
+checkpoints, counts by suffix family, and native parity. Six additional
+CPU readouts took about 112 seconds of summed run time, measured
+on two concurrent four-thread processes. No training ran.
