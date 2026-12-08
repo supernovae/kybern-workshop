@@ -1,0 +1,635 @@
+{
+  "cells": {
+    "73-83": {
+      "sustained": {
+        "confirmed_at_update": 1280,
+        "first_passing_interval_targets": [
+          49152,
+          147456
+        ],
+        "first_passing_interval_updates": [
+          256,
+          768
+        ]
+      },
+      "training": {
+        "completed_steps": 4096,
+        "completed_targets": 786432,
+        "end_to_end_seconds": 125.38952969299862,
+        "observed_at_utc": "2026-12-08T05:33:33.550+00:00"
+      },
+      "trajectory": [
+        {
+          "applied_targets": 0,
+          "score_receipt_sha256": "ea142a38834d3ddb62d3414a9dc1a5de2e438160d0dc168804e6c680164aa54e",
+          "step": 0,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 0,
+            "shared-renamed": 0
+          },
+          "weights_sha256": [
+            "6dd63eb5f9b6bd29009e79370d8aedd18288c9c2445cd83f5158276b86dc7dc3"
+          ]
+        },
+        {
+          "applied_targets": 49152,
+          "score_receipt_sha256": "e883bd91fb2ac32b26c3a679617c3988f5c54987b7469a09599a8b84d16d72cd",
+          "step": 256,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 0,
+            "shared-renamed": 1
+          },
+          "weights_sha256": [
+            "84bfac1f6b7316cc862b325650848693b1a598d03739a9866b4f2679cd0f2969"
+          ]
+        },
+        {
+          "applied_targets": 147456,
+          "score_receipt_sha256": "bbd9bb4e0e9b6d91446845a3e078150e46f6bfe30c4c3920320b4c9614dfa30f",
+          "step": 768,
+          "strict": {
+            "novel-known": 20,
+            "novel-renamed": 10,
+            "shared-known": 23,
+            "shared-renamed": 8
+          },
+          "weights_sha256": [
+            "bd383648f6c57ba5ce4dbc60cd1f8de963c580383723204243d1c5d1231a2bc7"
+          ]
+        },
+        {
+          "applied_targets": 245760,
+          "score_receipt_sha256": "7c5104d181bca99b0a5b02f4069aaa81ae196b0dc588ecd7f6fc1095e1aa4a4b",
+          "step": 1280,
+          "strict": {
+            "novel-known": 19,
+            "novel-renamed": 11,
+            "shared-known": 23,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "4b943c1f2cf11869e478d31dc698d75c4a90b00582ee6c02bd9466418135de25"
+          ]
+        },
+        {
+          "applied_targets": 344064,
+          "score_receipt_sha256": "d49ed09dbb25cb81d89bad38e8873c723c91469eacdcdcf5595d9dcf47892ace",
+          "step": 1792,
+          "strict": {
+            "novel-known": 21,
+            "novel-renamed": 12,
+            "shared-known": 24,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "f8cd76c6c18b9811739df7e873b1d48ac32595bf70736a6f63b7d11f80be6efd"
+          ]
+        },
+        {
+          "applied_targets": 442368,
+          "score_receipt_sha256": "9a052d0ae71348460f4936e540d8add7e68a5fdce51ad5db875e5c80e3f59501",
+          "step": 2304,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 12,
+            "shared-known": 23,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "7297677eb2bbcf1796f4d52cefea9e8dcc22124e8495f00586bc651ed40e1277"
+          ]
+        },
+        {
+          "applied_targets": 540672,
+          "score_receipt_sha256": "62b75afe64a5bf0a0ee384528005e025f501b5847e5b3e7dbc2107e296db63d3",
+          "step": 2816,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 12,
+            "shared-known": 24,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "f02e2c361bebb6f9f237febf221a38a7127e4c859153a10ae42401113eb9e277"
+          ]
+        },
+        {
+          "applied_targets": 638976,
+          "score_receipt_sha256": "0759d8adb75a0f0ae291aa4bbe6a8469264e5c0ee2a7561823ff091431e6a285",
+          "step": 3328,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 12,
+            "shared-known": 24,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "b07c1ad805abf0a686c1b46cc0f220160e1f67a3db1b038791f07826c6e2ba79"
+          ]
+        },
+        {
+          "applied_targets": 737280,
+          "score_receipt_sha256": "764673a7854c51bcbd293af38de4998dc8b7281615ca6b4d75669d0fefe38ceb",
+          "step": 3840,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 12,
+            "shared-known": 24,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "d90920241936dc07399a0937fc4769d54a1b7a03e525fcc57b3221c5326effaf"
+          ]
+        },
+        {
+          "applied_targets": 786432,
+          "score_receipt_sha256": "da431e703a72d501083182c0ad51e791ff4e34d1a5ef2bde8cb1babf22ddd937",
+          "step": 4096,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 12,
+            "shared-known": 24,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "cd48823776322d16f0673f4a1b01dabaded73cab4bf6fda918e10d0343deca61"
+          ]
+        }
+      ]
+    },
+    "73-89": {
+      "sustained": {
+        "confirmed_at_update": 3584,
+        "first_passing_interval_targets": [
+          491520,
+          589824
+        ],
+        "first_passing_interval_updates": [
+          2560,
+          3072
+        ]
+      },
+      "training": {
+        "completed_steps": 4096,
+        "completed_targets": 786432,
+        "end_to_end_seconds": 124.96223626000574,
+        "observed_at_utc": "2026-12-08T05:36:05.371+00:00"
+      },
+      "trajectory": [
+        {
+          "applied_targets": 0,
+          "score_receipt_sha256": "620583154f7c41d6a6e231c2da6d8882212f9f5b28707a877a39484abe17dd54",
+          "step": 0,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 0,
+            "shared-renamed": 0
+          },
+          "weights_sha256": [
+            "6dd63eb5f9b6bd29009e79370d8aedd18288c9c2445cd83f5158276b86dc7dc3"
+          ]
+        },
+        {
+          "applied_targets": 98304,
+          "score_receipt_sha256": "11f4ccb703a4e27756ed937007f13d39a7cd9e7bd1283f8a71f3978b44989e6b",
+          "step": 512,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 1,
+            "shared-renamed": 3
+          },
+          "weights_sha256": [
+            "752d49dfc3dcba2f0cbf7a2b02d84e0e6e64a705735fbe7fe928cd2074cc9317"
+          ]
+        },
+        {
+          "applied_targets": 196608,
+          "score_receipt_sha256": "63c27a83f95603acb940002874bd791f7b5c306b19fab80ffd055a67db24c7e8",
+          "step": 1024,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 2,
+            "shared-renamed": 0
+          },
+          "weights_sha256": [
+            "e9e90978df8030fed8936a2e0d6d250f186de3337b8d09a695c3918ac334e837"
+          ]
+        },
+        {
+          "applied_targets": 294912,
+          "score_receipt_sha256": "0cdafb794038767b495ba315c8710b0759a9ac6a273433d13c540ecda1b17a2d",
+          "step": 1536,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 1,
+            "shared-renamed": 0
+          },
+          "weights_sha256": [
+            "e520e31a7ca6aebafcbba87287c9d0266373a88c742eb6586fee2a08da4910af"
+          ]
+        },
+        {
+          "applied_targets": 393216,
+          "score_receipt_sha256": "5b38331d0d67c357391197db4ade8a56962d8b16c68b9d07dfb864a572e096dc",
+          "step": 2048,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 5,
+            "shared-renamed": 3
+          },
+          "weights_sha256": [
+            "e0cd5446d25f977815762b071d1043b4505eb4b299d3f0837d87e507bf7e20f3"
+          ]
+        },
+        {
+          "applied_targets": 491520,
+          "score_receipt_sha256": "149ec913f01ae331fd88af9e651b140f2c595f0d01bd629980bd3cd5ce698dc8",
+          "step": 2560,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 16,
+            "shared-renamed": 7
+          },
+          "weights_sha256": [
+            "7583e005a1fa492a2107c15db199e4040c0d3b837975b7dfcb04c39dba44df52"
+          ]
+        },
+        {
+          "applied_targets": 589824,
+          "score_receipt_sha256": "68911339d311975b35d630692e70919478dc366c48c9cf0cba1a14cb84a32bdf",
+          "step": 3072,
+          "strict": {
+            "novel-known": 1,
+            "novel-renamed": 0,
+            "shared-known": 22,
+            "shared-renamed": 7
+          },
+          "weights_sha256": [
+            "631cc5b142f465adb1a7cfe1617039e247349ff8e1dcd0e02e6acd7384b9e6ae"
+          ]
+        },
+        {
+          "applied_targets": 688128,
+          "score_receipt_sha256": "2133afa23ee965e5b6e65907f082244e88c0a1dcc9ebdcc4de7343cb5bb80f35",
+          "step": 3584,
+          "strict": {
+            "novel-known": 3,
+            "novel-renamed": 1,
+            "shared-known": 23,
+            "shared-renamed": 7
+          },
+          "weights_sha256": [
+            "ecc9e449cf3571610f48a7e7638faa634169c2e69df5595fffe3514297551e68"
+          ]
+        },
+        {
+          "applied_targets": 786432,
+          "score_receipt_sha256": "67fe0e82fd8c8576d501dac0b047a88650820a63070ee9f119a03825e18b34b5",
+          "step": 4096,
+          "strict": {
+            "novel-known": 4,
+            "novel-renamed": 1,
+            "shared-known": 23,
+            "shared-renamed": 10
+          },
+          "weights_sha256": [
+            "d6cbf10884ed430dd501574b99ad2c597e49dcbd2daefad0bb04b46a24ad3d88"
+          ]
+        }
+      ]
+    },
+    "79-83": {
+      "sustained": {
+        "confirmed_at_update": 1280,
+        "first_passing_interval_targets": [
+          49152,
+          147456
+        ],
+        "first_passing_interval_updates": [
+          256,
+          768
+        ]
+      },
+      "training": {
+        "completed_steps": 4096,
+        "completed_targets": 786432,
+        "end_to_end_seconds": 128.11420148599427,
+        "observed_at_utc": "2026-12-08T05:41:11.914+00:00"
+      },
+      "trajectory": [
+        {
+          "applied_targets": 0,
+          "score_receipt_sha256": "0cc1571d1f472bbe2dbac2c7e87d110365bba2dcc917bb2bfb09fb1dcff6d013",
+          "step": 0,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 0,
+            "shared-renamed": 0
+          },
+          "weights_sha256": [
+            "a6b8ba96a8464ca9911f526a4b734f4129cc7d87a936d990c861a20f8e247662"
+          ]
+        },
+        {
+          "applied_targets": 49152,
+          "score_receipt_sha256": "546205695bc94bac691247dfcfa784026f51aa7ab0519a4f08b586587cdd6624",
+          "step": 256,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 0,
+            "shared-renamed": 0
+          },
+          "weights_sha256": [
+            "5b283772bb74727aae295b17b3dbd100e34725996523230ea48d9ba14e400eb6"
+          ]
+        },
+        {
+          "applied_targets": 147456,
+          "score_receipt_sha256": "98432f80ac029bdfb8cda0f03f3a359e3590cbb8432538a1a9318ceba0876be6",
+          "step": 768,
+          "strict": {
+            "novel-known": 6,
+            "novel-renamed": 2,
+            "shared-known": 24,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "2368a91d98df09978814f6313e6b83b2c058b3279ace54b63de337d66c3c6f6d"
+          ]
+        },
+        {
+          "applied_targets": 245760,
+          "score_receipt_sha256": "e882344a98bce06f2b4da53efa791450d432511cb80fd2f980ed5cb60be9aee4",
+          "step": 1280,
+          "strict": {
+            "novel-known": 17,
+            "novel-renamed": 7,
+            "shared-known": 23,
+            "shared-renamed": 10
+          },
+          "weights_sha256": [
+            "28dd2221256c8300e323e19337fab9a49fe1ee54d37f66087d264f8541b42e88"
+          ]
+        },
+        {
+          "applied_targets": 344064,
+          "score_receipt_sha256": "75dd713c3053072757e476ef6da1616c2d2de916ab11716d616e6a8110a4e6ea",
+          "step": 1792,
+          "strict": {
+            "novel-known": 13,
+            "novel-renamed": 4,
+            "shared-known": 23,
+            "shared-renamed": 11
+          },
+          "weights_sha256": [
+            "df37ffd8e62d6b96b2182915ca740bd1e8843ec16c7d0dec3fab73877936eecc"
+          ]
+        },
+        {
+          "applied_targets": 442368,
+          "score_receipt_sha256": "1712a90504f65eb2d5396f19c329fa8f14c306258123ced46d5c76fc40df4fd6",
+          "step": 2304,
+          "strict": {
+            "novel-known": 16,
+            "novel-renamed": 7,
+            "shared-known": 24,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "5a715a794e40a8fad144c7523ba22fb65c575e290269d79d9be5c2c837530107"
+          ]
+        },
+        {
+          "applied_targets": 540672,
+          "score_receipt_sha256": "d6e0ed36be630dfb2416682165df02ca1452032fcb4c9e661b17422c18c6dd63",
+          "step": 2816,
+          "strict": {
+            "novel-known": 17,
+            "novel-renamed": 7,
+            "shared-known": 24,
+            "shared-renamed": 10
+          },
+          "weights_sha256": [
+            "1ee3d350c6f8463caa992de5d18b25545241e52cf1adbad16687f0365004d627"
+          ]
+        },
+        {
+          "applied_targets": 638976,
+          "score_receipt_sha256": "2504633aa37cab01808c664c84a6e243d90ace1067ce6e79aed8f29bcfb62d6e",
+          "step": 3328,
+          "strict": {
+            "novel-known": 16,
+            "novel-renamed": 4,
+            "shared-known": 24,
+            "shared-renamed": 7
+          },
+          "weights_sha256": [
+            "34bcfc73d10ea4893130469e7dd33334ea76ec266629765911eb61e54b09d3fd"
+          ]
+        },
+        {
+          "applied_targets": 737280,
+          "score_receipt_sha256": "8b9a0778f14029f98a518aa6c883552d45f6f90ac1237aab5a02621ec5a62b07",
+          "step": 3840,
+          "strict": {
+            "novel-known": 18,
+            "novel-renamed": 8,
+            "shared-known": 24,
+            "shared-renamed": 10
+          },
+          "weights_sha256": [
+            "bee70f856ff1ac393f93869d7e0d13c9c11ed0cd24edc43841d91e2db920480b"
+          ]
+        },
+        {
+          "applied_targets": 786432,
+          "score_receipt_sha256": "5ea80efb68766d38a1eee0bfef691875af2b07bba9a77b848c37d79a575c7513",
+          "step": 4096,
+          "strict": {
+            "novel-known": 17,
+            "novel-renamed": 8,
+            "shared-known": 24,
+            "shared-renamed": 10
+          },
+          "weights_sha256": [
+            "cfdc21ec7d8c1511b285951befc0d755ff5022d881e530bd80ac5b5944ea3079"
+          ]
+        }
+      ]
+    },
+    "79-89": {
+      "sustained": {
+        "confirmed_at_update": 1280,
+        "first_passing_interval_targets": [
+          49152,
+          147456
+        ],
+        "first_passing_interval_updates": [
+          256,
+          768
+        ]
+      },
+      "training": {
+        "completed_steps": 4096,
+        "completed_targets": 786432,
+        "end_to_end_seconds": 125.96930131403496,
+        "observed_at_utc": "2026-12-08T05:38:37.091+00:00"
+      },
+      "trajectory": [
+        {
+          "applied_targets": 0,
+          "score_receipt_sha256": "2c120d4224b21e835bc1d44f13afaa4a8bb70e88dbf4a39023d58b1e62bc7cc4",
+          "step": 0,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 0,
+            "shared-renamed": 0
+          },
+          "weights_sha256": [
+            "a6b8ba96a8464ca9911f526a4b734f4129cc7d87a936d990c861a20f8e247662"
+          ]
+        },
+        {
+          "applied_targets": 49152,
+          "score_receipt_sha256": "4c94f83e743ffbff6500d86bb5d4d4de13b7a6649848437837b6a3e54ed51369",
+          "step": 256,
+          "strict": {
+            "novel-known": 0,
+            "novel-renamed": 0,
+            "shared-known": 0,
+            "shared-renamed": 0
+          },
+          "weights_sha256": [
+            "c17d425eca0311895dcef1d11be3f8a7c9ba54a59ad7d5854993f361fecf8c5a"
+          ]
+        },
+        {
+          "applied_targets": 147456,
+          "score_receipt_sha256": "5793062a215d8700639d3fa5f515b740931ecb8d6625168f1f73d7bed44324e9",
+          "step": 768,
+          "strict": {
+            "novel-known": 14,
+            "novel-renamed": 5,
+            "shared-known": 22,
+            "shared-renamed": 7
+          },
+          "weights_sha256": [
+            "7b9aaf01a160452185e4a8b70ac015d056ce5c20632db6bafde0799ab8293479"
+          ]
+        },
+        {
+          "applied_targets": 245760,
+          "score_receipt_sha256": "ba5a0cb6d749d615d7a4bddc56905575c1707d4c1b7a2d3a695915f1ec387460",
+          "step": 1280,
+          "strict": {
+            "novel-known": 22,
+            "novel-renamed": 12,
+            "shared-known": 23,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "e0f7e1bdc1de23e9b390cd5e89f860a9c5455868ce6a1d46b49814fb3fb71438"
+          ]
+        },
+        {
+          "applied_targets": 344064,
+          "score_receipt_sha256": "3d8e5c34641b661d3684cda116044689b98f2615f7f0267a4cd3e217c239e798",
+          "step": 1792,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 12,
+            "shared-known": 24,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "0b1d7729f6865748d699a4dc72b7f8ddc0fdcc31f274ee46b469cea54af46420"
+          ]
+        },
+        {
+          "applied_targets": 442368,
+          "score_receipt_sha256": "463d9ef4713a18b0f15b83e1c2c754d0f29cb7904b1b6765c97d9d685d8cad5d",
+          "step": 2304,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 12,
+            "shared-known": 24,
+            "shared-renamed": 13
+          },
+          "weights_sha256": [
+            "f35052dd389b67c79a49731ab2ae1f57cebe5610339692c27064b29079c6b7ee"
+          ]
+        },
+        {
+          "applied_targets": 540672,
+          "score_receipt_sha256": "37a2399757979c36817145f017ef9b64cc9066eee88114fa986e8d797239588e",
+          "step": 2816,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 12,
+            "shared-known": 24,
+            "shared-renamed": 13
+          },
+          "weights_sha256": [
+            "2440f978271dfb05fd40ca9d2582a86bef70446b19bad76d984ddcd7d0cb6bb9"
+          ]
+        },
+        {
+          "applied_targets": 638976,
+          "score_receipt_sha256": "837f9b7b9d701b6efbe775193fe46e88072af30599d348c6ac3051ca7156a428",
+          "step": 3328,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 13,
+            "shared-known": 24,
+            "shared-renamed": 12
+          },
+          "weights_sha256": [
+            "4b9b21487cc94ee76463b2b7cf68aa9489dd7f0c9cced13a01b469cd13b418aa"
+          ]
+        },
+        {
+          "applied_targets": 737280,
+          "score_receipt_sha256": "94efcd470274552fdd7b365a33f091d25954062f2d4e03f1525374543a11bfac",
+          "step": 3840,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 14,
+            "shared-known": 24,
+            "shared-renamed": 13
+          },
+          "weights_sha256": [
+            "66674f9dc8ef3c4d9fb4d4714c8164b3828653aed80827b968c0cb87bc0f83d3"
+          ]
+        },
+        {
+          "applied_targets": 786432,
+          "score_receipt_sha256": "7cb7ac3786210166be7fcb4ba62d24995625138f539b976a7cdc53a523592e58",
+          "step": 4096,
+          "strict": {
+            "novel-known": 24,
+            "novel-renamed": 14,
+            "shared-known": 24,
+            "shared-renamed": 13
+          },
+          "weights_sha256": [
+            "1a79806867d51220ffd5e1e54c26372c261edf80b34a19ff2d3e60cd6658a873"
+          ]
+        }
+      ]
+    }
+  },
+  "qualification_scope": "exploratory crossed fixed four cells"
+}

@@ -1,0 +1,41 @@
+{
+  "answer_panel_sha256": "543344d1fc9696eef139773f617ca24542a6bea65fb22fc52963a7031b45848e",
+  "backend": "ROCm BF16 RX 7900 XTX",
+  "checkpoint_scoring": "native greedy first-line exact answer",
+  "data_sha256": "f688f6142c5496e1c23d89660c083f02ffc1cf17b1ea112c413f9bf79a8d2a0a",
+  "documents": 65536,
+  "initial_weights": {
+    "73": [
+      "6dd63eb5f9b6bd29009e79370d8aedd18288c9c2445cd83f5158276b86dc7dc3"
+    ],
+    "79": [
+      "a6b8ba96a8464ca9911f526a4b734f4129cc7d87a936d990c861a20f8e247662"
+    ]
+  },
+  "orders": {
+    "83": [
+      "dced6b49b1a17fb9e547f16019b23b06dba577fb12500bfdaa511dc9f84c204d",
+      "9e5739551644c12b0767d0cdaf27556de0da30ed99991ad275984f7d12926e5d"
+    ],
+    "89": [
+      "0fa0ad5663f52546d45b5a766a9b277a4a86a50f388b982a40c96240843737a4",
+      "efb3e66f2550eaae72251c46358d6db6e2d8f829178360e47df4ed2bdac89a91"
+    ]
+  },
+  "packed_arrays_sha256": {
+    "train.npy": "8cb1497ac81422ba92924b2ad4e07776dfb4802a2eacd3faba2035f24a4a3549",
+    "train_supervision.npy": "b230de359ee31d18e9604dca6bbb11f19c8963edfebafebc6f676bf56b304716",
+    "validation.npy": "83b4ba662ff8d18856e68d297510d68a660109e241b07d49bf01437143283290",
+    "validation_supervision.npy": "2851b8a35707465603ecee3253dbf2fe0a2188e3bd91cffe7430e04f7789ee2f"
+  },
+  "pair_map_sha256": "82dfc3697c01e49013a926057373691eca7b3a5af1f944843cbf6639c64f5577",
+  "panel_overlap": {
+    "exact_prompt_overlap_by_category": {},
+    "panel_cases": 192,
+    "unique_training_prompts": 65515
+  },
+  "tokenizer_sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0",
+  "train_commit": "f268047b10de2b367104e5b65bea006d3365592d",
+  "updates": 4096,
+  "validation_sha256": "b7710934a15427c85b35a7a8000a138beb27624333a84e6a62b327fe3fafec98"
+}

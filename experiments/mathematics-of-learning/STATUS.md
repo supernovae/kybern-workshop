@@ -1,16 +1,21 @@
 # Current research status
 
-## Active question: what changes the time to a learned capability?
+## Active question: does the initialization-by-order interaction repeat?
 
-The [modular-addition qualification](../modular-addition-qualification/RESULT.md)
-fit 117/117 seen cases but passed 0/13 strict held-out groups throughout.
-Do not cross initialization and order on that assay. Use the
-[already learned copy/binding regime](../darkmatter/capability-directed/iterator-state/README.md#whole-label-diversity-recognizing-a-value-is-not-the-same-as-emitting-it)
-to compare two fresh saved initializations crossed with two orders of the
-same prepared examples. Measure time to sustained exact generation on fresh
-programs and report recombined-label and renamed slices separately. This is
-a bounded pilot to validate measurement and surface leads, not a population
-claim. No DarkMatter change is justified yet.
+The [ROCm lookup pilot](../lookup-learning-order/RESULT.md) found a late
+crossing in one of four cells. At the same 786,432-target endpoint all
+four approached the familiar-format ceiling (2S24/24), but strict
+transfer to new label combinations ranged from 4/24 to 24/24. The effect
+of swapping the order reversed across the two starts on that slice.
+The [modular-addition assay](../modular-addition-qualification/RESULT.md)
+did not qualify and remains closed.
+
+A fresh, prompt-disjoint panel on the same weights reproduced both
+directions: 64-to-8 and 37-to-64 on recombined labels. This is evidence
+against an artifact confined to the old panel, not independence across
+training runs. The [next test](../lookup-learning-order/NEXT.md) is a
+bounded crossed confirmation with new starts and orders and a recipe
+another operator can rebuild. No DarkMatter change is justified yet.
 
 ## Closed assay history
 
