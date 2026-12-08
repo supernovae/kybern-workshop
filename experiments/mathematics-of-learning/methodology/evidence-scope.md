@@ -136,3 +136,5 @@ Nearby prior art distinguishes [counterfactual augmentation in
 training](https://iclr.cc/virtual_2020/poster_Sklgs0NFvr.html) from
 [contrast sets for evaluation](https://aclanthology.org/2020.findings-emnlp.117/).
 The exact ceilings here apply only to this lookup fixture.
+
+A separate training lane ran the [ordinary lookup qualification](ordinary-default-reserved.md) with prospectively held suffix families; it did not qualify for a rarity test.

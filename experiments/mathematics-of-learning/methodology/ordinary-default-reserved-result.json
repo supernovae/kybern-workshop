@@ -1,0 +1,536 @@
+{
+  "endpoint_receipt_recount": {
+    "group_correct_item_histogram": {
+      "different-prefix": {
+        "4": 3,
+        "6": 59,
+        "8": 66
+      },
+      "shared-prefix": {
+        "4": 2,
+        "5": 1,
+        "6": 53,
+        "7": 4,
+        "8": 68
+      }
+    },
+    "group_failure_modes": {
+      "different-prefix": {
+        "strict": 66,
+        "wrong_completions_only_off_list": 62
+      },
+      "shared-prefix": {
+        "all_completions_visible_but_wrong": 32,
+        "strict": 68,
+        "wrong_completions_only_off_list": 28
+      }
+    },
+    "item_counts": {
+      "all": {
+        "correct": 1797,
+        "crossed_correct_prefix": 64,
+        "offlist_correct_prefix_other_suffix": 123,
+        "other_visible": 64
+      },
+      "family:ij": {
+        "correct": 389,
+        "offlist_correct_prefix_other_suffix": 123
+      },
+      "family:kl": {
+        "correct": 512
+      },
+      "family:ou": {
+        "correct": 384,
+        "crossed_correct_prefix": 64,
+        "other_visible": 64
+      },
+      "family:vx": {
+        "correct": 512
+      },
+      "hint:L": {
+        "correct": 901,
+        "crossed_correct_prefix": 32,
+        "offlist_correct_prefix_other_suffix": 59,
+        "other_visible": 32
+      },
+      "hint:R": {
+        "correct": 896,
+        "crossed_correct_prefix": 32,
+        "offlist_correct_prefix_other_suffix": 64,
+        "other_visible": 32
+      },
+      "key:0": {
+        "correct": 453,
+        "crossed_correct_prefix": 16,
+        "offlist_correct_prefix_other_suffix": 27,
+        "other_visible": 16
+      },
+      "key:1": {
+        "correct": 447,
+        "crossed_correct_prefix": 16,
+        "offlist_correct_prefix_other_suffix": 33,
+        "other_visible": 16
+      },
+      "key:2": {
+        "correct": 447,
+        "crossed_correct_prefix": 16,
+        "offlist_correct_prefix_other_suffix": 33,
+        "other_visible": 16
+      },
+      "key:3": {
+        "correct": 450,
+        "crossed_correct_prefix": 16,
+        "offlist_correct_prefix_other_suffix": 30,
+        "other_visible": 16
+      },
+      "order:0": {
+        "correct": 955,
+        "crossed_correct_prefix": 32,
+        "offlist_correct_prefix_other_suffix": 37
+      },
+      "order:1": {
+        "correct": 842,
+        "crossed_correct_prefix": 32,
+        "offlist_correct_prefix_other_suffix": 86,
+        "other_visible": 64
+      }
+    },
+    "kind": "endpoint_native_greedy_recount",
+    "no_additional_forward": true,
+    "source_sha256": "ea0e83aa37c7a184dfb95f98d8670bac08e567526cc3fb9eaf5f5af13817b4ab"
+  },
+  "native_packing": {
+    "train": {
+      "answer_count_each": 64,
+      "distinct_answers": 64,
+      "fingerprint": "568951e5ad04c32a9a2572b649c146de5c5de2244ca17ea01bf8c2465de5db96",
+      "mask": "d8bea91b05ebb1cd4f4e8b095b56842829576bbad10ada72fc210982a531787d",
+      "packed_prefixes": 4096,
+      "rows": 4096,
+      "supervised_targets": 24576,
+      "targets_per_row": 6
+    },
+    "validation": {
+      "answer_count_each": 32,
+      "distinct_answers": 64,
+      "fingerprint": "aec426afb44db798e7a565884a9bd2527ca544c7bf819640f239c787545da7e3",
+      "mask": "68839a9a9e06f91252573f65a56149839c53616bd6accd0d96b6b630de811660",
+      "packed_prefixes": 2048,
+      "rows": 2048,
+      "supervised_targets": 12288,
+      "targets_per_row": 6
+    }
+  },
+  "qualification": {
+    "checkpoint_verification_sha256": {
+      "0": "7ec9be4442e8a8ec5c880974f525c39257a5fb68a59020e42870910422aaa26c",
+      "1024": "8eac5f59ef1312fd3bde1d9f1a43774869205a9f228d7d921f884fd9932fd321",
+      "1536": "ca583475ca2a8df0f3edd76c042b1fe0884558f36925f0371585573f2c641987",
+      "512": "b55146beef5a203080d4970321a52870d352fa8a412e451b56e786ad1d5f7ea5"
+    },
+    "independent_confirmation": false,
+    "lab_pin": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+    "model_config_sha256": "b42ca339a9fe3fc103b20e0973c11a37a6f922c1a246a510aa185162ef1c579e",
+    "native_pack_sha256": "1af6066f0b5ba9efcc205102703dadf48549de3b956538bfc721107ba81c8c1b",
+    "run_id": "ordinary-default-reserved-281-b70",
+    "schema_version": 1,
+    "single_start_gate": false,
+    "source_sha256": "beb796ccf8a09821386ba229863da43e1187526644d3b72ad518749094d0edf5",
+    "training_ended": "2026-12-08T23:15:18Z",
+    "training_started": "2026-12-08T23:14:32Z",
+    "trajectories": [
+      {
+        "checkpoint_sha256": "3c471e4b87f7a67a41c01941667d34cc6ecd8a64f0ab0577ae153d7275d0b1b0",
+        "panel_results": {
+          "different-prefix": {
+            "exact_items": 661,
+            "off_list": 363,
+            "per_key": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "sha256": "a1af06ce80a0619efe3f9747db72924640fe954d78c24a6a71caf6c1f37b99de",
+            "strict_groups": 32,
+            "worlds_all_strict": 8
+          },
+          "shared-prefix": {
+            "exact_items": 663,
+            "off_list": 165,
+            "per_key": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "sha256": "f1fc012e0ffbbe26e9a29e107e00276c07c730bb81edfec29c0c0585df4b7dac",
+            "strict_groups": 32,
+            "worlds_all_strict": 8
+          }
+        },
+        "per_key": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "step": 512,
+        "strict_groups": 64,
+        "targets_applied": 98304
+      },
+      {
+        "checkpoint_sha256": "ae6229238fdae35b6e902a810df31b3d71bc814aaf6cb86894f3cc469cacd371",
+        "panel_results": {
+          "different-prefix": {
+            "exact_items": 767,
+            "off_list": 257,
+            "per_key": [
+              8,
+              7,
+              8,
+              8
+            ],
+            "sha256": "7bad365dad05c6674afad66a10b9753f7b7a053b737ce362d711e8293919d54a",
+            "strict_groups": 31,
+            "worlds_all_strict": 7
+          },
+          "shared-prefix": {
+            "exact_items": 768,
+            "off_list": 256,
+            "per_key": [
+              8,
+              8,
+              8,
+              8
+            ],
+            "sha256": "583cae040ac1bebad0ddb6ecb1badf234854d03d2b3d4b69ca1c7425e0aac180",
+            "strict_groups": 32,
+            "worlds_all_strict": 8
+          }
+        },
+        "per_key": [
+          16,
+          15,
+          16,
+          16
+        ],
+        "step": 1024,
+        "strict_groups": 63,
+        "targets_applied": 196608
+      },
+      {
+        "checkpoint_sha256": "cdf6ec05e2dd8224a070a1641c263777eb2600b47f47050005448ff29e11b22b",
+        "panel_results": {
+          "different-prefix": {
+            "exact_items": 894,
+            "off_list": 130,
+            "per_key": [
+              17,
+              17,
+              16,
+              16
+            ],
+            "sha256": "84905625f57d34eb34867999ffb366f25495877000c8487cc49453d87f652ff3",
+            "strict_groups": 66,
+            "worlds_all_strict": 16
+          },
+          "shared-prefix": {
+            "exact_items": 903,
+            "off_list": 57,
+            "per_key": [
+              17,
+              17,
+              17,
+              17
+            ],
+            "sha256": "dd942e92d4a50bc4a6cea4cbf7a56b73a3058c1a47333f64cfcbe21ac0d1e6d2",
+            "strict_groups": 68,
+            "worlds_all_strict": 17
+          }
+        },
+        "per_key": [
+          34,
+          34,
+          33,
+          33
+        ],
+        "step": 1536,
+        "strict_groups": 134,
+        "targets_applied": 294912
+      }
+    ]
+  },
+  "schema_version": 1,
+  "source_audit": {
+    "eval_sham_each_one_token": true,
+    "fresh_suffix_alphabet": "ijklouvx",
+    "gate": {
+      "min_per_stratum": 116,
+      "min_per_tag_pair": 52,
+      "total_min": 232
+    },
+    "held_exact_oracle_accuracy": 1.0,
+    "held_exact_oracle_strict_groups": 256,
+    "held_fams": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "held_no_tag_or_order_accuracy_ceiling": 0.5,
+    "held_no_tag_or_order_strict_ceiling": 0,
+    "holdout_worlds_per_stratum": 32,
+    "labels": 64,
+    "lexical_answer_tokens": 5,
+    "original_cross_suffix_full_balance_preserved": false,
+    "original_pairing_preserved": false,
+    "planned_steps": [
+      0,
+      512,
+      1024,
+      1536
+    ],
+    "planned_supervised_targets": 294912,
+    "prefix_tokens": 31,
+    "schema_version": 1,
+    "seed": 281,
+    "sha256": {
+      "design.py": "6e6e3e38cf9101764973a62788ce1f12dde1a43306cf23c48a8d3c99ebafe1e3",
+      "different-prefix.json": "446bb639ae5ce7c40637760ac15df140f81cdf94307f51ca539382325fa1516c",
+      "groups.json": "5addc24c7645b86c0ec9a16b65e5b156e340736135e545301cc2f42c54572dd6",
+      "shared-prefix.json": "d400d54131fe63ce2ab29d4ded7aa5d06969dcf3625f1668ee05727b4e54e236",
+      "train.jsonl": "93776955d8488fef8a5f2b4051f01cec41a01ae41419210bf9e4339e1787a322",
+      "validation.jsonl": "fbaa12e2c39df801f5aca1d1beeff5deb11a0bc52ee9d1d6a8e1cc1b99fd1f79"
+    },
+    "source_only_before_any_model_reads": true,
+    "tokenizer_sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0",
+    "train_families": [
+      {
+        "count": 5,
+        "suffix_indices": [
+          0,
+          3
+        ]
+      },
+      {
+        "count": 6,
+        "suffix_indices": [
+          0,
+          4
+        ]
+      },
+      {
+        "count": 7,
+        "suffix_indices": [
+          0,
+          5
+        ]
+      },
+      {
+        "count": 9,
+        "suffix_indices": [
+          0,
+          6
+        ]
+      },
+      {
+        "count": 5,
+        "suffix_indices": [
+          0,
+          7
+        ]
+      },
+      {
+        "count": 1,
+        "suffix_indices": [
+          1,
+          1
+        ]
+      },
+      {
+        "count": 9,
+        "suffix_indices": [
+          1,
+          2
+        ]
+      },
+      {
+        "count": 4,
+        "suffix_indices": [
+          1,
+          4
+        ]
+      },
+      {
+        "count": 5,
+        "suffix_indices": [
+          1,
+          5
+        ]
+      },
+      {
+        "count": 8,
+        "suffix_indices": [
+          1,
+          6
+        ]
+      },
+      {
+        "count": 4,
+        "suffix_indices": [
+          1,
+          7
+        ]
+      },
+      {
+        "count": 1,
+        "suffix_indices": [
+          2,
+          2
+        ]
+      },
+      {
+        "count": 8,
+        "suffix_indices": [
+          2,
+          4
+        ]
+      },
+      {
+        "count": 5,
+        "suffix_indices": [
+          2,
+          5
+        ]
+      },
+      {
+        "count": 3,
+        "suffix_indices": [
+          2,
+          6
+        ]
+      },
+      {
+        "count": 5,
+        "suffix_indices": [
+          2,
+          7
+        ]
+      },
+      {
+        "count": 3,
+        "suffix_indices": [
+          3,
+          3
+        ]
+      },
+      {
+        "count": 2,
+        "suffix_indices": [
+          3,
+          4
+        ]
+      },
+      {
+        "count": 7,
+        "suffix_indices": [
+          3,
+          5
+        ]
+      },
+      {
+        "count": 4,
+        "suffix_indices": [
+          3,
+          6
+        ]
+      },
+      {
+        "count": 8,
+        "suffix_indices": [
+          3,
+          7
+        ]
+      },
+      {
+        "count": 2,
+        "suffix_indices": [
+          4,
+          4
+        ]
+      },
+      {
+        "count": 8,
+        "suffix_indices": [
+          4,
+          7
+        ]
+      },
+      {
+        "count": 1,
+        "suffix_indices": [
+          5,
+          5
+        ]
+      },
+      {
+        "count": 6,
+        "suffix_indices": [
+          5,
+          6
+        ]
+      },
+      {
+        "count": 1,
+        "suffix_indices": [
+          6,
+          6
+        ]
+      },
+      {
+        "count": 1,
+        "suffix_indices": [
+          7,
+          7
+        ]
+      }
+    ],
+    "train_sham_each_one_token": true,
+    "train_worlds": 128,
+    "training_rows": 4096,
+    "validation_fams": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "validation_rows": 2048,
+    "validation_worlds": 64
+  },
+  "training_device": "single Intel Arc Pro B70 (XPU BF16)"
+}
