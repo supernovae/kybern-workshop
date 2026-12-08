@@ -26,7 +26,8 @@ Use Model Lab at public commit
 [`6b488cb`](https://github.com/supernovae/model-lab/tree/6b488cbdbc7796ed57d0d386e35608e60de0acbe)
 and its documented XPU profile. Profile provisioning is local; no special
 paths, model weights, or external training data are required by the recipe.
-Run from this directory in a fresh work tree:
+Run from the capacity-acquisition directory in a
+[frozen replay worktree](REPLAY.md):
 
 ```bash
 python3 generate.py

@@ -18,7 +18,8 @@ Native aggregate accuracy is a separate diagnostic, not the primary.
 
 ## Exact execution
 
-Follow [the matched wording setup](WORDING.md#reproduce) through
+Use a [frozen replay worktree](REPLAY.md) and follow
+[the matched wording setup](WORDING.md#reproduce) through
 `python3 generate-wording.py`. Run the same native public Model Lab
 revision and profile. To prepare without retraining seed 43, run:
 

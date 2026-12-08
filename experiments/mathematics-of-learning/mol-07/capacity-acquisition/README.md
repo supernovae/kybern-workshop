@@ -25,7 +25,9 @@ and passed native data preparation. The repetition arm of the [matched wording s
 the baseline on that public revision. Its weight shards were byte-identical
 at updates 0, 256, 512 and 1,024, and all three nonzero checkpoints had
 identical per-item development scores. [Replay receipt](results/public-b70-replay.json).
-A B70 replay requires a local XPU runtime alias. From a fresh checkout of this directory:
+A B70 replay requires a local XPU runtime alias. First open a separate
+[frozen replay worktree](REPLAY.md), then run the commands from its
+capacity-acquisition directory:
 
 ```bash
 python3 generate.py
