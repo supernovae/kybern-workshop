@@ -26,6 +26,8 @@ For cross-domain claims, first render the **same executable underlying rule, evi
 
 The current list-lookup assay measures in-context retrieval and transfer to held-out values and names. Its exact training-item score is a fit control, and its unfamiliar syntax slice does not establish multi-step composition. Use the existing [single-operator versus composition study](../darkmatter/capability-directed/iterator-state/README.md#standard-library-composition-emitted-versus-consumed-counts) as a warning: high count scores coexisted with weak next-value primitives, so its low strict composition score did not isolate a composition limit.
 
+When the question is about weak but known source structure, add the optional [dynamic-range readout](methodology/learning-dynamic-range.md): record independent exposure and conditional evidence strength separately, then compare held-out recovery, retention and native use. Do not add a measurement just to fill fields.
+
 ## After the run
 
 Record the actual protocol, run IDs, receipt links and digests; include failures, exclusions, skipped comparisons and actual resource costs. Report raw denominators, not just percentages. Distinguish proof, measurement and explanation. Say what generalization was not tested.

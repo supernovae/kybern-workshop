@@ -27,3 +27,4 @@ Use the [experiment card](EXPERIMENT-CARD.md) to design a comparison, [LEARNINGS
 ## Methodology candidates
 
 - [Learning Collider: Statistical Ensembles of Learning Dynamics](methodology/learning-collider.md): calibrate small, independent training populations to test whether early signatures predict capability acquisition at matched compute. This is a cross-stage method, not a new execution queue.
+- [Deep Well: learning dynamic range](methodology/learning-dynamic-range.md): distinguish precision, weak source evidence, retention and access in existing experiments. This is a measurement lens, not another stage.

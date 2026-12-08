@@ -16,6 +16,8 @@ Conventional scaling is both a competing explanation and a reference. An improve
 | **T6. Joint cognitive systems** | Test whether shared textual, symbolic, geometric, graphical or executable representations of goals, dependencies and uncertainty reduce human corrections, coordination and unintended effects. This need not involve training a model. |
 | **T7. Computational amortization** | Determine when repeated reasoning should become a portable rule, tool, database, learned representation or hybrid. Count human and computational cost over its lifetime, including verification, repair and reuse under change. The goal includes more human agency and less repeated work. |
 
+[Deep Well](methodology/learning-dynamic-range.md) connects T2–T4 and T7: when weak source relationships are present, measure what is acquired, retained and usable before proposing a different representation. It does not add a stage or change the active question.
+
 ## How evidence changes the program
 
 Before running anything, name the live uncertainty, competing explanations, what existing evidence or mathematics can settle, the cheapest discriminating test, and which decision changes under each outcome. Separate proof, measurement, mechanistic interpretation and conjecture. State assumptions, test counterexamples and reserve fresh evaluations for confirmation. Match tokens, compute, model capacity and wall time where relevant; include preparation, evaluation and serving costs when they change the decision. Micro-model effects need independent confirmation before they inform a foundation model.

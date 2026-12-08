@@ -1,28 +1,29 @@
 # Current research status
 
-## Active question: did grouping change task-aligned gradient variability?
+## Active decision: stop the lookup optimizer-proxy branch
 
 The [batch-grouping pilot](../lookup-batch-grouping/RESULT.md) found
 earlier and lasting learning on the selected assay. On the two starts
 where both arms qualified, grouping raised novel accuracy by +30/+36
 on the primary panel and +23/+38 on the secondary. At start 79 the
-interleaved arm failed familiar lookup. The frozen gate therefore
-failed; do not promote the grouping recipe or run a scale sweep.
+interleaved arm failed familiar lookup. The recipe is not promoted.
 
-A bounded, read-only diagnostic can distinguish a change in variance
-along a fixed held-out task direction from an average-gradient change
-(which should be absent at fixed weights with equal row and token
-weights). Use preselected full matched windows, the same frozen
-weights, raw unclipped gradients and a separate matched sham. The
-intervention must first reproduce the mean; a computed dispersion
-difference alone is not an AdamW mechanism. If the assay cannot be
-calibrated, or if sham and task respond comparably, stop this
-mechanism branch. No new optimizer, training population, or norm
-search is justified by the pilot.
+The [frozen-weight diagnostic](../lookup-batch-grouping/PROJECTION.md)
+verified equal window means. Variability along the lookup direction
+did not fall more than matched sham directions at step zero.
+Do not turn this into an AdamW mechanism or run another schedule,
+optimizer or norm sweep on this evidence. Retain the demonstrated
+chronology and grouping effects separately.
 
-The [displacement confirmation](../lookup-order-confirmation/DISPLACEMENT-RESULT.md)
-closed that earlier predictor. Retain the measured chronology effects
-without treating them as a universal training schedule.
+Use the [Deep Well lens](methodology/learning-dynamic-range.md) when an
+existing qualified study can separate a weak relationship that is
+present from one that is absent. The source audit ruled out using the
+current novel-offset metric for low prevalence. Before adding another
+neural branch, require a known source with rare reliable and common
+noisy relationships that are independently adjustable, a standard
+training baseline that learns the common control, and a held-out
+readout that separates recovery from open use. No architecture change
+or training run is implied by adding the measurement distinctions.
 
 ## Earlier lookup and predicate results
 

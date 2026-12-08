@@ -53,3 +53,5 @@ of co-membership. It does not recommend a DarkMatter data policy.
 
 [Machine-readable trajectories, control scores and provenance](result.json) ·
 [Frozen pilot](README.md) · [Reproduce](REPRODUCE.md).
+
+[Follow-up: matched raw gradients and sham check](PROJECTION.md).

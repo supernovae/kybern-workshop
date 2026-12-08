@@ -99,6 +99,12 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   Keep the qualified transfer evidence; merely regrouping a fixed
   corpus is not adding observations.
   [Grouping pilot](../lookup-batch-grouping/RESULT.md).
+- **Grouping's step-zero gradient effect was not task-specific.**
+  The raw means matched the same full-window gradient; the projected
+  variability fell more on a sham than on the held-out task in both
+  starts. This does not explain the earlier learning difference. The
+  source audit also showed the novel offsets were absent, not rare.
+  [Diagnostic and source audit](../lookup-batch-grouping/PROJECTION.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96
