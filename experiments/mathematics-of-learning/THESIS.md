@@ -18,6 +18,8 @@ Conventional scaling is both a competing explanation and a reference. An improve
 
 [Deep Well](methodology/learning-dynamic-range.md) connects T2–T4 and T7: when weak source relationships are present, measure what is acquired, retained and usable before proposing a different representation. It does not add a stage or change the active question.
 
+[Adaptation Spectroscopy](methodology/adaptation-spectroscopy.md) connects T1–T3 and T5: with a frozen model and a declared new relationship, measure what change would reach it while preserving behavior that should stay put.
+
 ## How evidence changes the program
 
 Before running anything, name the live uncertainty, competing explanations, what existing evidence or mathematics can settle, the cheapest discriminating test, and which decision changes under each outcome. Separate proof, measurement, mechanistic interpretation and conjecture. State assumptions, test counterexamples and reserve fresh evaluations for confirmation. Match tokens, compute, model capacity and wall time where relevant; include preparation, evaluation and serving costs when they change the decision. Micro-model effects need independent confirmation before they inform a foundation model.

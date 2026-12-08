@@ -72,3 +72,7 @@ computation on task-specific evidence gaps and user corrections, not a
 global classification of a person's expertise. Reuse a verified solution
 when it beats rebuilding at equal usefulness and lifetime cost. This is
 a linked question, not a new execution queue.
+
+[Adaptation Spectroscopy](adaptation-spectroscopy.md) poses the inverse
+problem: given a relationship to add, predict the cost and disturbance
+of incorporating it before running the adaptation.
