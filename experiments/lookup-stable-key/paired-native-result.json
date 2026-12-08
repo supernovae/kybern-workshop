@@ -1,0 +1,535 @@
+{
+  "fitted_neural_probe_run": false,
+  "model_lab_commit": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+  "native_runs": [
+    {
+      "checkpoint_sha256": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+      "full_native": {
+        "by_held_suffix_family": {
+          "mr": {
+            "crosses": 64,
+            "positive_crosses": 64,
+            "strict_native_crosses": 64
+          },
+          "mt": {
+            "crosses": 48,
+            "positive_crosses": 48,
+            "strict_native_crosses": 48
+          },
+          "ns": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 56
+          },
+          "nw": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 56
+          },
+          "pr": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 56
+          },
+          "pt": {
+            "crosses": 48,
+            "positive_crosses": 48,
+            "strict_native_crosses": 48
+          },
+          "qs": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 56
+          },
+          "qw": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 56
+          },
+          "rw": {
+            "crosses": 48,
+            "positive_crosses": 48,
+            "strict_native_crosses": 48
+          }
+        },
+        "cross_margin_quantiles": [
+          14.633640599250802,
+          15.49456948637963,
+          15.865403759479523,
+          16.03019798398018,
+          16.225785064697266
+        ],
+        "crosses": 488,
+        "positive_crosses": 488,
+        "positive_worlds": 61,
+        "strict_native_crosses": 488,
+        "strict_native_pairs_by_orientation": [
+          488,
+          488
+        ],
+        "strict_native_worlds": 61,
+        "ties": 0,
+        "worlds": 61
+      },
+      "held_panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+      "parity": {
+        "default_native_choice_disagreements": 0,
+        "default_native_max_score_delta": 0.007288360595703036,
+        "distinct_prompt_lengths": 1,
+        "hidden_projection_max_absolute_logit_error": 0.0,
+        "native_fp32_max_score_error": 0.0,
+        "native_ranking_rows_checked": 18
+      },
+      "protocol_sha256": "48e75be189dfc8405ce4a274a1b17668b4ea8231ae0d9cb4ad64adc8a40cbeea",
+      "pytorch": "2.15.0+rocm10.0",
+      "run": "balanced-key-283",
+      "runtime": "CPU FP32",
+      "script_sha256": "29d6f194cc20af198487306a3dce2f3de23357c4046b5eb951df67c9fb3f2621",
+      "seconds": 13.505312660010532,
+      "suffix_token": {
+        "by_held_suffix_family": {
+          "mr": {
+            "crosses": 64,
+            "positive_crosses": 64,
+            "strict_native_crosses": 64
+          },
+          "mt": {
+            "crosses": 48,
+            "positive_crosses": 48,
+            "strict_native_crosses": 48
+          },
+          "ns": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 56
+          },
+          "nw": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 56
+          },
+          "pr": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 56
+          },
+          "pt": {
+            "crosses": 48,
+            "positive_crosses": 48,
+            "strict_native_crosses": 48
+          },
+          "qs": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 56
+          },
+          "qw": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 56
+          },
+          "rw": {
+            "crosses": 48,
+            "positive_crosses": 48,
+            "strict_native_crosses": 48
+          }
+        },
+        "cross_margin_quantiles": [
+          73.16820502281189,
+          77.47284984588623,
+          79.32701873779297,
+          80.15098881721497,
+          81.1289234161377
+        ],
+        "crosses": 488,
+        "positive_crosses": 488,
+        "positive_worlds": 61,
+        "strict_native_crosses": 488,
+        "strict_native_pairs_by_orientation": [
+          488,
+          488
+        ],
+        "strict_native_worlds": 61,
+        "ties": 0,
+        "worlds": 61
+      }
+    },
+    {
+      "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+      "full_native": {
+        "by_held_suffix_family": {
+          "mr": {
+            "crosses": 64,
+            "positive_crosses": 64,
+            "strict_native_crosses": 0
+          },
+          "mt": {
+            "crosses": 48,
+            "positive_crosses": 41,
+            "strict_native_crosses": 0
+          },
+          "ns": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 0
+          },
+          "nw": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 12
+          },
+          "pr": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 0
+          },
+          "pt": {
+            "crosses": 48,
+            "positive_crosses": 48,
+            "strict_native_crosses": 0
+          },
+          "qs": {
+            "crosses": 56,
+            "positive_crosses": 32,
+            "strict_native_crosses": 0
+          },
+          "qw": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 20
+          },
+          "rw": {
+            "crosses": 48,
+            "positive_crosses": 48,
+            "strict_native_crosses": 8
+          }
+        },
+        "cross_margin_quantiles": [
+          -0.36760782476048925,
+          0.6925152210936858,
+          1.3565998540477264,
+          2.3845798437115944,
+          4.955425024381657
+        ],
+        "crosses": 488,
+        "positive_crosses": 457,
+        "positive_worlds": 57,
+        "strict_native_crosses": 40,
+        "strict_native_pairs_by_orientation": [
+          152,
+          139
+        ],
+        "strict_native_worlds": 4,
+        "ties": 0,
+        "worlds": 61
+      },
+      "held_panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+      "parity": {
+        "default_native_choice_disagreements": 0,
+        "default_native_max_score_delta": 0.016078394656688033,
+        "distinct_prompt_lengths": 1,
+        "hidden_projection_max_absolute_logit_error": 0.0,
+        "native_fp32_max_score_error": 0.0,
+        "native_ranking_rows_checked": 18
+      },
+      "protocol_sha256": "48e75be189dfc8405ce4a274a1b17668b4ea8231ae0d9cb4ad64adc8a40cbeea",
+      "pytorch": "2.15.0+rocm10.0",
+      "run": "balanced-key-281",
+      "runtime": "CPU FP32",
+      "script_sha256": "29d6f194cc20af198487306a3dce2f3de23357c4046b5eb951df67c9fb3f2621",
+      "seconds": 12.974797372997273,
+      "suffix_token": {
+        "by_held_suffix_family": {
+          "mr": {
+            "crosses": 64,
+            "positive_crosses": 64,
+            "strict_native_crosses": 0
+          },
+          "mt": {
+            "crosses": 48,
+            "positive_crosses": 41,
+            "strict_native_crosses": 0
+          },
+          "ns": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 0
+          },
+          "nw": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 12
+          },
+          "pr": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 0
+          },
+          "pt": {
+            "crosses": 48,
+            "positive_crosses": 48,
+            "strict_native_crosses": 0
+          },
+          "qs": {
+            "crosses": 56,
+            "positive_crosses": 32,
+            "strict_native_crosses": 0
+          },
+          "qw": {
+            "crosses": 56,
+            "positive_crosses": 56,
+            "strict_native_crosses": 20
+          },
+          "rw": {
+            "crosses": 48,
+            "positive_crosses": 48,
+            "strict_native_crosses": 8
+          }
+        },
+        "cross_margin_quantiles": [
+          -1.8380396664142609,
+          3.4625774025917053,
+          6.782997280359268,
+          11.922899335622787,
+          24.777125597000122
+        ],
+        "crosses": 488,
+        "positive_crosses": 457,
+        "positive_worlds": 57,
+        "strict_native_crosses": 40,
+        "strict_native_pairs_by_orientation": [
+          152,
+          139
+        ],
+        "strict_native_worlds": 4,
+        "ties": 0,
+        "worlds": 61
+      }
+    }
+  ],
+  "schema_version": 1,
+  "signed_fixture": {
+    "fit_incidence_rank": 7,
+    "fixed_shortcuts": {
+      "additive": {
+        "correct": 0,
+        "count": 488,
+        "family_counts": {
+          "mr": [
+            0,
+            64
+          ],
+          "mt": [
+            0,
+            48
+          ],
+          "ns": [
+            0,
+            56
+          ],
+          "nw": [
+            0,
+            56
+          ],
+          "pr": [
+            0,
+            56
+          ],
+          "pt": [
+            0,
+            48
+          ],
+          "qs": [
+            0,
+            56
+          ],
+          "qw": [
+            0,
+            56
+          ],
+          "rw": [
+            0,
+            48
+          ]
+        },
+        "ties": 488,
+        "worlds": 61,
+        "worlds_correct": 0
+      },
+      "candidate_only": {
+        "correct": 0,
+        "count": 488,
+        "family_counts": {
+          "mr": [
+            0,
+            64
+          ],
+          "mt": [
+            0,
+            48
+          ],
+          "ns": [
+            0,
+            56
+          ],
+          "nw": [
+            0,
+            56
+          ],
+          "pr": [
+            0,
+            56
+          ],
+          "pt": [
+            0,
+            48
+          ],
+          "qs": [
+            0,
+            56
+          ],
+          "qw": [
+            0,
+            56
+          ],
+          "rw": [
+            0,
+            48
+          ]
+        },
+        "ties": 488,
+        "worlds": 61,
+        "worlds_correct": 0
+      },
+      "tag_only": {
+        "correct": 0,
+        "count": 488,
+        "family_counts": {
+          "mr": [
+            0,
+            64
+          ],
+          "mt": [
+            0,
+            48
+          ],
+          "ns": [
+            0,
+            56
+          ],
+          "nw": [
+            0,
+            56
+          ],
+          "pr": [
+            0,
+            56
+          ],
+          "pt": [
+            0,
+            48
+          ],
+          "qs": [
+            0,
+            56
+          ],
+          "qw": [
+            0,
+            56
+          ],
+          "rw": [
+            0,
+            48
+          ]
+        },
+        "ties": 488,
+        "worlds": 61,
+        "worlds_correct": 0
+      }
+    },
+    "fixture_shuffle_counts": [
+      56,
+      216,
+      208,
+      384,
+      488,
+      160,
+      384,
+      432,
+      488,
+      264,
+      488,
+      224,
+      152,
+      280,
+      224,
+      272,
+      208,
+      64,
+      208,
+      48,
+      152,
+      440,
+      208,
+      208,
+      432,
+      0,
+      320,
+      312,
+      168,
+      224,
+      384,
+      488
+    ],
+    "positive": {
+      "correct": 488,
+      "count": 488,
+      "family_counts": {
+        "mr": [
+          64,
+          64
+        ],
+        "mt": [
+          48,
+          48
+        ],
+        "ns": [
+          56,
+          56
+        ],
+        "nw": [
+          56,
+          56
+        ],
+        "pr": [
+          56,
+          56
+        ],
+        "pt": [
+          48,
+          48
+        ],
+        "qs": [
+          56,
+          56
+        ],
+        "qw": [
+          56,
+          56
+        ],
+        "rw": [
+          48,
+          48
+        ]
+      },
+      "ties": 0,
+      "worlds": 61,
+      "worlds_correct": 61
+    },
+    "qualified": false,
+    "ridge_penalty": 4.8
+  },
+  "signed_fixture_protocol_sha256": "d1150d17ae14e595f6c8d736ce56886858805e93b14e9e2ce01e2505967604ed",
+  "signed_fixture_script_sha256": "d3723c51ddad89271abd59e72c87f6e56ed594406298f34815731d26a9543652",
+  "trained_this_round": false
+}

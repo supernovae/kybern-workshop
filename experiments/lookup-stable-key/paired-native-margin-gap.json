@@ -1,0 +1,1317 @@
+{
+  "model_lab_commit": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+  "order_bins": [
+    "no_correct_movement_beyond_tolerance",
+    "correct_movement_but_not_both_correct",
+    "strict_both_tags_correct"
+  ],
+  "replayed": [
+    {
+      "applied_targets": 196608,
+      "checkpoint_sha256": "931e2970dc1a03845b25d191d568ec79d8f003f38e5fd80ee66758c1c069ea37",
+      "held_panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+      "margin_diagnostic": {
+        "epsilon_nats": 1e-06,
+        "families": {
+          "mr": {
+            "all_crosses_both_directed": 0,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 64,
+            "crosses": 64,
+            "mean_d_nats_by_order": [
+              -0.29091429940486935,
+              0.3059106509917569
+            ],
+            "median_abs_b_nats_by_order": [
+              1.132811316686184,
+              1.2028042668489434
+            ],
+            "median_d_nats_by_order": [
+              -0.41317317087887206,
+              0.39350811403583064
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                32,
+                24
+              ],
+              [
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 0,
+            "positive_crosses_one_directed": 33,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 8,
+            "worlds_with_both_always_directed": 0
+          },
+          "mt": {
+            "all_crosses_both_directed": 0,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 48,
+            "crosses": 48,
+            "mean_d_nats_by_order": [
+              -0.0763604219904939,
+              0.03257407888770749
+            ],
+            "median_abs_b_nats_by_order": [
+              0.9222258252672872,
+              1.0950326597363982
+            ],
+            "median_d_nats_by_order": [
+              -0.21339472291438139,
+              0.22310512380804537
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                40,
+                0
+              ],
+              [
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 0,
+            "positive_crosses_one_directed": 23,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 6,
+            "worlds_with_both_always_directed": 0
+          },
+          "ns": {
+            "all_crosses_both_directed": 32,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 24,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              0.5467221617254324,
+              0.028674703290308173
+            ],
+            "median_abs_b_nats_by_order": [
+              0.5422290776860108,
+              1.6847803265105084
+            ],
+            "median_d_nats_by_order": [
+              0.6666614303828965,
+              0.023922425441560424
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                8,
+                8,
+                0
+              ],
+              [
+                16,
+                24,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 32,
+            "positive_crosses_one_directed": 24,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 4
+          },
+          "nw": {
+            "all_crosses_both_directed": 32,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 24,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              0.7577769598198155,
+              -0.03234865433188603
+            ],
+            "median_abs_b_nats_by_order": [
+              0.6674264243223433,
+              0.28630944010794795
+            ],
+            "median_d_nats_by_order": [
+              0.7316158914020662,
+              0.1255044968798984
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                8,
+                0
+              ],
+              [
+                0,
+                0,
+                16
+              ],
+              [
+                16,
+                16,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 32,
+            "positive_crosses_one_directed": 24,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 4
+          },
+          "pr": {
+            "all_crosses_both_directed": 0,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 56,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              0.5476954272896585,
+              -0.526521874041731
+            ],
+            "median_abs_b_nats_by_order": [
+              0.22984340547677673,
+              0.3925901029951774
+            ],
+            "median_d_nats_by_order": [
+              0.33228893503569457,
+              -0.3212847821414243
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                8,
+                0
+              ],
+              [
+                16,
+                0,
+                0
+              ],
+              [
+                32,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 0,
+            "positive_crosses_one_directed": 30,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 0
+          },
+          "pt": {
+            "all_crosses_both_directed": 4,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 44,
+            "crosses": 48,
+            "mean_d_nats_by_order": [
+              0.11430089397334388,
+              -0.10194536507967582
+            ],
+            "median_abs_b_nats_by_order": [
+              1.0534638171670623,
+              1.226979196554589
+            ],
+            "median_d_nats_by_order": [
+              0.13198915429532004,
+              -0.14937151661135883
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                12,
+                0
+              ],
+              [
+                32,
+                4,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 4,
+            "positive_crosses_one_directed": 20,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 6,
+            "worlds_with_both_always_directed": 0
+          },
+          "qs": {
+            "all_crosses_both_directed": 0,
+            "all_crosses_neither_directed": 8,
+            "all_crosses_one_directed": 48,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              0.05184733320266527,
+              -0.11866848718568528
+            ],
+            "median_abs_b_nats_by_order": [
+              1.7329451475826771,
+              1.6400171973274609
+            ],
+            "median_d_nats_by_order": [
+              0.12028058448315737,
+              -0.1900597945203117
+            ],
+            "order_by_order_bins": [
+              [
+                8,
+                16,
+                0
+              ],
+              [
+                32,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 0,
+            "positive_crosses_one_directed": 24,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 0
+          },
+          "qw": {
+            "all_crosses_both_directed": 35,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 21,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              0.6760634286619116,
+              -0.02977018431401462
+            ],
+            "median_abs_b_nats_by_order": [
+              0.3910619842118422,
+              0.6235865683529709
+            ],
+            "median_d_nats_by_order": [
+              0.7479879719087876,
+              0.009131841361477183
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                8,
+                0
+              ],
+              [
+                21,
+                27,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 35,
+            "positive_crosses_one_directed": 21,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 4
+          },
+          "rw": {
+            "all_crosses_both_directed": 38,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 10,
+            "crosses": 48,
+            "mean_d_nats_by_order": [
+              0.13666963162765644,
+              0.3981183436950782
+            ],
+            "median_abs_b_nats_by_order": [
+              1.7524091609459673,
+              0.9245695179036146
+            ],
+            "median_d_nats_by_order": [
+              0.17958140365658445,
+              0.49232053989517227
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                22,
+                16
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 38,
+            "positive_crosses_one_directed": 10,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 6,
+            "worlds_with_both_always_directed": 4
+          }
+        },
+        "overall": {
+          "all_crosses_both_directed": 141,
+          "all_crosses_neither_directed": 8,
+          "all_crosses_one_directed": 339,
+          "crosses": 488,
+          "mean_d_nats_by_order": [
+            0.2750997278904994,
+            -0.0054208839857106
+          ],
+          "median_abs_b_nats_by_order": [
+            0.8834986237174918,
+            0.7638629657219781
+          ],
+          "median_d_nats_by_order": [
+            0.2005691255121291,
+            0.05363854364277357
+          ],
+          "order_by_order_bins": [
+            [
+              8,
+              126,
+              24
+            ],
+            [
+              104,
+              42,
+              32
+            ],
+            [
+              85,
+              67,
+              0
+            ]
+          ],
+          "positive_crosses_both_directed": 141,
+          "positive_crosses_one_directed": 209,
+          "positive_crosses_zero_directed": 0,
+          "strict_both_orders": 0,
+          "worlds": 61,
+          "worlds_with_both_always_directed": 16
+        }
+      },
+      "parity": {
+        "default_native_choice_disagreements": 0,
+        "default_native_max_score_delta": 0.007489945670112963,
+        "distinct_prompt_lengths": 1,
+        "hidden_projection_max_absolute_logit_error": 0.0,
+        "native_fp32_max_score_error": 0.0,
+        "native_ranking_rows_checked": 18
+      },
+      "protocol_sha256": "ebd739b22c5f38e5ee67e3e8898d78fd2c0545dc38a99abf47a15a77a486153b",
+      "pytorch": "2.15.0+rocm10.0",
+      "run": "balanced-key-281",
+      "runtime": "CPU FP32",
+      "script_sha256": "a1f5501986b6507d5399450c37d2c03828bd9f227425fe7f3d12d48c784668b3",
+      "seconds": 18.844698948960286,
+      "step": 1024
+    },
+    {
+      "applied_targets": 294912,
+      "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+      "held_panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+      "margin_diagnostic": {
+        "epsilon_nats": 1e-06,
+        "families": {
+          "mr": {
+            "all_crosses_both_directed": 24,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 40,
+            "crosses": 64,
+            "mean_d_nats_by_order": [
+              -0.19449235775067136,
+              0.6376581141148897
+            ],
+            "median_abs_b_nats_by_order": [
+              1.8225805281301972,
+              1.554656736750394
+            ],
+            "median_d_nats_by_order": [
+              -0.17865532820283087,
+              0.3712440181446255
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                24,
+                16
+              ],
+              [
+                0,
+                24,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 24,
+            "positive_crosses_one_directed": 40,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 8,
+            "worlds_with_both_always_directed": 3
+          },
+          "mt": {
+            "all_crosses_both_directed": 16,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 32,
+            "crosses": 48,
+            "mean_d_nats_by_order": [
+              0.048199630163288494,
+              0.44095296700850306
+            ],
+            "median_abs_b_nats_by_order": [
+              1.7821498000393374,
+              0.5664778931564343
+            ],
+            "median_d_nats_by_order": [
+              -0.028427709898119324,
+              0.6003654460665757
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                8,
+                16
+              ],
+              [
+                8,
+                8,
+                8
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 16,
+            "positive_crosses_one_directed": 25,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 6,
+            "worlds_with_both_always_directed": 2
+          },
+          "ns": {
+            "all_crosses_both_directed": 32,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 24,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              1.162492607807628,
+              0.031846606461764224
+            ],
+            "median_abs_b_nats_by_order": [
+              0.5572781461466547,
+              1.4516171033505088
+            ],
+            "median_d_nats_by_order": [
+              1.4027123916408073,
+              0.24808498538991447
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                8,
+                8,
+                0
+              ],
+              [
+                16,
+                24,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 32,
+            "positive_crosses_one_directed": 24,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 4
+          },
+          "nw": {
+            "all_crosses_both_directed": 56,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              0.8568436060308166,
+              0.7378653863985336
+            ],
+            "median_abs_b_nats_by_order": [
+              0.7278954903418934,
+              1.0489768723736688
+            ],
+            "median_d_nats_by_order": [
+              0.7607330045485923,
+              0.6690514113873405
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                19,
+                5
+              ],
+              [
+                0,
+                20,
+                12
+              ]
+            ],
+            "positive_crosses_both_directed": 56,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 12,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 7
+          },
+          "pr": {
+            "all_crosses_both_directed": 16,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 40,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              0.6659209697675367,
+              0.027333873178727274
+            ],
+            "median_abs_b_nats_by_order": [
+              0.629208196685431,
+              1.3131781866808523
+            ],
+            "median_d_nats_by_order": [
+              0.5795255919867713,
+              -0.09864025290555667
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                8,
+                0
+              ],
+              [
+                0,
+                8,
+                8
+              ],
+              [
+                32,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 16,
+            "positive_crosses_one_directed": 40,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 2
+          },
+          "pt": {
+            "all_crosses_both_directed": 9,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 39,
+            "crosses": 48,
+            "mean_d_nats_by_order": [
+              0.4434221099732573,
+              -0.09203855368300728
+            ],
+            "median_abs_b_nats_by_order": [
+              1.0846655995704395,
+              1.20341096145969
+            ],
+            "median_d_nats_by_order": [
+              0.4760614972233725,
+              -0.19413901503062334
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                7,
+                0
+              ],
+              [
+                16,
+                9,
+                0
+              ],
+              [
+                16,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 9,
+            "positive_crosses_one_directed": 39,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 6,
+            "worlds_with_both_always_directed": 1
+          },
+          "qs": {
+            "all_crosses_both_directed": 8,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 48,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              0.12454357266371972,
+              0.036972395591208476
+            ],
+            "median_abs_b_nats_by_order": [
+              2.2312186172722708,
+              1.9491443389990764
+            ],
+            "median_d_nats_by_order": [
+              0.21689473832459505,
+              -0.16918381038894936
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                10,
+                6
+              ],
+              [
+                32,
+                8,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "positive_crosses_both_directed": 8,
+            "positive_crosses_one_directed": 24,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 0,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 1
+          },
+          "qw": {
+            "all_crosses_both_directed": 56,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              0.5628791334306763,
+              0.8204587381196022
+            ],
+            "median_abs_b_nats_by_order": [
+              1.0437015174470616,
+              1.9391606335483629
+            ],
+            "median_d_nats_by_order": [
+              0.5702985851044786,
+              0.8367270007279786
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                32,
+                0
+              ],
+              [
+                0,
+                4,
+                20
+              ]
+            ],
+            "positive_crosses_both_directed": 56,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 20,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 7
+          },
+          "rw": {
+            "all_crosses_both_directed": 40,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 8,
+            "crosses": 48,
+            "mean_d_nats_by_order": [
+              0.25097381797788976,
+              0.7835493983486449
+            ],
+            "median_abs_b_nats_by_order": [
+              1.1658165381166328,
+              0.407406260369612
+            ],
+            "median_d_nats_by_order": [
+              0.27835052811924466,
+              0.8059913147652196
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                8
+              ],
+              [
+                0,
+                0,
+                32
+              ],
+              [
+                0,
+                0,
+                8
+              ]
+            ],
+            "positive_crosses_both_directed": 40,
+            "positive_crosses_one_directed": 8,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 8,
+            "worlds": 6,
+            "worlds_with_both_always_directed": 5
+          }
+        },
+        "overall": {
+          "all_crosses_both_directed": 257,
+          "all_crosses_neither_directed": 0,
+          "all_crosses_one_directed": 231,
+          "crosses": 488,
+          "mean_d_nats_by_order": [
+            0.434563831386621,
+            0.3848751931346363
+          ],
+          "median_abs_b_nats_by_order": [
+            1.096596001616331,
+            1.2268141375295045
+          ],
+          "median_d_nats_by_order": [
+            0.3960133125854781,
+            0.403871296162015
+          ],
+          "order_by_order_bins": [
+            [
+              0,
+              57,
+              46
+            ],
+            [
+              64,
+              116,
+              53
+            ],
+            [
+              64,
+              48,
+              40
+            ]
+          ],
+          "positive_crosses_both_directed": 257,
+          "positive_crosses_one_directed": 200,
+          "positive_crosses_zero_directed": 0,
+          "strict_both_orders": 40,
+          "worlds": 61,
+          "worlds_with_both_always_directed": 32
+        }
+      },
+      "parity": {
+        "default_native_choice_disagreements": 0,
+        "default_native_max_score_delta": 0.016078394656688033,
+        "distinct_prompt_lengths": 1,
+        "hidden_projection_max_absolute_logit_error": 0.0,
+        "native_fp32_max_score_error": 0.0,
+        "native_ranking_rows_checked": 18
+      },
+      "protocol_sha256": "ebd739b22c5f38e5ee67e3e8898d78fd2c0545dc38a99abf47a15a77a486153b",
+      "pytorch": "2.15.0+rocm10.0",
+      "run": "balanced-key-281",
+      "runtime": "CPU FP32",
+      "script_sha256": "a1f5501986b6507d5399450c37d2c03828bd9f227425fe7f3d12d48c784668b3",
+      "seconds": 13.072321715008002,
+      "step": 1536
+    },
+    {
+      "applied_targets": 98304,
+      "checkpoint_sha256": "ddbc5b6d63c36b137b5fcc3f3e0e5d5a3afa8fabe8104a9147d4fc8d2defc355",
+      "held_panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+      "margin_diagnostic": {
+        "epsilon_nats": 1e-06,
+        "families": {
+          "mr": {
+            "all_crosses_both_directed": 64,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 64,
+            "mean_d_nats_by_order": [
+              2.1312509856131383,
+              2.1583894564732464
+            ],
+            "median_abs_b_nats_by_order": [
+              0.03882172740982259,
+              0.09134432713535723
+            ],
+            "median_d_nats_by_order": [
+              2.1340400937664983,
+              2.1635495599296974
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                64
+              ]
+            ],
+            "positive_crosses_both_directed": 64,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 64,
+            "worlds": 8,
+            "worlds_with_both_always_directed": 8
+          },
+          "mt": {
+            "all_crosses_both_directed": 48,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 48,
+            "mean_d_nats_by_order": [
+              2.212025918653643,
+              1.9795326407255025
+            ],
+            "median_abs_b_nats_by_order": [
+              0.18116974525878493,
+              0.10962388259022188
+            ],
+            "median_d_nats_by_order": [
+              2.211365637354765,
+              1.9790926685294834
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                48
+              ]
+            ],
+            "positive_crosses_both_directed": 48,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 48,
+            "worlds": 6,
+            "worlds_with_both_always_directed": 6
+          },
+          "ns": {
+            "all_crosses_both_directed": 56,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              2.214038530541494,
+              2.2099472853339615
+            ],
+            "median_abs_b_nats_by_order": [
+              0.06537409621332724,
+              0.02705112614858074
+            ],
+            "median_d_nats_by_order": [
+              2.2092250061160486,
+              2.214342182181963
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                56
+              ]
+            ],
+            "positive_crosses_both_directed": 56,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 56,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 7
+          },
+          "nw": {
+            "all_crosses_both_directed": 56,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              1.735347250775281,
+              1.9009534925887888
+            ],
+            "median_abs_b_nats_by_order": [
+              0.11899151279758369,
+              0.02839977067596916
+            ],
+            "median_d_nats_by_order": [
+              1.7390296067895177,
+              1.9150946781652236
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                56
+              ]
+            ],
+            "positive_crosses_both_directed": 56,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 56,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 7
+          },
+          "pr": {
+            "all_crosses_both_directed": 56,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              2.14897183209252,
+              2.0535821532953245
+            ],
+            "median_abs_b_nats_by_order": [
+              0.08985374144094743,
+              0.11390630325126944
+            ],
+            "median_d_nats_by_order": [
+              2.147705206476303,
+              2.0541011282015917
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                56
+              ]
+            ],
+            "positive_crosses_both_directed": 56,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 56,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 7
+          },
+          "pt": {
+            "all_crosses_both_directed": 48,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 48,
+            "mean_d_nats_by_order": [
+              2.2052100542364563,
+              1.958602876899264
+            ],
+            "median_abs_b_nats_by_order": [
+              0.04686550746810092,
+              0.0304328395121502
+            ],
+            "median_d_nats_by_order": [
+              2.2083111269954316,
+              1.9474198372081901
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                48
+              ]
+            ],
+            "positive_crosses_both_directed": 48,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 48,
+            "worlds": 6,
+            "worlds_with_both_always_directed": 6
+          },
+          "qs": {
+            "all_crosses_both_directed": 56,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              2.2184341316390634,
+              2.3681540406187085
+            ],
+            "median_abs_b_nats_by_order": [
+              0.07359166343280776,
+              0.021939163095976433
+            ],
+            "median_d_nats_by_order": [
+              2.221144984980083,
+              2.3720086341084423
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                56
+              ]
+            ],
+            "positive_crosses_both_directed": 56,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 56,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 7
+          },
+          "qw": {
+            "all_crosses_both_directed": 56,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 56,
+            "mean_d_nats_by_order": [
+              1.9998260585626408,
+              2.0876535557938367
+            ],
+            "median_abs_b_nats_by_order": [
+              0.04504210866602981,
+              0.06655255682176187
+            ],
+            "median_d_nats_by_order": [
+              2.0006547545840023,
+              2.0755611078524
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                56
+              ]
+            ],
+            "positive_crosses_both_directed": 56,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 56,
+            "worlds": 7,
+            "worlds_with_both_always_directed": 7
+          },
+          "rw": {
+            "all_crosses_both_directed": 48,
+            "all_crosses_neither_directed": 0,
+            "all_crosses_one_directed": 0,
+            "crosses": 48,
+            "mean_d_nats_by_order": [
+              2.233784833062464,
+              2.2796193542192893
+            ],
+            "median_abs_b_nats_by_order": [
+              0.24944489219356003,
+              0.17680947169174022
+            ],
+            "median_d_nats_by_order": [
+              2.2324727773521773,
+              2.277274663725939
+            ],
+            "order_by_order_bins": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                48
+              ]
+            ],
+            "positive_crosses_both_directed": 48,
+            "positive_crosses_one_directed": 0,
+            "positive_crosses_zero_directed": 0,
+            "strict_both_orders": 48,
+            "worlds": 6,
+            "worlds_with_both_always_directed": 6
+          }
+        },
+        "overall": {
+          "all_crosses_both_directed": 488,
+          "all_crosses_neither_directed": 0,
+          "all_crosses_one_directed": 0,
+          "crosses": 488,
+          "mean_d_nats_by_order": [
+            2.117581267965533,
+            2.1133717799387646
+          ],
+          "median_abs_b_nats_by_order": [
+            0.07312223202375201,
+            0.07224685875798964
+          ],
+          "median_d_nats_by_order": [
+            2.1867645682105374,
+            2.098878986370937
+          ],
+          "order_by_order_bins": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              488
+            ]
+          ],
+          "positive_crosses_both_directed": 488,
+          "positive_crosses_one_directed": 0,
+          "positive_crosses_zero_directed": 0,
+          "strict_both_orders": 488,
+          "worlds": 61,
+          "worlds_with_both_always_directed": 61
+        }
+      },
+      "parity": {
+        "default_native_choice_disagreements": 0,
+        "default_native_max_score_delta": 0.005000901340281416,
+        "distinct_prompt_lengths": 1,
+        "hidden_projection_max_absolute_logit_error": 0.0,
+        "native_fp32_max_score_error": 0.0,
+        "native_ranking_rows_checked": 18
+      },
+      "protocol_sha256": "ebd739b22c5f38e5ee67e3e8898d78fd2c0545dc38a99abf47a15a77a486153b",
+      "pytorch": "2.15.0+rocm10.0",
+      "run": "balanced-key-283",
+      "runtime": "CPU FP32",
+      "script_sha256": "a1f5501986b6507d5399450c37d2c03828bd9f227425fe7f3d12d48c784668b3",
+      "seconds": 18.3696432839497,
+      "step": 512
+    }
+  ],
+  "schema_version": 1,
+  "training_performed": false
+}

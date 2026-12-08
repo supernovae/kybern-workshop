@@ -80,6 +80,8 @@ selection information that the output head fails to transmit. Do
 not add a new training recipe or change memory architecture from this
 readout alone.
 
+The [follow-up calibration](SUFFIX-READOUT.md) confirmed the behavioral positive on 61 new shared-prefix contexts, but its label-shuffle control did not qualify the internal readout.
+
 ## Replay
 
 [Machine-readable result](binding-readout.json) pins the input, ordering,

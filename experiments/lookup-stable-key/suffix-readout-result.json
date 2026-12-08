@@ -1,0 +1,281 @@
+{
+  "decisions": {
+    "changed_gate": false,
+    "interpretation": "behavioral positive passed, readout control did not qualify",
+    "seed_281_eval_ran": false,
+    "structured_evals_ran": false,
+    "train_ran": false
+  },
+  "design_builder_sha256": "e05bdc3c2672df06f6f4edfead153d740647fd3653e03349b07b59651560b81a",
+  "design_sha256": "5eb2eb6bb04ff72c3cd8b467740026d7dbf6cb6bbf252a0ef385f2136967956a",
+  "final_readout_implementation_sha256": "4b78590c1559563a85fe89bf608616e5a8ce184a1975f18e25e3d8b9ba3a4f04",
+  "first_aborted_implementation_sha256": "7c9600fab16cc25f3e343e11610e24e8c54ada6d5f2f0f9d3c0bc98cec159e74",
+  "frozen_protocol": "# Frozen same-prefix readout calibration\n\nThe suffix-pair family is the unit of fit/held separation; each family is an unordered pair of suffix letters. Distinct candidate contexts are not independent model starts. Use eight known prefixes and suffixes and both original stable training arms. Audit all matching archive train, validation and previous panels. A source-only feasibility check found 121 unused contexts across 18 (of 28) possible families; the initial half-of-all-families approach did not yield 40 eligible worlds per split. Before touching any model, split the surviving families 9/9 using all their unused contexts, preserving all suffix and prefix letters in both splits. Fix the first SHA-ordered family in fit. Among feasible partitions of 40\u201362 contexts in each split, minimize size imbalance, then summed prefix/suffix marginal count differences, then lexicographic fit family indices in SHA order. The family salt is `20261208:suffix-readout-v1:`. This partition uses only source eligibility and counts. Each context crosses both candidate orientations, two irrelevant hints, and all eight known tags. A context is one pair of composite labels even when used with many keys or prompts. No evaluation uses an unseen tag identity or an unobserved suffix letter.\n\nCapture the normalized hidden vector immediately before the output head, at the last token of the shared assistant prefix. Use pinned Model Lab CPU FP32 loader and native DenseLM forward_with_aux(return_hidden=True); no hooks or optimizer. Each candidate is five continuation tokens. Require the identical complete shared prefix, a distinct one-token suffix and the same trailing closing-quote token. The prompted component supplies no winning suffix and no label-derived token. Full-label ranking uses Lab's mean continuation log probability; the three common tokens cancel and the two remaining tokens determine the same ordering. Also compare suffix-only native logits and charge both methods' diagnostic time.\n\nUse one centered ridge fit in float64 from the 256-D raw output-head inputs to the one-hot 8-way suffix label, restricted to two visible classes for the primary metric. The fixed penalty is 0.01 * tr(X^T X)/256 on centered fits, with a floor of 1e-12. No sweep or layer selection. Score strict correct choices for both opposite tags holding prompt choices, order and hint fixed, and all 32 items jointly per world. Ties within 1e-6 fail. Report both orientations and family counts; no row-level significance claims. Also report unrestricted eight-suffix accuracy as descriptive, not the gate.\n\nControls: exact source mapping, tag-only one-hot and candidate-only ordered-pair one-hot fitted with the same ridge rule, and 32 predetermined within-pair shuffles on fit labels (SHA-256 of fixed salt, shuffle index, and opposite-tag pair ID determines whether to exchange labels). Count no winner on a tie. Verify invariance of full/hidden logits and the batched native scores against native single-item scoring on every 113th row in each split. Tolerance 2e-4 nats and identical strict choices within 1e-6, or no claim until resolved.\n\nBegin with balanced 283 only. For qualification require source oracle 100% and both native full-label rank and the linear readout at least 80% strict held opposite-tag pairs in each orientation. Require at least 50% strict held worlds and a readout at least 15 percentage points above the strongest held null in strict pairs. If unqualified, stop without evaluating the weak/control specimens, changing tap, changing fit, or searching thresholds. If qualified, run the same fixed comparison on the other three endpoints. A useful readout gain is defined in advance as at least +15 percentage points against native label ranking in each orientation with at least 50% strict held worlds, beyond the same null check. This is evidence about accessibility with this learned diagnostic only; it is not localization of a causal mechanism, an exact decoder in open generation, or a training modification. No new training, deployment recommendation, scale experiment, or compiled-memory implementation.\n\n",
+  "initial_source_preflight": "# Frozen same-prefix readout calibration\n\nThe suffix-pair family is the unit of fit/held separation; each family is an unordered pair of suffix letters. Distinct candidate contexts are not independent model starts. Use eight known prefixes and suffixes and both original stable training arms. Audit all matching archive train, validation and previous panels. In each of 14 families per split retain up to four eligible prefixes by deterministic SHA-256 order. Each context crosses both candidate orientations, two irrelevant hints, and all eight known tags. A context is one pair of composite labels even when used with many keys or prompts. No evaluation uses an unseen tag identity or an unobserved suffix letter.\n\nCapture the normalized hidden vector immediately before the output head, at the last token of the shared assistant prefix. Use pinned Model Lab CPU FP32 loader and native DenseLM forward_with_aux(return_hidden=True); no hooks or optimizer. Each candidate is five continuation tokens. Require the identical complete shared prefix, a distinct one-token suffix and the same trailing closing-quote token. The prompted component supplies no winning suffix and no label-derived token. Full-label ranking uses Lab's mean continuation log probability; the three common tokens cancel and the two remaining tokens determine the same ordering. Also compare suffix-only native logits and charge both methods' diagnostic time.\n\nUse one centered ridge fit in float64 from the 256-D raw output-head inputs to the one-hot 8-way suffix label, restricted to two visible classes for the primary metric. The fixed penalty is 0.01 * tr(X^T X)/256 on centered fits, with a floor of 1e-12. No sweep or layer selection. Score strict correct choices for both opposite tags holding prompt choices, order and hint fixed, and all 32 items jointly per world. Ties within 1e-6 fail. Report both orientations and family counts; no row-level significance claims. Also report unrestricted eight-suffix accuracy as descriptive, not the gate.\n\nControls: exact source mapping, tag-only one-hot and candidate-only ordered-pair one-hot fitted with the same ridge rule, and 32 predetermined within-pair shuffles on fit labels (SHA-256 of fixed salt, shuffle index, and opposite-tag pair ID determines whether to exchange labels). Count no winner on a tie. Verify invariance of full/hidden logits and the batched native scores against native single-item scoring on every 113th row in each split. Tolerance 2e-4 nats and identical strict choices within 1e-6, or no claim until resolved.\n\nBegin with balanced 283 only. For qualification require source oracle 100% and both native full-label rank and the linear readout at least 80% strict held opposite-tag pairs in each orientation. Require at least 50% strict held worlds and a readout at least 15 percentage points above the strongest held null in strict pairs. If unqualified, stop without evaluating the weak/control specimens, changing tap, changing fit, or searching thresholds. If qualified, run the same fixed comparison on the other three endpoints. A useful readout gain is defined in advance as at least +15 percentage points against native label ranking in each orientation with at least 50% strict held worlds, beyond the same null check. This is evidence about accessibility with this learned diagnostic only; it is not localization of a causal mechanism, an exact decoder in open generation, or a training modification. No new training, deployment recommendation, scale experiment, or compiled-memory implementation.\n\n",
+  "parity_note": "No model result was read before the correction. The first parity sentinel fell outside the predeclared tolerance: 0.000812149 nats/target discrepancy. In the pinned native loader, declared CPU runtime is FP32 but returned config retains BF16; native ranking applies the saved BF16 autocast through that config. To enforce the already-frozen CPU FP32 protocol, use a copied config with explicit FP32 in the exact same native scoring helper. Keep the standard BF16 score as a sentinel precision sensitivity check and report disagreements. No candidate split, tap, numerical tolerance, gate or target changed.\n",
+  "positive_control": {
+    "checkpoint_sha256": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+    "cost_seconds": {
+      "checkpoint_load": 0.12684161396464333,
+      "fit_and_grading": 0.08202387200435624,
+      "panels_and_native_parity": 25.658122860011645
+    },
+    "design_sha256": "5eb2eb6bb04ff72c3cd8b467740026d7dbf6cb6bbf252a0ef385f2136967956a",
+    "evaluation_script_sha256": "4b78590c1559563a85fe89bf608616e5a8ce184a1975f18e25e3d8b9ba3a4f04",
+    "fit_hidden_algebraic_rank": 256,
+    "fit_linear_strict_pairs": 960,
+    "fit_native_strict_pairs": 960,
+    "format": "frozen output-head-input suffix discrimination v1",
+    "gate": {
+      "null_gate": false,
+      "qualified_as_positive": false,
+      "qualified_readout_gain": false
+    },
+    "metrics": {
+      "linear_suffix": {
+        "by_orientation": [
+          {
+            "pairs": 488,
+            "strict_pairs": 488
+          },
+          {
+            "pairs": 488,
+            "strict_pairs": 488
+          }
+        ],
+        "correct_items": 1952,
+        "items": 1952,
+        "pairs": 976,
+        "strict_pairs": 976,
+        "strict_worlds": 61,
+        "ties": 0,
+        "worlds": 61
+      },
+      "native_full_label": {
+        "by_orientation": [
+          {
+            "pairs": 488,
+            "strict_pairs": 488
+          },
+          {
+            "pairs": 488,
+            "strict_pairs": 488
+          }
+        ],
+        "correct_items": 1952,
+        "items": 1952,
+        "pairs": 976,
+        "strict_pairs": 976,
+        "strict_worlds": 61,
+        "ties": 0,
+        "worlds": 61
+      },
+      "native_suffix_only": {
+        "by_orientation": [
+          {
+            "pairs": 488,
+            "strict_pairs": 488
+          },
+          {
+            "pairs": 488,
+            "strict_pairs": 488
+          }
+        ],
+        "correct_items": 1952,
+        "items": 1952,
+        "pairs": 976,
+        "strict_pairs": 976,
+        "strict_worlds": 61,
+        "ties": 0,
+        "worlds": 61
+      },
+      "suffix_palette_item_accuracy_counts": {
+        "items": 1952,
+        "linear": 1952,
+        "native": 1952
+      }
+    },
+    "nulls": {
+      "fixed_control": {
+        "candidate_only": {
+          "by_orientation": [
+            {
+              "pairs": 488,
+              "strict_pairs": 0
+            },
+            {
+              "pairs": 488,
+              "strict_pairs": 0
+            }
+          ],
+          "correct_items": 976,
+          "items": 1952,
+          "pairs": 976,
+          "strict_pairs": 0,
+          "strict_worlds": 0,
+          "ties": 0,
+          "worlds": 61
+        },
+        "tag_only": {
+          "by_orientation": [
+            {
+              "pairs": 488,
+              "strict_pairs": 0
+            },
+            {
+              "pairs": 488,
+              "strict_pairs": 0
+            }
+          ],
+          "correct_items": 976,
+          "items": 1952,
+          "pairs": 976,
+          "strict_pairs": 0,
+          "strict_worlds": 0,
+          "ties": 0,
+          "worlds": 61
+        }
+      },
+      "max_strict_pairs": 862,
+      "shuffle_strict_pair_counts": [
+        568,
+        643,
+        594,
+        644,
+        475,
+        620,
+        806,
+        560,
+        828,
+        793,
+        634,
+        848,
+        522,
+        492,
+        664,
+        684,
+        496,
+        680,
+        738,
+        782,
+        680,
+        728,
+        626,
+        320,
+        660,
+        712,
+        613,
+        810,
+        546,
+        652,
+        632,
+        862
+      ],
+      "shuffle_strict_world_counts": [
+        26,
+        32,
+        29,
+        33,
+        18,
+        34,
+        46,
+        23,
+        48,
+        43,
+        39,
+        52,
+        23,
+        22,
+        37,
+        36,
+        26,
+        38,
+        45,
+        41,
+        39,
+        37,
+        28,
+        10,
+        35,
+        38,
+        30,
+        47,
+        22,
+        33,
+        32,
+        53
+      ]
+    },
+    "protocol_sha256": "2f8af175fdbecf0c315aeb7ae48dda44a1ac7603bd5ff8156f36b323bfb5d1be",
+    "rank_checks": {
+      "fit": {
+        "default_native_choice_disagreements": 0,
+        "default_native_max_score_delta": 0.015550613403320312,
+        "distinct_prompt_lengths": 1,
+        "hidden_projection_max_absolute_logit_error": 0.0,
+        "native_fp32_max_score_error": 0.0,
+        "native_ranking_rows_checked": 17
+      },
+      "held": {
+        "default_native_choice_disagreements": 0,
+        "default_native_max_score_delta": 0.007288360595703036,
+        "distinct_prompt_lengths": 1,
+        "hidden_projection_max_absolute_logit_error": 0.0,
+        "native_fp32_max_score_error": 0.0,
+        "native_ranking_rows_checked": 18
+      }
+    },
+    "ridge_penalty": 23.716650914602777,
+    "run": "balanced-key-283",
+    "runtime": "pytorch cpu fp32 (explicit scoring precision)",
+    "schema_version": 1,
+    "stored_default_score_precision": "bf16",
+    "tokenizer_sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0",
+    "torch_version": "2.15.0+rocm10.0"
+  },
+  "positive_control_receipt_sha256": "898aa354ea12a85be18cb2371a8c07cf6ac74ad3b4fb44623dde9200d85aaf3d",
+  "protocol_sha256": "2f8af175fdbecf0c315aeb7ae48dda44a1ac7603bd5ff8156f36b323bfb5d1be",
+  "schema_version": 1,
+  "source_only_null_counterexample": {
+    "construction": "One-hot true suffix as a synthetic feature, same 32 swaps, empirical conditional frequencies; no model state used.",
+    "expected_correct_suffix_mass": 0.5,
+    "expected_held_alternative_mass": 0.0,
+    "held_items": 1952,
+    "held_items_with_alternative_absent_from_fit_given_true_suffix": 1952,
+    "source_only_synthetic_true_suffix_classifier_shuffle_counts": [
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976,
+      976
+    ],
+    "strict_held_tag_pairs": 976
+  }
+}
