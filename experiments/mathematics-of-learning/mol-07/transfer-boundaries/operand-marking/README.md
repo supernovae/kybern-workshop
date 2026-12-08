@@ -1,0 +1,55 @@
+# Does showing the decisive operands help the model learn the transfer rules?
+
+The [unmarked transfer control](../README.md) passed 4/13 matched grids.
+This paired run asks whether directing the model to the right two values
+helps before spending compute on width, depth, or a joint rule.
+
+Both arms keep all six original numeric fields and the original question.
+The two arms append an A/B tag to each number. The marked arm always puts
+A on the two operands for the queried rule. The control puts A on two
+positions selected by a fixed hash of the initial holdings, sender,
+amount, and question, independent of the variable bounds. All other
+positions get B. The control therefore has the same tag count and
+prompt length, and the tags stay fixed across each matched grid. Tags
+do not include computed slack, the answer, or any extra observation.
+
+Both seed-43 runs used the same model and 64-token blocks on one Arc Pro
+B70, the same tokenizer, the same worlds in the same order, and 1,024
+updates per arm. Step-zero weights were byte-identical. Native packing produced identical supervision masks
+and target IDs in train and validation. There were 6,544 training
+examples and 1,840 validation examples; finals remained untouched.
+Training used local Model Lab revision
+`648d88e1f893768510be7447eee5361b525c04b5`.
+
+## Result
+
+| Applied targets per arm | Full grids, control / marked | Equal-sum contrasts, control / marked | Source decisive edges, control / marked | Destination decisive edges, control / marked |
+| ---: | ---: | ---: | ---: | ---: |
+| 65,536 | 1/13 / 4/13 | 1/21 / 6/21 | 6/26 / 16/26 | 8/26 / 18/26 |
+| 131,072 | 1/13 / 8/13 | 5/21 / 17/21 | 13/26 / 21/26 | 18/26 / 24/26 |
+
+A decisive edge passes only when both endpoints are correct. The marked
+arm also had fewer spurious changes on irrelevant edits at the endpoint:
+5 to 3/26 for source, 6 to 2/26 for destination. It beat the original
+untagged reference (4/13 grids and 8/21 equal-sum contrasts), as well as
+the same-length control. This is one paired seed with repeatedly used
+development worlds. It supports an operand-selection bottleneck; it does
+not establish that operand selection is the entire bottleneck.
+
+The marked endpoint passed seven of eight balanced cells, but destination
+in cell 10 got 196/230 (207 required), and the 8/13 full grids fell short
+of 11. No joint question was scored. Next check whether the advantage
+survives changing only the tags at evaluation time. Do not promote the
+format or assign a capacity threshold from this comparison.
+[Exact counts and checkpoint hashes](results/paired-43.json).
+
+## Replay and audit
+
+The [control](eval/null.ranking.json) and [marked](eval/mark.ranking.json)
+panels preserve every original item ID. Reuse the [world groups](../eval/groups.json)
+and the scoring and checkpoint verification protocol in the [base recipe](../README.md).
+Set `R` to this directory, use `--ranking "$R/eval/null.ranking.json"` for
+run `mol-operand-null-43`, and swap in `mark` for the marked arm. Both held-out
+panels retain the same world facts and exact arithmetic labels. As with the
+base recipe, exact retraining also needs the tokenizer and the historically
+materialized data; this folder supplies the full evaluation declarations.
