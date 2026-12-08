@@ -1,0 +1,9 @@
+One nonnegative capacity field, request consumes exactly one slot. Exact
+oracle yes iff unreserved_slots > 0. Seed 43 B70 positive screen; 1024
+native optimizer updates. No joint task supervision or checkpoint inputs.
+Score paired zero/positive rows as a conjunction over both option orders.
+Require >=7/8 wording pairs in each positive-count slice (1,2,3,7) at
+endpoint. Report all four slices and earlier checkpoints, no pooled
+score as a substitute. Independent seed before any capability claim.
+No composition conclusion or model-size sweep if atomic gate fails.
+Public replay must bind data, tokenizer, configuration and exact eval.
