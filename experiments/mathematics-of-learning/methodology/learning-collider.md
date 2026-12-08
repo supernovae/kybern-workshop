@@ -12,11 +12,17 @@ scores in opposite directions without changing batch membership.
 The [flat-rate control](../../lookup-order-confirmation/FLAT-LR-RESULT.md)
 preserved the effect and reversed its sign at the same start. Different
 scheduled rates for moved batches are not necessary. The [reciprocal halfway switch](../../lookup-order-confirmation/MIDPOINT-RESULT.md)
-finished near each first-half control. A [prospective early-choice
-screen](../../lookup-order-confirmation/EARLY-CHOICE-PROTOCOL.md) compares
-a single prespecified margin against simpler predictors on new starts. These selected starts do not
-promote the original population screen or justify an architecture
-change. The modular-addition recipe remains closed in its tested regime.
+finished near each first-half control. The [prospective early-choice
+screen](../../lookup-order-confirmation/EARLY-CHOICE-RESULT.md) reproduced
+opposite effects on new starts under the same flat-rate contrast. The
+full-grammar margin missed its gate: lower checkpoint displacement
+had zero regret versus seven novel pairs for margin on the three
+informative starts. This makes the cheap comparator worth a separate
+confirmation, not the larger population or an alignment detector.
+A branching policy needs a separate equal-cost comparison. These
+results do not retroactively promote the original population screen or
+justify an architecture change. The modular-addition recipe remains
+closed in its tested regime.
 
 ## Question
 

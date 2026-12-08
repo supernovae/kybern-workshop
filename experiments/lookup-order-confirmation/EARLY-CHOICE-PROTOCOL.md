@@ -65,3 +65,5 @@ each chunk and partition the other 63 labels into chunks of up to
 15, in ascending first-then-last-letter order. Check the repeated
 correct score agrees, then combine the 64 scores before taking
 the strongest foil and the minimum of the two member margins.
+
+[Completed prospective screen and measured costs](EARLY-CHOICE-RESULT.md).

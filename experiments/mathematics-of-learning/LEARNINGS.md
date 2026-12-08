@@ -74,6 +74,15 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   Test whether an early readout can pick an order on untouched
   starts rather than relying on this late switch.
   [Midpoint comparison](../lookup-order-confirmation/MIDPOINT-RESULT.md).
+- **An early, simpler baseline beat the full-answer margin.** Across
+  four new starts with the same two flat-rate batch streams, novel
+  effects were +39, −4, −49 and −7 out of 64. Lower weight movement
+  from update 512 to 1,024 missed zero better-endpoint pairs across
+  the three informative starts, versus seven for the exhaustive margin
+  and 88 for ordinary loss. The margin failed its gate. The weight
+  signal is a candidate to verify on unseen schedules, not a mechanism
+  or a compute-efficiency claim.
+  [Early-choice result](../lookup-order-confirmation/EARLY-CHOICE-RESULT.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96

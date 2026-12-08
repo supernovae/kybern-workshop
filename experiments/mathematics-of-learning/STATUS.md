@@ -1,21 +1,29 @@
 # Current research status
 
-## Active question: can an early test choose between two batch orders?
+## Active question: does the cheap early signal survive a different order?
 
-The [midpoint switch](../lookup-order-confirmation/MIDPOINT-RESULT.md)
-held the batch membership, budget, and post-warmup rates fixed.
-Reference → reordered scored 61/64 novel pairs versus 64/64
-for no switch. Reordered → reference scored 30/64 versus 33/64
-for no switch. Both tracked the first-half control and retained
-familiar lookup. Late switching did not recover the weaker path at
-this budget and start; it is not a claim of irreversibility.
+The [prospective early-choice screen](../lookup-order-confirmation/EARLY-CHOICE-RESULT.md)
+found opposite chronology effects on new starts with learning rates
+held flat. The stronger ranking margin lost seven novel pairs against
+the better endpoint; lower weight displacement between updates 512
+and 1,024 lost zero across the three informative starts. Ordinary
+validation loss lost 88. The margin gate failed. Do not expand that
+screen or build a detector around its results.
 
-The next question is practical: can an early independent lookup
-probe choose the better of two orders before committing the full
-budget? The [frozen small screen](../lookup-order-confirmation/EARLY-CHOICE-PROTOCOL.md)
-compares a correct-versus-foil margin with exact scores, ordinary
-loss, simple norms and fixed rankings on four untouched starts.
-Do not scale or adopt an order on selected-start evidence alone.
+The next discriminating comparison is a bounded confirmation of the
+already-declared lower-displacement rule with new starting weights and
+an independently generated intact-batch permutation, matched on data
+and learning rate. Freeze choices before exact held-out endpoints and
+compare against loss, gradient norm and fixed orders. The readout can
+be extracted from existing checkpoints; no new Lab feature. If this
+validation fails, do not search other checkpoints or norms here.
+Even if it passes, a two-start selection policy must justify its added
+compute against one fixed reference. No scale or DarkMatter training
+recommendation follows yet.
+
+The prior [midpoint switch](../lookup-order-confirmation/MIDPOINT-RESULT.md)
+did not recover the weaker path at that start and budget; it is not
+a claim of irreversibility.
 
 ## Earlier lookup and predicate results
 

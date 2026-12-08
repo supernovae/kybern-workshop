@@ -11,6 +11,9 @@ panel on those weights confirmed the readout, but was not a replication
 with new training runs. This study uses four new starts and two new orders.
 
 [Results: large order effects, but no repeated sign reversal](RESULT.md).
+This describes the initial crossed confirmation; a later
+[early-choice screen](EARLY-CHOICE-RESULT.md) found a chronology crossover
+on fresh starts at a flat rate, and a cheaper predictor than ranking.
 
 ## Frozen decision rule
 
