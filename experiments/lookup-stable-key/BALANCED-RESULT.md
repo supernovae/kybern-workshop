@@ -57,7 +57,27 @@ only 425/896 were exactly correct. Among its 467 out-of-list answers,
 shared that component, exact accuracy fell to 56/128. That pattern
 localizes the observed failure to finishing the label more strongly
 than to choosing its first component. It does not yet localize the
-internal computation or prove that a constrained decoder would work.
+internal computation.
+
+A native [ranking check](balanced-suffix-ranking.json) on every fourth
+context of the frozen primary panel gives a practical boundary. Seed
+281 ranked both complete choices correctly under both hints in 48/64
+groups when restricted to the two visible strings, versus 20/64 with
+greedy exact generation. Allow every familiar suffix on each visible
+first component and ranking falls to 20/64. The two-choice benefit is
+available to a constrained interface, but extra search among equally
+familiar competitors does not recover robust full-label selection.
+
+To reproduce, take item IDs whose leading context index is a multiple
+of four from `panel-0.json`. Create a Model Lab schema-1 `--ranking`
+panel named `balanced-key-suffix-foils`. Use each original item ID and
+prompt (`prefix`), its sole accepted answer (`answer`), and category
+`same-prefix` or `different-prefix`. Include the sorted set of every
+quoted value formed by a visible first component and any of
+`mnpqrstw`. Score the same CPU endpoint, then read the native answer
+log scores: a strict item beats every competitor in the selected set;
+a group passes all four items. This is exploratory and leaves the
+frozen exact gate unchanged.
 
 **Decision:** Keep seed 283 as a useful positive checkpoint and 281 as
 a partially learned counterexample. Close the palette/pairing sweep

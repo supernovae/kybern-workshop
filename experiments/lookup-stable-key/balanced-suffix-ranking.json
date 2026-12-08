@@ -1,0 +1,25 @@
+{
+  "by_component": {
+    "different-prefix": {
+      "exact": 104,
+      "items": 240,
+      "visible_only": 215,
+      "with_suffix_foils": 104
+    },
+    "same-prefix": {
+      "exact": 8,
+      "items": 16,
+      "visible_only": 8,
+      "with_suffix_foils": 8
+    }
+  },
+  "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+  "native_score_sha256": "776bad598283f62d20506e43d0fac1001277aaff99170439233dd049edaa6cd5",
+  "panel_sha256": "c4132b4a41078412b1db3bae0d228d82d0eac0a9fcc5393ff2229f6a76282866",
+  "source_exact_sha256": "777ee26200c767da8b75761b08738ef7d367e7dc122bcc4e3260c8edc82c2c26",
+  "strict_quads": {
+    "exact": 20,
+    "visible_only": 48,
+    "with_suffix_foils": 20
+  }
+}
