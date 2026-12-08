@@ -31,6 +31,8 @@ slice, and beat the matching structured endpoint by **128/256** or
 more. If structured also qualifies, diagnose the domain dependence;
 do not promote the balanced recipe on this evidence alone.
 
+[Observed result](BALANCED-RESULT.md).
+
 ## Reproduce the balanced corpus
 
 The [design record](balanced-design.json) fixes the three matchings and

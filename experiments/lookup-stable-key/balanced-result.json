@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "frozen_commit": "3656a1b95d5495ef01fcbfdc8b6cad0179d7469a",
+  "design_sha256": "d8dcf45275da4a3d120f925c45bafe3e5ac75e379b6f4b78a3370ec907d0b3aa",
+  "starts": {
+    "281": {
+      "balanced": [
+        {
+          "step": 512,
+          "applied_targets": 98304,
+          "exact_items": 318,
+          "strict_quads": 4,
+          "off_list": 436,
+          "per_key_pair": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "checkpoint_sha256": "d6a4e639541dc78b1700b42dba15678b3de588aaae393baa526b56553bdf9092",
+          "score_sha256": "3f79e4b242d5cf9e552113523d409b0bc552848b4450ab57577879bc99726ad6"
+        },
+        {
+          "step": 1024,
+          "applied_targets": 196608,
+          "exact_items": 495,
+          "strict_quads": 66,
+          "off_list": 458,
+          "per_key_pair": [
+            17,
+            16,
+            16,
+            17
+          ],
+          "checkpoint_sha256": "931e2970dc1a03845b25d191d568ec79d8f003f38e5fd80ee66758c1c069ea37",
+          "score_sha256": "b10c14d75b283223a4223a464397a7a0d57076268a6f6a3aca9486f00a8d72bc"
+        },
+        {
+          "step": 1536,
+          "applied_targets": 294912,
+          "exact_items": 481,
+          "strict_quads": 76,
+          "off_list": 467,
+          "per_key_pair": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+          "score_sha256": "777ee26200c767da8b75761b08738ef7d367e7dc122bcc4e3260c8edc82c2c26"
+        }
+      ],
+      "structured": [
+        {
+          "step": 512,
+          "applied_targets": 98304,
+          "exact_items": 376,
+          "strict_quads": 64,
+          "off_list": 539,
+          "per_key_pair": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "checkpoint_sha256": "eca48cb993628e16be42c8341a4b8d06dcff70c0f0625aa320dfec3d634d40f0",
+          "score_sha256": "434795017184fe9f02812cafeba6d1787ed541ea981c4f73cd256b1d2c08bf5e"
+        },
+        {
+          "step": 1024,
+          "applied_targets": 196608,
+          "exact_items": 408,
+          "strict_quads": 61,
+          "off_list": 568,
+          "per_key_pair": [
+            15,
+            15,
+            15,
+            16
+          ],
+          "checkpoint_sha256": "e9b9a9f3823c4deca8678ee1ade44e32fbc76f50b07f767af288eee652f623e7",
+          "score_sha256": "9deaf2647ad461388e7b873f7ba9d784063a0bee61879bc9cce5af3c189bf245"
+        },
+        {
+          "step": 1536,
+          "applied_targets": 294912,
+          "exact_items": 407,
+          "strict_quads": 53,
+          "off_list": 529,
+          "per_key_pair": [
+            13,
+            13,
+            13,
+            14
+          ],
+          "checkpoint_sha256": "2f9ce18c0223ce8c5536e0ace226b87ff3cb40f005479c2c30b54f409abb353e",
+          "score_sha256": "837be6cba373c47119dbdc2965582cbf287d56faa7247bbb201f28fc2d5ad51e"
+        }
+      ],
+      "same_init_weights_sha256": "1afe574ffde408ee78b0a83dcfc14c36f7e1cbcfdf3d26c274895fc52754066e",
+      "passed": false
+    },
+    "283": {
+      "balanced": [
+        {
+          "step": 512,
+          "applied_targets": 98304,
+          "exact_items": 1024,
+          "strict_quads": 256,
+          "off_list": 0,
+          "per_key_pair": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "checkpoint_sha256": "ddbc5b6d63c36b137b5fcc3f3e0e5d5a3afa8fabe8104a9147d4fc8d2defc355",
+          "score_sha256": "7158c3bc1d2a12442adf9ce62f65a64ec5d196fd0f93b2669f53bc4ca5c07636"
+        },
+        {
+          "step": 1024,
+          "applied_targets": 196608,
+          "exact_items": 1024,
+          "strict_quads": 256,
+          "off_list": 0,
+          "per_key_pair": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "checkpoint_sha256": "7a9b5f1bb5d9e1c9aff80a9dc3ab8a07d553138c857a52322addfb4f922ca2be",
+          "score_sha256": "d94cce0304a0ada140f5c0c80d8e722523fa8f8cbe98a22f214e340973548e06"
+        },
+        {
+          "step": 1536,
+          "applied_targets": 294912,
+          "exact_items": 1024,
+          "strict_quads": 256,
+          "off_list": 0,
+          "per_key_pair": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "checkpoint_sha256": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+          "score_sha256": "5fcb1bda360d4e70421ef24c61ae59fe8691e6b4ae8c1d57393c7d89991abef5"
+        }
+      ],
+      "structured": [
+        {
+          "step": 512,
+          "applied_targets": 98304,
+          "exact_items": 350,
+          "strict_quads": 60,
+          "off_list": 578,
+          "per_key_pair": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "checkpoint_sha256": "25487c2b1c1eae80208ce8606985e0b396e3fa46963f2d38874767cfb65f3e36",
+          "score_sha256": "0579eaa2e8078622eb10e29f9d3ad1cc38c5e468c7fd4e6f4c8db3091e9ee2d0"
+        },
+        {
+          "step": 1024,
+          "applied_targets": 196608,
+          "exact_items": 370,
+          "strict_quads": 65,
+          "off_list": 539,
+          "per_key_pair": [
+            17,
+            16,
+            16,
+            16
+          ],
+          "checkpoint_sha256": "ba5a6453bec6b5dd02242c75c40d88316dd6dedd5629e103b3edf114abcd2824",
+          "score_sha256": "7a308c2453f8142528766f010083c245115c49853d3e968164609f45a7d4caa9"
+        },
+        {
+          "step": 1536,
+          "applied_targets": 294912,
+          "exact_items": 363,
+          "strict_quads": 68,
+          "off_list": 559,
+          "per_key_pair": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "checkpoint_sha256": "78ea30bc38643e15d44e165daf4fee8ff17580a18d3c9330c62a266a0fd19f9d",
+          "score_sha256": "ee43d8a3697c3369f7c1dd97ad146c460964dabb47fd2e7ff8ad38a4c500188f"
+        }
+      ],
+      "same_init_weights_sha256": "53e5fd5fe32c3bea6843a6df7649a4ffeaed9af45e86f3e6a2d52c365461451a",
+      "passed": true
+    }
+  },
+  "qualified": false
+}

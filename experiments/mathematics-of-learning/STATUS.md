@@ -1,6 +1,6 @@
 # Current research status
 
-## Active question: can a learned rare relationship beat a common shortcut?
+## Current decision: separate partial selection from reliable binding
 
 The [batch-grouping pilot](../lookup-batch-grouping/RESULT.md) found
 earlier and lasting learning on the selected assay. On the two starts
@@ -31,14 +31,18 @@ paired diagnostic, changing the unselected candidate's suffix broke
 all 226/226 and 218/218 cases that passed the original and same-class
 one-token edit. The correct answer did not change.
 
-**Active test:** The [balanced-pair comparison](../lookup-stable-key/BALANCED.md)
-removes the predictable suffix relation from the training pairs at the same 128 distinct contexts, model, optimizer and
-target budget. Both positions and all cross-component tables are balanced.
-The two ROCm training runs are underway. The original stable models
-supply the comparison on a fresh frozen panel, scored for strict
-groups, wrong visible values and out-of-list answers. This determines whether the failure is
-specific to this training-pair design before testing low-frequency
-overrides. No size, noise or rare-fact sweep is warranted yet.
+The [balanced-pair comparison](../lookup-stable-key/BALANCED-RESULT.md)
+kept model and token budget fixed. Seed 283 went from 68/256 to 256/256
+strict groups; seed 281 went from 53/256 to 76/256. For seed 281,
+449 of 467 out-of-list answers started with the correct first
+component. The recipe missed the two-start gate. Keep the successful
+checkpoint and the partial success as known-world diagnostics; do not
+run another palette or rarity sweep.
+
+**Next research decision:** Distinguish complete output binding from
+partial selection when a model's answers share components. A new
+neural test of rare exceptions requires a separately qualified
+ordinary-default control; do not assume one from this result.
 
 ## Earlier lookup and predicate results
 

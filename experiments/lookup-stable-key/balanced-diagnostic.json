@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "starts": {
+    "281": {
+      "orig": {
+        "by_prefix": {
+          "different-prefix": {
+            "exact": 564,
+            "items": 976,
+            "off_list": 405,
+            "right_first_component": 969,
+            "right_suffix": 568
+          },
+          "same-prefix": {
+            "exact": 24,
+            "items": 48,
+            "right_first_component": 48,
+            "right_suffix": 24
+          }
+        },
+        "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+        "panel_sha256": "c4e9d963ea00073616bd30e60f6d1a0f688a9fc02f4074ccb4006f31928fa1f0",
+        "score_sha256": "dfb04ba06674f1f31882ee8c30c580f09ce2342270b924408d50dc3b60e37c15",
+        "strict_quads": 84
+      },
+      "primary": {
+        "by_prefix": {
+          "different-prefix": {
+            "exact": 425,
+            "items": 896,
+            "off_list": 467,
+            "right_first_component": 874,
+            "right_suffix": 425
+          },
+          "same-prefix": {
+            "exact": 56,
+            "items": 128,
+            "right_first_component": 128,
+            "right_suffix": 56
+          }
+        },
+        "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+        "panel_sha256": "01a7e1c8dfbae50cd1755a48ae1c20c2ac5b3296202ced92432bca2f385c1874",
+        "score_sha256": "777ee26200c767da8b75761b08738ef7d367e7dc122bcc4e3260c8edc82c2c26"
+      },
+      "strict_position_swap_octets": 56,
+      "swap": {
+        "by_prefix": {
+          "different-prefix": {
+            "exact": 564,
+            "items": 976,
+            "off_list": 412,
+            "right_first_component": 960,
+            "right_suffix": 564
+          },
+          "same-prefix": {
+            "exact": 24,
+            "items": 48,
+            "off_list": 16,
+            "right_first_component": 48,
+            "right_suffix": 24
+          }
+        },
+        "checkpoint_sha256": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+        "panel_sha256": "d61f08ccfcad37e64a43b136c93c1598f326be8e7486d0c80ede13026a29c57b",
+        "score_sha256": "5cdd7dafeaf5c7a9e1fc53d27418f77dd56d8f7c66a1da2bd833b577dd1b31a1",
+        "strict_quads": 84
+      }
+    },
+    "283": {
+      "orig": {
+        "by_prefix": {
+          "different-prefix": {
+            "exact": 976,
+            "items": 976,
+            "right_first_component": 976,
+            "right_suffix": 976
+          },
+          "same-prefix": {
+            "exact": 48,
+            "items": 48,
+            "right_first_component": 48,
+            "right_suffix": 48
+          }
+        },
+        "checkpoint_sha256": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+        "panel_sha256": "c4e9d963ea00073616bd30e60f6d1a0f688a9fc02f4074ccb4006f31928fa1f0",
+        "score_sha256": "b804e8b0b942da32f30f21f287377aec8f8d973fcd3ba77a9a6d76fa131aeda8",
+        "strict_quads": 256
+      },
+      "primary": {
+        "by_prefix": {
+          "different-prefix": {
+            "exact": 896,
+            "items": 896,
+            "right_first_component": 896,
+            "right_suffix": 896
+          },
+          "same-prefix": {
+            "exact": 128,
+            "items": 128,
+            "right_first_component": 128,
+            "right_suffix": 128
+          }
+        },
+        "checkpoint_sha256": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+        "panel_sha256": "01a7e1c8dfbae50cd1755a48ae1c20c2ac5b3296202ced92432bca2f385c1874",
+        "score_sha256": "5fcb1bda360d4e70421ef24c61ae59fe8691e6b4ae8c1d57393c7d89991abef5"
+      },
+      "strict_position_swap_octets": 256,
+      "swap": {
+        "by_prefix": {
+          "different-prefix": {
+            "exact": 976,
+            "items": 976,
+            "right_first_component": 976,
+            "right_suffix": 976
+          },
+          "same-prefix": {
+            "exact": 48,
+            "items": 48,
+            "right_first_component": 48,
+            "right_suffix": 48
+          }
+        },
+        "checkpoint_sha256": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+        "panel_sha256": "d61f08ccfcad37e64a43b136c93c1598f326be8e7486d0c80ede13026a29c57b",
+        "score_sha256": "4419c815351eaa031885e4b78e93e105391527138fb898b010cc67f1fda066d9",
+        "strict_quads": 256
+      }
+    }
+  }
+}
