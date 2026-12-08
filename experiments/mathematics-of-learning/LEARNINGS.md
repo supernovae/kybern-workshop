@@ -58,6 +58,14 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   still allowed batch-specific learning-rate placement to change;
   no optimizer-state mechanism has yet been identified.
   [Chronology test](../lookup-order-confirmation/CHRONOLOGY-RESULT.md).
+- **Position-dependent learning rates are not necessary for chronology.**
+  At the same start and with the same two batch streams, the permutation
+  changed novel exact pairs by +37 under cosine decay, but −31 with a
+  flat rate after warmup. Flat-rate familiar scores were 64/64 and
+  63/64. Do not promote either batch order as a universal curriculum;
+  next test whether switching order late in training can recover the
+  held-out behavior.
+  [Flat-rate control](../lookup-order-confirmation/FLAT-LR-RESULT.md).
 - **Foils distinguish ranking from expression.** On the frozen MOL-02
   seed-47 endpoints, adding familiar values absent from the prompt
   collapsed strict ranking from 93→3/96 (repeat) and 95→0/96

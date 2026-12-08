@@ -33,7 +33,10 @@ particular batch. The first 64 common batches include the entire
 [Verified exact-score, weight and batch fingerprints](results/whole-batch-chronology.json) ·
 [Native reproduction](CHRONOLOGY-REPRODUCE.md).
 
-## Next bounded control: fix the rate after warmup
+## Completed control: fix the rate after warmup
+
+[The flat-rate comparison](FLAT-LR-RESULT.md) preserved a large
+chronology effect, but changed its direction at the same start.
 
 On start 79, repeat both streams with the same warmup and set both
 the learning-rate peak and floor to 0.001. Keep the original optimizer,

@@ -1,22 +1,22 @@
 # Current research status
 
-## Active question: do different batch-specific rates explain the chronology effect?
+## Active question: can a late order switch recover novel lookup?
 
-The [reciprocal schedule test](../lookup-order-confirmation/SCHEDULE-BRIDGE.md)
-found opposite responses to the same swap. The follow-up kept every
-optimizer batch intact, held warmup fixed, and permuted the remaining
-batches within small windows. It again reversed: novel exact lookup
-rose 19→56/64 at start 79 and fell 64→1/64 at start 103, with all
-familiar endpoints at 64/64. Both repacked references matched
-all nine original schedule-113 weight files.
-[Intact-batch test](../lookup-order-confirmation/CHRONOLOGY-RESULT.md).
+The [intact-batch test](../lookup-order-confirmation/CHRONOLOGY-RESULT.md)
+found opposite effects across two selected starts without changing batch
+membership. At start 79, [the flat-rate control](../lookup-order-confirmation/FLAT-LR-RESULT.md)
+changed the effect of the same permutation: +37 strict novel pairs
+under cosine decay versus −31 at an equal 0.001 applied rate. Both
+terminal familiar controls passed. Batch-specific scheduled rates need
+not differ for path dependence to occur.
 
-The active two-run control repeats both schedules at start 79 with the
-same warmup and constant learning rate thereafter. It asks whether
-the effect can persist when batches cannot move to a different
-scheduled rate. The four-start population screen remains a missed
-gate; this local result does not estimate prevalence or justify changing
-DarkMatter or launching dozens of runs.
+The next contrast crosses the first and second halves of the two
+flat-rate streams. It asks whether a late change can recover capability
+at the same budget or whether an earlier training path dominates.
+Compare against both no-switch controls and check the actual batches
+and optimizer state at the switch. The frozen four-start screen still
+missed its gate. Do not promote a general curriculum rule or a population
+sweep from any of these selected starts.
 
 ## Earlier lookup and predicate results
 

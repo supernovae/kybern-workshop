@@ -9,10 +9,13 @@ reversal on the same 113→127 swap with both familiar controls intact.
 The [whole-batch chronology
 test](../../lookup-order-confirmation/CHRONOLOGY-RESULT.md) moved novel
 scores in opposite directions without changing batch membership.
-A flat-rate control now checks whether batch-specific scheduled
-learning rates are necessary. Neither local result promotes the
-original population screen or justifies an architecture change. The modular-addition recipe remains closed in its tested
-regime.
+The [flat-rate control](../../lookup-order-confirmation/FLAT-LR-RESULT.md)
+preserved the effect and reversed its sign at the same start. Different
+scheduled rates for moved batches are not necessary. A reciprocal
+halfway switch now tests whether early history or late batch chronology
+best explains the endpoint contrast. These selected starts do not
+promote the original population screen or justify an architecture
+change. The modular-addition recipe remains closed in its tested regime.
 
 ## Question
 
