@@ -65,8 +65,11 @@ to choose a foil. Its result is separate from the four-way trajectory.
 
 The exact [generation panel](eval/disjoint-answers.json),
 [four-choice panel](eval/disjoint-ranking.json), and [pair groups](eval/disjoint-pairs.json)
-are supplied. The [prefix-foil panel](eval/prefix-foils.ranking.json)
-is a distinct terminal probe. Use a verified checkpoint and its tokenizer
+are supplied. The [prefix-foil panels](eval/prefix-foils-1.ranking.json) (and [part 2](eval/prefix-foils-2.ranking.json))
+are a distinct terminal probe. Each uses the same four visible values
+plus a disjoint set of 12 familiar foils; Model Lab accepts at most 16
+candidates per item. Combine candidate scores by item ID only after
+verifying identical scores for the four shared values. Use a verified checkpoint and its tokenizer
 with Model Lab. The experiment used local Model Lab revision
 `648d88e1f893768510be7447eee5361b525c04b5`; see the native source digest in
 the result. These declarations do not contain the original data or weights.
@@ -79,7 +82,9 @@ klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
 klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
   --ranking "$R/eval/disjoint-ranking.json" > ranking.json
 klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
-  --ranking "$R/eval/prefix-foils.ranking.json" > prefix-foils.json
+  --ranking "$R/eval/prefix-foils-1.ranking.json" > prefix-foils-1.json
+klab eval "$RUN" --runs-dir "$RUNS" --checkpoint "$CHECKPOINT" --backend cpu \
+  --ranking "$R/eval/prefix-foils-2.ranking.json" > prefix-foils-2.json
 ```
 
 Join both `<id>-unseen-0` and `<id>-unseen-1` to the group ID and
