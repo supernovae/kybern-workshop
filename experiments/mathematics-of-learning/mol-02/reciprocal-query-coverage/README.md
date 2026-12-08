@@ -57,9 +57,21 @@ name outside the list, with the correct prefix before the underscore
 and a normal stop. This also occurred, though less often, in the
 repeat arm. This is an association in the generated response, not a
 claim about an internal circuit. [Counts](results/terminal-emission-errors.json).
-A follow-up forward-only panel adds training-label foils selected by the
-prefixes of **all** displayed values, without using the correct index
-to choose a foil. Its result is separate from the four-way trajectory.
+### Can the novel answer beat familiar completions?
+
+On both seed-47 endpoints, add previously supervised labels sharing a
+prefix with any displayed value. The selection does not look at the
+answer key. The 24 foils and the four original values are scored in two
+native panels with four overlapping candidates. Shared scores matched
+within 0.00001; on the joined union the strict pair score fell from
+**93/96 to 3/96** for repeat and **95/96 to 0/96** for the second-query
+model. Familiar off-list strings won on 157/192 and 191/192 prompts,
+respectively (including any ties solely among foils). This rules out
+search alone as a sufficient explanation on these checkpoints: even
+scoring completed candidates, familiar off-list alternatives can
+outrank the correct string. It does not imply every output failure has
+the same cause. No new training or scorer implementation was needed.
+[Exact counts and panel hashes](results/prefix-foils.json).
 
 ## Inspect or replay
 
