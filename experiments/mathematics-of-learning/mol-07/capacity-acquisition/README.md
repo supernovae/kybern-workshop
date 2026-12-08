@@ -21,9 +21,11 @@ free generation, and two-operand composition is not trained or scored here.
 The measured B70 runtime source is recorded in [model-lab-commit.txt](model-lab-commit.txt).
 The public [Model Lab revision](https://github.com/supernovae/model-lab/tree/6b488cbdbc7796ed57d0d386e35608e60de0acbe)
 rebuilt the declarations, rendered input and tokenizer byte for byte,
-and passed native data preparation. The B70 training trajectory itself
-has not been independently rerun on that public revision. A B70 replay
-requires a local XPU runtime alias. From a fresh checkout of this directory:
+and passed native data preparation. The repetition arm of the [matched wording study](WORDING.md) reran
+the baseline on that public revision. Its weight shards were byte-identical
+at updates 0, 256, 512 and 1,024, and all three nonzero checkpoints had
+identical per-item development scores. [Replay receipt](results/public-b70-replay.json).
+A B70 replay requires a local XPU runtime alias. From a fresh checkout of this directory:
 
 ```bash
 python3 generate.py
@@ -107,4 +109,4 @@ python3 summarize.py --known-wording-diagnostic \
 
 [Diagnostic counts](results/known-wording-result.json).
 
-See [the predeclared matched wording comparison](WORDING.md) for the next test.
+See [the completed matched wording comparison](WORDING.md#measured-result) for the qualification decision.

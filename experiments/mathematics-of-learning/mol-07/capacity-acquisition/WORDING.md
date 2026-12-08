@@ -47,3 +47,35 @@ vendor PyTorch 2.15.0+XPU in an isolated interpreter bound to the public
 checkout; the normal Model Lab profile and BF16 optimizer checks remained
 in force. A disposable two-step native pilot verified that the public
 checkout could write and verify a full-generation checkpoint on the B70.
+
+## Measured result
+
+Both runs started from byte-identical weights, applied 131,072 supervised
+targets, and passed native checkpoint verification at each scored step.
+Same B70, seed 43, BF16, public source, and tokenizer. Training
+invocations took 65.56 seconds (repeat) and 65.25 seconds (coverage);
+these single measurements do not establish a speed difference.
+
+| Applied targets | Development: repeat | Development: coverage | Confirmation: repeat | Confirmation: coverage |
+| ---: | --- | --- | --- | --- |
+| 32,768 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| 65,536 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| 131,072 | 1 / 1 / 1 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+
+Each entry lists strict correct pairs (out of eight per count) for
+counts 1, 2, 3 and 7, respectively. Doubling wording coverage in this
+recipe did not improve held-out acquisition at fixed compute. Neither
+arm qualified on any count in either panel. This does not establish that
+diversity generally hurts or that a larger model is required. Close this
+wording-only branch; no further seed/size sweep or composition claim from
+these checkpoints.
+
+The public-revision repetition arm also reproduces the original baseline:
+the rendered training and validation streams and tokenizer match byte for
+byte, as do the saved weight shards at all four matched updates. The complete
+per-item development records match at updates 256, 512 and 1,024. This is
+a local replay on the same B70, not a cross-hardware claim.
+
+[Matched scores and checkpoint receipt](results/wording-result.json) |
+[Exact input audit](results/wording-input-audit.json) |
+[Public B70 replay](results/public-b70-replay.json).

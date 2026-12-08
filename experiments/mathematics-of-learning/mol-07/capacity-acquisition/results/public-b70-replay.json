@@ -1,0 +1,33 @@
+{
+  "public_model_lab_commit": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+  "original_measured_source_commit": "648d88e1f893768510be7447eee5361b525c04b5",
+  "shared_input_sha256": {
+    "train.jsonl": "61a2e5081a5fe532004e904640ace85fc61ee945955a9289f6e4278d49f0a876",
+    "validation.jsonl": "69a21ade9ea42fba549ff14e0e6ba4d0e148f38866d81947707dcd0984b02684",
+    "tokenizer.json": "1f7dd6d4fd17e82c7a24846b68d410c65953d0d009a121a6d368b9aa6ee15705"
+  },
+  "matched_weights": [
+    {
+      "step": 0,
+      "weights_sha256": "5a9a32d5b251bb4d75d729c10321dc4b720c697c0bf016cc824cf948c4315f98"
+    },
+    {
+      "step": 256,
+      "weights_sha256": "3f0728caaaee75e7aa77cdcd4a109937992b1329a009221c124960967c3087b4",
+      "supervised_targets": 32768,
+      "exact_item_receipts_equal": true
+    },
+    {
+      "step": 512,
+      "weights_sha256": "2e74289be860aae4c5fe73eaf4f27d6586aa843841536eb85fc3a331cf898841",
+      "supervised_targets": 65536,
+      "exact_item_receipts_equal": true
+    },
+    {
+      "step": 1024,
+      "weights_sha256": "bbfb04664b16f7242d82fb896d202d95d0d28f1332a4f0676d6476e00593625c",
+      "supervised_targets": 131072,
+      "exact_item_receipts_equal": true
+    }
+  ]
+}
