@@ -242,3 +242,81 @@ a group only when every ID is correct and a world only when all
 four groups pass. Match the checkpoint/tokenizer hashes before
 interpreting differences, and treat platform-specific receipt bytes
 separately from generated source hashes.
+
+## Frozen two-choice follow-up
+
+The native ranking check used the same update-1,536 checkpoint, prompts,
+answers and groups. It scored the two exact visible strings by mean
+token log-probability on CPU. Any tie would fail the strict group; none
+occurred. This is a second readout of the same held panel, not an
+independent confirmation or a test of unrestricted generation.
+
+| Held stratum | Correct items | All eight answers right | All four groups right |
+| --- | ---: | ---: | ---: |
+| Shared first component | 960/1,024 | 96/128 | 24/32 worlds |
+| Different first components | 1,024/1,024 | 128/128 | 32/32 worlds |
+| Total | 1,984/2,048 | 224/256 | 56/64 worlds |
+
+All 187 out-of-list generations become correct when ranked. All 1,797
+original hits remain correct, and all 64 wrong visible answers still
+rank the wrong value first. The 64 residual misses are all in the
+swapped display order of the shared-prefix `o/u` family. In that family,
+original vs. swapped scores are 128/128 vs. 64/128 items and 32/32 vs.
+0/32 four-item half-groups. The other held suffix families (`i/j`,
+`k/l`, `v/x`) and the different-prefix `o/u` slice are perfect in
+both display orders. Each key pair gives 56/64 strict groups. See the
+[compact ranking receipt](ordinary-default-ranking-result.json) for
+the full breakdown, including world counts by family and order.
+
+**Decision:** Close the output-constraint rescue for this checkpoint
+and this protocol. Ranking reaches 224/256 against 232/256, and its
+shared-prefix 96/128 misses 116/128. Free generation remains at
+134/256. No rare-exception escalation, architecture change or further
+panel tuning follows from this run. These are errors in ranking the
+visible whole answers; the diagnostic does not localize the cause
+inside the network.
+
+### Replay the ranked readout
+
+Use the same local `D` and verified endpoint as above, a CPU-capable
+interpreter at the same Lab commit, and `klab` from that environment.
+Run `klab checkpoint verify "$CHECKPOINT" --json` before scoring and
+check both evaluation receipts match the checkpoint digest in the
+compact ranking receipt. Set `CHECKPOINT` to the verified local
+update-1,536 checkpoint directory.
+
+~~~sh
+python - "$D" <<'PY'
+import ast, json, sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+for mode in ('shared-prefix', 'different-prefix'):
+    items = []
+    for row in json.loads((root / f'{mode}.json').read_text())['items']:
+        prompt = row['prompt']
+        values = ast.literal_eval(prompt.splitlines()[0].removeprefix('Choices: '))
+        candidates = [repr(value) for value in values]
+        assert len(candidates) == len(set(candidates)) == 2
+        assert len(row['accepted']) == 1 and row['accepted'][0] in candidates
+        assert prompt.endswith('\nResult:')
+        items.append(dict(id=row['id'], category=row['category'], prefix=prompt,
+                          candidates=candidates, answer=row['accepted'][0]))
+    assert len(items) == len({item['id'] for item in items}) == 1024
+    panel = dict(schema_version=1, name=f'ordinary-default-reserved-{mode}-ranking',
+                 items=items)
+    (root / f'{mode}.ranking.json').write_text(json.dumps(panel, sort_keys=True) + '\n')
+PY
+for mode in shared-prefix different-prefix; do
+  klab eval ordinary-default-reserved-281-b70 --runs-dir "$D/runs" \
+    --checkpoint "$CHECKPOINT" --backend cpu --ranking "$D/$mode.ranking.json" \
+    > "$D/$mode.rank-output.json"
+done
+~~~
+
+Join the native `ranking.items` to the unchanged `groups.json` by ID.
+Credit of exactly 1 is a correct item. Require all eight items for
+a strict group and all four groups for a correct world. For separate
+display-order diagnostics, use the fourth colon-delimited ID field
+and require the four items of that order per group. The both-order
+result remains the one compared to the original numerical bar.
