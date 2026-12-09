@@ -18,6 +18,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 | [Receipt-pointer selectivity](receipt-pointer-selectivity/README.md) | Can the model answer supported cases and abstain only when the available receipts disagree? |
 | [Receipt-pointer composition](receipt-pointer-composition/README.md) | Can two typed verdicts be combined when one branch is indeterminate? |
 | [Receipt OR adaptation](receipt-pointer-or-adaptation/README.md) | Can one supervised update teach a new typed rule without losing existing decisions? |
+| [Stored and current evidence precedence](receipt-live-override/README.md) | When should a system use stored facts, honor a valid override, or decline? |
 | [Modular addition qualification](modular-addition-qualification/README.md) | Can exact output distinguish table memorization from learning an arithmetic rule? |
 | [Lookup learning order](lookup-learning-order/README.md) | Cross saved starting weights with example order and measure time to reliable held-out execution. |
 | [Lookup batch grouping](lookup-batch-grouping/README.md) | Compare placing related examples together versus distributing them across matched optimizer windows. |

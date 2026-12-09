@@ -212,11 +212,21 @@ into the A interface recovered all 224 B misses without changing
 weights; the marker-only sham recovered none. Retain the successful
 frozen exact OR reference. Do not sweep this truth table again.
 
-**Next active question (MOL-06/08):** Can a system use an exact
-stored fact where needed and defer to valid current evidence for
-the same key? First qualify the sources and exact precedence on
-fresh, disjoint cases. Compare stored-only, valid conflicting
-override, sham override and neither-source cases. Use the
-[compiled-memory contract](methodology/compiled-conditional-memory.md)
-and demand a positive control for each source before training a
-memory interface. No next GPU run is queued until those checks pass.
+**Close the typed precedence control (MOL-06/08).** The
+[stored and current evidence replay](../receipt-live-override/README.md)
+qualified exact precedence and the frozen readout on 64 fresh
+receipt pairs in both starts. When both records were ineligible,
+the old U marker failed every world where those records agreed.
+A typed no-evidence guard handled that boundary without training.
+This is a system control, not learned resolution of which source
+applies.
+
+**Next discriminating question (MOL-06/10/12):** Is there a
+held-back real receipt workload where applicability cannot be
+settled by typed fields and a learned component can help without
+trusting mere agreement? Audit a concrete source and compare a
+deterministic parser before allocating GPU time. If the parser
+already settles the cases or ground truth cannot be pinned, close
+that candidate. No more training is queued on the scoped pointer
+or typed precedence tasks. Keep the native B70 resources available
+for a distinct qualified test.
