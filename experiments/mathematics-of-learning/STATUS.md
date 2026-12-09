@@ -291,3 +291,13 @@ making a claim about grouping or redundant parse features.
 non-ceiling exact acquisition interval, a directional intervention,
 and genuinely fresh controls. Until then no GPU run is queued.
 The overall research program and unaddressed questions remain open.
+
+## Structural instrumentation follow-through
+
+[Native whole-answer groups](methodology/structural-learning-spectroscopy.md)
+now distinguish individual passes from complete counterfactual worlds in
+Model Lab #889. The retained carry endpoint reproduced all 320 item rows:
+281 correct full sums, 58/80 fully correct worlds. This is a verified
+scorer replay, not a new model qualification and not the tens-only gate.
+The next candidate is an independently variable carry interface with a
+verified lower-digit invariant. Do not reopen prior cue or grouping runs.

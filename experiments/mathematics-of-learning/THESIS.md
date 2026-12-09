@@ -20,6 +20,8 @@ Conventional scaling is both a competing explanation and a reference. An improve
 
 [Adaptation Spectroscopy](methodology/adaptation-spectroscopy.md) connects T1–T3 and T5: with a frozen model and a declared new relationship, measure what change would reach it while preserving behavior that should stay put.
 
+[Structural Learning Spectroscopy](methodology/structural-learning-spectroscopy.md) connects T1, T4–T7: distinguish correct source information from correct delivery and scoped use, then test whether independently verified transitions reduce acquisition or serving cost.
+
 ## How evidence changes the program
 
 Before running anything, name the live uncertainty, competing explanations, what existing evidence or mathematics can settle, the cheapest discriminating test, and which decision changes under each outcome. Separate proof, measurement, mechanistic interpretation and conjecture. State assumptions, test counterexamples and reserve fresh evaluations for confirmation. Match tokens, compute, model capacity and wall time where relevant; include preparation, evaluation and serving costs when they change the decision. Micro-model effects need independent confirmation before they inform a foundation model.
