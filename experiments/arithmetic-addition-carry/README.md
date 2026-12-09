@@ -63,3 +63,16 @@ from other addition by testing a single column's verified carry-in
 against a same-format sham, on fresh matched problems. Do not
 automatically promote digit reversal or reopen the earlier grouping
 treatment. No evidence-bit arm was run here.
+
+## Fresh tens-column positive control
+
+Four single-field variants per world cross a units edit that changes the
+incoming carry and a hundreds edit that leaves the tens answer unchanged.
+All 320 prompts were outside the union of the earlier source families,
+including all operand swaps. No previous confirmation predictions were read.
+Replay frozen reverse-output checkpoints on CPU and score the decoded tens
+digit exactly in all four variants. The two starts went 79→79/80 and
+66→76/80 from updates 3,072 to 4,096. Both cleared the local 72/80 end gate;
+one had room to improve at the earlier save. This qualifies a **single
+column**, not general addition. A learned cue has not yet been tested.
+See [local readout](results/tens-control.json) and [replay](TENS-CONTROL.md).

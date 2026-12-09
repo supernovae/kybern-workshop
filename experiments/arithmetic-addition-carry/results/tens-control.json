@@ -1,0 +1,36 @@
+{
+  "cutoff_qualified": true,
+  "earlier_non_saturated": true,
+  "fresh_panel_sha256": "4da0057b9b65f18be1caf03c65db036cba2edf6619aa7c2ecc788eadb77f5071",
+  "gate_sha256": "f1e20575c91895f32382bd40db421fa6b8d0c815729203b117ea47b6982749be",
+  "readout": {
+    "937": {
+      "3072": {
+        "complete_sums": 301,
+        "eval_sha256": "f744eb94cf3783e347af14b169268d243d570901c0b1358d2e51203629bb05f5",
+        "tens_correct": 319,
+        "worlds": 79
+      },
+      "4096": {
+        "complete_sums": 297,
+        "eval_sha256": "642e686d12e173d0cb63f41de1fa8ce3daa8baa48c3e9fdfd4a99fe46573ff34",
+        "tens_correct": 318,
+        "worlds": 79
+      }
+    },
+    "941": {
+      "3072": {
+        "complete_sums": 272,
+        "eval_sha256": "5b7b0ba550cfb204ec3a49afd0cf68750efe8c80262c8c46d7e4e08e1476b520",
+        "tens_correct": 294,
+        "worlds": 66
+      },
+      "4096": {
+        "complete_sums": 309,
+        "eval_sha256": "f0a2e0df2556dacd2955b68eff80998f91f8269c8c40c971f49fd5df28e163c1",
+        "tens_correct": 313,
+        "worlds": 76
+      }
+    }
+  }
+}
