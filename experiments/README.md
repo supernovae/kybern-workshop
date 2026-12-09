@@ -20,6 +20,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 | [Receipt-pointer composition](receipt-pointer-composition/README.md) | Can two typed verdicts be combined when one branch is indeterminate? |
 | [Receipt OR adaptation](receipt-pointer-or-adaptation/README.md) | Can one supervised update teach a new typed rule without losing existing decisions? |
 | [Stored and current evidence precedence](receipt-live-override/README.md) | When should a system use stored facts, honor a valid override, or decline? |
+| [Arithmetic grouping qualification](arithmetic-grouping/README.md) | Can an ordinary learner qualify before testing a redundant operation-order bit? |
 | [Modular addition qualification](modular-addition-qualification/README.md) | Can exact output distinguish table memorization from learning an arithmetic rule? |
 | [Lookup learning order](lookup-learning-order/README.md) | Cross saved starting weights with example order and measure time to reliable held-out execution. |
 | [Lookup batch grouping](lookup-batch-grouping/README.md) | Compare placing related examples together versus distributing them across matched optimizer windows. |

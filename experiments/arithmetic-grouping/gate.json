@@ -1,0 +1,1 @@
+{"seeds":[911,919],"steps":[0,32,64,96,128,192,256,384,512,768,1024],"training_updates_each":1024,"minimum_exact_pairs_each_order":40,"pairs_each_order":44,"min_atomic_each_operator_fraction":0.90,"required_consecutive_passes":2,"partial_pair_range_before_first_pass":[4,35],"retain_through_cutoff":true,"train_only":"plain","confirmation":"unscored"}
