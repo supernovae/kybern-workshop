@@ -1,0 +1,26 @@
+{
+  "applied_target_stream_hash": "1053f9b464f543a55a7cc2a05d27e0d6da66ff7e03c79f3a59411d6c36716e4f",
+  "changed_input_rows": 2048,
+  "files": {
+    "fixed": {
+      "manifest.json": "69670155f0c6851b396fe0e3f9c31436d4c9153f8343b8c17b0d90b1a6daa345",
+      "train.npy": "0b5a26972a4261e7eddac3a3ce619b0294b36a76cd5c8ae09ed4e41dcc8517a6",
+      "train_supervision.npy": "26a3eb9144791c9087614dc4a6402955dadbe73db510e025196b74c7b58d0350",
+      "validation.npy": "c098740f916158a248853df68199b80750864d70e57ef748c03a7a51651e43be",
+      "validation_supervision.npy": "3b7624401dbf908d2d8c718a0ca2e03f4d19f0f46bf49d968a6e3f3f3eb5db5d"
+    },
+    "mixed": {
+      "manifest.json": "89bd1ab93f0cbbe36b1eafdc6ff6dc084400673158dee82a2826b96f4da0fbcd",
+      "train.npy": "ca1bcaf44baf8729782410843483bf224cd5acc19d91a8c96c359774b67506b3",
+      "train_supervision.npy": "26a3eb9144791c9087614dc4a6402955dadbe73db510e025196b74c7b58d0350",
+      "validation.npy": "c098740f916158a248853df68199b80750864d70e57ef748c03a7a51651e43be",
+      "validation_supervision.npy": "3b7624401dbf908d2d8c718a0ca2e03f4d19f0f46bf49d968a6e3f3f3eb5db5d"
+    }
+  },
+  "matched_seed_and_recipe": true,
+  "matched_validation": true,
+  "schema_version": 1,
+  "targets_per_row": 6,
+  "train_rows": 4096,
+  "train_supervision_equal": true
+}
