@@ -221,12 +221,29 @@ A typed no-evidence guard handled that boundary without training.
 This is a system control, not learned resolution of which source
 applies.
 
-**Next discriminating question (MOL-06/10/12):** Is there a
-held-back real receipt workload where applicability cannot be
-settled by typed fields and a learned component can help without
-trusting mere agreement? Audit a concrete source and compare a
-deterministic parser before allocating GPU time. If the parser
-already settles the cases or ground truth cannot be pinned, close
-that candidate. No more training is queued on the scoped pointer
-or typed precedence tasks. Keep the native B70 resources available
-for a distinct qualified test.
+**Close the current real receipt candidate (MOL-06/10/12).** The
+[published DarkMatter records](../darkmatter/resident-first/README.md#first-matched-quality-screen-narrow-overtook-wide-on-the-short-loss-panel)
+separate wall time, matched targets, and two validation panels.
+At the same target count, 577.61 versus 494.37 seconds gives
+14.41% less time or 16.84% more targets per second. Those numbers
+are computable directly; they do not establish better coding.
+Each checkpoint got 0/3 repairs and no full evidence pair.
+The pack-wide [loss follow-up](../darkmatter/resident-first/FULL-VALIDATION.md)
+did not measure capability. Keep deterministic metric lookup and
+reject the stronger claim; this source does not qualify a training test.
+
+**Found a local chronology effect (MOL-05/09), not an order recipe.**
+The [native A→B/B→A control](../lookup-local-order/README.md)
+changed mean preference above exact-repeat noise in two histories
+of one start, without an exact-pair gain over the parents.
+Frozen-gradient AdamW largely aligned with the real weight
+difference but predicted the opposite behavioral change in one
+history. Do not use this alignment or the local average margin to
+pick a training order. This control starts with empty moments.
+
+**Next gate:** Before crossing more seeds or reverting to another
+norm proxy, identify a task with a verified exact acquisition
+transition and state a directional prediction for a specific
+optimizer intervention around that transition. Leave the current
+receipt, shape and order sweeps closed. Until that comparison is
+qualified, no GPU training is queued.

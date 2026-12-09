@@ -1,0 +1,34 @@
+{
+  "histories": {
+    "113": {
+      "first_step_formula_rel_l2": 3.3776356227988926e-07,
+      "frozen_margin_ab": 0.2562094681219151,
+      "frozen_margin_ab_minus_ba": -0.01694444285580658,
+      "frozen_margin_ba": 0.2731539109777216,
+      "frozen_residual_rel_l2": 0.3816550194357799,
+      "frozen_sign_and_size_not_native_measurement": true,
+      "frozen_to_native_delta_cos": 0.9270145253144598,
+      "frozen_weight_delta_l2": 2.679852045181034,
+      "moment_consistency_rel_l2": 5.731756725068741e-08,
+      "native_parent_max_margin_error": 0.0,
+      "native_weight_delta_l2": 3.129983104792935,
+      "num_parameters": 4524800
+    },
+    "127": {
+      "first_step_formula_rel_l2": 3.635758156538293e-07,
+      "frozen_margin_ab": 1.3691810145153682,
+      "frozen_margin_ab_minus_ba": 0.09430265501803206,
+      "frozen_margin_ba": 1.274878359497336,
+      "frozen_residual_rel_l2": 0.4737154238575013,
+      "frozen_sign_and_size_not_native_measurement": true,
+      "frozen_to_native_delta_cos": 0.9021651523305979,
+      "frozen_weight_delta_l2": 2.4882136387866693,
+      "moment_consistency_rel_l2": 6.716503975134705e-08,
+      "native_parent_max_margin_error": 0.0,
+      "native_weight_delta_l2": 3.522185897698809,
+      "num_parameters": 4524800
+    }
+  },
+  "scope": "Offline optimizer-only counterfactual, using each native first-step moment to reconstruct post-clip gradients. No training or functional claim from weight error.",
+  "source_result_sha256": "5a5d468266514767f4c6cd3edee14f7bde5129196f49106280b5311d737abde9"
+}

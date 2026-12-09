@@ -22,6 +22,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 | [Modular addition qualification](modular-addition-qualification/README.md) | Can exact output distinguish table memorization from learning an arithmetic rule? |
 | [Lookup learning order](lookup-learning-order/README.md) | Cross saved starting weights with example order and measure time to reliable held-out execution. |
 | [Lookup batch grouping](lookup-batch-grouping/README.md) | Compare placing related examples together versus distributing them across matched optimizer windows. |
+| [Two-batch optimizer order](lookup-local-order/README.md) | Does a local order swap change scores, and does frozen-gradient AdamW explain the change? |
 | [Stable key binding](lookup-stable-key/README.md) | Compare repeated stable assignments with matched contradictory labels on novel candidate contexts. |
 | [Relational Knowledge Microlab](relational-knowledge/README.md) | Compare prose, triples, procedures, and alternate representations on the same miniature worlds. |
 | [Astronomy relations](astronomy-relations/README.md) | Compare equivalent relation encodings on pinned astronomy facts; measure held-out loss and composition as well as token count. |

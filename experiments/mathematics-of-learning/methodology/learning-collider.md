@@ -27,6 +27,14 @@ proxy search. These results do not promote the original population
 screen or justify an architecture change. The modular-addition
 recipe remains closed in its tested regime.
 
+The [local A→B/B→A control](../../lookup-local-order/README.md)
+held both batches fixed and reproduced score differences beyond exact
+repeat noise in two histories from one start. Its fixed-gradient
+AdamW approximation got the direction of one behavioral change wrong
+despite high weight-space cosine. This qualifies a local detector,
+not a predictor of acquisition. The native children used fresh moments;
+historical moment carry-over was not tested.
+
 The [four retained stable-key trajectories](../../lookup-stable-key/REFERENCE-SPECIMENS.md) provide matched starts, exposure-aligned snapshots, and partial versus reliable transfer for future sensor checks. They are a reference set, not independent validation of a predictor.
 
 ## Question
