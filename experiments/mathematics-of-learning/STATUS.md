@@ -241,9 +241,17 @@ difference but predicted the opposite behavioral change in one
 history. Do not use this alignment or the local average margin to
 pick a training order. This control starts with empty moments.
 
-**Next gate:** Before crossing more seeds or reverting to another
-norm proxy, identify a task with a verified exact acquisition
-transition and state a directional prediction for a specific
-optimizer intervention around that transition. Leave the current
-receipt, shape and order sweeps closed. Until that comparison is
-qualified, no GPU training is queued.
+**Close the position-swap decoder at this gate.** The
+[stable-key checkpoint audit](../lookup-stable-key/POSITION-SWAP.md)
+found that removing some candidate-identity preference improved
+balanced 281 from 4/61 to 26/61 complete worlds, versus 5/61 for the
+second-call hint control, short of the 31-world threshold. The
+positive checkpoint retained 61/61, but it already reached ceiling
+at the first nonzero save, and the weaker checkpoint never qualified.
+No new independent evidence panel or targeted training intervention
+is qualified here.
+
+**Next gate:** Reopen with a source-grounded task that has a verified,
+non-ceiling exact acquisition interval, a directional intervention,
+and genuinely fresh controls. Until then no GPU run is queued.
+The overall research program and unaddressed questions remain open.
