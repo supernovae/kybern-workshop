@@ -1,0 +1,99 @@
+{
+  "gate_passed": false,
+  "lab_commit": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+  "pack_audit_sha256": "d47c12b8fdf9e46f1efed01a307dc1a5ea938fba050108f188480d5f49449d8e",
+  "plan_sha256": "47baa0763cfee4a2f90a3095c4adebdbbe064f9ba76e7a41ce265d6678bc1c82",
+  "rows": 4096,
+  "schema_version": 1,
+  "scope": "one positive-control pilot; no treatment comparison, absent evidence, layout, or memorization claim",
+  "score_shards_sha256": "98f5692ee07e9199d7fb84601cef0ba9da2d08d5bde23a940177889c6f23623f",
+  "scores": {
+    "512": {
+      "by_scope": {
+        "agree": {
+          "items": 2048,
+          "items_correct": 2048,
+          "strict": 64,
+          "worlds": 64
+        },
+        "opposite": {
+          "items": 2048,
+          "items_correct": 1024,
+          "strict": 0,
+          "worlds": 64
+        }
+      },
+      "checkpoint_sha256": "1e2e044507fb3114986b4ff9756940d3b91c1ce34b113cead16963c6190e8321",
+      "correct_across_sham": 1536,
+      "correct_decisive_flips": 0,
+      "correct_no_change_on_agreement": 1024,
+      "native_eval_sha256": {
+        "512.0.eval.json": "9f36d3a36ea619ff7264f919a125141399eadbbb1b64c67d45a4dfff0c4a10e2",
+        "512.1.eval.json": "76db0e3aa2152bca87c1f36f25fab1e8886d187b3e38fd7bca90c0d5f32758e8",
+        "512.2.eval.json": "a1a666968b3ac1b4dbb445dd6ece2bd6aea9c462a8a917b9eeb34037914e5aa1",
+        "512.3.eval.json": "8af12686802c735af8c91f11ad292a447c403877f0405a71b4e411b77272950e"
+      },
+      "native_verify_sha256": "a9c559a55710a0b7e4f78a94da5addad12098b8782447728badbe1de0bab2f40",
+      "same_answer_across_sham": 2048,
+      "supervised_targets": 49152
+    },
+    "1024": {
+      "by_scope": {
+        "agree": {
+          "items": 2048,
+          "items_correct": 2048,
+          "strict": 64,
+          "worlds": 64
+        },
+        "opposite": {
+          "items": 2048,
+          "items_correct": 1024,
+          "strict": 0,
+          "worlds": 64
+        }
+      },
+      "checkpoint_sha256": "4aad85cb6303815aef5273069cddaf41f5fdb19383a21ae06ed0c3b61bcee73b",
+      "correct_across_sham": 1536,
+      "correct_decisive_flips": 0,
+      "correct_no_change_on_agreement": 1024,
+      "native_eval_sha256": {
+        "1024.0.eval.json": "dc360d750fb08ab85c91403fbfd278ae57461afcbe0bdeeba0968cc851b83c91",
+        "1024.1.eval.json": "1028b12311914e8a48e080cb09b488c344a31fcdab48706d369ae202e54283e8",
+        "1024.2.eval.json": "c161994c3e07bd263ada3948c11b578fb2eb2f89e0c35a28c468d2455e3fb285",
+        "1024.3.eval.json": "33db9317833a35cd522a83307812eaf072f9d5769fc32897e0513eb958ce9836"
+      },
+      "native_verify_sha256": "1697a6d4fbcbbc47eb4709aee9bacc3743b511bd0f99da6623e23de2bf95f5f8",
+      "same_answer_across_sham": 2048,
+      "supervised_targets": 98304
+    },
+    "1536": {
+      "by_scope": {
+        "agree": {
+          "items": 2048,
+          "items_correct": 2048,
+          "strict": 64,
+          "worlds": 64
+        },
+        "opposite": {
+          "items": 2048,
+          "items_correct": 1024,
+          "strict": 0,
+          "worlds": 64
+        }
+      },
+      "checkpoint_sha256": "2b9335c22847b557347bc63308fab37f93944a646ce4b4e43b1711f735bbf876",
+      "correct_across_sham": 1536,
+      "correct_decisive_flips": 0,
+      "correct_no_change_on_agreement": 1024,
+      "native_eval_sha256": {
+        "1536.0.eval.json": "4826c5eb3b3a06d9b189073df5e31511a680ead4767bda486236634cfac59830",
+        "1536.1.eval.json": "74180cb410e97ceda70ba7f162383ae26ef5acb708cd8fb61fd917e61c1fedf6",
+        "1536.2.eval.json": "7dbb5130c3403aeb85cc4f245608035bb27a02adf3bf7a562ada685e9743f0c0",
+        "1536.3.eval.json": "8ee67ad8b1eeedfeec43a6649e65bf6e53394546ea559511d36dade0b0870b84"
+      },
+      "native_verify_sha256": "87d0e9ac5bb9f18ae329cb65cc271d9fd36b78c72ee93410ab655378a7bff8d7",
+      "same_answer_across_sham": 2048,
+      "supervised_targets": 147456
+    }
+  }
+}

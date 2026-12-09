@@ -1,0 +1,20 @@
+{
+  "checkpoint_sha256": "2b9335c22847b557347bc63308fab37f93944a646ce4b4e43b1711f735bbf876",
+  "eval_sha256": "23bd1a32a20006e0d85a97d7022c028a0a5152933915ff5e4b93b93618f90842",
+  "panel_sha256": "c2fa41e5023e70535c36df420cd976f2aca6c833163f81a2cb659c8f2f67fdcf",
+  "scope": "endpoint evaluation on a deterministic subset of experienced training worlds",
+  "scores": {
+    "agree": {
+      "items": 512,
+      "items_correct": 512,
+      "strict": 16,
+      "worlds": 16
+    },
+    "opposite": {
+      "items": 512,
+      "items_correct": 256,
+      "strict": 0,
+      "worlds": 16
+    }
+  }
+}

@@ -139,3 +139,11 @@ study still requires a separately qualified ordinary-default control.
   validation inputs from pinned public inputs and commands, record native
   control configs and seeds, and verify an independently rebuilt run's
   receipt and held-out eval. Publish that work separately from this PR.
+
+## Current open questions
+
+See the [decision matrix](OPEN-QUESTIONS.md). The [checkpoint receipt
+pilot](../receipt-binding/README.md) did not qualify binding even on
+familiar conflicts. No missing-evidence or coverage run follows this
+baseline. Further neural comparisons require a conflict-positive control;
+typed application code can use the exact join.
