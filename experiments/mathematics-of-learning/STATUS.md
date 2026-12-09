@@ -116,6 +116,8 @@ the same panel). Ranking fixed all 187 out-of-list completions and left
 and one display order. Close the output-constraint rescue on this
 endpoint. Do not start rare-exception training or tune on this panel.
 
+**Spillover remains unmeasured.** A [read-only check of the saved pointer receipts](methodology/learning-spillover/README.md) confirms agreement at ceiling in all nine cells, not matched learning of a second skill. The first useful next contrast is informative versus sham help on A with byte-identical independent B at the same optimizer positions. No intervention or training scheduled.
+
 ## Earlier lookup and predicate results
 
 - **MOL-08 lookup diagnostic complete.** [Frozen-checkpoint result](mol-08/lookup-selectivity/README.md): the same-length decisive and sham edits leave the known task intact. Simple confidence gating passed first, but missed the two-seed bar after both candidate answers were visible as distractors. The exact parser was perfect on the scoped task. This measures a usable signal, not native refusal.
