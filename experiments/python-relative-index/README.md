@@ -11,6 +11,8 @@ cases tested here. Related prior evidence is the
 [four-value lookup control](../darkmatter/capability-directed/iterator-state/lookup-controls.md):
 two roughly 10M-parameter models kept exact lookup on most fresh groups.
 
+**Result:** [The frozen comparison missed its controls](RESULT.md). No training followed.
+
 ## Source audit (completed)
 
 For each four-value list, query every index from −1 to −4. Prepend a
