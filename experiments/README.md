@@ -34,6 +34,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 | [Capability-directed learning](capability-directed-learning/README.md) | Measure whether curriculum, coverage, or memory interventions improve specific held-out capabilities. |
 | [Iterator-state transfer](iterator-transfer/README.md) | Separate recalling seen values from applying an iterator state rule on new code. |
 | [Python semantics and corpus enrichment](python-semantics/README.md) | Test whether static Python relations and verified examples help transfer without a model teacher. |
+| [Python relative indexing](python-relative-index/README.md) | Separate ordinary list lookup from counting from the end. |
 | [Base-mix coverage and curriculum](base-mix-coverage/README.md) | Compare data exposure, targeted examples, and held-out transfer with fixed budgets. |
 | [Boundary diversity](boundary-diversity/README.md) | Test whether contrastive or structural diversity changes generalization on a fixed A2 checkpoint recipe. |
 | [Sparse-memory positive controls](memory-positive-controls/README.md) | Verify that memory interventions can detect a learned signal before using them to rank models. |
