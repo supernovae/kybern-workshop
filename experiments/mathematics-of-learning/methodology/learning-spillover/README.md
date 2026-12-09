@@ -1,6 +1,6 @@
 # Does resolving one task change how another is learned?
 
-[Structural Learning Spectroscopy](../structural-learning-spectroscopy.md) · [Audit and replay](REPLAY.md) · [Retained evidence](evidence.json)
+[Structural Learning Spectroscopy](../structural-learning-spectroscopy.md) · [Audit and replay](REPLAY.md) · [Retained evidence](evidence.json) · [Sparse-canary dropout comparison](SPARSE-CANARY.md)
 
 The causal contrast is **training** with source-verified assistance on A versus
 a matched sham on A, while B receives identical exposures. At evaluation,
