@@ -10,6 +10,7 @@ key-to-side relationship that must be learned from examples.
 neighbor edit isolated a shortcut](RESULT.md).
 [Matched follow-up: balance the candidate components](BALANCED.md).
 [Retained neural reference specimens and native replay](REFERENCE-SPECIMENS.md).
+[Position-swap diagnostic](POSITION-SWAP.md).
 
 ## What is held fixed
 
