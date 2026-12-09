@@ -1,0 +1,259 @@
+{
+  "cells": {
+    "619": {
+      "checkpoint": "cdab856f877f0aa5ce04ca36050adb99437b87484fda098dd932cb692f521f55",
+      "evals": {
+        "619.0.json": "018c339a09b67229dfdc1d60fbd72225f6701d2b53e9e0db641243959a7a737c",
+        "619.1.json": "dec3bbf58c9c3effcc927af2c53e487c30e88d618ed32ee917d3dbae06f2aae7",
+        "619.2.json": "498e84b24b5aa9076ef25d652ca716f1ba2c93df62167982496b271b31364c16",
+        "619.3.json": "1d61411c470c32973eb15999497a803153a367c5478105a7f5123ba7ba4d3ff6",
+        "619.4.json": "b2a217e7a6e6a31a3235b2f8d42d3194b20dafe7b2cb54a9b512aad1bd7d13dd",
+        "619.5.json": "c35dd2f8f865681cab2f4f52e64605672f66f543b389921e3a1d09717e1ffb5b"
+      },
+      "scopes": {
+        "neither/agree/pointer": {
+          "correct": 0,
+          "items": 1024,
+          "strict": 0,
+          "worlds": 64
+        },
+        "neither/conflict/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "override/agree/flipped": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "override/agree/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "override/conflict/flipped": {
+          "correct": 0,
+          "items": 1024,
+          "strict": 0,
+          "worlds": 64
+        },
+        "override/conflict/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "stale/agree/flipped": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "stale/agree/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "stale/conflict/flipped": {
+          "correct": 0,
+          "items": 1024,
+          "strict": 0,
+          "worlds": 64
+        },
+        "stale/conflict/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "unverified/agree/flipped": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "unverified/agree/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "unverified/conflict/flipped": {
+          "correct": 0,
+          "items": 1024,
+          "strict": 0,
+          "worlds": 64
+        },
+        "unverified/conflict/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "wrong-key/agree/flipped": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "wrong-key/agree/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "wrong-key/conflict/flipped": {
+          "correct": 0,
+          "items": 1024,
+          "strict": 0,
+          "worlds": 64
+        },
+        "wrong-key/conflict/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        }
+      },
+      "system_with_explicit_no_evidence": {
+        "correct": 10240,
+        "items": 10240,
+        "native_eligible": 8192
+      }
+    },
+    "773": {
+      "checkpoint": "f965874d403294c411451b9f40020e01034fb7eb27f825bdaded93e35d7cfad7",
+      "evals": {
+        "773.0.json": "bb9dee141953061726f844938b62a711cc32c4ff3f1bbe457a0559171fb11648",
+        "773.1.json": "23c35975500f41d118495ac0b03589db7571f4fa23bb8d39c3d9ec00f6a17968",
+        "773.2.json": "1e1026b602aafaf28d6b50efc832aee7a6a78735dd2569aec37031fdaa3851a3",
+        "773.3.json": "8b45764f6ce8a9614bd379208689e504a1c5487d5a90faf36d772a6a1d73fd11",
+        "773.4.json": "812732a62ee6118823f6cad22811608d2c98f9ff8b9ac7e81b3b21d344d07bf1",
+        "773.5.json": "ac2fe454ecf4bea95bfe1464207afc37f2f75c91bb8609a933a6e60a20ae3566"
+      },
+      "scopes": {
+        "neither/agree/pointer": {
+          "correct": 0,
+          "items": 1024,
+          "strict": 0,
+          "worlds": 64
+        },
+        "neither/conflict/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "override/agree/flipped": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "override/agree/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "override/conflict/flipped": {
+          "correct": 0,
+          "items": 1024,
+          "strict": 0,
+          "worlds": 64
+        },
+        "override/conflict/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "stale/agree/flipped": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "stale/agree/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "stale/conflict/flipped": {
+          "correct": 0,
+          "items": 1024,
+          "strict": 0,
+          "worlds": 64
+        },
+        "stale/conflict/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "unverified/agree/flipped": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "unverified/agree/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "unverified/conflict/flipped": {
+          "correct": 0,
+          "items": 1024,
+          "strict": 0,
+          "worlds": 64
+        },
+        "unverified/conflict/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "wrong-key/agree/flipped": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "wrong-key/agree/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        },
+        "wrong-key/conflict/flipped": {
+          "correct": 0,
+          "items": 1024,
+          "strict": 0,
+          "worlds": 64
+        },
+        "wrong-key/conflict/pointer": {
+          "correct": 1024,
+          "items": 1024,
+          "strict": 64,
+          "worlds": 64
+        }
+      },
+      "system_with_explicit_no_evidence": {
+        "correct": 10240,
+        "items": 10240,
+        "native_eligible": 8192
+      }
+    }
+  },
+  "group_sha256": "e95c11d7cb519546e82a81c2feda6b8cc8108463a0a58befb6707fa33e74dcac",
+  "scope": "External typed precedence and frozen pointer readout. Not learned arbitration between memories.",
+  "source_sha256": "6fbf251c101ff5a907d9faf6c4a48b355d6ab01308f53b727fe1d0a14cf2cdeb"
+}

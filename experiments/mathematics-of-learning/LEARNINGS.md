@@ -148,6 +148,12 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   recovered none. Test access before claiming the model erased or
   preserved an internal representation.
 
+- **Agreement is not evidence of applicability.** In the
+  [source precedence replay](../receipt-live-override/README.md),
+  removing the assumption of an eligible record broke direct U on
+  all agreeing unsupported worlds. A separate eligibility check
+  solved that boundary without another weight update.
+
 ## Learnability watchlist
 
 Measure the boundary for a specified task, representation, architecture and
