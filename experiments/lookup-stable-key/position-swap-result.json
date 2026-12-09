@@ -1,0 +1,670 @@
+{
+  "cells": {
+    "balanced-key-281": {
+      "0": {
+        "checkpoint": "dd70c5cd65ac5b75f9b6fab681f157ef7aa5ffa70cd6f0473fc77fb559672f60",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "balanced-key-281",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 982,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 979,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 974,
+            "strict_crosses": 1,
+            "strict_worlds": 0
+          }
+        },
+        "seconds": 8.862477844930254,
+        "step": 0
+      },
+      "1024": {
+        "checkpoint": "931e2970dc1a03845b25d191d568ec79d8f003f38e5fd80ee66758c1c069ea37",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "balanced-key-281",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 1104,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 1104,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 1176,
+            "strict_crosses": 129,
+            "strict_worlds": 15
+          }
+        },
+        "seconds": 8.707589811994694,
+        "step": 1024
+      },
+      "1536": {
+        "checkpoint": "1f0de6e322420ed1cc8b4e95ae503e7e21ecea82bf998cb425a978966d2fc83e",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "balanced-key-281",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 1234,
+            "strict_crosses": 44,
+            "strict_worlds": 5
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 1227,
+            "strict_crosses": 40,
+            "strict_worlds": 4
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 1444,
+            "strict_crosses": 234,
+            "strict_worlds": 26
+          }
+        },
+        "seconds": 8.998822332010604,
+        "step": 1536
+      },
+      "512": {
+        "checkpoint": "d6a4e639541dc78b1700b42dba15678b3de588aaae393baa526b56553bdf9092",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "balanced-key-281",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          }
+        },
+        "seconds": 8.761323889018968,
+        "step": 512
+      }
+    },
+    "balanced-key-283": {
+      "0": {
+        "checkpoint": "eb1d8f98ef0e2829797bcba1fa41f0d37c96c373d234173da4adadaf76ed1780",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "balanced-key-283",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 978,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 983,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 968,
+            "strict_crosses": 4,
+            "strict_worlds": 0
+          }
+        },
+        "seconds": 8.025754594011232,
+        "step": 0
+      },
+      "1024": {
+        "checkpoint": "7a9b5f1bb5d9e1c9aff80a9dc3ab8a07d553138c857a52322addfb4f922ca2be",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "balanced-key-283",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          }
+        },
+        "seconds": 8.6515276520513,
+        "step": 1024
+      },
+      "1536": {
+        "checkpoint": "67ca9701408a7e76151a2636cc9b613a4593ed8f6f19150e71b29bd32f73b715",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "balanced-key-283",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          }
+        },
+        "seconds": 8.577046495047398,
+        "step": 1536
+      },
+      "512": {
+        "checkpoint": "ddbc5b6d63c36b137b5fcc3f3e0e5d5a3afa8fabe8104a9147d4fc8d2defc355",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "balanced-key-283",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          }
+        },
+        "seconds": 8.301995133981109,
+        "step": 512
+      }
+    },
+    "stable-key-281-stable": {
+      "0": {
+        "checkpoint": "334777562a14eb2299dfe9c4ca5319d63a7596dfada2aea1400ba5c507943ac8",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "stable-key-281-stable",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 982,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 979,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 974,
+            "strict_crosses": 1,
+            "strict_worlds": 0
+          }
+        },
+        "seconds": 8.750699457945302,
+        "step": 0
+      },
+      "1024": {
+        "checkpoint": "e9b9a9f3823c4deca8678ee1ade44e32fbc76f50b07f767af288eee652f623e7",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "stable-key-281-stable",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 918,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 918,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 1360,
+            "strict_crosses": 192,
+            "strict_worlds": 24
+          }
+        },
+        "seconds": 8.337381041026674,
+        "step": 1024
+      },
+      "1536": {
+        "checkpoint": "2f9ce18c0223ce8c5536e0ace226b87ff3cb40f005479c2c30b54f409abb353e",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "stable-key-281-stable",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 1000,
+            "strict_crosses": 16,
+            "strict_worlds": 2
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 1000,
+            "strict_crosses": 16,
+            "strict_worlds": 2
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 1136,
+            "strict_crosses": 160,
+            "strict_worlds": 20
+          }
+        },
+        "seconds": 8.451207797974348,
+        "step": 1536
+      },
+      "512": {
+        "checkpoint": "eca48cb993628e16be42c8341a4b8d06dcff70c0f0625aa320dfec3d634d40f0",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "stable-key-281-stable",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 858,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 857,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 888,
+            "strict_crosses": 120,
+            "strict_worlds": 15
+          }
+        },
+        "seconds": 8.716666159918532,
+        "step": 512
+      }
+    },
+    "stable-key-283-stable": {
+      "0": {
+        "checkpoint": "323fdce3b996766743dd86cb62a92e8e27bd4ff183dd442f07c7c799b227db0d",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "stable-key-283-stable",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 978,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 983,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 968,
+            "strict_crosses": 4,
+            "strict_worlds": 0
+          }
+        },
+        "seconds": 8.58365067106206,
+        "step": 0
+      },
+      "1024": {
+        "checkpoint": "ba5a6453bec6b5dd02242c75c40d88316dd6dedd5629e103b3edf114abcd2824",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "stable-key-283-stable",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 1300,
+            "strict_crosses": 170,
+            "strict_worlds": 19
+          }
+        },
+        "seconds": 8.167698695906438,
+        "step": 1024
+      },
+      "1536": {
+        "checkpoint": "78ea30bc38643e15d44e165daf4fee8ff17580a18d3c9330c62a266a0fd19f9d",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "stable-key-283-stable",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 864,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          }
+        },
+        "seconds": 8.598467714968137,
+        "step": 1536
+      },
+      "512": {
+        "checkpoint": "25487c2b1c1eae80208ce8606985e0b396e3fa46963f2d38874767cfb65f3e36",
+        "panel_sha256": "4a08c96cae68b2d4a95fa387395e5f8f2f2fec75c306c1b52e35457298871019",
+        "parity_max_error": 0.0,
+        "protocol_sha256": "e9cba0b77795ed58f365d7c961d6bce448005c0ab517d4e5e3809d4582e27743",
+        "run": "stable-key-283-stable",
+        "scores": {
+          "always_left": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "hint_average": {
+            "item_correct": 1164,
+            "strict_crosses": 36,
+            "strict_worlds": 0
+          },
+          "lexical": {
+            "item_correct": 976,
+            "strict_crosses": 0,
+            "strict_worlds": 0
+          },
+          "native": {
+            "item_correct": 1164,
+            "strict_crosses": 36,
+            "strict_worlds": 0
+          },
+          "source_oracle": {
+            "item_correct": 1952,
+            "strict_crosses": 488,
+            "strict_worlds": 61
+          },
+          "swap": {
+            "item_correct": 960,
+            "strict_crosses": 59,
+            "strict_worlds": 6
+          }
+        },
+        "seconds": 8.556430862983689,
+        "step": 512
+      }
+    }
+  },
+  "interpretation": "Reused development panel; no claim of held confirmation or training improvement.",
+  "passed": false
+}

@@ -154,6 +154,12 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   predicted the wrong preference direction in one. Neither local
   order improved the original strict-pair score.
 
+- **Canceling candidate preference can expose partial selection.**
+  A [fixed position swap](../lookup-stable-key/POSITION-SWAP.md)
+  raised balanced 281 from 4 to 26 of 61 complete worlds, compared
+  with five for the matched hint control. It missed the gate and adds
+  a second model call, so prefer exact source resolution when available.
+
 ## Learnability watchlist
 
 Measure the boundary for a specified task, representation, architecture and
