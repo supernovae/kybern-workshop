@@ -142,8 +142,19 @@ study still requires a separately qualified ordinary-default control.
 
 ## Current open questions
 
-See the [decision matrix](OPEN-QUESTIONS.md). The [checkpoint receipt
-pilot](../receipt-binding/README.md) did not qualify binding even on
-familiar conflicts. No missing-evidence or coverage run follows this
-baseline. Further neural comparisons require a conflict-positive control;
-typed application code can use the exact join.
+See the [decision matrix](OPEN-QUESTIONS.md). The [unmarked checkpoint
+pilot](../receipt-binding/README.md) had no strict passes on conflict;
+the [explicit receipt pointer](../receipt-pointer/README.md) restored
+64/64 complete groups by 49,152 targets while the matched sham got 0/64.
+Flipping the pointer with the ID fixed flipped all 2,048 conflict
+answers toward the marked receipt. This qualifies pointer following
+in one start, not unmarked ID selection.
+
+**Active question:** Is unmarked binding limited by representing the
+checkpoint ID or by matching it across fields? For the next contrast,
+use a fresh set of checkpoint pairs and compare balanced single-token
+aliases with compound IDs while matching token budgets and controlling
+slot positions. Audit the native pack and keep the supplied pointer as
+a separate positive control. Do not add missing cases, vary architecture
+or advance coverage until unmarked ID selection qualifies. Use an exact
+join when the application already has typed receipts.
