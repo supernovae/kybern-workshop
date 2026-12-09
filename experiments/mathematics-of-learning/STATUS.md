@@ -176,13 +176,23 @@ passing saves were later than at 4.52M (128 versus 64 and 256 versus
 reduce observed training time to the pass. Do not treat 4.52M as a
 requirement or infer a general minimum from this experiment.
 
-**Next active question (MOL-04):** At roughly 1.20M parameters, does
-changing how capacity is divided between width and serial depth move
-the pointer learning curve? Compare the qualified five-layer,
-width-128 core with one prespecified two-layer, width-192 candidate
-(FFN 608, eight heads). Inspect exact parameter count before training;
-hold the ordinary input stream, target budget, replay panel and two
-seeds fixed. Compare first strict passes, retention, and the frozen
-pointer swap if it qualifies. The change varies several shape
-dimensions at matched capacity, so do not interpret it as a depth-only
-effect. No size or shape sweep if this contrast is inconclusive.
+**Close the tested shape contrast.** The [two-layer, width-192
+candidate](../receipt-pointer-shape/README.md) has 0.38% fewer
+parameters than the qualified five-layer, width-128 core. It tied
+the first observed strict pass in one seed and reached it at 128
+instead of 256 updates in the other, with both shapes passing the
+frozen pointer flip and retaining agreement. Keep it as a compact
+assay baseline: this is a two-seed shape comparison, not a general
+depth effect. Do not run an additional size or shape sweep here.
+
+**Next active question (MOL-08):** Can the model give the warranted
+verdict when enough evidence exists and abstain only when it does
+not? Use the positive supplied-pointer task as the starting point
+but hide the requested checkpoint ID in every new prompt. The
+target is one of two displayed records; L/R supplies the selected
+row and U supplies no selector. U with agreeing rows is still
+answerable; U with disagreeing rows is genuinely underdetermined.
+Compare all four strict held-out conditions at the same checkpoints
+in two starts; abstaining on every U or guessing on conflict must
+fail separately. This is a scoped feasibility test, not unmarked
+ID matching, open-world calibration or a claim about model awareness.
