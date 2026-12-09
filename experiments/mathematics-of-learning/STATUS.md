@@ -211,13 +211,25 @@ genuinely ambiguous no-selector conflicts (64/64 in each condition,
 at every scored save). This is a trained rule in a controlled setting,
 not unmarked ID recovery or general confidence calibration.
 
-**Next active question (MOL-07/08):** Can those decisions compose under
-a two-branch conjunction? Build a matched layout with two independent
-receipt bundles and ask for either branch or their AND. Require the
-individual decisions to pass in the same two-bundle context. Then
-check the four joint cases separately, especially whether a certain
-failure lets the model answer when the other branch is indeterminate,
-while a certain pass plus an indeterminate branch still calls for
-abstention. Preserve the typed truth oracle and independent branch
-interventions. If primitives fail in the new context, localize that
-first instead of attributing the failure to composition.
+**Conjunction and targeted weighting are complete.** In the
+[two-bundle assay](../receipt-pointer-composition/README.md), both
+same-context primitive probes passed before a direct conjunction
+was reliably correct on short-circuit failures. Exact AND of the two
+saved operand answers repaired all scoped errors at qualified saves.
+In one matched support-preserving weighting check, both ordinary
+and weighted arms qualified by cutoff in both starts. Targeting
+short-circuit repeats did not improve the decisive gate: one seed
+was worse at the intermediate checkpoint. No further weighting or
+size sweep on this evidence.
+
+**Next active question (adaptation/MOL-07):** How much supervised
+adaptation does an already qualified model need to acquire a new
+direct OR mode without losing A/B/AND? Frozen D failed to clear
+three scopes, while exact OR of the operands and De Morgan reuse
+both passed all four scopes without training. Keep those as typed
+external references. Promote the two independently qualified AND
+checkpoints to one bounded supervised OR run each, add the new D
+targets and include original-mode rehearsal. Match the known
+truth table, test held operator behavior and old scopes separately,
+report the first verified gate and cost, and stop if the budget
+does not qualify rather than sweeping to find a win.

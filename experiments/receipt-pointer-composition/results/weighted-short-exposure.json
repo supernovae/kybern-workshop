@@ -1,0 +1,267 @@
+{
+  "protocol_sha256": "02a8687e02d274e2b28be3e92d1e0be8001bd3710d4509e57e71c552bfdb8689",
+  "runs": {
+    "619/ordinary": {
+      "0": {
+        "applied_targets": 0,
+        "distinct_short": 0,
+        "left_fails": 0,
+        "right_fails": 0,
+        "short_rows": 0
+      },
+      "128": {
+        "applied_targets": 12288,
+        "distinct_short": 178,
+        "left_fails": 91,
+        "right_fails": 101,
+        "short_rows": 192
+      },
+      "256": {
+        "applied_targets": 24576,
+        "distinct_short": 324,
+        "left_fails": 184,
+        "right_fails": 196,
+        "short_rows": 380
+      },
+      "384": {
+        "applied_targets": 36864,
+        "distinct_short": 451,
+        "left_fails": 291,
+        "right_fails": 295,
+        "short_rows": 586
+      },
+      "512": {
+        "applied_targets": 49152,
+        "distinct_short": 533,
+        "left_fails": 379,
+        "right_fails": 376,
+        "short_rows": 755
+      },
+      "640": {
+        "applied_targets": 61440,
+        "distinct_short": 591,
+        "left_fails": 455,
+        "right_fails": 467,
+        "short_rows": 922
+      },
+      "768": {
+        "applied_targets": 73728,
+        "distinct_short": 630,
+        "left_fails": 553,
+        "right_fails": 576,
+        "short_rows": 1129
+      },
+      "896": {
+        "applied_targets": 86016,
+        "distinct_short": 640,
+        "left_fails": 662,
+        "right_fails": 657,
+        "short_rows": 1319
+      },
+      "1024": {
+        "applied_targets": 98304,
+        "distinct_short": 640,
+        "left_fails": 759,
+        "right_fails": 749,
+        "short_rows": 1508
+      }
+    },
+    "619/weighted": {
+      "0": {
+        "applied_targets": 0,
+        "distinct_short": 0,
+        "left_fails": 0,
+        "right_fails": 0,
+        "short_rows": 0
+      },
+      "128": {
+        "applied_targets": 12288,
+        "distinct_short": 256,
+        "left_fails": 143,
+        "right_fails": 149,
+        "short_rows": 292
+      },
+      "256": {
+        "applied_targets": 24576,
+        "distinct_short": 415,
+        "left_fails": 277,
+        "right_fails": 285,
+        "short_rows": 562
+      },
+      "384": {
+        "applied_targets": 36864,
+        "distinct_short": 528,
+        "left_fails": 428,
+        "right_fails": 433,
+        "short_rows": 861
+      },
+      "512": {
+        "applied_targets": 49152,
+        "distinct_short": 598,
+        "left_fails": 564,
+        "right_fails": 565,
+        "short_rows": 1129
+      },
+      "640": {
+        "applied_targets": 61440,
+        "distinct_short": 627,
+        "left_fails": 692,
+        "right_fails": 698,
+        "short_rows": 1390
+      },
+      "768": {
+        "applied_targets": 73728,
+        "distinct_short": 639,
+        "left_fails": 826,
+        "right_fails": 860,
+        "short_rows": 1686
+      },
+      "896": {
+        "applied_targets": 86016,
+        "distinct_short": 640,
+        "left_fails": 997,
+        "right_fails": 991,
+        "short_rows": 1988
+      },
+      "1024": {
+        "applied_targets": 98304,
+        "distinct_short": 640,
+        "left_fails": 1150,
+        "right_fails": 1133,
+        "short_rows": 2283
+      }
+    },
+    "773/ordinary": {
+      "0": {
+        "applied_targets": 0,
+        "distinct_short": 0,
+        "left_fails": 0,
+        "right_fails": 0,
+        "short_rows": 0
+      },
+      "128": {
+        "applied_targets": 12288,
+        "distinct_short": 190,
+        "left_fails": 93,
+        "right_fails": 115,
+        "short_rows": 208
+      },
+      "256": {
+        "applied_targets": 24576,
+        "distinct_short": 322,
+        "left_fails": 178,
+        "right_fails": 200,
+        "short_rows": 378
+      },
+      "384": {
+        "applied_targets": 36864,
+        "distinct_short": 439,
+        "left_fails": 274,
+        "right_fails": 292,
+        "short_rows": 566
+      },
+      "512": {
+        "applied_targets": 49152,
+        "distinct_short": 524,
+        "left_fails": 367,
+        "right_fails": 382,
+        "short_rows": 749
+      },
+      "640": {
+        "applied_targets": 61440,
+        "distinct_short": 595,
+        "left_fails": 482,
+        "right_fails": 480,
+        "short_rows": 962
+      },
+      "768": {
+        "applied_targets": 73728,
+        "distinct_short": 630,
+        "left_fails": 576,
+        "right_fails": 577,
+        "short_rows": 1153
+      },
+      "896": {
+        "applied_targets": 86016,
+        "distinct_short": 640,
+        "left_fails": 663,
+        "right_fails": 658,
+        "short_rows": 1321
+      },
+      "1024": {
+        "applied_targets": 98304,
+        "distinct_short": 640,
+        "left_fails": 762,
+        "right_fails": 754,
+        "short_rows": 1516
+      }
+    },
+    "773/weighted": {
+      "0": {
+        "applied_targets": 0,
+        "distinct_short": 0,
+        "left_fails": 0,
+        "right_fails": 0,
+        "short_rows": 0
+      },
+      "128": {
+        "applied_targets": 12288,
+        "distinct_short": 245,
+        "left_fails": 125,
+        "right_fails": 166,
+        "short_rows": 291
+      },
+      "256": {
+        "applied_targets": 24576,
+        "distinct_short": 413,
+        "left_fails": 267,
+        "right_fails": 298,
+        "short_rows": 565
+      },
+      "384": {
+        "applied_targets": 36864,
+        "distinct_short": 534,
+        "left_fails": 411,
+        "right_fails": 439,
+        "short_rows": 850
+      },
+      "512": {
+        "applied_targets": 49152,
+        "distinct_short": 591,
+        "left_fails": 560,
+        "right_fails": 581,
+        "short_rows": 1141
+      },
+      "640": {
+        "applied_targets": 61440,
+        "distinct_short": 623,
+        "left_fails": 712,
+        "right_fails": 711,
+        "short_rows": 1423
+      },
+      "768": {
+        "applied_targets": 73728,
+        "distinct_short": 640,
+        "left_fails": 859,
+        "right_fails": 854,
+        "short_rows": 1713
+      },
+      "896": {
+        "applied_targets": 86016,
+        "distinct_short": 640,
+        "left_fails": 995,
+        "right_fails": 990,
+        "short_rows": 1985
+      },
+      "1024": {
+        "applied_targets": 98304,
+        "distinct_short": 640,
+        "left_fails": 1148,
+        "right_fails": 1139,
+        "short_rows": 2287
+      }
+    }
+  },
+  "schema_version": 1,
+  "source": "Native epoch_order reconstructed from each applied checkpoint cursor; hashes and 3 applied targets per row verified."
+}
