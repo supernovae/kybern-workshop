@@ -1,0 +1,622 @@
+{
+  "cells": {
+    "619": {
+      "first_all_scope_pass": null,
+      "initial_weights_match": "2157ad2ce350dab4888e404226c9fd4b40ec3750a715081b1e34437290f9a571",
+      "qualified": false,
+      "trajectory": {
+        "32": {
+          "checkpoint_sha256": "c2125d115de022a8775ea6d646feed36388878c779f3d499bf294016479fcee6",
+          "eval_sha256": {
+            "seed-619/32.0.eval.json": "f044a75848eb472bd08a9a3a1db2af51f87187bbf5e8c251b725d552cbaacfb0",
+            "seed-619/32.1.eval.json": "0094959392854da9940933df83147981afb091026e2ed780729682b58343cbff",
+            "seed-619/32.2.eval.json": "d62623c554258b07c5e0bf11cbcdd88fef7b7ebeccec935307a179a40b8425a0",
+            "seed-619/32.3.eval.json": "c6c5baf40dfd2f4a4dbaae74989d22ea7181070cbad0adf568a779b452912dd8",
+            "seed-619/32.4.eval.json": "f08832f6e81df290e468ec5f576b24e0d650998f6a3113992c7ad31490629130",
+            "seed-619/32.5.eval.json": "8310f8c20dde714ac59755e4570e6ff374b93731a167b1a7b0076d2f7a2a7cb7",
+            "seed-619/32.6.eval.json": "8518efead61659bd993df749e4678f95b467f795736707054bc56d78983f8659",
+            "seed-619/32.7.eval.json": "148a755e70c474b7b156eb64643bb3ea41612f14865768fd267bb2e53f5ae56d"
+          },
+          "scopes": {
+            "both-fail": {
+              "items": 1200,
+              "right": 672,
+              "strict": 0,
+              "worlds": 16
+            },
+            "both-missing": {
+              "items": 384,
+              "right": 239,
+              "strict": 0,
+              "worlds": 16
+            },
+            "both-pass": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-short": {
+              "items": 320,
+              "right": 128,
+              "strict": 0,
+              "worlds": 16
+            },
+            "left": {
+              "items": 2304,
+              "right": 2071,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-fail": {
+              "items": 400,
+              "right": 352,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-missing": {
+              "items": 384,
+              "right": 224,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-pass": {
+              "items": 1200,
+              "right": 908,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-short": {
+              "items": 320,
+              "right": 145,
+              "strict": 0,
+              "worlds": 16
+            },
+            "right": {
+              "items": 2304,
+              "right": 1931,
+              "strict": 0,
+              "worlds": 16
+            }
+          }
+        },
+        "64": {
+          "checkpoint_sha256": "3b477ae0cd10f6f31bf2e94b8b5dac97e11c0c4b6d1a90d9a6aff5c06af8b7fa",
+          "eval_sha256": {
+            "seed-619/64.0.eval.json": "543d967b4ab8145a64e829ef9e3f3a005a86a7b84c2e618ca8359db7c93f95d6",
+            "seed-619/64.1.eval.json": "fa1bdf2cf218b7ede14d532990ba6e54bf62fecc40ee55a6c5009f472136cc80",
+            "seed-619/64.2.eval.json": "7a5d095c18c92e0dae81c9482b88938329ac0ccf7d5823361c703a99edbf715a",
+            "seed-619/64.3.eval.json": "f3b5ef5b64d021426e7b54d7b8329a4df4e6cf2bc6e92c0cd874ac7be583495b",
+            "seed-619/64.4.eval.json": "053b2bec5bb8d8fc3d536834bad1adaa6f90769819629d0406a92a23cf37901f",
+            "seed-619/64.5.eval.json": "1ca956927df30d2ebbea94f20be06cebf4023dce9bea9edf54752366a3930b7d",
+            "seed-619/64.6.eval.json": "3ad16463f1e49a41b46aa4d28fab600f4c882de4a8656efa43038096fe4bb3ae",
+            "seed-619/64.7.eval.json": "c90ecb44d9969b7623a385d8ff88f9b8f54e5bf0efc47130912d5a9299037d22"
+          },
+          "scopes": {
+            "both-fail": {
+              "items": 1200,
+              "right": 976,
+              "strict": 0,
+              "worlds": 16
+            },
+            "both-missing": {
+              "items": 384,
+              "right": 224,
+              "strict": 0,
+              "worlds": 16
+            },
+            "both-pass": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-short": {
+              "items": 320,
+              "right": 133,
+              "strict": 0,
+              "worlds": 16
+            },
+            "left": {
+              "items": 2304,
+              "right": 2207,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-fail": {
+              "items": 400,
+              "right": 384,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-missing": {
+              "items": 384,
+              "right": 224,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-pass": {
+              "items": 1200,
+              "right": 745,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-short": {
+              "items": 320,
+              "right": 157,
+              "strict": 0,
+              "worlds": 16
+            },
+            "right": {
+              "items": 2304,
+              "right": 2041,
+              "strict": 0,
+              "worlds": 16
+            }
+          }
+        },
+        "128": {
+          "checkpoint_sha256": "aca51da28c46344447553c3d99c61495760bd7d16320562fcd7d71615bb9417a",
+          "eval_sha256": {
+            "seed-619/128.0.eval.json": "5edc75432c556d3b681c99fcf86212588f288672e978a7256dcadd3293357b1d",
+            "seed-619/128.1.eval.json": "71a4000c9a9c58f6db4181325b5764a1c011610ea040616f7659583cac95ade9",
+            "seed-619/128.2.eval.json": "a62c80608cb6ef02e4658984051002ed058da6a30eb68e43d3611c6bed6fe87b",
+            "seed-619/128.3.eval.json": "6a0791ad934e16a90236c4d59b13137e9a993e77c260ed234f465390f9be3691",
+            "seed-619/128.4.eval.json": "2b87b2474e0d51a8f255ef9728db508105f90607a14b45715e1f31d90859be34",
+            "seed-619/128.5.eval.json": "d9a3000153af2c6e7cbf6d5c15a7d45790676cbb3fab08cd25f6847fe5932ac4",
+            "seed-619/128.6.eval.json": "a4e7406b9015b12526b86703f11af4d95c8d4e5aa47b457b3e1c35a671e6cb0d",
+            "seed-619/128.7.eval.json": "497ab1984562bf6416aeab2d77c25f498443ea6606e39966109aa38badb21237"
+          },
+          "scopes": {
+            "both-fail": {
+              "items": 1200,
+              "right": 1200,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-missing": {
+              "items": 384,
+              "right": 206,
+              "strict": 0,
+              "worlds": 16
+            },
+            "both-pass": {
+              "items": 400,
+              "right": 366,
+              "strict": 0,
+              "worlds": 16
+            },
+            "both-short": {
+              "items": 320,
+              "right": 240,
+              "strict": 0,
+              "worlds": 16
+            },
+            "left": {
+              "items": 2304,
+              "right": 2304,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-fail": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-missing": {
+              "items": 384,
+              "right": 384,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-pass": {
+              "items": 1200,
+              "right": 1116,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-short": {
+              "items": 320,
+              "right": 160,
+              "strict": 0,
+              "worlds": 16
+            },
+            "right": {
+              "items": 2304,
+              "right": 2143,
+              "strict": 0,
+              "worlds": 16
+            }
+          }
+        },
+        "256": {
+          "checkpoint_sha256": "99586fcc878b63d8b6c4413c4c637647976e5e395d09947849607cfcb5bfdaed",
+          "eval_sha256": {
+            "seed-619/256.0.eval.json": "932e3a906fff29e749f888688aaa2bc4e1729de216ce625b578fab6590f9a3fe",
+            "seed-619/256.1.eval.json": "1a2d675228b63ae33e42d6cec61e7f46bf209ed493ae4481a7893d5246896473",
+            "seed-619/256.2.eval.json": "186cd8f77856d5ee52fd1b8c7b1c542b4344a9ef82553b3e8953e661d62d9da9",
+            "seed-619/256.3.eval.json": "ba79d80c4f0a11b9a93acd078addbd612e2b1d3ec5cf4b24a215f89c0b55bd61",
+            "seed-619/256.4.eval.json": "0610c5c707794c413166f7c5c5d863a9a3b57954d09e0c4d7b46e82c614be2a5",
+            "seed-619/256.5.eval.json": "75e5048c74c977da43979de137a3c3f28c640e427133019732b4f5ff82de8d7a",
+            "seed-619/256.6.eval.json": "a774f5b3e9baee24148f7f824a1bf232219ba6cd6b56726e12c018eb578afffd",
+            "seed-619/256.7.eval.json": "1052efb38c1d2c87d74bb19929d0dfa2275467faa6426649189666fc588aa5b5"
+          },
+          "scopes": {
+            "both-fail": {
+              "items": 1200,
+              "right": 1200,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-missing": {
+              "items": 384,
+              "right": 384,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-pass": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-short": {
+              "items": 320,
+              "right": 320,
+              "strict": 16,
+              "worlds": 16
+            },
+            "left": {
+              "items": 2304,
+              "right": 2304,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-fail": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-missing": {
+              "items": 384,
+              "right": 384,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-pass": {
+              "items": 1200,
+              "right": 1200,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-short": {
+              "items": 320,
+              "right": 320,
+              "strict": 16,
+              "worlds": 16
+            },
+            "right": {
+              "items": 2304,
+              "right": 2144,
+              "strict": 0,
+              "worlds": 16
+            }
+          }
+        }
+      }
+    },
+    "773": {
+      "first_all_scope_pass": null,
+      "initial_weights_match": "3362c8065cfce470b69d1f5971791c4c456a681104f417438e70294daf1cb6da",
+      "qualified": false,
+      "trajectory": {
+        "32": {
+          "checkpoint_sha256": "c42c68d6b8c153ff01d9bbf6a5c08713fed9fd5a4ae252da18d4357007240da3",
+          "eval_sha256": {
+            "seed-773/32.0.eval.json": "5d468dfa1a2ecf116e60c1b1950e250d8d0e0bb569042d879e2850feb41c9136",
+            "seed-773/32.1.eval.json": "8f5849b8dc536d7cabdaf5bc3c327938c90e8b4213468d4cd2b2efb3717b41b6",
+            "seed-773/32.2.eval.json": "2e19c370bf619246d56196779335fcc236381c208ef80386b523bf792203e9fa",
+            "seed-773/32.3.eval.json": "2789eaf51075ff234fde45f62f76dc5760ff23358216931ada732ad1fd596a01",
+            "seed-773/32.4.eval.json": "b925f8b54141eb26526932e2eff63558b2b93cea225bc20e3914a0955c75c6ab",
+            "seed-773/32.5.eval.json": "cc8a6dfc1ce6443191ce0e04c281b353d4dd2f89efbecac7fed20dbbb036428c",
+            "seed-773/32.6.eval.json": "03b9a59f6b81e93f8d363389c8b32414df75caaa8da219b4fea0eae7724a4403",
+            "seed-773/32.7.eval.json": "b0eb3868e1799b0c7c3889912d6afb8ca0a46e536c05f19033106a070321f2e4"
+          },
+          "scopes": {
+            "both-fail": {
+              "items": 1200,
+              "right": 1160,
+              "strict": 0,
+              "worlds": 16
+            },
+            "both-missing": {
+              "items": 384,
+              "right": 384,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-pass": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-short": {
+              "items": 320,
+              "right": 320,
+              "strict": 16,
+              "worlds": 16
+            },
+            "left": {
+              "items": 2304,
+              "right": 2304,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-fail": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-missing": {
+              "items": 384,
+              "right": 224,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-pass": {
+              "items": 1200,
+              "right": 826,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-short": {
+              "items": 320,
+              "right": 160,
+              "strict": 0,
+              "worlds": 16
+            },
+            "right": {
+              "items": 2304,
+              "right": 2292,
+              "strict": 4,
+              "worlds": 16
+            }
+          }
+        },
+        "64": {
+          "checkpoint_sha256": "f5afd0ba4af4e30758f6bccb1a16c81f38653a083c3c6c35a7d306252f9fca37",
+          "eval_sha256": {
+            "seed-773/64.0.eval.json": "1dc92e1c801b3d4c624f767cc2151bcac14dfb68391e2b137681d635101a88ce",
+            "seed-773/64.1.eval.json": "df15d7ffc45d81bab94bb2a14392c398324a8923f1cf5ede11d205c597f667b8",
+            "seed-773/64.2.eval.json": "9d0423a9bfefecdc96749139d2f8ec85b17c5974d6f2bfb81a8881212f360342",
+            "seed-773/64.3.eval.json": "54751afc90c3ae65f55a29b2b580ad35b5d0511e3743a7cf1fe0bef24885bfc5",
+            "seed-773/64.4.eval.json": "5955c2baf43ca61537ee71255c8240f7a93e4c2a466f8ed579c0cc2c2206989e",
+            "seed-773/64.5.eval.json": "947f7db589061cb5f99b33724cff5dbe201fbe56bdae70326623f6365fab0da1",
+            "seed-773/64.6.eval.json": "6ca2d2fd2a80d58cf111d17cfbe02f4e13e2bfba62b8892ab600d64807396228",
+            "seed-773/64.7.eval.json": "0473cd5e6b416752bbbf386f55add49fb895fa541a506ab2c2c93b0aa790ab7c"
+          },
+          "scopes": {
+            "both-fail": {
+              "items": 1200,
+              "right": 1200,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-missing": {
+              "items": 384,
+              "right": 384,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-pass": {
+              "items": 400,
+              "right": 392,
+              "strict": 14,
+              "worlds": 16
+            },
+            "both-short": {
+              "items": 320,
+              "right": 234,
+              "strict": 0,
+              "worlds": 16
+            },
+            "left": {
+              "items": 2304,
+              "right": 2304,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-fail": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-missing": {
+              "items": 384,
+              "right": 344,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-pass": {
+              "items": 1200,
+              "right": 1007,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-short": {
+              "items": 320,
+              "right": 160,
+              "strict": 0,
+              "worlds": 16
+            },
+            "right": {
+              "items": 2304,
+              "right": 1971,
+              "strict": 0,
+              "worlds": 16
+            }
+          }
+        },
+        "128": {
+          "checkpoint_sha256": "c82387539594550c23ed8bb1faec7fee15d265c93b5e67228382b66dba6e07ea",
+          "eval_sha256": {
+            "seed-773/128.0.eval.json": "db9326043306fd89a72edefaf9704ee0f022d447984b2d478b3a144f766b28a2",
+            "seed-773/128.1.eval.json": "7a0a4a495e2d179318879796c5e1ba96d8b6e348e123b322def0aa4fdf5c169b",
+            "seed-773/128.2.eval.json": "48d19c712e8b0663e759795bc8ec50b26bb444f81e4a0936d5ec7c20f3bba82e",
+            "seed-773/128.3.eval.json": "12cae753f96b1f72a6164db71f034b7d2cbb424add8607ee3d9782e2bfab79b8",
+            "seed-773/128.4.eval.json": "6baaa44cbb5600018b63e74362e89bb1770d3b2722fa0e97d5080bef6d529a3b",
+            "seed-773/128.5.eval.json": "cae1d1dca52d8eea82021b1c7a241ebc6b5b6783c407efec3f335f8adb94f2d4",
+            "seed-773/128.6.eval.json": "0cfad1719852cde2e7b1d905ec2b39f16f4e60d852729a6f320fecb9b4634dd5",
+            "seed-773/128.7.eval.json": "8a7302e5ed193962ae1756cee78e8177f01274fe586ec76e1e7397b6ec9f8b6d"
+          },
+          "scopes": {
+            "both-fail": {
+              "items": 1200,
+              "right": 1200,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-missing": {
+              "items": 384,
+              "right": 384,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-pass": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-short": {
+              "items": 320,
+              "right": 320,
+              "strict": 16,
+              "worlds": 16
+            },
+            "left": {
+              "items": 2304,
+              "right": 2304,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-fail": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-missing": {
+              "items": 384,
+              "right": 336,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-pass": {
+              "items": 1200,
+              "right": 896,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-short": {
+              "items": 320,
+              "right": 286,
+              "strict": 0,
+              "worlds": 16
+            },
+            "right": {
+              "items": 2304,
+              "right": 2055,
+              "strict": 0,
+              "worlds": 16
+            }
+          }
+        },
+        "256": {
+          "checkpoint_sha256": "c3b07c782d2e5563e79f4b7bba3a24fc9d44ac0c833d020aea2aaad3ac314156",
+          "eval_sha256": {
+            "seed-773/256.0.eval.json": "9b4ca8da09ab201838f24562ecc27d04cbde87e05bb12286ff3e758942332d07",
+            "seed-773/256.1.eval.json": "e9d1dc5fb595efd517a5112bcab978bc849257ad63aa477dd5105fc5fd5897a3",
+            "seed-773/256.2.eval.json": "924a481bdd1e7aea866acab0b622b894aa8f347bf676db7632c72babf55148be",
+            "seed-773/256.3.eval.json": "aca34b4f2cdffb4046c666fc72e91f2e537b1732260d60834ce0d427bd3093ad",
+            "seed-773/256.4.eval.json": "9bfd7930a908f5d1fca7432cf625790b56fdbbcf73a94f4aed0e308a4edcbbdb",
+            "seed-773/256.5.eval.json": "de1c2a59ce1a01174aac18f24a4ed9d982e8188f05f2a5022aab1e8731747ef9",
+            "seed-773/256.6.eval.json": "7d93952b19e39ce9baff021a4bb93e941f572a827973d1fb637d812d243f4704",
+            "seed-773/256.7.eval.json": "5c804ee974837850657c2374d4b194a1c8c1516b05ef9ca8a2ef2070d198759b"
+          },
+          "scopes": {
+            "both-fail": {
+              "items": 1200,
+              "right": 1200,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-missing": {
+              "items": 384,
+              "right": 384,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-pass": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "both-short": {
+              "items": 320,
+              "right": 320,
+              "strict": 16,
+              "worlds": 16
+            },
+            "left": {
+              "items": 2304,
+              "right": 2304,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-fail": {
+              "items": 400,
+              "right": 400,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-missing": {
+              "items": 384,
+              "right": 384,
+              "strict": 16,
+              "worlds": 16
+            },
+            "or-pass": {
+              "items": 1200,
+              "right": 1040,
+              "strict": 0,
+              "worlds": 16
+            },
+            "or-short": {
+              "items": 320,
+              "right": 237,
+              "strict": 0,
+              "worlds": 16
+            },
+            "right": {
+              "items": 2304,
+              "right": 2240,
+              "strict": 0,
+              "worlds": 16
+            }
+          }
+        }
+      }
+    }
+  },
+  "pack_audit_sha256": "a90b1e7855670bb62401f2a2e1ac0ff6a3cee35958faf4b3114180333288a62b",
+  "passed_both": false,
+  "protocol_sha256": "7f9df7c0b5c7eec53c5d3eb885e23feba580a4877f2b599a5e49f69ee4de2499",
+  "schema_version": 1
+}

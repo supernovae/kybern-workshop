@@ -222,14 +222,19 @@ short-circuit repeats did not improve the decisive gate: one seed
 was worse at the intermediate checkpoint. No further weighting or
 size sweep on this evidence.
 
-**Next active question (adaptation/MOL-07):** How much supervised
-adaptation does an already qualified model need to acquire a new
-direct OR mode without losing A/B/AND? Frozen D failed to clear
-three scopes, while exact OR of the operands and De Morgan reuse
-both passed all four scopes without training. Keep those as typed
-external references. Promote the two independently qualified AND
-checkpoints to one bounded supervised OR run each, add the new D
-targets and include original-mode rehearsal. Match the known
-truth table, test held operator behavior and old scopes separately,
-report the first verified gate and cost, and stop if the budget
-does not qualify rather than sweeping to find a win.
+**Close direct OR adaptation at the tested budget.** The
+[OR study](../receipt-pointer-or-adaptation/README.md) missed the joint
+gate in both starts. One child cleared all four new scopes, the other
+two, and both lost the old B scope. Moving the same right-hand evidence
+into the A interface recovered all 224 B misses without changing
+weights; the marker-only sham recovered none. Retain the successful
+frozen exact OR reference. Do not sweep this truth table again.
+
+**Next active question (MOL-06/08):** Can a system use an exact
+stored fact where needed and defer to valid current evidence for
+the same key? First qualify the sources and exact precedence on
+fresh, disjoint cases. Compare stored-only, valid conflicting
+override, sham override and neither-source cases. Use the
+[compiled-memory contract](methodology/compiled-conditional-memory.md)
+and demand a positive control for each source before training a
+memory interface. No next GPU run is queued until those checks pass.
