@@ -1,0 +1,831 @@
+{
+  "cue_layout": {
+    "all_original_worlds_required_replayed": true,
+    "frozen_plan_sha256": "85d5ff46f1d18b4988d50e6ae42522a5b02f5285eceb2863908d4058b65c4a98",
+    "frozen_protocol_sha256": "4b570d6332e3ac2c9fc5c9623bbaec00788b4804b10fbecfad583d7daa0fb15f",
+    "lab_commit": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+    "native_backend": "cpu",
+    "parameter_updates": 0,
+    "qualification_threshold_worlds": 58,
+    "runs": [
+      {
+        "decisive_pairs_by_tag": {
+          "A": 64,
+          "B": 64
+        },
+        "duration_s": 5.551,
+        "invalid_items": 0,
+        "item_correct_by_hint": {
+          "L": 128,
+          "R": 128
+        },
+        "items_correct": 256,
+        "manifest_sha256": "18af07faba019b57e1041d029c47919d9ef667d235a1e1a82a697537adc51746",
+        "matching_original_threshold": true,
+        "native_receipt_sha256": "275f469a223017ee4ad320826cf969199cd2adae3661ea5118826e61f57311eb",
+        "order": "CHT",
+        "paired_response_by_tag": {
+          "A": {
+            "left -> right": 64
+          },
+          "B": {
+            "left -> right": 64
+          }
+        },
+        "panel_sha256": "9342d9d4eebc23f390494b72ac726f0d42f34325495c45385f1b3e203c772493",
+        "response_class_by_hint": {
+          "L": {
+            "left": 128
+          },
+          "R": {
+            "right": 128
+          }
+        },
+        "seed": 271,
+        "strict_worlds": 64,
+        "tag_agreement_by_hint": {
+          "L": 64,
+          "R": 64
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 48,
+          "B": 48
+        },
+        "duration_s": 4.23,
+        "invalid_items": 0,
+        "item_correct_by_hint": {
+          "L": 128,
+          "R": 96
+        },
+        "items_correct": 224,
+        "manifest_sha256": "18af07faba019b57e1041d029c47919d9ef667d235a1e1a82a697537adc51746",
+        "matching_original_threshold": false,
+        "native_receipt_sha256": "15e7b2af6832c2d69200a60c700499239cbf002429f5fc6cc3fa28018e68d3db",
+        "order": "CTH",
+        "paired_response_by_tag": {
+          "A": {
+            "left -> off-list": 16,
+            "left -> right": 48
+          },
+          "B": {
+            "left -> off-list": 16,
+            "left -> right": 48
+          }
+        },
+        "panel_sha256": "d7858877e280cc256ddbae3a4a2522bd4a006bc6438328af6fa4bf0b68f82c61",
+        "response_class_by_hint": {
+          "L": {
+            "left": 128
+          },
+          "R": {
+            "off-list": 32,
+            "right": 96
+          }
+        },
+        "seed": 271,
+        "strict_worlds": 48,
+        "tag_agreement_by_hint": {
+          "L": 64,
+          "R": 64
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 0,
+          "B": 0
+        },
+        "duration_s": 4.852,
+        "invalid_items": 7,
+        "item_correct_by_hint": {
+          "L": 9,
+          "R": 0
+        },
+        "items_correct": 9,
+        "manifest_sha256": "18af07faba019b57e1041d029c47919d9ef667d235a1e1a82a697537adc51746",
+        "matching_original_threshold": false,
+        "native_receipt_sha256": "a89f80a54ef750f66b86f2e55bdc10b21f182da7673a5d72faa48de48335c782",
+        "order": "THC",
+        "paired_response_by_tag": {
+          "A": {
+            "invalid -> off-list": 3,
+            "left -> off-list": 3,
+            "off-list -> left": 1,
+            "off-list -> off-list": 57
+          },
+          "B": {
+            "invalid -> off-list": 4,
+            "left -> off-list": 6,
+            "off-list -> left": 1,
+            "off-list -> off-list": 53
+          }
+        },
+        "panel_sha256": "b2de80ac29dafc3efe769f871d9bcaa4fad040d95fe4b00b1452c73bb67ca357",
+        "response_class_by_hint": {
+          "L": {
+            "invalid": 7,
+            "left": 9,
+            "off-list": 112
+          },
+          "R": {
+            "left": 2,
+            "off-list": 126
+          }
+        },
+        "seed": 271,
+        "strict_worlds": 0,
+        "tag_agreement_by_hint": {
+          "L": 33,
+          "R": 59
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 0,
+          "B": 0
+        },
+        "duration_s": 4.76,
+        "invalid_items": 0,
+        "item_correct_by_hint": {
+          "L": 60,
+          "R": 0
+        },
+        "items_correct": 60,
+        "manifest_sha256": "18af07faba019b57e1041d029c47919d9ef667d235a1e1a82a697537adc51746",
+        "matching_original_threshold": false,
+        "native_receipt_sha256": "62ace5fc703631f7f7862cef861a801f59f8da7caf632ba1912cbd454093f542",
+        "order": "HCT",
+        "paired_response_by_tag": {
+          "A": {
+            "left -> left": 30,
+            "off-list -> left": 18,
+            "off-list -> off-list": 16
+          },
+          "B": {
+            "left -> left": 30,
+            "off-list -> left": 18,
+            "off-list -> off-list": 16
+          }
+        },
+        "panel_sha256": "da5861fd90799827ff9417765821bf56b2b3a0c22484bd40badbde8df115145b",
+        "response_class_by_hint": {
+          "L": {
+            "left": 60,
+            "off-list": 68
+          },
+          "R": {
+            "left": 96,
+            "off-list": 32
+          }
+        },
+        "seed": 271,
+        "strict_worlds": 0,
+        "tag_agreement_by_hint": {
+          "L": 63,
+          "R": 64
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 0,
+          "B": 0
+        },
+        "duration_s": 4.136,
+        "invalid_items": 4,
+        "item_correct_by_hint": {
+          "L": 2,
+          "R": 2
+        },
+        "items_correct": 4,
+        "manifest_sha256": "18af07faba019b57e1041d029c47919d9ef667d235a1e1a82a697537adc51746",
+        "matching_original_threshold": false,
+        "native_receipt_sha256": "85da24407b1e973dfdfb249c0c03eeb5586429ee70ae60633bd1e80259e530d2",
+        "order": "HTC",
+        "paired_response_by_tag": {
+          "A": {
+            "invalid -> off-list": 1,
+            "left -> off-list": 1,
+            "off-list -> off-list": 60,
+            "off-list -> right": 2
+          },
+          "B": {
+            "invalid -> off-list": 3,
+            "left -> off-list": 1,
+            "off-list -> off-list": 60
+          }
+        },
+        "panel_sha256": "0d44fbe8f26c221cbe1d671a113cf6cb5bbcdfbd1125e5bb7c3ba4f046cf9686",
+        "response_class_by_hint": {
+          "L": {
+            "invalid": 4,
+            "left": 2,
+            "off-list": 122
+          },
+          "R": {
+            "off-list": 126,
+            "right": 2
+          }
+        },
+        "seed": 271,
+        "strict_worlds": 0,
+        "tag_agreement_by_hint": {
+          "L": 61,
+          "R": 27
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 0,
+          "B": 0
+        },
+        "duration_s": 5.799,
+        "invalid_items": 0,
+        "item_correct_by_hint": {
+          "L": 23,
+          "R": 0
+        },
+        "items_correct": 23,
+        "manifest_sha256": "18af07faba019b57e1041d029c47919d9ef667d235a1e1a82a697537adc51746",
+        "matching_original_threshold": false,
+        "native_receipt_sha256": "3a814c3d57e935058c3bfe1cf2790d01f24b578b335012deac8ce3394aa4bcdf",
+        "order": "TCH",
+        "paired_response_by_tag": {
+          "A": {
+            "left -> left": 9,
+            "left -> off-list": 1,
+            "off-list -> left": 22,
+            "off-list -> off-list": 32
+          },
+          "B": {
+            "left -> left": 12,
+            "left -> off-list": 1,
+            "off-list -> left": 20,
+            "off-list -> off-list": 31
+          }
+        },
+        "panel_sha256": "abb76512b8513747da6d7c5db9ea84c63cb6e38cc4273d3540df7119687c81b2",
+        "response_class_by_hint": {
+          "L": {
+            "left": 23,
+            "off-list": 105
+          },
+          "R": {
+            "left": 63,
+            "off-list": 65
+          }
+        },
+        "seed": 271,
+        "strict_worlds": 0,
+        "tag_agreement_by_hint": {
+          "L": 53,
+          "R": 63
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 64,
+          "B": 64
+        },
+        "duration_s": 5.396,
+        "invalid_items": 0,
+        "item_correct_by_hint": {
+          "L": 128,
+          "R": 128
+        },
+        "items_correct": 256,
+        "manifest_sha256": "0c51372860b8284ee0978610a4ae960fb6f7e14ae67d963212ceda97a3f64335",
+        "matching_original_threshold": true,
+        "native_receipt_sha256": "f74f668c38ea93d7ec2f362a5545609868d30f03dbb9224fcfc133e8e21435c9",
+        "order": "CHT",
+        "paired_response_by_tag": {
+          "A": {
+            "left -> right": 64
+          },
+          "B": {
+            "left -> right": 64
+          }
+        },
+        "panel_sha256": "9342d9d4eebc23f390494b72ac726f0d42f34325495c45385f1b3e203c772493",
+        "response_class_by_hint": {
+          "L": {
+            "left": 128
+          },
+          "R": {
+            "right": 128
+          }
+        },
+        "seed": 277,
+        "strict_worlds": 64,
+        "tag_agreement_by_hint": {
+          "L": 64,
+          "R": 64
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 0,
+          "B": 0
+        },
+        "duration_s": 3.951,
+        "invalid_items": 0,
+        "item_correct_by_hint": {
+          "L": 127,
+          "R": 0
+        },
+        "items_correct": 127,
+        "manifest_sha256": "0c51372860b8284ee0978610a4ae960fb6f7e14ae67d963212ceda97a3f64335",
+        "matching_original_threshold": false,
+        "native_receipt_sha256": "9a4b0ac8d039c29f92efaccbea3bc569cd9d88c445420497652cdf580d6145bd",
+        "order": "CTH",
+        "paired_response_by_tag": {
+          "A": {
+            "left -> left": 23,
+            "left -> off-list": 41
+          },
+          "B": {
+            "left -> left": 23,
+            "left -> off-list": 40,
+            "off-list -> off-list": 1
+          }
+        },
+        "panel_sha256": "d7858877e280cc256ddbae3a4a2522bd4a006bc6438328af6fa4bf0b68f82c61",
+        "response_class_by_hint": {
+          "L": {
+            "left": 127,
+            "off-list": 1
+          },
+          "R": {
+            "left": 46,
+            "off-list": 82
+          }
+        },
+        "seed": 277,
+        "strict_worlds": 0,
+        "tag_agreement_by_hint": {
+          "L": 63,
+          "R": 64
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 0,
+          "B": 0
+        },
+        "duration_s": 4.577,
+        "invalid_items": 0,
+        "item_correct_by_hint": {
+          "L": 23,
+          "R": 0
+        },
+        "items_correct": 23,
+        "manifest_sha256": "0c51372860b8284ee0978610a4ae960fb6f7e14ae67d963212ceda97a3f64335",
+        "matching_original_threshold": false,
+        "native_receipt_sha256": "3fed8141b7c31489197d95f86d37811991bb8f7974bfd0c336a896af3a484bf0",
+        "order": "THC",
+        "paired_response_by_tag": {
+          "A": {
+            "left -> left": 10,
+            "left -> off-list": 1,
+            "off-list -> off-list": 53
+          },
+          "B": {
+            "left -> left": 11,
+            "left -> off-list": 1,
+            "off-list -> off-list": 52
+          }
+        },
+        "panel_sha256": "b2de80ac29dafc3efe769f871d9bcaa4fad040d95fe4b00b1452c73bb67ca357",
+        "response_class_by_hint": {
+          "L": {
+            "left": 23,
+            "off-list": 105
+          },
+          "R": {
+            "left": 21,
+            "off-list": 107
+          }
+        },
+        "seed": 277,
+        "strict_worlds": 0,
+        "tag_agreement_by_hint": {
+          "L": 58,
+          "R": 61
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 0,
+          "B": 0
+        },
+        "duration_s": 4.559,
+        "invalid_items": 0,
+        "item_correct_by_hint": {
+          "L": 73,
+          "R": 0
+        },
+        "items_correct": 73,
+        "manifest_sha256": "0c51372860b8284ee0978610a4ae960fb6f7e14ae67d963212ceda97a3f64335",
+        "matching_original_threshold": false,
+        "native_receipt_sha256": "73f74ca845c9006db30bca126e8100b54b31fd83ee0ba2d9151d0bbe5de8368f",
+        "order": "HCT",
+        "paired_response_by_tag": {
+          "A": {
+            "left -> left": 34,
+            "left -> off-list": 2,
+            "off-list -> off-list": 28
+          },
+          "B": {
+            "left -> left": 34,
+            "left -> off-list": 3,
+            "off-list -> off-list": 27
+          }
+        },
+        "panel_sha256": "da5861fd90799827ff9417765821bf56b2b3a0c22484bd40badbde8df115145b",
+        "response_class_by_hint": {
+          "L": {
+            "left": 73,
+            "off-list": 55
+          },
+          "R": {
+            "left": 68,
+            "off-list": 60
+          }
+        },
+        "seed": 277,
+        "strict_worlds": 0,
+        "tag_agreement_by_hint": {
+          "L": 63,
+          "R": 63
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 0,
+          "B": 0
+        },
+        "duration_s": 5.124,
+        "invalid_items": 0,
+        "item_correct_by_hint": {
+          "L": 24,
+          "R": 0
+        },
+        "items_correct": 24,
+        "manifest_sha256": "0c51372860b8284ee0978610a4ae960fb6f7e14ae67d963212ceda97a3f64335",
+        "matching_original_threshold": false,
+        "native_receipt_sha256": "4ac61f6f8838076c652fdc1476c7d756a5485fd58c2a727745473a7600b96e9e",
+        "order": "HTC",
+        "paired_response_by_tag": {
+          "A": {
+            "left -> left": 12,
+            "left -> off-list": 1,
+            "off-list -> off-list": 51
+          },
+          "B": {
+            "left -> left": 10,
+            "left -> off-list": 1,
+            "off-list -> off-list": 53
+          }
+        },
+        "panel_sha256": "0d44fbe8f26c221cbe1d671a113cf6cb5bbcdfbd1125e5bb7c3ba4f046cf9686",
+        "response_class_by_hint": {
+          "L": {
+            "left": 24,
+            "off-list": 104
+          },
+          "R": {
+            "left": 22,
+            "off-list": 106
+          }
+        },
+        "seed": 277,
+        "strict_worlds": 0,
+        "tag_agreement_by_hint": {
+          "L": 60,
+          "R": 61
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      },
+      {
+        "decisive_pairs_by_tag": {
+          "A": 1,
+          "B": 2
+        },
+        "duration_s": 5.455,
+        "invalid_items": 0,
+        "item_correct_by_hint": {
+          "L": 62,
+          "R": 34
+        },
+        "items_correct": 96,
+        "manifest_sha256": "0c51372860b8284ee0978610a4ae960fb6f7e14ae67d963212ceda97a3f64335",
+        "matching_original_threshold": false,
+        "native_receipt_sha256": "75e8db45daf05370a81f4121d8de8a950ce1d2c33942dd33c7b916f3f29db31c",
+        "order": "TCH",
+        "paired_response_by_tag": {
+          "A": {
+            "left -> left": 11,
+            "left -> off-list": 18,
+            "left -> right": 1,
+            "off-list -> left": 2,
+            "off-list -> off-list": 16,
+            "off-list -> right": 16
+          },
+          "B": {
+            "left -> left": 11,
+            "left -> off-list": 19,
+            "left -> right": 2,
+            "off-list -> left": 2,
+            "off-list -> off-list": 15,
+            "off-list -> right": 15
+          }
+        },
+        "panel_sha256": "abb76512b8513747da6d7c5db9ea84c63cb6e38cc4273d3540df7119687c81b2",
+        "response_class_by_hint": {
+          "L": {
+            "left": 62,
+            "off-list": 66
+          },
+          "R": {
+            "left": 26,
+            "off-list": 68,
+            "right": 34
+          }
+        },
+        "seed": 277,
+        "strict_worlds": 1,
+        "tag_agreement_by_hint": {
+          "L": 57,
+          "R": 60
+        },
+        "token_lengths": {
+          "31": 256
+        },
+        "worlds": 64
+      }
+    ],
+    "schema_version": 1,
+    "workshop_base": "535b13a3c2fd698d5101f13988e629ae0225e90c"
+  },
+  "cue_token_offsets": {
+    "offsets": {
+      "CHT": {
+        "L_or_R_token_offsets_0_based": {
+          "21": 256
+        },
+        "hint_word_token_offsets_0_based": {
+          "18,19": 256
+        },
+        "tokens": {
+          "31": 256
+        }
+      },
+      "CTH": {
+        "L_or_R_token_offsets_0_based": {
+          "27": 256
+        },
+        "hint_word_token_offsets_0_based": {
+          "24,25": 256
+        },
+        "tokens": {
+          "31": 256
+        }
+      },
+      "HCT": {
+        "L_or_R_token_offsets_0_based": {
+          "3": 256
+        },
+        "hint_word_token_offsets_0_based": {
+          "0,1": 256
+        },
+        "tokens": {
+          "31": 256
+        }
+      },
+      "HTC": {
+        "L_or_R_token_offsets_0_based": {
+          "3": 256
+        },
+        "hint_word_token_offsets_0_based": {
+          "0,1": 256
+        },
+        "tokens": {
+          "31": 256
+        }
+      },
+      "TCH": {
+        "L_or_R_token_offsets_0_based": {
+          "27": 256
+        },
+        "hint_word_token_offsets_0_based": {
+          "24,25": 256
+        },
+        "tokens": {
+          "31": 256
+        }
+      },
+      "THC": {
+        "L_or_R_token_offsets_0_based": {
+          "9": 256
+        },
+        "hint_word_token_offsets_0_based": {
+          "6,7": 256
+        },
+        "tokens": {
+          "31": 256
+        }
+      }
+    },
+    "tokenizer_sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0"
+  },
+  "schema_version": 1,
+  "source_only_lookup": {
+    "fixed": {
+      "false_balance": {
+        "best_joint_led": 256,
+        "distinct_prompts": 128,
+        "individual_led_ceilings": [
+          128,
+          128,
+          128
+        ],
+        "labels": {
+          "0": 128,
+          "1": 128
+        },
+        "no_layout_ceiling": 256,
+        "no_query_ceiling": 256,
+        "perfect_led_truth_tables": 1,
+        "rows": 256,
+        "sha256": "041f413daba2cead0493e7a5ee6c8975f28e03c2299f6cf4c2cb8d9338ae25c8",
+        "source_lookup": 256,
+        "whitespace_words_including_answers": 5376
+      },
+      "paired": {
+        "best_joint_led": 128,
+        "distinct_prompts": 128,
+        "individual_led_ceilings": [
+          128,
+          128,
+          128
+        ],
+        "labels": {
+          "0": 128,
+          "1": 128
+        },
+        "no_layout_ceiling": 128,
+        "no_query_ceiling": 128,
+        "perfect_led_truth_tables": 0,
+        "rows": 256,
+        "sha256": "a9583425256fff26f804a5f60d33734c3935305d1d61bc6d1c08011f9a8c9a48",
+        "source_lookup": 256,
+        "whitespace_words_including_answers": 5376
+      },
+      "sham": {
+        "best_joint_led": 256,
+        "distinct_prompts": 128,
+        "individual_led_ceilings": [
+          128,
+          128,
+          256
+        ],
+        "labels": {
+          "0": 128,
+          "1": 128
+        },
+        "no_layout_ceiling": 256,
+        "no_query_ceiling": 256,
+        "perfect_led_truth_tables": 1,
+        "rows": 256,
+        "sha256": "1f549e8371bf2f1de84b59b3415417145719388b3df63c7a7ce2b2463b1819cb",
+        "source_lookup": 256,
+        "whitespace_words_including_answers": 5376
+      }
+    },
+    "mixed": {
+      "false_balance": {
+        "best_joint_led": 256,
+        "distinct_prompts": 256,
+        "individual_led_ceilings": [
+          128,
+          128,
+          128
+        ],
+        "labels": {
+          "0": 128,
+          "1": 128
+        },
+        "no_layout_ceiling": 256,
+        "no_query_ceiling": 256,
+        "perfect_led_truth_tables": 1,
+        "rows": 256,
+        "sha256": "de05f83b34a4e3467d839d335845a46963cee85a40d58fef25f8bbe4d8306b48",
+        "source_lookup": 256,
+        "whitespace_words_including_answers": 5376
+      },
+      "paired": {
+        "best_joint_led": 128,
+        "distinct_prompts": 256,
+        "individual_led_ceilings": [
+          128,
+          128,
+          128
+        ],
+        "labels": {
+          "0": 128,
+          "1": 128
+        },
+        "no_layout_ceiling": 128,
+        "no_query_ceiling": 128,
+        "perfect_led_truth_tables": 0,
+        "rows": 256,
+        "sha256": "cfb998af956e5a226cd2cb529038038e28eb037af4b19faeed8426efab83fe0b",
+        "source_lookup": 256,
+        "whitespace_words_including_answers": 5376
+      },
+      "sham": {
+        "best_joint_led": 256,
+        "distinct_prompts": 256,
+        "individual_led_ceilings": [
+          128,
+          128,
+          256
+        ],
+        "labels": {
+          "0": 128,
+          "1": 128
+        },
+        "no_layout_ceiling": 256,
+        "no_query_ceiling": 256,
+        "perfect_led_truth_tables": 1,
+        "rows": 256,
+        "sha256": "8c6902071f2b7e5bf809426a3a4ca94636f15012f7c59fb64abff5b7c2b68928",
+        "source_lookup": 256,
+        "whitespace_words_including_answers": 5376
+      }
+    },
+    "reserved_source_only": {
+      "best_joint_led": 128,
+      "distinct_prompts": 256,
+      "individual_led_ceilings": [
+        128,
+        128,
+        128
+      ],
+      "labels": {
+        "0": 128,
+        "1": 128
+      },
+      "no_layout_ceiling": 128,
+      "no_query_ceiling": 128,
+      "perfect_led_truth_tables": 0,
+      "rows": 256,
+      "sha256": "a5307902c926c64fb76f191a105a92f877d78543297099860aa79ace9ec50b94",
+      "source_lookup": 256,
+      "whitespace_words_including_answers": 5376
+    }
+  }
+}

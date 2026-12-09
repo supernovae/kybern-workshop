@@ -88,6 +88,13 @@ controls. Do not tune a correction on the diagnostic panel, infer
 a hidden mechanism, or add memory on this evidence. A rare-exception
 study still requires a separately qualified ordinary-default control.
 
+The separate [B70 ordinary-default control](methodology/ordinary-default-reserved.md#frozen-two-choice-follow-up)
+missed its gate (134/256 free generation; 224/256 two-choice ranking on
+the same panel). Ranking fixed all 187 out-of-list completions and left
+64 wrong visible selections, all in one shared-prefix suffix family
+and one display order. Close the output-constraint rescue on this
+endpoint. Do not start rare-exception training or tune on this panel.
+
 ## Earlier lookup and predicate results
 
 - **MOL-08 lookup diagnostic complete.** [Frozen-checkpoint result](mol-08/lookup-selectivity/README.md): the same-length decisive and sham edits leave the known task intact. Simple confidence gating passed first, but missed the two-seed bar after both candidate answers were visible as distractors. The exact parser was perfect on the scoped task. This measures a usable signal, not native refusal.

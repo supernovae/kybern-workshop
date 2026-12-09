@@ -31,6 +31,13 @@ Use this index for conclusions that change a decision. Keep detailed measurement
 
 ## Learning paths and readout limits
 
+- **Visible-choice ranking can fix expression while leaving selection wrong.**
+  On the separate B70 ordinary control, all 187 out-of-list answers
+  ranked correctly, but the same 64 wrong visible answers stayed wrong.
+  The 224/256 strict groups missed the 232/256 bar.
+  Preserve order and family slices before promoting a decoder fix.
+  [Same-panel diagnostic](methodology/ordinary-default-reserved.md#frozen-two-choice-follow-up).
+
 - **Lookup crossover (pilot).** At equal corpus and endpoint budget, the
   same order switch moved fresh novel strict scores 64→8/64 for one
   initialization and 37→64/64 for another. Familiar scores were near

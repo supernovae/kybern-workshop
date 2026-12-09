@@ -30,4 +30,5 @@ Use the [experiment card](EXPERIMENT-CARD.md) to design a comparison, [LEARNINGS
 - [Deep Well: learning dynamic range](methodology/learning-dynamic-range.md): distinguish precision, weak source evidence, retention and access in existing experiments. This is a measurement lens, not another stage.
 - [Adaptation Spectroscopy](methodology/adaptation-spectroscopy.md): predict new evidence, update cost and interference before adapting a frozen model. A cross-stage direction, not a change to the active experiment.
 
+- [Evidence scope checks](methodology/evidence-scope.md): audit shortcuts jointly at the source and test whether a learned cue survives changes in prompt layout.
 - [Compiled conditional memory](methodology/compiled-conditional-memory.md): test what is cheaper to calculate from a declared source than to learn, without predetermining an integration point.
