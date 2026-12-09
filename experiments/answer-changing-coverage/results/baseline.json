@@ -1,0 +1,178 @@
+{
+  "gate": false,
+  "native_pack_sha256": "01706d562bac0f94ba82b66be5ef879c9710e74a4cff0664bbffd53cab69a2c1",
+  "predeclared_gate_sha256": "e224347d351cdca315f46a3d314490d5e5de44e017fbdbe6583390df4369a385",
+  "purpose": "both ordinary starts must exhibit partial acquisition before a sustained pass and retain the skill at cutoff",
+  "seeds": {
+    "853": {
+      "batch_trace_sha256": "32e876778093f903afb961fde9bd11189b5bfd329cd8f18b14d5791abfa4b913",
+      "first_sustained_step": null,
+      "partial_saves": [],
+      "qualified": false,
+      "trajectory": [
+        {
+          "checkpoint_sha256": "fc5249a077f587fef29df2180ed0bddb6ba3f0018f59ac4cf42d2e43613747cc",
+          "items": 0,
+          "native_eval_sha256": "9407ca21d89b6af31f054eec690f64ded695bff0d4537a51d61161f5529989e7",
+          "step": 0,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "c1b01b0a0dab39724bce63a6407efbcbd33db6f3fe6066a65be2838d94947088",
+          "items": 128,
+          "native_eval_sha256": "f3332fbbec4ad27b8f285699b78ec9fdc380969b5aa0dc42d86c2bb8e960393b",
+          "step": 8,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "a18e13c6b9263b2b9225d2a37305d585e73e72f921f69565e448fd976ee3e8fe",
+          "items": 126,
+          "native_eval_sha256": "56442ae4fd0db801ed0a4feaf2fb1ae5eac88932d847a4e52363a1c0e82dde5f",
+          "step": 16,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "ddf35a158d345762304e69f787d19ede8001c3bb55fb3baa3476ff3d2d3f4682",
+          "items": 128,
+          "native_eval_sha256": "f596f87a3b3e80550a1936a5bf667bbeb0a3375e425fb884bbd9f4cb4157e0a6",
+          "step": 24,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "1ae7031b147a21bb52cc4f9ac55e045c1d5973bbbd814be34d67c189f8802bf0",
+          "items": 128,
+          "native_eval_sha256": "34e305e664e34e34d81e6077c3a36ef02321e36d2c385f2150a2d79e241afbad",
+          "step": 32,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "a354b20d92e5642969509eba5c6a7201f299a1b6b02ab842e4e688f48beb30a2",
+          "items": 130,
+          "native_eval_sha256": "c6210a345895b91d22ffed8c1d763da7c0fb7d87113379299997a605dd8153d0",
+          "step": 48,
+          "strict": 1
+        },
+        {
+          "checkpoint_sha256": "4ce24d31fb312bf67065db5a262075f682a6a951f140a82b289e7649e539caf0",
+          "items": 128,
+          "native_eval_sha256": "4fa5fac5407054d7ff2b3e11bef8a782e2de3735522a3d460fd223d90dc261b1",
+          "step": 64,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "4abc3fbd9d55fe004fe091987092b89e82efec79052cf490d9b110256334c372",
+          "items": 128,
+          "native_eval_sha256": "1a286f85782c60a79bc3c360d77d03062c418d31acca68655da75e4c1d7ceff2",
+          "step": 96,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "11e5431aaffaaec2af06a8a5cd80ffcda965b73d1d2154c813fda17d6e7ec903",
+          "items": 128,
+          "native_eval_sha256": "d9323398c3f38bb95a2d0526df3c7ce4ec44eba65b2c03c40fb422df34881ac6",
+          "step": 128,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "11aced1fba1340ae9877a225cc18ad4ac50d5a0bbd50ce5b1ed488b2650624f4",
+          "items": 95,
+          "native_eval_sha256": "ee4facfb89cf8683eaab3cd863e143852fb65ddf73dceb832c272d81ea53ab0f",
+          "step": 192,
+          "strict": 2
+        },
+        {
+          "checkpoint_sha256": "b74a02773b51d8dd6d41016082934ad700f9bdea403bbe47a582189431804416",
+          "items": 256,
+          "native_eval_sha256": "2cee6efd228af5541a8cf16d03916d8c5962fdef3fb0885ea3b1cce3386a3190",
+          "step": 256,
+          "strict": 64
+        }
+      ]
+    },
+    "857": {
+      "batch_trace_sha256": "32e876778093f903afb961fde9bd11189b5bfd329cd8f18b14d5791abfa4b913",
+      "first_sustained_step": null,
+      "partial_saves": [],
+      "qualified": false,
+      "trajectory": [
+        {
+          "checkpoint_sha256": "63f30a35ff4214409bd0bb88338c810e156977374371672b69c0d7923efbe505",
+          "items": 0,
+          "native_eval_sha256": "9dfa16740c1fd1c0dbccf5a538f4903bdccb1c3a8f33a83e60e24181c7cc2fed",
+          "step": 0,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "d3625e234790ad582d978352702a2627f8896756e7b40a02c03ba192e64ff000",
+          "items": 127,
+          "native_eval_sha256": "ada976c10b5fd3dd3286f534e735e7a173f8c3650527b8d041754e49c64497c8",
+          "step": 8,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "eea0ab83e2af4d72c363a3b8da6dbdfc8f7d700ff79837262072837fc4ff6129",
+          "items": 128,
+          "native_eval_sha256": "9e61230a2862ea9fda45e81370c7e0469c2c225d917d5a1123154c70099bc412",
+          "step": 16,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "e35c20e48db901718f59a36b90e1e2b33f390fdc4e2acb40e5d5e6f0d693800b",
+          "items": 128,
+          "native_eval_sha256": "1f470b32f6f2322646fb1d4b2ff29495400cd4142a68507e302f18ec2feb4e54",
+          "step": 24,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "c4eb636efa37e6c8e186c3a9201842cafa08f66fc1bcf4e1b4c6522ea5dc1eb6",
+          "items": 131,
+          "native_eval_sha256": "c7a2a4b9e13dfd4009b499215204ef578ef5f4672569e6d367bdaaed1946a9a3",
+          "step": 32,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "d3c3eceff65d60a7d7667b7edde0528e9df96661c3f94ce526c5f02c67f4db94",
+          "items": 128,
+          "native_eval_sha256": "15a303c1e7a0ff5cc0b6920416d61a7d1fa8e22317b123180bcb4728c436e4b1",
+          "step": 48,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "7b72b500bdd455761c6a1e5609da02410c92cca7f9a9a287cd70353d8fac1031",
+          "items": 128,
+          "native_eval_sha256": "bdc64d1faa20e348e13b4b6a0569c3d65b944df8843aab2cc96643a1dc016a2e",
+          "step": 64,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "84f268f66a1ca3d3b54ec11dc33020b98a14b4d079741b8f45479636efe3a0b2",
+          "items": 128,
+          "native_eval_sha256": "6523f7d280752e052b9860a6924fa5d578e4e17a7c4c584a9b0157825d4b0d4e",
+          "step": 96,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "ed3a6be294dc203cdfdd573e2b3511315f20d06a339ef19f2422a40b5a38e325",
+          "items": 128,
+          "native_eval_sha256": "4b75af37b5d3d2865d83eeebf448d8f9094cac22c922a745aac3d75b773cca0b",
+          "step": 128,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "c17a27a21505079fc91ef3a20083a0be8271a410533d673c38105927ba9626a5",
+          "items": 128,
+          "native_eval_sha256": "9e0cbbbe72f0ccb3136ae04ead9bd23c6d8c4ad9b16d683fa0da005685f4ce43",
+          "step": 192,
+          "strict": 0
+        },
+        {
+          "checkpoint_sha256": "15b617a5eeae329beedcc5fa6d5aca8d0f30bd8484801435b5aad8d0ddd59e19",
+          "items": 132,
+          "native_eval_sha256": "1fc307dddb5aab9050d7879beb95cb11907c45c54b9529d229c1db76ba6880af",
+          "step": 256,
+          "strict": 30
+        }
+      ]
+    }
+  }
+}

@@ -12,6 +12,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 | [Checkpoint receipt binding](receipt-binding/README.md) | Can the model select the requested checkpoint when receipts disagree? |
 | [Explicit receipt pointer](receipt-pointer/README.md) | Can the model use a supplied row pointer when receipts disagree? |
 | [Receipt ID representation](receipt-ids/README.md) | Do simpler IDs or putting the query first rescue unmarked receipt matching? |
+| [Answer-changing coverage](answer-changing-coverage/README.md) | Can a different correct answer outperform a harmless surface change on revisited examples? |
 | [Receipt-pointer allocation](receipt-pointer-allocation/README.md) | Do more decisive examples accelerate an already learned pointer rule? |
 | [Receipt-pointer width](receipt-pointer-width/README.md) | Can a narrower core learn the same behavior at a matched target budget? |
 | [Receipt-pointer shape](receipt-pointer-shape/README.md) | How does trading depth for width affect pointer acquisition at nearly fixed parameters? |
