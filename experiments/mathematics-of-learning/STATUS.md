@@ -2,6 +2,17 @@
 
 ## Current decision: separate partial selection from reliable binding
 
+The [matched layout coverage screen and B70 repeat](../cue-layout-coverage/README.md#b70-repeat-and-untaught-field-order)
+both learned the second taught order (0/64 to 63/64 on ROCm, and
+0/64 to 61/64 on B70). The B70 repeat dropped the original order
+from 64 to 57/64 at the endpoint, missing its gate, and an untaught
+third order from 32 to 0/64. Do not promote mixed layouts as a default
+or use this cue assay to qualify rare-exception training. For a typed
+interface, [the source audit](../cue-layout-coverage/README.md#source-audit-normalize-field-names-preserve-choice-order)
+normalized all 3,072 variants to identical scored inputs. Normalize
+field order while preserving ordered values. Test serving integration
+only if using this adapter in a real interface.
+
 The [batch-grouping pilot](../lookup-batch-grouping/RESULT.md) found
 earlier and lasting learning on the selected assay. On the two starts
 where both arms qualified, grouping raised novel accuracy by +30/+36
@@ -87,6 +98,13 @@ extra surface wordings at matched exposure, with predeclared
 controls. Do not tune a correction on the diagnostic panel, infer
 a hidden mechanism, or add memory on this evidence. A rare-exception
 study still requires a separately qualified ordinary-default control.
+
+The separate [B70 ordinary-default control](methodology/ordinary-default-reserved.md#frozen-two-choice-follow-up)
+missed its gate (134/256 free generation; 224/256 two-choice ranking on
+the same panel). Ranking fixed all 187 out-of-list completions and left
+64 wrong visible selections, all in one shared-prefix suffix family
+and one display order. Close the output-constraint rescue on this
+endpoint. Do not start rare-exception training or tune on this panel.
 
 ## Earlier lookup and predicate results
 

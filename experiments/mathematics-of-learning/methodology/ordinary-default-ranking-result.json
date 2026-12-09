@@ -1,0 +1,418 @@
+{
+  "checkpoint_sha256": "cdf6ec05e2dd8224a070a1641c263777eb2600b47f47050005448ff29e11b22b",
+  "checkpoint_verification_sha256": "ca583475ca2a8df0f3edd76c042b1fe0884558f36925f0371585573f2c641987",
+  "classification": "post-hoc same-panel diagnostic; not free-generation qualification",
+  "key_pair_strict_counts": {
+    "0": 56,
+    "1": 56,
+    "2": 56,
+    "3": 56
+  },
+  "meets_free_generation_numbers_as_ranking_only": false,
+  "model_lab_commit": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+  "original_group_manifest_sha256": "5addc24c7645b86c0ec9a16b65e5b156e340736135e545301cc2f42c54572dd6",
+  "original_output_transitions": {
+    "different-prefix": {
+      "correct_now_rank_correct": 894,
+      "correct_total": 894,
+      "off_list_now_rank_correct": 130,
+      "off_list_total": 130
+    },
+    "different-prefix:i/j:0": {
+      "correct_now_rank_correct": 96,
+      "correct_total": 96,
+      "off_list_now_rank_correct": 32,
+      "off_list_total": 32
+    },
+    "different-prefix:i/j:1": {
+      "correct_now_rank_correct": 94,
+      "correct_total": 94,
+      "off_list_now_rank_correct": 34,
+      "off_list_total": 34
+    },
+    "different-prefix:k/l:0": {
+      "correct_now_rank_correct": 128,
+      "correct_total": 128
+    },
+    "different-prefix:k/l:1": {
+      "correct_now_rank_correct": 128,
+      "correct_total": 128
+    },
+    "different-prefix:o/u:0": {
+      "correct_now_rank_correct": 96,
+      "correct_total": 96,
+      "off_list_now_rank_correct": 32,
+      "off_list_total": 32
+    },
+    "different-prefix:o/u:1": {
+      "correct_now_rank_correct": 96,
+      "correct_total": 96,
+      "off_list_now_rank_correct": 32,
+      "off_list_total": 32
+    },
+    "different-prefix:v/x:0": {
+      "correct_now_rank_correct": 128,
+      "correct_total": 128
+    },
+    "different-prefix:v/x:1": {
+      "correct_now_rank_correct": 128,
+      "correct_total": 128
+    },
+    "overall": {
+      "correct_now_rank_correct": 1797,
+      "correct_total": 1797,
+      "off_list_now_rank_correct": 187,
+      "off_list_total": 187,
+      "other_visible_total": 64
+    },
+    "shared-prefix": {
+      "correct_now_rank_correct": 903,
+      "correct_total": 903,
+      "off_list_now_rank_correct": 57,
+      "off_list_total": 57,
+      "other_visible_total": 64
+    },
+    "shared-prefix:i/j:0": {
+      "correct_now_rank_correct": 123,
+      "correct_total": 123,
+      "off_list_now_rank_correct": 5,
+      "off_list_total": 5
+    },
+    "shared-prefix:i/j:1": {
+      "correct_now_rank_correct": 76,
+      "correct_total": 76,
+      "off_list_now_rank_correct": 52,
+      "off_list_total": 52
+    },
+    "shared-prefix:k/l:0": {
+      "correct_now_rank_correct": 128,
+      "correct_total": 128
+    },
+    "shared-prefix:k/l:1": {
+      "correct_now_rank_correct": 128,
+      "correct_total": 128
+    },
+    "shared-prefix:o/u:0": {
+      "correct_now_rank_correct": 128,
+      "correct_total": 128
+    },
+    "shared-prefix:o/u:1": {
+      "correct_now_rank_correct": 64,
+      "correct_total": 64,
+      "other_visible_total": 64
+    },
+    "shared-prefix:v/x:0": {
+      "correct_now_rank_correct": 128,
+      "correct_total": 128
+    },
+    "shared-prefix:v/x:1": {
+      "correct_now_rank_correct": 128,
+      "correct_total": 128
+    }
+  },
+  "panels": {
+    "different-prefix": {
+      "counts": {
+        "all": {
+          "groups": 128,
+          "items": 1024,
+          "items_correct": 1024,
+          "strict_groups": 128,
+          "ties": 0,
+          "worlds": 32,
+          "worlds_correct": 32
+        },
+        "i/j": {
+          "groups": 32,
+          "items": 256,
+          "items_correct": 256,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "i/j:order0": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "i/j:order1": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "k/l": {
+          "groups": 32,
+          "items": 256,
+          "items_correct": 256,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "k/l:order0": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "k/l:order1": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "o/u": {
+          "groups": 32,
+          "items": 256,
+          "items_correct": 256,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "o/u:order0": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "o/u:order1": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "order0": {
+          "groups": 128,
+          "items": 512,
+          "items_correct": 512,
+          "strict_groups": 128,
+          "ties": 0,
+          "worlds": 32,
+          "worlds_correct": 32
+        },
+        "order1": {
+          "groups": 128,
+          "items": 512,
+          "items_correct": 512,
+          "strict_groups": 128,
+          "ties": 0,
+          "worlds": 32,
+          "worlds_correct": 32
+        },
+        "v/x": {
+          "groups": 32,
+          "items": 256,
+          "items_correct": 256,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "v/x:order0": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "v/x:order1": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        }
+      },
+      "native_generation_sha256": "84905625f57d34eb34867999ffb366f25495877000c8487cc49453d87f652ff3",
+      "native_ranking_output_sha256": "0b40249d36256ff7955e1a53c5070d44971346bb0e2aa76157c473017fda9f49",
+      "native_ranking_panel_sha256": "f9da44abf9bf1b9668cc18f76ca21b4e55714dd958b95520f98868b409327b93",
+      "original_answer_panel_sha256": "446bb639ae5ce7c40637760ac15df140f81cdf94307f51ca539382325fa1516c",
+      "ranking_protocol": "klab-ranking-v1: mean token log-prob, fractional ties"
+    },
+    "shared-prefix": {
+      "counts": {
+        "all": {
+          "groups": 128,
+          "items": 1024,
+          "items_correct": 960,
+          "strict_groups": 96,
+          "ties": 0,
+          "worlds": 32,
+          "worlds_correct": 24
+        },
+        "i/j": {
+          "groups": 32,
+          "items": 256,
+          "items_correct": 256,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "i/j:order0": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "i/j:order1": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "k/l": {
+          "groups": 32,
+          "items": 256,
+          "items_correct": 256,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "k/l:order0": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "k/l:order1": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "o/u": {
+          "groups": 32,
+          "items": 256,
+          "items_correct": 192,
+          "strict_groups": 0,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 0
+        },
+        "o/u:order0": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "o/u:order1": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 64,
+          "strict_groups": 0,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 0
+        },
+        "order0": {
+          "groups": 128,
+          "items": 512,
+          "items_correct": 512,
+          "strict_groups": 128,
+          "ties": 0,
+          "worlds": 32,
+          "worlds_correct": 32
+        },
+        "order1": {
+          "groups": 128,
+          "items": 512,
+          "items_correct": 448,
+          "strict_groups": 96,
+          "ties": 0,
+          "worlds": 32,
+          "worlds_correct": 24
+        },
+        "v/x": {
+          "groups": 32,
+          "items": 256,
+          "items_correct": 256,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "v/x:order0": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        },
+        "v/x:order1": {
+          "groups": 32,
+          "items": 128,
+          "items_correct": 128,
+          "strict_groups": 32,
+          "ties": 0,
+          "worlds": 8,
+          "worlds_correct": 8
+        }
+      },
+      "native_generation_sha256": "dd942e92d4a50bc4a6cea4cbf7a56b73a3058c1a47333f64cfcbe21ac0d1e6d2",
+      "native_ranking_output_sha256": "536c3d15ceca3d62204e01b839ca0f3bc42b604ed061090eea2816ba61742f6a",
+      "native_ranking_panel_sha256": "927c76b99e95bf2634714b289e8c123d83eb51fd13cb1c0b16f8b065c545f7eb",
+      "original_answer_panel_sha256": "d400d54131fe63ce2ab29d4ded7aa5d06969dcf3625f1668ee05727b4e54e236",
+      "ranking_protocol": "klab-ranking-v1: mean token log-prob, fractional ties"
+    }
+  },
+  "run_id": "ordinary-default-reserved-281-b70",
+  "schema_version": 1,
+  "score_backend": "cpu",
+  "tokenizer_sha256": "80a77dba669ebbaa184202cea69ed5bddd8cc1fd67f4a028729d627115c3b3d0",
+  "total": {
+    "groups": 256,
+    "items": 2048,
+    "items_correct": 1984,
+    "strict_groups": 224,
+    "ties": 0,
+    "worlds": 64,
+    "worlds_correct": 56
+  },
+  "training_targets": 294912,
+  "update": 1536
+}
