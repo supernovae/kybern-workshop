@@ -1,0 +1,352 @@
+{
+  "oracle": {
+    "groups_correct": 96,
+    "items_correct": 6912
+  },
+  "pack_audit_sha256": "044463541f7c7816f4496b5afa4962bef7bb689f2eaa2095745ff89e4b17e7c5",
+  "passed_both": false,
+  "protocol_sha256": "17484e94b3946ea61ac2301f59d7dfe3c896193e1ca2bb0ef4663139418117fc",
+  "runs": {
+    "619": {
+      "qualified": true,
+      "trajectory": {
+        "128": {
+          "checkpoint_sha256": "36d09cbef5b3c503f36ebdff136fd7eb280939bcaff9c9b1733baea622bf3cf8",
+          "eval_sha256": {
+            "seed-619/128.0.eval.json": "ea8bac484f90012812c941c5a7fdf9c1e09a3a4a4dc1b8bc0677700a913ff414",
+            "seed-619/128.1.eval.json": "73bd033034a6831320804ccd8345955ff6594dcd6167fc57f808b814b953ab8e",
+            "seed-619/128.2.eval.json": "59df1f93e209d9df24995783d1c0584e53dc40c1fb7ba10bf8e56289f7e402fa",
+            "seed-619/128.3.eval.json": "bd05ce87ba6481dc9b9997aecc2f72ddbf3084fd3ced4ae8c28495124aad3e41",
+            "seed-619/128.4.eval.json": "3dc6b7b6ba8a5f6691b2f99268baebcfeb0a8e6207f18bd4daaa96cde1db1e7b",
+            "seed-619/128.5.eval.json": "456f0f57a160928d1005257fc2d8619ff4c04cf9cd1adfacbc12195cec5ff979"
+          },
+          "scopes": {
+            "both-fail": {
+              "correct_items": 998,
+              "groups": 16,
+              "items": 1200,
+              "skips": 32,
+              "strict": 0
+            },
+            "both-missing": {
+              "correct_items": 97,
+              "groups": 16,
+              "items": 384,
+              "skips": 97,
+              "strict": 0
+            },
+            "both-pass": {
+              "correct_items": 244,
+              "groups": 16,
+              "items": 400,
+              "skips": 32,
+              "strict": 0
+            },
+            "both-short": {
+              "correct_items": 320,
+              "groups": 16,
+              "items": 320,
+              "skips": 0,
+              "strict": 16
+            },
+            "left": {
+              "correct_items": 1671,
+              "groups": 16,
+              "items": 2304,
+              "skips": 640,
+              "strict": 0
+            },
+            "right": {
+              "correct_items": 1548,
+              "groups": 16,
+              "items": 2304,
+              "skips": 772,
+              "strict": 0
+            }
+          }
+        },
+        "512": {
+          "checkpoint_sha256": "256a7cd228223f32ddb35b14019677b23ac80a4416eb919e388b594b9bd44330",
+          "eval_sha256": {
+            "seed-619/512.0.eval.json": "bfc06050ac01d1e2035cc53449d964ef0f87a165dda970c90bc8dd520c1e894b",
+            "seed-619/512.1.eval.json": "b8cae1015ea96ce462277fd901f6cf08e6be32aadf05593e999ef2ad99ac2a3f",
+            "seed-619/512.2.eval.json": "f1b06877ef2044ae782190355b8093e0b2e1f52c974ea43f4c7b15ef60373df1",
+            "seed-619/512.3.eval.json": "0288c8acb33ec243c4e41fc826a3e3f31e6812da09092df93dea3e69d0b78c31",
+            "seed-619/512.4.eval.json": "ef1c2b1f3dae059ce5746fb9ddd48f45619db9e4c7156e34496dc2bd16d77653",
+            "seed-619/512.5.eval.json": "241932f5f209311704050db4960cfacdf028f9c83a50fd19a0ec61e3ab1e905f"
+          },
+          "scopes": {
+            "both-fail": {
+              "correct_items": 1200,
+              "groups": 16,
+              "items": 1200,
+              "skips": 0,
+              "strict": 16
+            },
+            "both-missing": {
+              "correct_items": 384,
+              "groups": 16,
+              "items": 384,
+              "skips": 384,
+              "strict": 16
+            },
+            "both-pass": {
+              "correct_items": 400,
+              "groups": 16,
+              "items": 400,
+              "skips": 0,
+              "strict": 16
+            },
+            "both-short": {
+              "correct_items": 292,
+              "groups": 16,
+              "items": 320,
+              "skips": 28,
+              "strict": 2
+            },
+            "left": {
+              "correct_items": 2304,
+              "groups": 16,
+              "items": 2304,
+              "skips": 384,
+              "strict": 16
+            },
+            "right": {
+              "correct_items": 2304,
+              "groups": 16,
+              "items": 2304,
+              "skips": 384,
+              "strict": 16
+            }
+          }
+        },
+        "1024": {
+          "checkpoint_sha256": "ae28852fae1dc9a5f723a43e389a0fa96f234a8bdf534e60103b47247d828142",
+          "eval_sha256": {
+            "seed-619/1024.0.eval.json": "152d33c1e4ad29566a23653de0eee355b21779c94d624a0c56f9e07358b0969b",
+            "seed-619/1024.1.eval.json": "5c30b3133d1ec85537dd6861621e5052d3315f9f8bdea0fc6095348f88605adf",
+            "seed-619/1024.2.eval.json": "7ba0ec6528baea7933100f13ac1d9ee37dc7f656def4bdc99c7a364fa7b50e23",
+            "seed-619/1024.3.eval.json": "85b159cea3563c2310564d0768d5aaf29fd683f03691ca48f23cbacb1e17189e",
+            "seed-619/1024.4.eval.json": "d51a4c683b68b19142a9f2cabbe7ac70fc93647dc2c30bd36dca658926a49180",
+            "seed-619/1024.5.eval.json": "f63bab0ff6b609a08ab9fa571f3f1fb3fbca367417fffc9b508526e4bcc0493f"
+          },
+          "scopes": {
+            "both-fail": {
+              "correct_items": 1200,
+              "groups": 16,
+              "items": 1200,
+              "skips": 0,
+              "strict": 16
+            },
+            "both-missing": {
+              "correct_items": 384,
+              "groups": 16,
+              "items": 384,
+              "skips": 384,
+              "strict": 16
+            },
+            "both-pass": {
+              "correct_items": 400,
+              "groups": 16,
+              "items": 400,
+              "skips": 0,
+              "strict": 16
+            },
+            "both-short": {
+              "correct_items": 320,
+              "groups": 16,
+              "items": 320,
+              "skips": 0,
+              "strict": 16
+            },
+            "left": {
+              "correct_items": 2304,
+              "groups": 16,
+              "items": 2304,
+              "skips": 384,
+              "strict": 16
+            },
+            "right": {
+              "correct_items": 2304,
+              "groups": 16,
+              "items": 2304,
+              "skips": 384,
+              "strict": 16
+            }
+          }
+        }
+      }
+    },
+    "773": {
+      "qualified": false,
+      "trajectory": {
+        "128": {
+          "checkpoint_sha256": "be7563ce862769edff5ad08a7c5fb9f5b7d6305e3eca4e4b0871cfb9c3f39b20",
+          "eval_sha256": {
+            "seed-773/128.0.eval.json": "ddc4101e2daf4e8edf7e6e2129a66ad06dd8eb15c53ff521f6598370291b424a",
+            "seed-773/128.1.eval.json": "edf4cf1f57d159bb1bdc803443762db57c989fc4cb5bdeafc596a5dbb45f2bbd",
+            "seed-773/128.2.eval.json": "9639fdbc0ab732b145652ad7ea7225a7b312b8c1ab9ce358d0eb07f33cfe33fd",
+            "seed-773/128.3.eval.json": "d8540f0f0f97ddae64389303d72dc69aeb5a299ad8225f122e4dfc066e03ba0a",
+            "seed-773/128.4.eval.json": "1c0e59141032444bbfbd65ae734d619dd70acbdfcb7d47977ff8a61bbb62cb9c",
+            "seed-773/128.5.eval.json": "d4971e78740bf01b847453b67202ed0a3bd671f45f7b9be3c2c8e4961daec016"
+          },
+          "scopes": {
+            "both-fail": {
+              "correct_items": 648,
+              "groups": 16,
+              "items": 1200,
+              "skips": 68,
+              "strict": 0
+            },
+            "both-missing": {
+              "correct_items": 289,
+              "groups": 16,
+              "items": 384,
+              "skips": 289,
+              "strict": 0
+            },
+            "both-pass": {
+              "correct_items": 365,
+              "groups": 16,
+              "items": 400,
+              "skips": 35,
+              "strict": 0
+            },
+            "both-short": {
+              "correct_items": 173,
+              "groups": 16,
+              "items": 320,
+              "skips": 114,
+              "strict": 0
+            },
+            "left": {
+              "correct_items": 2077,
+              "groups": 16,
+              "items": 2304,
+              "skips": 387,
+              "strict": 0
+            },
+            "right": {
+              "correct_items": 1838,
+              "groups": 16,
+              "items": 2304,
+              "skips": 402,
+              "strict": 0
+            }
+          }
+        },
+        "512": {
+          "checkpoint_sha256": "c44dea61d871153ed2f2a80dec40908188cf8f97fe072121a624f10a54197a8a",
+          "eval_sha256": {
+            "seed-773/512.0.eval.json": "cc3a1f5801553ba63660265a5d4a9250715acc688157f9cfb5038a4a8e11da0d",
+            "seed-773/512.1.eval.json": "8dc958d57b920b6ded87b4b534a5763801d3be3325f48cb93340d78ae1ac2061",
+            "seed-773/512.2.eval.json": "77439c53c947ca552fdb296dc1700b0a2ebd46796947cae31a1b1b1d50f9a471",
+            "seed-773/512.3.eval.json": "0c985313c760d9621c4c6c152bb457253cd666bc53bffbcac3e1333006757233",
+            "seed-773/512.4.eval.json": "59c197ae2b62dd0ab2084baa694dcd9cb2fc0d51560fdf46bce1502ab0f07bb3",
+            "seed-773/512.5.eval.json": "42e12c3487e456a11c7fdf4988109a71de105db8bc2636a65ff9fdfe368a0f43"
+          },
+          "scopes": {
+            "both-fail": {
+              "correct_items": 1200,
+              "groups": 16,
+              "items": 1200,
+              "skips": 0,
+              "strict": 16
+            },
+            "both-missing": {
+              "correct_items": 384,
+              "groups": 16,
+              "items": 384,
+              "skips": 384,
+              "strict": 16
+            },
+            "both-pass": {
+              "correct_items": 400,
+              "groups": 16,
+              "items": 400,
+              "skips": 0,
+              "strict": 16
+            },
+            "both-short": {
+              "correct_items": 320,
+              "groups": 16,
+              "items": 320,
+              "skips": 0,
+              "strict": 16
+            },
+            "left": {
+              "correct_items": 2304,
+              "groups": 16,
+              "items": 2304,
+              "skips": 384,
+              "strict": 16
+            },
+            "right": {
+              "correct_items": 2304,
+              "groups": 16,
+              "items": 2304,
+              "skips": 384,
+              "strict": 16
+            }
+          }
+        },
+        "1024": {
+          "checkpoint_sha256": "ca67087d142e3796d129f5d62d25f08c29748a855c42c49eae544f248f942d3c",
+          "eval_sha256": {
+            "seed-773/1024.0.eval.json": "563cc55a62d9138325b74014f20c06043b3a74e3b1dcb3ef589899835540335a",
+            "seed-773/1024.1.eval.json": "01b332d1286c76eb9db8f56ff928b4678eeb6e744f560d94a0dbef298a1cec9e",
+            "seed-773/1024.2.eval.json": "7bc58343ff06f5186dd7aabdc3f3db8ef4a0303b06cfee611d845e63702a6261",
+            "seed-773/1024.3.eval.json": "659850a4f4dc1aee658fe481b44e6d0dc6d9f8a1d9d283b31151348102aad322",
+            "seed-773/1024.4.eval.json": "9f347d203b866be426de659c0f965995cc15362b94c7ad4c4f0dbcead523bc6e",
+            "seed-773/1024.5.eval.json": "f75466db9b8d41075923fb24d905baa5447b5ed50a01d8e488e9377d5a4ad3ca"
+          },
+          "scopes": {
+            "both-fail": {
+              "correct_items": 1200,
+              "groups": 16,
+              "items": 1200,
+              "skips": 0,
+              "strict": 16
+            },
+            "both-missing": {
+              "correct_items": 384,
+              "groups": 16,
+              "items": 384,
+              "skips": 384,
+              "strict": 16
+            },
+            "both-pass": {
+              "correct_items": 400,
+              "groups": 16,
+              "items": 400,
+              "skips": 0,
+              "strict": 16
+            },
+            "both-short": {
+              "correct_items": 316,
+              "groups": 16,
+              "items": 320,
+              "skips": 4,
+              "strict": 12
+            },
+            "left": {
+              "correct_items": 2304,
+              "groups": 16,
+              "items": 2304,
+              "skips": 384,
+              "strict": 16
+            },
+            "right": {
+              "correct_items": 2304,
+              "groups": 16,
+              "items": 2304,
+              "skips": 384,
+              "strict": 16
+            }
+          }
+        }
+      }
+    }
+  },
+  "schema_version": 1
+}

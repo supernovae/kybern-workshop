@@ -1,0 +1,268 @@
+{
+  "notes": "Posthoc join of the frozen A/B generations from the same context, followed by a deterministic AND over possible outcomes. Requires two model calls per context; costs and selector reliability are not measured.",
+  "runs": {
+    "619": {
+      "128": {
+        "scopes": {
+          "both-fail": {
+            "direct_items": 998,
+            "direct_strict": 0,
+            "items": 1200,
+            "joined_items": 893,
+            "joined_strict": 0,
+            "worlds": 16
+          },
+          "both-missing": {
+            "direct_items": 97,
+            "direct_strict": 0,
+            "items": 384,
+            "joined_items": 381,
+            "joined_strict": 15,
+            "worlds": 16
+          },
+          "both-pass": {
+            "direct_items": 244,
+            "direct_strict": 0,
+            "items": 400,
+            "joined_items": 310,
+            "joined_strict": 0,
+            "worlds": 16
+          },
+          "both-short": {
+            "direct_items": 320,
+            "direct_strict": 16,
+            "items": 320,
+            "joined_items": 192,
+            "joined_strict": 0,
+            "worlds": 16
+          }
+        },
+        "short_circuit_errors": {},
+        "short_circuit_population": {
+          "left-fails": 160,
+          "right-fails": 160
+        }
+      },
+      "512": {
+        "scopes": {
+          "both-fail": {
+            "direct_items": 1200,
+            "direct_strict": 16,
+            "items": 1200,
+            "joined_items": 1200,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-missing": {
+            "direct_items": 384,
+            "direct_strict": 16,
+            "items": 384,
+            "joined_items": 384,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-pass": {
+            "direct_items": 400,
+            "direct_strict": 16,
+            "items": 400,
+            "joined_items": 400,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-short": {
+            "direct_items": 292,
+            "direct_strict": 2,
+            "items": 320,
+            "joined_items": 320,
+            "joined_strict": 16,
+            "worlds": 16
+          }
+        },
+        "short_circuit_errors": {
+          "fixed_by_join": 28,
+          "left-fails:skip": 28
+        },
+        "short_circuit_population": {
+          "left-fails": 160,
+          "right-fails": 160
+        }
+      },
+      "1024": {
+        "scopes": {
+          "both-fail": {
+            "direct_items": 1200,
+            "direct_strict": 16,
+            "items": 1200,
+            "joined_items": 1200,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-missing": {
+            "direct_items": 384,
+            "direct_strict": 16,
+            "items": 384,
+            "joined_items": 384,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-pass": {
+            "direct_items": 400,
+            "direct_strict": 16,
+            "items": 400,
+            "joined_items": 400,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-short": {
+            "direct_items": 320,
+            "direct_strict": 16,
+            "items": 320,
+            "joined_items": 320,
+            "joined_strict": 16,
+            "worlds": 16
+          }
+        },
+        "short_circuit_errors": {},
+        "short_circuit_population": {
+          "left-fails": 160,
+          "right-fails": 160
+        }
+      }
+    },
+    "773": {
+      "128": {
+        "scopes": {
+          "both-fail": {
+            "direct_items": 648,
+            "direct_strict": 0,
+            "items": 1200,
+            "joined_items": 916,
+            "joined_strict": 0,
+            "worlds": 16
+          },
+          "both-missing": {
+            "direct_items": 289,
+            "direct_strict": 0,
+            "items": 384,
+            "joined_items": 384,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-pass": {
+            "direct_items": 365,
+            "direct_strict": 0,
+            "items": 400,
+            "joined_items": 399,
+            "joined_strict": 15,
+            "worlds": 16
+          },
+          "both-short": {
+            "direct_items": 173,
+            "direct_strict": 0,
+            "items": 320,
+            "joined_items": 196,
+            "joined_strict": 0,
+            "worlds": 16
+          }
+        },
+        "short_circuit_errors": {
+          "fixed_by_join": 35,
+          "left-fails:skip": 86,
+          "right-fails:pass": 33,
+          "right-fails:skip": 28
+        },
+        "short_circuit_population": {
+          "left-fails": 160,
+          "right-fails": 160
+        }
+      },
+      "512": {
+        "scopes": {
+          "both-fail": {
+            "direct_items": 1200,
+            "direct_strict": 16,
+            "items": 1200,
+            "joined_items": 1200,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-missing": {
+            "direct_items": 384,
+            "direct_strict": 16,
+            "items": 384,
+            "joined_items": 384,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-pass": {
+            "direct_items": 400,
+            "direct_strict": 16,
+            "items": 400,
+            "joined_items": 400,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-short": {
+            "direct_items": 320,
+            "direct_strict": 16,
+            "items": 320,
+            "joined_items": 320,
+            "joined_strict": 16,
+            "worlds": 16
+          }
+        },
+        "short_circuit_errors": {},
+        "short_circuit_population": {
+          "left-fails": 160,
+          "right-fails": 160
+        }
+      },
+      "1024": {
+        "scopes": {
+          "both-fail": {
+            "direct_items": 1200,
+            "direct_strict": 16,
+            "items": 1200,
+            "joined_items": 1200,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-missing": {
+            "direct_items": 384,
+            "direct_strict": 16,
+            "items": 384,
+            "joined_items": 384,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-pass": {
+            "direct_items": 400,
+            "direct_strict": 16,
+            "items": 400,
+            "joined_items": 400,
+            "joined_strict": 16,
+            "worlds": 16
+          },
+          "both-short": {
+            "direct_items": 316,
+            "direct_strict": 12,
+            "items": 320,
+            "joined_items": 320,
+            "joined_strict": 16,
+            "worlds": 16
+          }
+        },
+        "short_circuit_errors": {
+          "fixed_by_join": 4,
+          "right-fails:skip": 4
+        },
+        "short_circuit_population": {
+          "left-fails": 160,
+          "right-fails": 160
+        }
+      }
+    }
+  },
+  "schema_version": 1,
+  "source_result_sha256": "38c5d7f21807dfc2874d6367fdc85b477752b77011fd0bd11cde3679f7bcf35d"
+}

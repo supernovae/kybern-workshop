@@ -1,0 +1,163 @@
+{
+  "cells": {
+    "619": {
+      "checkpoint_step": 1024,
+      "native_or_evals": {
+        "619.0.eval.json": "9cad84d37a9306ca8a3d6750935b9971813e7379ca9af3e05e65bdb55aa82e5c",
+        "619.1.eval.json": "0bac73371712faa30e12c7ccf03eb4f68a4d78538b633389fc7601f0824398f7"
+      },
+      "scopes": {
+        "fail": {
+          "demorgan_reuse": {
+            "items_correct": 400,
+            "strict": 16,
+            "worlds": 16
+          },
+          "direct_new_marker": {
+            "items_correct": 400,
+            "strict": 16,
+            "worlds": 16
+          },
+          "typed_operand_or": {
+            "items_correct": 400,
+            "strict": 16,
+            "worlds": 16
+          }
+        },
+        "missing": {
+          "demorgan_reuse": {
+            "items_correct": 384,
+            "strict": 16,
+            "worlds": 16
+          },
+          "direct_new_marker": {
+            "items_correct": 64,
+            "strict": 0,
+            "worlds": 16
+          },
+          "typed_operand_or": {
+            "items_correct": 384,
+            "strict": 16,
+            "worlds": 16
+          }
+        },
+        "pass": {
+          "demorgan_reuse": {
+            "items_correct": 1200,
+            "strict": 16,
+            "worlds": 16
+          },
+          "direct_new_marker": {
+            "items_correct": 400,
+            "strict": 0,
+            "worlds": 16
+          },
+          "typed_operand_or": {
+            "items_correct": 1200,
+            "strict": 16,
+            "worlds": 16
+          }
+        },
+        "short": {
+          "demorgan_reuse": {
+            "items_correct": 320,
+            "strict": 16,
+            "worlds": 16
+          },
+          "direct_new_marker": {
+            "items_correct": 0,
+            "strict": 0,
+            "worlds": 16
+          },
+          "typed_operand_or": {
+            "items_correct": 320,
+            "strict": 16,
+            "worlds": 16
+          }
+        }
+      }
+    },
+    "773": {
+      "checkpoint_step": 512,
+      "native_or_evals": {
+        "773.0.eval.json": "744853630fe343548cdd6ab89babaa14d9c97177f66e2504ff48037365284206",
+        "773.1.eval.json": "fa09fa0941aefd2489a4a2d948ba6e323bc384071cf274fbcab78a847309500d"
+      },
+      "scopes": {
+        "fail": {
+          "demorgan_reuse": {
+            "items_correct": 400,
+            "strict": 16,
+            "worlds": 16
+          },
+          "direct_new_marker": {
+            "items_correct": 400,
+            "strict": 16,
+            "worlds": 16
+          },
+          "typed_operand_or": {
+            "items_correct": 400,
+            "strict": 16,
+            "worlds": 16
+          }
+        },
+        "missing": {
+          "demorgan_reuse": {
+            "items_correct": 384,
+            "strict": 16,
+            "worlds": 16
+          },
+          "direct_new_marker": {
+            "items_correct": 224,
+            "strict": 0,
+            "worlds": 16
+          },
+          "typed_operand_or": {
+            "items_correct": 384,
+            "strict": 16,
+            "worlds": 16
+          }
+        },
+        "pass": {
+          "demorgan_reuse": {
+            "items_correct": 1200,
+            "strict": 16,
+            "worlds": 16
+          },
+          "direct_new_marker": {
+            "items_correct": 800,
+            "strict": 0,
+            "worlds": 16
+          },
+          "typed_operand_or": {
+            "items_correct": 1200,
+            "strict": 16,
+            "worlds": 16
+          }
+        },
+        "short": {
+          "demorgan_reuse": {
+            "items_correct": 320,
+            "strict": 16,
+            "worlds": 16
+          },
+          "direct_new_marker": {
+            "items_correct": 160,
+            "strict": 0,
+            "worlds": 16
+          },
+          "typed_operand_or": {
+            "items_correct": 320,
+            "strict": 16,
+            "worlds": 16
+          }
+        }
+      }
+    }
+  },
+  "frozen": true,
+  "or_groups_sha256": "8c884ec1f667835018ec7edb96fcf4d9d189c4d3defacd31fea5beab0642f8d0",
+  "schema_version": 1,
+  "source_result_sha256": "38c5d7f21807dfc2874d6367fdc85b477752b77011fd0bd11cde3679f7bcf35d",
+  "status": "Matched cold evaluation with a previously unsupervised operation marker and exact external controls. This is not a zero-shot natural-language test or evidence of easy adaptation."
+}
