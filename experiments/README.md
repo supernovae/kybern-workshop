@@ -13,6 +13,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 | [Explicit receipt pointer](receipt-pointer/README.md) | Can the model use a supplied row pointer when receipts disagree? |
 | [Receipt ID representation](receipt-ids/README.md) | Do simpler IDs or putting the query first rescue unmarked receipt matching? |
 | [Receipt-pointer allocation](receipt-pointer-allocation/README.md) | Do more decisive examples accelerate an already learned pointer rule? |
+| [Receipt-pointer width](receipt-pointer-width/README.md) | Can a narrower core learn the same behavior at a matched target budget? |
 | [Modular addition qualification](modular-addition-qualification/README.md) | Can exact output distinguish table memorization from learning an arithmetic rule? |
 | [Lookup learning order](lookup-learning-order/README.md) | Cross saved starting weights with example order and measure time to reliable held-out execution. |
 | [Lookup batch grouping](lookup-batch-grouping/README.md) | Compare placing related examples together versus distributing them across matched optimizer windows. |

@@ -168,12 +168,21 @@ scopes but did not cross the acquisition gate earlier in either of
 two starts. One intermediate advantage was real but resolved before
 the next passing save. Do not start a fraction sweep on this result.
 
-**Next active question (MOL-04):** Is the qualified pointer assay
-already learnable at materially lower width? Reuse the 50% support-
-preserving data, replay panel and two observed 4.52M controls. At the
-same target budget, compare 128 versus 256 hidden channels with five
-layers, eight heads and a fixed FFN expansion ratio. This necessarily
-changes per-head dimensions and parameter count; report acquisition,
-agreement retention and scope separately. It is one width-policy
-contrast, not a universal size threshold or permission for a size
-sweep.
+**Width control qualified at both sizes.** The [width contrast](../receipt-pointer-width/README.md)
+kept the same task and optimizer recipe. The 1.20M core cleared both
+scopes and followed the flipped pointer in both seeds, but its first
+passing saves were later than at 4.52M (128 versus 64 and 256 versus
+128 on the fixed grid). Parameter savings did not automatically
+reduce observed training time to the pass. Do not treat 4.52M as a
+requirement or infer a general minimum from this experiment.
+
+**Next active question (MOL-04):** At roughly 1.20M parameters, does
+changing how capacity is divided between width and serial depth move
+the pointer learning curve? Compare the qualified five-layer,
+width-128 core with one prespecified two-layer, width-192 candidate
+(FFN 608, eight heads). Inspect exact parameter count before training;
+hold the ordinary input stream, target budget, replay panel and two
+seeds fixed. Compare first strict passes, retention, and the frozen
+pointer swap if it qualifies. The change varies several shape
+dimensions at matched capacity, so do not interpret it as a depth-only
+effect. No size or shape sweep if this contrast is inconclusive.
