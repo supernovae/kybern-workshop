@@ -8,8 +8,10 @@ both learned the second taught order (0/64 to 63/64 on ROCm, and
 from 64 to 57/64 at the endpoint, missing its gate, and an untaught
 third order from 32 to 0/64. Do not promote mixed layouts as a default
 or use this cue assay to qualify rare-exception training. For a typed
-interface, audit exact semantic normalization before spending more tokens
-on format variants.
+interface, [the source audit](../cue-layout-coverage/README.md#source-audit-normalize-field-names-preserve-choice-order)
+normalized all 3,072 variants to identical scored inputs. Normalize
+field order while preserving ordered values. Test serving integration
+only if using this adapter in a real interface.
 
 The [batch-grouping pilot](../lookup-batch-grouping/RESULT.md) found
 earlier and lasting learning on the selected assay. On the two starts

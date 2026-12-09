@@ -316,3 +316,36 @@ Verify the two update-zero weight shards match within the B70 pair and
 that every native checkpoint verification passed. Use the same strict
 eight-item world recount for each layout. Keep CTH outside the original
 gate, whether its result is high or low.
+
+## Source audit: normalize field names, preserve choice order
+
+The strict source parser normalized **3,072/3,072** field-order
+variants of the existing 512 held cases to byte-identical original
+CHT prompts, with the same gold answers. This includes the archived
+THC and CTH panels, joined by item ID. It rejected all nine malformed
+fixtures. Sorting the *values inside Choices*, by contrast, changes
+the correct left/right answer for **1,536/3,072** variants. So only the
+three named fields can be reordered; do not reorder the list.
+
+The fixed B70 checkpoint already scored 64/64 worlds on these exact
+canonical bytes. For the same tokenizer, checkpoint and decode
+settings, a wrapper that supplies those bytes presents the same inputs
+to the model. The [receipt](field-normalization-audit.json) records
+that equivalence, not a second model score or a serving deployment.
+This does not repair ambiguous, missing or open-text evidence or
+qualify the separate tag-mediated lookup test. No GPU or model forward
+was needed for this check.
+
+To replay the source audit, rebuild the CHT, THC, and CTH panels
+above. For each of the 512 canonical prompts, permute its three
+field lines six ways while leaving the exact Result boundary last.
+Accept exactly one field each for Choices, Hint and Tag. Require
+Choices to be two distinct, ordered, valid vocabulary values; Hint
+to be L/R; Tag to be A/B. Render in CHT order and compare bytes
+and gold to the original by ID. Independently compute gold by
+indexing the parsed original list with the hint. For the negative
+control, sort only the two values and recount changed gold. Reject
+duplicates, missing or unknown fields, extra lines, invalid hint
+or tag, duplicate or malformed choices, and an inexact Result
+boundary. Check the archived CHT receipt separately if you have
+its native outputs; the byte check needs no checkpoint.

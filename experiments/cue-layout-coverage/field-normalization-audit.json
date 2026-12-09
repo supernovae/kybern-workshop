@@ -1,0 +1,25 @@
+{
+  "archived_CHT_output_sha256": "76c34654af781ca93d5003baa99db330ef609c891a774fe539ea0087c721fcc9",
+  "archived_fixed_B70_canonical_exact_worlds": 64,
+  "archived_fixed_B70_checkpoint_sha256": "aa39ff316ed520d9d43ccd5e024a29d1a111f04be5bb532f6ade75cf0dbaabb4",
+  "byte_identical_and_gold_preserved": 3072,
+  "canonical_panel_sha256": "428e4de1bf12abeb594ecb4c425290b3ad78a31c576d6311a579aa4a3c294a20",
+  "group_manifest_sha256": "9af6d5715a9b6051d1ec994a7591d2930526730fa1935caa2b56b86ed046544b",
+  "held_canonical_items": 512,
+  "held_worlds": 64,
+  "malformed_fixtures_rejected": [
+    "duplicate_choice",
+    "duplicate_named_field",
+    "extra_line",
+    "invalid_hint",
+    "invalid_tag",
+    "malformed_choices",
+    "malformed_result_boundary",
+    "missing_named_field",
+    "unknown_named_field"
+  ],
+  "schema_version": 1,
+  "scope": "exact typed prompt adapter equivalence; no model forward",
+  "sorting_list_would_flip_gold": 1536,
+  "variant_count": 3072
+}
