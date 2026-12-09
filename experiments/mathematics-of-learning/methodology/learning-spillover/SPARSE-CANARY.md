@@ -80,8 +80,7 @@ Freeze native model, init per seed, optimizer, ordering, cadence, shape,
 masks and budgets. Verify the packed/optimizer exposure traces match after projecting out only the
 A cue slots, including native context isolation from neighbouring A rows.
 Keep original per-arm hashes as well. A single start can check wiring;
-two matched starts (six
-runs) are the smallest useful directional screen, not a population claim.
+two matched starts (six runs) are the smallest useful directional screen, not a population claim.
 Qualify ordinary R and I on a fresh development panel with an observed
 below-to-above transition before treating the contrast as informative.
 Choose the smallest already qualified core that can observe that window.
@@ -122,9 +121,9 @@ Priors about cheaper training do not override a failed assay.
   update counts, actual backend time and end-to-end cost to equal sustained
   unassisted quality. Report preparation, cue generation/verification, model
   scoring, any cue-free continuation, and recurring inference assistance
-  separately so users can include the appropriate costs. No point speedup estimate unless both arms qualify;
-  give bounds only when
-  observed acquisition intervals support them. Fixed-rate dropout is not an
+  separately so users can include the appropriate costs. No point speedup
+  estimate unless both arms qualify; give bounds only when observed
+  acquisition intervals support them. Fixed-rate dropout is not an
   annealing schedule. If a durable benefit repeats, a short identical
   cue-free continuation of each arm from a fixed checkpoint can measure true
   training withdrawal; include all that compute in any savings claim.
@@ -158,6 +157,29 @@ an oracle check on scoped shortcuts, not a rendered-token, packed-batch,
 or neural positive control. It does not prove the eventual data lack every
 shortcut. Re-run with the actual domain generator and use the frozen native
 panels before launch.
+
+**Reduced-field negative control.** On the eight worlds where both bundles
+disagree, `a1=a0 XOR 1` and `b1=b0 XOR 1`, so `p XOR a0 XOR b0`
+gets 8/8 bases and 8/8 query-flip pairs without reading either second
+entry. It gets 20/32 across all base worlds. On a six-item group per
+decisive base (original, query flip, and one selected and one unselected
+edit in each bundle), this shortcut gets **2/8** complete groups; the
+exact reference gets **8/8**. Score the exact reference and this shortcut
+on the same rendered groups at native preflight. Derive each edit from the
+original base, and keep it in that base's difficulty stratum and group,
+even if the edit itself turns disagreement into agreement. Report per-edit
+strata separately rather than dropping those rows from the joint test.
+
+Do not use more all-disagree binary hops as the scaling axis: they collapse
+to XOR of the query with each bundle's first entry. Even allowing agreements,
+every map of a single Boolean value has form `v0 XOR ((v0 XOR v1) AND q)`,
+and its composition with another such map is still one affine bit map.
+The replay checks 2,728 inputs over one to five hops; closure gives the
+same result at every depth. This does not rule out bounded learning work on
+the scoped task. It rules out treating hop count or raw combination count
+as evidence of a growing representational requirement. A later scaling test
+must define its independently varying structure and audit reduced summaries
+against the actual held-out support.
 
 ```sh
 node <<'JS'
@@ -215,6 +237,66 @@ need(counts.worlds === 32 && counts.decisive === 8, "world balance");
 for (const [name, score] of Object.entries(counts.bestInDecisive)) {
   need(score === (name === "fullUnassisted" ? 16 : 8), name + ": unexpected shortcut ceiling");
 }
+const parity = (p, a, b) => p ^ a[0] ^ b[0];
+const audit = {
+  bases: 0, strata: {}, decisiveBases: 0, decisiveQueryPairs: 0,
+  editedGroups: 0, oracleGroups: 0
+};
+for (let word = 0; word < 32; word++) {
+  const [p, a0, a1, b0, b1] = Array.from({length: 5}, (_, i) => (word >> i) & 1);
+  const a = [a0, a1], b = [b0, b1];
+  const base = [p, a, b];
+  const stratum = a0 === a1 ? "first-agree" : "first-disagree";
+  const key = stratum + (b0 === b1 ? "/final-agree" : "/final-disagree");
+  const record = audit.strata[key] ?? [0, 0];
+  const correct = row => parity(...row) === answer(...row);
+  record[0] += Number(correct(base));
+  record[1]++;
+  audit.strata[key] = record;
+  audit.bases += Number(correct(base));
+  if (a0 === a1 || b0 === b1) continue;
+  const queryEdit = [p ^ 1, a, b];
+  const variants = [base, queryEdit,
+    [p, flip(a, p), b], [p, flip(a, p ^ 1), b],
+    [p, a, flip(b, a[p])], [p, a, flip(b, a[p] ^ 1)]
+  ];
+  // Labels use the independent affine form; edits are from the base, not
+  // cumulative. Do not detach variants that cross to a different stratum.
+  const gold = ([q, u, v]) => {
+    const next = u[0] ^ ((u[0] ^ u[1]) & q);
+    return v[0] ^ ((v[0] ^ v[1]) & next);
+  };
+  audit.decisiveBases += Number(correct(base));
+  audit.decisiveQueryPairs += Number([base, queryEdit].every(correct));
+  audit.editedGroups += Number(variants.every(correct));
+  audit.oracleGroups += Number(variants.every(row => answer(...row) === gold(row)));
+}
+need(audit.bases === 20 && audit.decisiveBases === 8 && audit.decisiveQueryPairs === 8,
+  "reduced-field parity controls changed");
+need(audit.editedGroups === 2 && audit.oracleGroups === 8, "group control changed");
+const tables = [[0,0],[0,1],[1,0],[1,1]];
+let chainChecks = 0;
+function checkChains(chain, depth) {
+  if (depth) {
+    for (const table of tables) checkChains([...chain, table], depth - 1);
+    return;
+  }
+  let offset = 0, slope = 1;
+  for (const [v0, v1] of chain) {
+    const m = v0 ^ v1;
+    offset = v0 ^ (m & offset);
+    slope = m & slope;
+  }
+  for (const p of bits) {
+    const direct = chain.reduce((q, values) => values[q], p);
+    need(direct === (offset ^ (slope & p)), "affine composition mismatch");
+    chainChecks++;
+  }
+}
+for (let depth = 1; depth <= 5; depth++) checkChains([], depth);
+need(chainChecks === 2728, "chain enumeration changed");
+counts.reducedFieldParity = audit;
+counts.affineChainChecks = chainChecks;
 console.log(JSON.stringify(counts));
 JS
 ```
