@@ -11,6 +11,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 | [Mathematics of Learning](mathematics-of-learning/README.md) | Which acquisition and learning choices help on reproducible small worlds? |
 | [Checkpoint receipt binding](receipt-binding/README.md) | Can the model select the requested checkpoint when receipts disagree? |
 | [Explicit receipt pointer](receipt-pointer/README.md) | Can the model use a supplied row pointer when receipts disagree? |
+| [Receipt ID representation](receipt-ids/README.md) | Do simpler IDs or putting the query first rescue unmarked receipt matching? |
 | [Modular addition qualification](modular-addition-qualification/README.md) | Can exact output distinguish table memorization from learning an arithmetic rule? |
 | [Lookup learning order](lookup-learning-order/README.md) | Cross saved starting weights with example order and measure time to reliable held-out execution. |
 | [Lookup batch grouping](lookup-batch-grouping/README.md) | Compare placing related examples together versus distributing them across matched optimizer windows. |

@@ -1,0 +1,484 @@
+{
+  "arms": {
+    "atomic_first": {
+      "qualified": false,
+      "steps": {
+        "1024": {
+          "checkpoint_sha256": "0588793f2e43ada8a03dd79cb90be42abe334ff76bc41dd08a06d2bb4303150f",
+          "eval_sha256": {
+            "1024.0.eval.json": "1d77586ae276f7a5924e3f94405fe56ee2a83464a9406ab849558202fc6f2239",
+            "1024.1.eval.json": "b061b72b627f6b66ecee5fb427af4b6b365e2e2fd47cf4bb1d90d12f557e063f",
+            "1024.2.eval.json": "e7bcd8e63e1721bb1bcbbe0dbb33bc557418fa96cd3b718ffb49e805d626443a",
+            "1024.3.eval.json": "c9d3457f4b36b9b3727654b336b9d8a92a220a63841a74b5caa55463ea673ff1"
+          },
+          "opposite_outputs": {
+            "fail": 2048
+          },
+          "scores": {
+            "agree:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 2048,
+              "strict": 64
+            },
+            "agree:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "agree:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "opposite:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 1024,
+              "strict": 0
+            },
+            "opposite:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            },
+            "opposite:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            }
+          },
+          "targets": 98304
+        },
+        "1536": {
+          "checkpoint_sha256": "b711640d4bb5105f5e89b2fcbc119a024e38acc7446612f83ffe695c552f0309",
+          "eval_sha256": {
+            "1536.0.eval.json": "e98b76f390aa5390637cc19cfae331eb1fcdacc92fd2dcee5eaa46a42b99fb04",
+            "1536.1.eval.json": "5acdce48107d688f90f56f320e00f63dfc7d86136916823fc5aa6e8ce3ea0bb2",
+            "1536.2.eval.json": "ed8b5541d15c471ea31fdd710da97f3b00ffce2762670fa23c3a65cd688c0804",
+            "1536.3.eval.json": "aebb2c1be73114f1873ac96c7ced29531b3838bf2aee2c82c7629e4ace10f106"
+          },
+          "opposite_outputs": {
+            "fail": 2048
+          },
+          "scores": {
+            "agree:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 2048,
+              "strict": 64
+            },
+            "agree:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "agree:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "opposite:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 1024,
+              "strict": 0
+            },
+            "opposite:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            },
+            "opposite:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            }
+          },
+          "targets": 147456
+        },
+        "512": {
+          "checkpoint_sha256": "25fb15c0a5ce960761bd6ed3e5e2d70d0ead03444564e0d82b809c528f01a829",
+          "eval_sha256": {
+            "512.0.eval.json": "0cc337f4defd4808fe4bdd8de96d689bf7caae5f3272cc8547a7b935f77a05cd",
+            "512.1.eval.json": "41db38b84dd899107d8dbc50ee6bcd11ca5a3c5ad1fb3e55c0ffe125999d15b7",
+            "512.2.eval.json": "772d84953ae620e9bbccd18d0d20ef80534c0341fd6c72f4a253ed7760fb3b8a",
+            "512.3.eval.json": "54bfeaeb104e8e1ed0f15c39e7d02a1feb7df1911f67d7c55b92ec728efa96e4"
+          },
+          "opposite_outputs": {
+            "fail": 2048
+          },
+          "scores": {
+            "agree:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 2048,
+              "strict": 64
+            },
+            "agree:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "agree:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "opposite:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 1024,
+              "strict": 0
+            },
+            "opposite:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            },
+            "opposite:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            }
+          },
+          "targets": 49152
+        }
+      }
+    },
+    "atomic_second": {
+      "qualified": false,
+      "steps": {
+        "1024": {
+          "checkpoint_sha256": "0f361f1b8ea4bf634f31c28ee398d42ff0f9826bbe25b5e86e722cc2ff69ed16",
+          "eval_sha256": {
+            "1024.0.eval.json": "942c9f089fa1d8544d763fb63de5a6c7ac7a5d62b9dfb4495d564d676a50c3d9",
+            "1024.1.eval.json": "a8943abda5dd967d0de5f1f9a1864803aa76fd50da105939b0593080000af1de",
+            "1024.2.eval.json": "2db82b36d8210d917f51c6836b06766dcfed117e09d596b29aa8f1d95e33df75",
+            "1024.3.eval.json": "425f63bf0eb84c66fc7cb9c14979588ab8e5797c4cd03baaf271b48e8e7873b2"
+          },
+          "opposite_outputs": {
+            "pass": 2048
+          },
+          "scores": {
+            "agree:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 2048,
+              "strict": 64
+            },
+            "agree:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "agree:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "opposite:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 1024,
+              "strict": 0
+            },
+            "opposite:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            },
+            "opposite:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            }
+          },
+          "targets": 98304
+        },
+        "1536": {
+          "checkpoint_sha256": "86f5e6ed726d11305a7aee14883f31943fac39a5da310c57ab8d5c758475b907",
+          "eval_sha256": {
+            "1536.0.eval.json": "6eed54d86f25f1b8c7d2b9ecef73a47b69c61b4f3a8da44539a8b04e191ed924",
+            "1536.1.eval.json": "5cc8e33a3ab055f87eb4037e97cad52719454f1b2f5f0652710ce55c85dd749e",
+            "1536.2.eval.json": "427bf58d1dcf605f9e2e2009805159f66a69e37868e82c62a33afa248d1c553e",
+            "1536.3.eval.json": "c0b14f1fdedab55ab857a4b6306dad3de1c0d6b834fa53512047893ffcddac20"
+          },
+          "opposite_outputs": {
+            "fail": 2048
+          },
+          "scores": {
+            "agree:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 2048,
+              "strict": 64
+            },
+            "agree:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "agree:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "opposite:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 1024,
+              "strict": 0
+            },
+            "opposite:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            },
+            "opposite:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            }
+          },
+          "targets": 147456
+        },
+        "512": {
+          "checkpoint_sha256": "bf49c3f442b4b1ae58abe9f620b070e2f94f8d722d0eff6067dea1f1c7cddb55",
+          "eval_sha256": {
+            "512.0.eval.json": "c26fe88a4b64b13d38e70c4bbffe9251904870c4aff21957afaac139157ce9e1",
+            "512.1.eval.json": "fc85f7c69e77799615d230d261c5fa48a31a2312bc913beb982a7e1dd441e3ac",
+            "512.2.eval.json": "e4c0e06e07c3d997ded9c6ec17201c941e472c0845450485ee057f5f3781cf29",
+            "512.3.eval.json": "8ce9e667fe2270fb253564c2fab3213acabee459f6cce4c236c007b6d5407771"
+          },
+          "opposite_outputs": {
+            "fail": 2048
+          },
+          "scores": {
+            "agree:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 2048,
+              "strict": 64
+            },
+            "agree:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "agree:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "opposite:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 1024,
+              "strict": 0
+            },
+            "opposite:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            },
+            "opposite:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            }
+          },
+          "targets": 49152
+        }
+      }
+    },
+    "compound": {
+      "qualified": false,
+      "steps": {
+        "1024": {
+          "checkpoint_sha256": "11f9c7e7fe4775e6d2b042c245a3db92c53b0a2d9ff52c128fcf02b175a8e11e",
+          "eval_sha256": {
+            "1024.0.eval.json": "c572b588e4856d0e4b43fd7839bc4c6944dd10f31306e5de8b607247a57a025a",
+            "1024.1.eval.json": "edd0d821e675aaa39bc5a58c4b9f2d9f897336fc37d7fb60ce123f6e67a68f78",
+            "1024.2.eval.json": "d12cc610d8b54cce8087558ee169cf861e0d1681f58ee1de00dce630432e29a6",
+            "1024.3.eval.json": "61a602b7eb9381d4170b07555c6e67378812ccc8646dec5bfd2432be509ac888"
+          },
+          "opposite_outputs": {
+            "fail": 2048
+          },
+          "scores": {
+            "agree:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 2048,
+              "strict": 64
+            },
+            "agree:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "agree:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "opposite:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 1024,
+              "strict": 0
+            },
+            "opposite:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            },
+            "opposite:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            }
+          },
+          "targets": 98304
+        },
+        "1536": {
+          "checkpoint_sha256": "143726c12c75e011c156f4a0ae92bfed1c76f3be9af280cd39c2a8df76d503b2",
+          "eval_sha256": {
+            "1536.0.eval.json": "a972cecc2882f49271fe9bbe64d9536753f0436c09c0bbdcdc04a928b88d0cb5",
+            "1536.1.eval.json": "1178c3b98f1616c9b57e4685696046a830e43127fb76548eadfc6b759d769341",
+            "1536.2.eval.json": "dfbefc598bec6e9c0e56187e44d9430fcd520209c3eedb7bca14bbe2dc191014",
+            "1536.3.eval.json": "9b457ba0cad86e3ccf9f5b3f5668104684a5028a791a321e858e44c4694ab1c6"
+          },
+          "opposite_outputs": {
+            "fail": 2048
+          },
+          "scores": {
+            "agree:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 2048,
+              "strict": 64
+            },
+            "agree:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "agree:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "opposite:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 1024,
+              "strict": 0
+            },
+            "opposite:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            },
+            "opposite:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            }
+          },
+          "targets": 147456
+        },
+        "512": {
+          "checkpoint_sha256": "36465f180877b1e3bca8e0916a51b1f25b7ce23c32f1383a7828e08cc58305a2",
+          "eval_sha256": {
+            "512.0.eval.json": "35978fe4ea2d396d9208542a619b196a3a132194c88506043ca0552b88d9f6a5",
+            "512.1.eval.json": "ee2c12c215462f695e5dba62e67e4d0b2674e89aff7b77957faa75ca31ca85f5",
+            "512.2.eval.json": "04968b8435dd65f4887a8b37e57780978ab5c5903194233ef0d9a2e78a96257d",
+            "512.3.eval.json": "6a51aa549fac48aeae2ee4cbdd909e4bb5d851e5764d6e0c2385d9e15414d8f1"
+          },
+          "opposite_outputs": {
+            "fail": 2048
+          },
+          "scores": {
+            "agree:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 2048,
+              "strict": 64
+            },
+            "agree:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "agree:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 1024,
+              "strict": 32
+            },
+            "opposite:all": {
+              "groups": 64,
+              "items": 2048,
+              "items_correct": 1024,
+              "strict": 0
+            },
+            "opposite:shared-first": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            },
+            "opposite:shared-second": {
+              "groups": 32,
+              "items": 1024,
+              "items_correct": 512,
+              "strict": 0
+            }
+          },
+          "targets": 49152
+        }
+      }
+    }
+  },
+  "distinct_b70_cards": 3,
+  "lab_commit": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+  "pack_audit_sha256": "074e3df1668f81fefd607409da6b494f6a238952eb4c3aed25cba0dfb984ab27",
+  "protocol_sha256": "036a342f13d5d14b9aa8468c9a993ef46661d26e1b5be8c3f94fc8bfceac6f4e",
+  "schema_version": 1,
+  "starting_weights_sha256": "35002f45d0f92516383cdf37ffb9fb5994ca1ed772bdbeb095bbcaa316e82309"
+}

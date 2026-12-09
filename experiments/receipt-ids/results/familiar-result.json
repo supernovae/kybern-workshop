@@ -1,0 +1,64 @@
+{
+  "arms": {
+    "atomic_first": {
+      "conflict_outputs": {
+        "fail": 512
+      },
+      "panel_sha256": "9124187054476c71f271e05e4ab6bef4bf2e2d95662d0163901711fa22577993",
+      "report_sha256": "ab5a5464de5419050a49997f169d606105f58ea9ff6cb82e2b0feb5466472258",
+      "scores": {
+        "agree": {
+          "items_correct": 512,
+          "strict": 16,
+          "worlds": 16
+        },
+        "opposite": {
+          "items_correct": 256,
+          "strict": 0,
+          "worlds": 16
+        }
+      }
+    },
+    "atomic_second": {
+      "conflict_outputs": {
+        "fail": 512
+      },
+      "panel_sha256": "0f19c9df7d63c3a6a807d78e449fc9766f4c607ff170afb3c1fe7935c4a13201",
+      "report_sha256": "a9e6d20f751ccd28e2c226c8289e72bd52c3d2e5c62445099c9a7d17ea3319e2",
+      "scores": {
+        "agree": {
+          "items_correct": 512,
+          "strict": 16,
+          "worlds": 16
+        },
+        "opposite": {
+          "items_correct": 256,
+          "strict": 0,
+          "worlds": 16
+        }
+      }
+    },
+    "compound": {
+      "conflict_outputs": {
+        "fail": 512
+      },
+      "panel_sha256": "a3df4bff413930e0ae087083748ff2a9ee2a2a733bfbbc95cd4bead6b5528bb0",
+      "report_sha256": "d2eeff20140f34bb4306e423f35b8f7184996409542a04420008e8e9f0aaf49b",
+      "scores": {
+        "agree": {
+          "items_correct": 512,
+          "strict": 16,
+          "worlds": 16
+        },
+        "opposite": {
+          "items_correct": 256,
+          "strict": 0,
+          "worlds": 16
+        }
+      }
+    }
+  },
+  "groups_sha256": "5c4cb283a51ae0af3d81ad1cac144e0a09e625ace120b2def18eecd1849b1915",
+  "schema_version": 1,
+  "selection": "First eight sorted training-world pairs in each shared-slot stratum, all 64 source variants per world; endpoint only."
+}

@@ -150,11 +150,24 @@ Flipping the pointer with the ID fixed flipped all 2,048 conflict
 answers toward the marked receipt. This qualifies pointer following
 in one start, not unmarked ID selection.
 
-**Active question:** Is unmarked binding limited by representing the
-checkpoint ID or by matching it across fields? For the next contrast,
-use a fresh set of checkpoint pairs and compare balanced single-token
-aliases with compound IDs while matching token budgets and controlling
-slot positions. Audit the native pack and keep the supplied pointer as
-a separate positive control. Do not add missing cases, vary architecture
-or advance coverage until unmarked ID selection qualifies. Use an exact
-join when the application already has typed receipts.
+**Close this branch at the tested budget.** The [receipt-ID comparison](../receipt-ids/README.md)
+matched all settings, the source worlds and supervision while changing a
+compound ID to one informative token in either slot. All three arms got
+0/64 strict held conflicts and 0/16 familiar conflicts. The separate
+query-first check also got 0/64. Neither shortening the informative
+field nor moving the query before the receipts rescued this 4.52M assay.
+Use an exact join for typed receipts. Keep unsupported-answer testing
+gated on a task with genuinely learned complete-evidence behavior.
+
+**Next active question (MOL-01/02):** Does allocating more of a matched
+budget to decisive examples accelerate an already learned rule? Use the
+qualified explicit receipt pointer, not the failed unmarked assay.
+Compare an ordinary balanced stream against a conflict-enriched stream
+at equal supervised target counts, matched initial weights, output-label,
+record-order, tag and query marginals. Record the change in unique rows
+and repeat exposure; if enrichment replaces some agreement rows with
+repeated conflicts, interpret the result as a sampling-allocation contrast,
+not an isolated diversity effect. Predeclare early checkpoints before
+the reference saturates, strict conflict acquisition and agreement
+retention on untouched pairs, and a no-promotion rule for a one-start
+gain or a retention regression. Do not repeat the receipt-ID sweep.
