@@ -2,6 +2,13 @@
 
 ## Current decision: separate partial selection from reliable binding
 
+The [matched layout coverage screen](../cue-layout-coverage/README.md)
+taught both field orders without losing the original one in one ROCm
+start: 64/64 original in both arms, and 0/64 versus 63/64 on the
+second layout at matched exposure. The next useful check is an
+independent matched start and a separately scored untrained layout.
+This does not qualify ordinary tag-only binding or a rare-exception run.
+
 The [batch-grouping pilot](../lookup-batch-grouping/RESULT.md) found
 earlier and lasting learning on the selected assay. On the two starts
 where both arms qualified, grouping raised novel accuracy by +30/+36

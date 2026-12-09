@@ -1,0 +1,309 @@
+{
+  "advance_gate_passed": true,
+  "disposition": "one paired start, not an independent replication",
+  "evaluation_backend": "cpu",
+  "initial_weight_file_sha256": {
+    "weights-00001.safetensors": "a96f0f35985facb3530a136581cd0d890461c6ccd9fbccd0d119b28fc00bbb27"
+  },
+  "model_lab_commit": "6b488cbdbc7796ed57d0d386e35608e60de0acbe",
+  "native_pack_audit_sha256": "16f7663f5519104c3426324a8cbe4bfd4f3c3372b159b105a62c73ac1be201f3",
+  "plan_sha256": "8ec26969ca4fafe4b4eb39bd3f90e0785d42dd38df0a18cfe46720705c5928f0",
+  "schema_version": 1,
+  "scores": {
+    "fixed": {
+      "1024": {
+        "CHT": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 254,
+              "strict_worlds": 31,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "389bbce2ab483292b380e4a3ef2fc75849e769327e28d861249b48d8c91da6ea",
+          "items": 512,
+          "items_correct": 510,
+          "native_eval_sha256": "02f1df96cf2b3cf0fc127317163e8e3679a6bbef7645b72e8e63ff6a4c771102",
+          "native_verify_sha256": "287f8181b2676208e74c2b3f1b0366c2033833482a3c4966aae617e5a20bd6fe",
+          "strict_worlds": 63,
+          "worlds": 64
+        },
+        "THC": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 22,
+              "strict_worlds": 0,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 16,
+              "strict_worlds": 0,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "389bbce2ab483292b380e4a3ef2fc75849e769327e28d861249b48d8c91da6ea",
+          "items": 512,
+          "items_correct": 38,
+          "native_eval_sha256": "be0cab99f64bb79d2735ba8601c1081380c833e17bc4f6e14ad2e75b1b4799c9",
+          "native_verify_sha256": "287f8181b2676208e74c2b3f1b0366c2033833482a3c4966aae617e5a20bd6fe",
+          "strict_worlds": 0,
+          "worlds": 64
+        }
+      },
+      "1536": {
+        "CHT": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "ebc55b2e8d4f9a58cc7a5c13009a7d74751b1b5b673de6c62e9289ef1b44b9e2",
+          "items": 512,
+          "items_correct": 512,
+          "native_eval_sha256": "67407dea985ca2ccff836f91959751cbc204beb118846a570280848ce9590967",
+          "native_verify_sha256": "c0df28045ec132df25686290462819ecc5fc88388c59609a14f2f226bae49773",
+          "strict_worlds": 64,
+          "worlds": 64
+        },
+        "THC": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 11,
+              "strict_worlds": 0,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 12,
+              "strict_worlds": 0,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "ebc55b2e8d4f9a58cc7a5c13009a7d74751b1b5b673de6c62e9289ef1b44b9e2",
+          "items": 512,
+          "items_correct": 23,
+          "native_eval_sha256": "26972d87a523d0712c76cedad8434e203d5b05c6af664601846c39d5c0957a67",
+          "native_verify_sha256": "c0df28045ec132df25686290462819ecc5fc88388c59609a14f2f226bae49773",
+          "strict_worlds": 0,
+          "worlds": 64
+        }
+      },
+      "512": {
+        "CHT": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "ad1835d6474275e9810b9a428d5e77512b3bc0301677993651335a5ba59b511a",
+          "items": 512,
+          "items_correct": 512,
+          "native_eval_sha256": "29c53d7a52e61efaebffdbe250e69a133905adfb1cf8b33e26de6f8bcc26d0a0",
+          "native_verify_sha256": "fe482a7bb0a2931159dfa37f5ff78109d756ed347b6edda0c4f45072a3645b74",
+          "strict_worlds": 64,
+          "worlds": 64
+        },
+        "THC": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 18,
+              "strict_worlds": 0,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 14,
+              "strict_worlds": 0,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "ad1835d6474275e9810b9a428d5e77512b3bc0301677993651335a5ba59b511a",
+          "items": 512,
+          "items_correct": 32,
+          "native_eval_sha256": "28e449bc34cfd6fa4c48ca2f2055b14d2ab410ae2ae109194f9a8fed17f3c662",
+          "native_verify_sha256": "fe482a7bb0a2931159dfa37f5ff78109d756ed347b6edda0c4f45072a3645b74",
+          "strict_worlds": 0,
+          "worlds": 64
+        }
+      }
+    },
+    "mixed": {
+      "1024": {
+        "CHT": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "f8701b06e6705408e79c1d587dbf8a68367a276e6a45621ad1d1156552db1377",
+          "items": 512,
+          "items_correct": 512,
+          "native_eval_sha256": "0bf7b5e0582bc163ca9c05bf565457873a0ba2b8feb518584f21298137c887b2",
+          "native_verify_sha256": "eed2086ba5fd428739ab4bace9ec85b58692be8736477aec569cb9e94896641f",
+          "strict_worlds": 64,
+          "worlds": 64
+        },
+        "THC": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "f8701b06e6705408e79c1d587dbf8a68367a276e6a45621ad1d1156552db1377",
+          "items": 512,
+          "items_correct": 512,
+          "native_eval_sha256": "f3aa1e2dffc94648a2b53f1d0c81d8281dd6e18105f339ab86e999e36e346c6c",
+          "native_verify_sha256": "eed2086ba5fd428739ab4bace9ec85b58692be8736477aec569cb9e94896641f",
+          "strict_worlds": 64,
+          "worlds": 64
+        }
+      },
+      "1536": {
+        "CHT": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "07ca1a2822553bee4e5156c5c649382bf3799aa78001211cc30c694dab84c8bb",
+          "items": 512,
+          "items_correct": 512,
+          "native_eval_sha256": "e1baf8082bec1ab688682dcc04514ea661016c501908a7929738f537fc6d1a93",
+          "native_verify_sha256": "3f6ef88d748b4e47b3e89e9929061c42759fb6aace9c99e9767d975171e2b2c3",
+          "strict_worlds": 64,
+          "worlds": 64
+        },
+        "THC": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 254,
+              "strict_worlds": 31,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "07ca1a2822553bee4e5156c5c649382bf3799aa78001211cc30c694dab84c8bb",
+          "items": 512,
+          "items_correct": 510,
+          "native_eval_sha256": "14a06c4adc32297033779523ee3cb0156dcdd50e8f0669faf248a8151d63732d",
+          "native_verify_sha256": "3f6ef88d748b4e47b3e89e9929061c42759fb6aace9c99e9767d975171e2b2c3",
+          "strict_worlds": 63,
+          "worlds": 64
+        }
+      },
+      "512": {
+        "CHT": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "df728ba3b75cdf84b9bd79d2d06f6ec99300dc37e816bba9c4d6fb761504d5ab",
+          "items": 512,
+          "items_correct": 512,
+          "native_eval_sha256": "cada6081413e95b1fa76d3349768696b875d797f150c8c76b8e7d68b16566862",
+          "native_verify_sha256": "98a93439cd2fc455fa2df5f7898103e30021606c3e4f9fcd71e0d0aa518b93f4",
+          "strict_worlds": 64,
+          "worlds": 64
+        },
+        "THC": {
+          "by_prefix": {
+            "different-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            },
+            "shared-prefix": {
+              "items": 256,
+              "items_correct": 256,
+              "strict_worlds": 32,
+              "worlds": 32
+            }
+          },
+          "checkpoint_sha256": "df728ba3b75cdf84b9bd79d2d06f6ec99300dc37e816bba9c4d6fb761504d5ab",
+          "items": 512,
+          "items_correct": 512,
+          "native_eval_sha256": "91106b901e0ce42e35dcababf1fcf5fb82bf84c6c5468c40a801a9b042cd64d0",
+          "native_verify_sha256": "98a93439cd2fc455fa2df5f7898103e30021606c3e4f9fcd71e0d0aa518b93f4",
+          "strict_worlds": 64,
+          "worlds": 64
+        }
+      }
+    }
+  },
+  "seed": 271,
+  "training_backend": "rocm",
+  "training_precision": "bf16"
+}
