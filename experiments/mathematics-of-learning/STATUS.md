@@ -157,3 +157,35 @@ endpoint. Do not start rare-exception training or tune on this panel.
   validation inputs from pinned public inputs and commands, record native
   control configs and seeds, and verify an independently rebuilt run's
   receipt and held-out eval. Publish that work separately from this PR.
+
+## Current open questions
+
+See the [decision matrix](OPEN-QUESTIONS.md). The [unmarked checkpoint
+pilot](../receipt-binding/README.md) had no strict passes on conflict;
+the [explicit receipt pointer](../receipt-pointer/README.md) restored
+64/64 complete groups by 49,152 targets while the matched sham got 0/64.
+Flipping the pointer with the ID fixed flipped all 2,048 conflict
+answers toward the marked receipt. This qualifies pointer following
+in one start, not unmarked ID selection.
+
+**Close this branch at the tested budget.** The [receipt-ID comparison](../receipt-ids/README.md)
+matched all settings, the source worlds and supervision while changing a
+compound ID to one informative token in either slot. All three arms got
+0/64 strict held conflicts and 0/16 familiar conflicts. The separate
+query-first check also got 0/64. Neither shortening the informative
+field nor moving the query before the receipts rescued this 4.52M assay.
+Use an exact join for typed receipts. Keep unsupported-answer testing
+gated on a task with genuinely learned complete-evidence behavior.
+
+**Next active question (MOL-01/02):** Does allocating more of a matched
+budget to decisive examples accelerate an already learned rule? Use the
+qualified explicit receipt pointer, not the failed unmarked assay.
+Compare an ordinary balanced stream against a conflict-enriched stream
+at equal supervised target counts, matched initial weights, output-label,
+record-order, tag and query marginals. Record the change in unique rows
+and repeat exposure; if enrichment replaces some agreement rows with
+repeated conflicts, interpret the result as a sampling-allocation contrast,
+not an isolated diversity effect. Predeclare early checkpoints before
+the reference saturates, strict conflict acquisition and agreement
+retention on untouched pairs, and a no-promotion rule for a one-start
+gain or a retention regression. Do not repeat the receipt-ID sweep.

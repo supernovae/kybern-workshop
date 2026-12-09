@@ -1,0 +1,198 @@
+{
+  "protocol_sha256": "bcd01a44e3a1b0eec0a9e4113c0cc7f53510bcd013fb1b548a9846d8d27633be",
+  "scores": {
+    "512": {
+      "agreement_query_abs_change": {
+        "median": 0.00390625,
+        "p05": 4.656612873077393e-10,
+        "p95": 0.07812507869675756,
+        "samples": 1024
+      },
+      "by_id_stratum": {
+        "different": {
+          "above_sham_both": 0,
+          "cells": 256,
+          "correct_both": 0,
+          "direction_both": 0,
+          "strict_above_sham": 0,
+          "strict_correct": 0,
+          "strict_direction": 0,
+          "worlds": 32
+        },
+        "shared": {
+          "above_sham_both": 0,
+          "cells": 256,
+          "correct_both": 0,
+          "direction_both": 0,
+          "strict_above_sham": 0,
+          "strict_correct": 0,
+          "strict_direction": 0,
+          "worlds": 32
+        }
+      },
+      "conflict_sham_max": {
+        "median": 0.0,
+        "p05": 0.0,
+        "p95": 0.03125,
+        "samples": 512
+      },
+      "groups": {
+        "above_sham_both": 0,
+        "cells": 512,
+        "correct_both": 0,
+        "direction_both": 0,
+        "strict_above_sham": 0,
+        "strict_correct": 0,
+        "strict_direction": 0,
+        "worlds": 64
+      },
+      "per_assignment_query_effect": {
+        "median": 0.0,
+        "p05": 0.0,
+        "p95": 0.03125,
+        "samples": 1024
+      },
+      "receipts": {
+        "512.0.json": "bac2d7256866f169c2580ac317d1e5a2a76d19154ba5255deceaa8ad75e2bb1d",
+        "512.1.json": "3e2a33b6a092e9a54928ecd5ef3525b3e04f3d6c27576265f2b41619ac8d21c2",
+        "512.2.json": "60a16dad03d7e81d599f334bce0a901bf32ba4585ef2dec5cc64fa058e10c4ed",
+        "512.3.json": "5b4664707aee159b768f23d4bdd4c1d19078495362c1ed5124c071d2c431ad01"
+      },
+      "verdict_reversal_interaction_half": {
+        "median": 0.0,
+        "p05": -0.015625,
+        "p95": 0.015625,
+        "samples": 512
+      }
+    },
+    "1024": {
+      "agreement_query_abs_change": {
+        "median": 0.005859612938365899,
+        "p05": 2.433371264487505e-07,
+        "p95": 0.054687490832293406,
+        "samples": 1024
+      },
+      "by_id_stratum": {
+        "different": {
+          "above_sham_both": 0,
+          "cells": 256,
+          "correct_both": 0,
+          "direction_both": 0,
+          "strict_above_sham": 0,
+          "strict_correct": 0,
+          "strict_direction": 0,
+          "worlds": 32
+        },
+        "shared": {
+          "above_sham_both": 0,
+          "cells": 256,
+          "correct_both": 0,
+          "direction_both": 0,
+          "strict_above_sham": 0,
+          "strict_correct": 0,
+          "strict_direction": 0,
+          "worlds": 32
+        }
+      },
+      "conflict_sham_max": {
+        "median": 0.0,
+        "p05": 0.0,
+        "p95": 0.015625,
+        "samples": 512
+      },
+      "groups": {
+        "above_sham_both": 0,
+        "cells": 512,
+        "correct_both": 0,
+        "direction_both": 0,
+        "strict_above_sham": 0,
+        "strict_correct": 0,
+        "strict_direction": 0,
+        "worlds": 64
+      },
+      "per_assignment_query_effect": {
+        "median": 0.0,
+        "p05": 0.0,
+        "p95": 0.0,
+        "samples": 1024
+      },
+      "receipts": {
+        "1024.0.json": "9dbfcc68563a50e959f42b320ebd1a73ec14d156e54c4fa3f99ea415b4b9a86d",
+        "1024.1.json": "8da1e71689a721a97bc954b55eacd107efb5e39b7833662e3b2af3b77eedb5b1",
+        "1024.2.json": "b82f172516c619af4ae07d257cfe08c4e82c2f1d21158d1f55205235192431e7",
+        "1024.3.json": "396567e3f7c3eac41ef652ddbce3a35460e8d5a13cf03d8ff41239f36fd5aa1c"
+      },
+      "verdict_reversal_interaction_half": {
+        "median": 0.0,
+        "p05": -0.0078125,
+        "p95": 0.0078125,
+        "samples": 512
+      }
+    },
+    "1536": {
+      "agreement_query_abs_change": {
+        "median": 2.3840038920752704e-07,
+        "p05": 0.0,
+        "p95": 0.039062499708961695,
+        "samples": 1024
+      },
+      "by_id_stratum": {
+        "different": {
+          "above_sham_both": 0,
+          "cells": 256,
+          "correct_both": 0,
+          "direction_both": 14,
+          "strict_above_sham": 0,
+          "strict_correct": 0,
+          "strict_direction": 0,
+          "worlds": 32
+        },
+        "shared": {
+          "above_sham_both": 0,
+          "cells": 256,
+          "correct_both": 0,
+          "direction_both": 2,
+          "strict_above_sham": 0,
+          "strict_correct": 0,
+          "strict_direction": 0,
+          "worlds": 32
+        }
+      },
+      "conflict_sham_max": {
+        "median": 0.015625,
+        "p05": 0.0,
+        "p95": 0.015625,
+        "samples": 512
+      },
+      "groups": {
+        "above_sham_both": 0,
+        "cells": 512,
+        "correct_both": 0,
+        "direction_both": 16,
+        "strict_above_sham": 0,
+        "strict_correct": 0,
+        "strict_direction": 0,
+        "worlds": 64
+      },
+      "per_assignment_query_effect": {
+        "median": 0.0,
+        "p05": -0.015625,
+        "p95": 0.015625,
+        "samples": 1024
+      },
+      "receipts": {
+        "1536.0.json": "b2b381be97a5f9d0f50e5ba2a57115b85cc026d903dabcb5e46aacf842d3243f",
+        "1536.1.json": "6f2cfb945613228be4944b755bb39181a3756bd23e61244e66f5749d956b5fa0",
+        "1536.2.json": "2992d6f0968a65240f107a4403f7a5d9cb9479a4247f78a1520894e501a0578e",
+        "1536.3.json": "b8b35997d8b972823ccc8e2a40ca2c84fba96d45e23e73bb351709cb75361a6b"
+      },
+      "verdict_reversal_interaction_half": {
+        "median": 0.0,
+        "p05": -0.0078125,
+        "p95": 0.0078125,
+        "samples": 512
+      }
+    }
+  },
+  "source_sha256": "23252e8d02967f43b31138003bcb7001716405e111706ac7fca81e0a1e65f7f5"
+}
