@@ -269,6 +269,14 @@ at the first nonzero save, and the weaker checkpoint never qualified.
 No new independent evidence panel or targeted training intervention
 is qualified here.
 
+**Close the arithmetic grouping qualification at this budget.** The
+[frozen ordinary baselines](../arithmetic-grouping/README.md) scored 0/88
+and 1/88 exact bracket pairs at cutoff, with fewer than 12% exact taught
+atomic answers in both. The source and matched token audit passed, but
+no neural positive qualified. Keep the useful/sham cue arms unrun. A
+revisit needs exact ordinary arithmetic on compatible inputs before
+making a claim about grouping or redundant parse features.
+
 **Next gate:** Reopen with a source-grounded task that has a verified,
 non-ceiling exact acquisition interval, a directional intervention,
 and genuinely fresh controls. Until then no GPU run is queued.
