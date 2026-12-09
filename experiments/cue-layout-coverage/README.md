@@ -214,3 +214,105 @@ world only when its eight items are all correct. Report shared and
 different prefixes separately. The packed array digests check the
 actual replay inputs; manifest and native eval output bytes can differ
 where they include machine-specific metadata.
+
+## B70 repeat and untaught field order
+
+A second matched start, seed 419, ran both arms sequentially in BF16
+on one Intel Arc Pro B70. Each arm again used 1,536 updates and
+294,912 assistant targets. All four native train/validation arrays in
+each arm matched the corresponding ROCm arrays byte for byte, and
+update-zero weights matched within the B70 pair. Both studies score
+the same 64 held pairs. The start and device both changed, so the
+cross-study difference cannot isolate a hardware effect.
+
+| Update | Assistant targets | Fixed CHT | Fixed THC | Mixed CHT | Mixed THC |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 512 | 98,304 | 64/64 | 0/64 | 23/64 | 47/64 |
+| 1,024 | 196,608 | 64/64 | 0/64 | 61/64 | 63/64 |
+| 1,536 | 294,912 | 64/64 | 0/64 | 57/64 | 61/64 |
+
+The gain on the second **taught** order repeated. The full endpoint
+gate did not: mixed training lost seven worlds on the original order,
+below both the 58/64 floor and the maximum allowed drop of four.
+The 1,024-step observation would meet the numerical bar, but it is
+not the declared endpoint. Do not select it using these scores.
+
+The separately frozen **untaught** order was Choices / Tag / Hint
+(CTH), where the hint moves from the middle to the last field.
+The oracle remained perfect, with the same 31 prompt tokens and the
+same assistant targets. At 1,536 the fixed arm got **32/64** worlds
+and 394/512 items; every passing world had a shared prefix. The mixed
+arm got **0/64** worlds and 109/512 items. This is a real regression
+on that untaught format in this pair, not a general finding about
+other field permutations. It does not isolate hint position from
+the rest of the field order.
+
+**Decision:** Keep matched format coverage as a targeted technique,
+not an invariance claim or a training default. It teaches the added
+format at this budget, but original and untaught formats can regress.
+For a genuinely typed input, compare deterministic, semantics-preserving
+normalization before adding more training variants. Keep raw and
+normalized evaluations separate. No rare-exception escalation or
+further dose sweep follows from this assay alone.
+
+[Frozen B70 plan](b70-plan.json) · [B70 scores and checkpoint receipts](b70-result.json)
+
+### Reproduce the B70 pair
+
+Start from the rebuilt fixed and mixed source and verified tokenizer
+above. Follow the same Lab commit and use a verified single-device XPU
+profile in `B70_PROFILE`. Bind the same tokenizer files locally; preserve
+their content and source digests. Set `PY` to the interpreter from that
+profile. This changes the starting seed and backend from the ROCm run,
+not the architecture, optimizer, targets or checkpoint cadence.
+
+~~~sh
+"$PY" - "$D" <<'PY'
+from pathlib import Path
+from hashlib import sha256
+import json, sys
+
+d = Path(sys.argv[1])
+p = json.loads((d / 'CHT.json').read_bytes())
+p['name'] = 'cue-layout-CTH-untrained'
+for item in p['items']:
+    c, h, t, end = item['prompt'].splitlines()
+    assert c.startswith('Choices: ') and h.startswith('Hint: ')
+    assert t.startswith('Tag: ') and end == 'Result:'
+    item['prompt'] = '\n'.join((c, t, h, end))
+blob = (json.dumps(p, sort_keys=True) + '\n').encode()
+assert sha256(blob).hexdigest() == '62b572eb121060cda1ed53de22a1687b584ba36d46c396cdc3a4ddbe06e4ad87'
+(d / 'CTH.json').write_bytes(blob)
+(d / 'CTH.groups.json').write_bytes((d / 'CHT.groups.json').read_bytes())
+PY
+export ZE_AFFINITY_MASK=0 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+klab() { "$PY" -m klab "$@"; }
+for mode in fixed mixed; do
+  klab config derive "$D/$mode.yaml" --set 'seed=419' \
+    --set 'runtime.backend="xpu"' --set "logging.root_dir=\"$D/b70-runs\"" \
+    --output "$D/$mode.b70.yaml"
+  klab data prepare "$D/$mode.b70.yaml"
+  # Recheck the four array digests against packed-match.json before training.
+  run="cue-layout-$mode-419-b70"
+  klab train "$D/$mode.b70.yaml" --require-prepared --run-id "$run" \
+    --runtime-profile "$B70_PROFILE"
+  for step in 0 512 1024 1536; do
+    stem=$(printf 'step_%08d_gen_' "$step")
+    set -- "$D/b70-runs/$run/checkpoints/$stem"*
+    test "$#" = 1 && test -d "$1" || exit 1
+    checkpoint=$1
+    klab checkpoint verify "$checkpoint" --json > "$D/$mode.b70.$step.verify.json"
+    test "$step" = 0 && continue
+    for layout in CHT THC CTH; do
+      if [ "$layout" = CTH ] && [ "$step" != 1536 ]; then continue; fi
+      klab eval "$run" --runs-dir "$D/b70-runs" --checkpoint "$checkpoint" \
+        --backend cpu --answers "$D/$layout.json" > "$D/$mode.b70.$step.$layout.eval.json"
+    done
+  done
+done
+~~~
+
+Verify the two update-zero weight shards match within the B70 pair and
+that every native checkpoint verification passed. Use the same strict
+eight-item world recount for each layout. Keep CTH outside the original
+gate, whether its result is high or low.

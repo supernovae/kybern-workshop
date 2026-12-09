@@ -1,0 +1,19 @@
+{
+  "CTH_exact_oracle_groups": 64,
+  "CTH_prompt_token_lengths": [
+    31
+  ],
+  "arm_checkpoints": [
+    512,
+    1024,
+    1536
+  ],
+  "original_scope_gate": "fixed CHT and both mixed taught formats >=58/64; mixed CHT no more than four below fixed; CTH diagnostic only",
+  "schema_version": 1,
+  "seed": 419,
+  "source_plan_sha256": "8ec26969ca4fafe4b4eb39bd3f90e0785d42dd38df0a18cfe46720705c5928f0",
+  "training_backend": "xpu",
+  "training_targets_per_arm": 294912,
+  "untaught_CTH_group_manifest_sha256": "9af6d5715a9b6051d1ec994a7591d2930526730fa1935caa2b56b86ed046544b",
+  "untaught_CTH_panel_sha256": "62b572eb121060cda1ed53de22a1687b584ba36d46c396cdc3a4ddbe06e4ad87"
+}
