@@ -336,3 +336,67 @@ Path("swap-readout/result.json").write_text(json.dumps(out,sort_keys=True,indent
 print(json.dumps(out,sort_keys=True))
 PY
 ~~~
+
+## Whole-output counterfactual from the same saved files
+
+Run in the same `carry-bit` directory after the preceding frozen swap.
+This compares existing predictions; it makes no new inference calls.
+
+~~~sh
+python3 - <<'PY'
+from pathlib import Path
+from collections import Counter,defaultdict
+import hashlib,json,re
+def read(p):return json.loads(Path(p).read_text())
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def val(x):
+    s=x or ""
+    return int(s[::-1].replace(" ","")) if re.fullmatch(r"[0-9](?: [0-9]){3}",s) else None
+out={}
+for arm in ("cue","sham"):
+    ps=f"{arm}.development.answers.json"; qs=f"{arm}.swapped.answers.json"
+    q={i["id"]:i for i in read(ps)["items"]}
+    qalt={i["id"]:i for i in read(qs)["items"]}
+    assert len(q)==320
+    def sources(k):
+        i=q[k]
+        assert i["accepted"]==qalt[k]["accepted"] and i["prompt"]!=qalt[k]["prompt"]
+        assert re.sub(r"(?<=Carry cue: )[AB](?=\nResult:$)",lambda m:"B" if m[0]=="A" else "A",i["prompt"])==qalt[k]["prompt"]
+        a,b=(int(t.replace(" ","")) for t in re.findall(r"[0-9] [0-9] [0-9]",i["prompt"]))
+        gold=val(i["accepted"][0]); assert gold==a+b
+        c=int(k.split("-")[-2]); assert c==(a%10+b%10)//10
+        alt=gold+10*(1-2*c)
+        old_tens=gold//10%10
+        local=gold+10*((old_tens+1-2*c)%10-old_tens)
+        return c,gold,alt,local
+    assert sum(alt!=tens for c,gold,alt,tens in map(sources,q))==32
+    for s in (937,941):
+        before=f"{arm}-{s}/4096.eval.json"; after=f"swap-readout/{arm}-{s}.eval.json"
+        x0,x1=read(before),read(after)
+        assert x0["answers"]["sha256"]==sha(ps) and x1["answers"]["sha256"]==sha(qs)
+        assert x0["identity"]["checkpoint_sha256"]==x1["identity"]["checkpoint_sha256"]
+        a0,a1=({x["id"]:x for x in r["answers"]["items"]} for r in (x0,x1))
+        assert set(a0)==set(q)==set(a1)
+        ctr=defaultdict(Counter)
+        for k in q:
+            i,j=a0[k],a1[k]
+            assert i["prompt_tokens"]==j["prompt_tokens"]
+            assert i["accepted"]==j["accepted"]==q[k]["accepted"]
+            c,gold,alt,local=sources(k)
+            if not i["correct"]:continue
+            assert val(i["normalized_answer"])==gold
+            p=val(j["normalized_answer"])
+            label="both" if p==alt==local else "propagated" if p==alt else "local_only" if p==local else "unchanged" if p==gold else "malformed" if p is None else "other"
+            metrics=["scope_n"]
+            if p is not None:
+                if p%10==gold%10:metrics.append("units_unchanged")
+                if (p//10)%10==(alt//10)%10:metrics.append("tens_as_if_injected")
+                if p//100==alt//100:metrics.append("upper_block_coherent")
+                if p//100!=gold//100:metrics.append("upper_block_changed")
+            for tag in ("boundary" if alt!=local else "nonboundary",f'{"boundary" if alt!=local else "nonboundary"}_{c}_to_{1-c}',"all"):
+                ctr[tag][label]+=1
+                ctr[tag].update(metrics)
+        out[f"{arm}-{s}"]={"counts":ctr,"native_eval_sha_before":sha(before),"native_eval_sha_after":sha(after)}
+print(json.dumps(out,sort_keys=True,indent=2))
+PY
+~~~

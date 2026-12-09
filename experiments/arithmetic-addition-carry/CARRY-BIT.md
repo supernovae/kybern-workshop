@@ -69,3 +69,30 @@ or rerunning the same ladder bigger. A new experiment should distinguish
 whether the supplied state saves learning work when a downstream
 operation already has reliable support, not merely whether a model can
 learn to trust a flag. [Frozen diagnostic receipt](results/carry-bit-swap.json)
+
+## Post-hoc check: does the entire answer respect the carry interface?
+
+Use the same saved endpoint generations, keeping only cases where the
+original **full sum** was correct. With operands held fixed, a deliberately
+inverted carry into the tens position would change the modular computation
+by `+10` (for 0→1) or `−10` (for 1→0), leaving units unchanged. If the
+tens digits sum to nine, it also changes the block above tens. This is a
+behavioral check under a contradictory cue, not a new gold standard for
+arithmetic. No new model calls or confirmation outputs were used.
+
+| Start | Units stayed fixed, all eligible | Correct upper-block change, boundary only | Full signed-10 change, boundary only |
+| --- | ---: | ---: | ---: |
+| Cue 937 | 1/281 | 27/28 | 0/28 |
+| Cue 941 | 3/320 | 32/32 | 0/32 |
+| Sham 937 | 309/309 | 0/31 | 0/31 |
+| Sham 941 | 225/225 | 0/16 | 0/16 |
+
+For example, cue 941 answered `495 + 604` correctly as `1099`.
+Inverting the bit gave `1100`, not the compositional counterfactual
+`1109`: the higher digits responded, but it rewrote the units too.
+The upper block often behaved coherently, so the result is not merely a
+local tens substitution. Still, neither endpoint implemented an isolated
+carry override on these boundary cases. This does not undermine correct-cue
+arithmetic; it limits what an intervention on a learned cue can guarantee.
+If units must be invariant, the interface needs to enforce or verify that
+invariant. No training decision changes. [Saved-output receipt](results/carry-bit-full-swap.json)
