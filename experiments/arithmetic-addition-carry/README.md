@@ -76,3 +76,6 @@ digit exactly in all four variants. The two starts went 79→79/80 and
 one had room to improve at the earlier save. This qualifies a **single
 column**, not general addition. A learned cue has not yet been tested.
 See [local readout](results/tens-control.json) and [replay](TENS-CONTROL.md).
+
+[Matched carry-bit follow-up](CARRY-BIT.md): both cue endpoints used the
+bit; neither start qualified earlier than its sham control.
