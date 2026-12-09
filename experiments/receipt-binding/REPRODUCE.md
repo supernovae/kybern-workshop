@@ -328,3 +328,52 @@ Join by ID and compare the exact answer against the generated key.
 For each agreement/conflict slice, group by the ID component before
 the colon. A world must pass all 32 items within its slice. See the
 [familiar receipt](results/familiar-result.json).
+
+## First-token diagnostic
+
+From the same scratch directory D and after generating the held panel
+above, use the existing native ranking command. Preserve the original
+prompt bytes and independently verify the two fragments encode exactly
+the first answer tokens. Use the same four contiguous shards.
+
+~~~sh
+"$PY" - "$TOK" <<'PY'
+from hashlib import sha256
+from pathlib import Path
+from tokenizers import Tokenizer
+import json,sys
+t=Tokenizer.from_file(sys.argv[1])
+items=json.loads(Path('held.json').read_bytes())['items']
+def encode(s): return t.encode(s,add_special_tokens=False).ids
+for shard in range(4):
+    rows=[]
+    for item in items[1024*shard:1024*(shard+1)]:
+        p=item['prompt']
+        for fragment,whole,token in [('pa','pass',959),('f','fail',339)]:
+            one=encode(p+' '+fragment)
+            full=encode(p+' '+whole)
+            assert one==encode(p)+[token] and full[:-1]==one
+        answer={'pass':'pa','fail':'f'}[item['accepted'][0]]
+        rows.append(dict(id=item['id'],category=item['category'],prefix=p,
+                         candidates=['pa','f'],answer=answer))
+    Path(f'margins.{shard}.json').write_text(json.dumps(
+        dict(schema_version=1,name='receipt-first-answer',items=rows),
+        sort_keys=True)+'\n')
+PY
+for step in 512 1024 1536; do
+  stem=$(printf 'step_%08d_gen_' "$step")
+  set -- "$D/runs/$run/checkpoints/$stem"*
+  test "$#" = 1 && test -d "$1" || exit 1
+  for shard in 0 1 2 3; do
+    klab eval "$run" --runs-dir "$D/runs" --checkpoint "$1" \
+      --backend cpu --ranking "$D/margins.$shard.json" > "$D/margin-$step.$shard.json"
+  done
+done
+~~~
+
+Join native scores by the original colon-separated item ID. Define
+\(m = \mathrm{score}(\text{pa})-\mathrm{score}(\text{f})\).
+For each pair/order/recency/tag cell use the respective pass-query
+minus fail-query margin under each of the two opposite verdict
+assignments. The sham comparator is the maximum absolute tag-only
+change over the four query/assignment cases in that cell.

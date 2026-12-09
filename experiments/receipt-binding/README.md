@@ -55,3 +55,37 @@ or a scale-up. For a typed interface, use the exact join. A new neural
 assay needs a demonstrated in-format conflicting-receipt control.
 
 [Held results](results/result.json) · [Familiar results](results/familiar-result.json) · [Shards](results/score-shards.json)
+
+## Does the first answer score still respond to evidence?
+
+An exploratory CPU replay used the three saved checkpoints and the
+unchanged 4,096 prompts. The pinned tokenizer verifies that the first
+answer tokens of “ pass” and “ fail” are 959 and 339. In the native
+ranker, continuing with “ pa” and “ f” respectively requests exactly
+one token, so the log-probability difference is the first-decision
+logit margin. This uses neither generated later tokens nor a fitted probe.
+
+For each conflicting pair, keep order, recency and tag fixed. Switch the
+requested ID, then repeat with the receipts' verdicts reversed. Require
+the margin to move toward the correct verdict in **both** assignments
+(above 0.0001 nats each). An ID-only margin preference cannot pass both.
+For a second, more conservative screen, require both changes to exceed
+the largest same-cell tag-only movement plus the tolerance. This is an
+exploratory control, not a statistical significance test.
+
+| Update | Both directions / 512 cells | Both larger than tag edit / 512 | All conditions correct / 64 worlds |
+| ---: | ---: | ---: | ---: |
+| 512 | 0 | 0 | 0 |
+| 1,024 | 0 | 0 | 0 |
+| 1,536 | 16 | 0 | 0 |
+
+Median signed query effect was zero at every save. At the endpoint,
+14 passing-direction cells had different ID prefixes and two shared a
+prefix. None cleared its sham comparator or changed the binding
+conclusion. The observable first decision did not yield a robust
+evidence response under this screen; this does not rule out weaker
+or internal representations. No training, threshold tuning, or
+change to the original qualification gate.
+
+[Frozen readout declaration](results/first-token-protocol.json) ·
+[Readout results and native hashes](results/first-token-result.json).
