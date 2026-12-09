@@ -1,0 +1,247 @@
+{
+  "protocol_group": "702704dbae3f0393f21f6d583b5996a7b57a4dd0e99cf39e1eac85208d9fc05d",
+  "panels": {
+    "flip": [
+      "70f83040a45890e3df3ae153d3d76240e142abb90ff10648091ad21cc638836c",
+      "51df8a415016cad9822bd5a196dca1c6cdfccf4769fd6e253df40773e5669365",
+      "a6733ba1a6cfa628f605a511203576ac2a645a1c81c9ed9a9dfefab316d76374",
+      "fcdff0c5823459e5e5739de2e62700b656bf6ae916a88a7c9d46ef7f22ad7262"
+    ],
+    "sham": [
+      "3921555a833b8d387bcf5fbd7f6b5e9d086f8d3ae078db3d0c9ab6849e501b03",
+      "7c00df3b708f3c35f3b4057624cf8e530d990add0ac9393ffb80ada7cf22b2ea",
+      "bf4cf04c831f9dc32fbb858d1c08bdcc6bb50680736b40977b75039de31d95d2",
+      "59038d7b4183fed6579f8a1eedb2ecf8da860c1d8f2e9f4f8dadbac0f820581b"
+    ],
+    "valid": [
+      "99dddfe25fb0125aa2ece084a636c307e0ef47f8ee8c4550948cae862baf6c2d",
+      "c0e1e6dc0b0b045aaaef231f1d2b3886b54d4d0503d93be7ab8dbb0c882dd734",
+      "0d0cbfd78bd2326a521206048fca33c7792c682f192a3c0df2b4da68bd9deb37",
+      "37b44872876a05c0a029b6d7bafd5ca7c3423d4162e60477a04589f825ab1b70"
+    ]
+  },
+  "arms": {
+    "sham": {
+      "512": {
+        "checkpoint": "8acc5ee00e8b79e23e1865fb4cd0c2a913dd0d7ed92e928f0e3a2fec36091590",
+        "files": {
+          "held.512.0.eval.json": "8ab89c6762527215c5fa016a6b1427978845dc4bd6fed628871080b53fb4001a",
+          "held.512.1.eval.json": "43545b5b4aa257fe3b7909743dfd81b0827a28e1f779099c6e84c1df58e28837",
+          "held.512.2.eval.json": "b4255be3639fef64b87d16b88f7d1274c2efee62c099a7e7796e36f957eb0493",
+          "held.512.3.eval.json": "a7d084dde1ce2990c114588cbfa830346f9739cd6b45bafe10b89fce85379fff"
+        },
+        "by_scope": {
+          "agree": {
+            "items": 2048,
+            "items_correct": 2048,
+            "strict": 64,
+            "worlds": 64
+          },
+          "opposite": {
+            "items": 2048,
+            "items_correct": 1024,
+            "strict": 0,
+            "worlds": 64
+          }
+        },
+        "targets": 49152
+      },
+      "1024": {
+        "checkpoint": "e1ef9ae1c69856986e440d45c4e78b8f48ca0ec9dd76a254467c58198c70d266",
+        "files": {
+          "held.1024.0.eval.json": "077e7ac23d57fd752779ba23911721049d7307b83cde758228246e9e462d535f",
+          "held.1024.1.eval.json": "7cdfe839909ea52c80fd6d1553cc123eb81b197962f8d5458e7690a9383bb859",
+          "held.1024.2.eval.json": "1a8422f14a6fda3e7c416d5ac2e9c58be6c60bbbc381f60b9f21398dc9af0a3e",
+          "held.1024.3.eval.json": "3fa7e721cc20db0f3be2a95d0931c1899b5539a2e5cc6888cdd1b010e3bfe3d0"
+        },
+        "by_scope": {
+          "agree": {
+            "items": 2048,
+            "items_correct": 2048,
+            "strict": 64,
+            "worlds": 64
+          },
+          "opposite": {
+            "items": 2048,
+            "items_correct": 1100,
+            "strict": 0,
+            "worlds": 64
+          }
+        },
+        "targets": 98304
+      },
+      "1536": {
+        "checkpoint": "3831b72e2e1388ac0e1e66048f6b06e1b9241737fe94b63955bc8b653610f143",
+        "files": {
+          "held.1536.0.eval.json": "1df21f032f5c1d66ddb780ebd1122b744ff4ca11fbebe458216394e937d15fd5",
+          "held.1536.1.eval.json": "69c6b5505c77b5a99587f63a680e8f5e879ba6b2f319274b277727758da498e3",
+          "held.1536.2.eval.json": "fcbc1b38a601bdafa7d2c49c1ec0da8132e9f2fc26137d7313bd5dc68f5a7d5d",
+          "held.1536.3.eval.json": "9564387d494a5ee4d74ef165929d7746815fa6b6b9ad591b8284623259de6ac3"
+        },
+        "by_scope": {
+          "agree": {
+            "items": 2048,
+            "items_correct": 2048,
+            "strict": 64,
+            "worlds": 64
+          },
+          "opposite": {
+            "items": 2048,
+            "items_correct": 1024,
+            "strict": 0,
+            "worlds": 64
+          }
+        },
+        "targets": 147456
+      }
+    },
+    "valid": {
+      "512": {
+        "checkpoint": "387d42b6289d92c1890693ae3625481659425582602957dce7fa73adec0d002c",
+        "files": {
+          "held.512.0.eval.json": "3af43d77d3ad6f57d2b9b774b2639de3cb48e334a9e683fc9bfdef09e78f4575",
+          "held.512.1.eval.json": "6d78d1f13b6422bd5209eb5427c3870cd74da35c900cff33e3b2ba0eaf23a7ce",
+          "held.512.2.eval.json": "8c72988ca21dc312189e92fb14e0ed9b0addfb1bcfeb0995da36625c84eefcf8",
+          "held.512.3.eval.json": "fe3fabf3e536cf04aeff6c9cd1c0c878094b17b54582bfb8d10ffb265dd9ad0e"
+        },
+        "by_scope": {
+          "agree": {
+            "items": 2048,
+            "items_correct": 2048,
+            "strict": 64,
+            "worlds": 64
+          },
+          "opposite": {
+            "items": 2048,
+            "items_correct": 2048,
+            "strict": 64,
+            "worlds": 64
+          }
+        },
+        "targets": 49152
+      },
+      "1024": {
+        "checkpoint": "3ce513431e869638f2d3b91c9c685b83d10b14f797dafdafe4bc68b845af98e0",
+        "files": {
+          "held.1024.0.eval.json": "a59ab902fa8d3fc28c63c628ceb7e6354a2315067d30b2c860117953b1d70dee",
+          "held.1024.1.eval.json": "fddc97138c7477962fcbc0b14c76b4022dba2830520fcb238186e45891adef47",
+          "held.1024.2.eval.json": "36c9460536c17514414f14b0c07e32f40e31c2ef0a80e1b553486a41863a3fc5",
+          "held.1024.3.eval.json": "b0d022d10fc071d66ecf4d3ec0389f360ff2ef6ad5fc5aa44193c00ef75aee9b"
+        },
+        "by_scope": {
+          "agree": {
+            "items": 2048,
+            "items_correct": 2048,
+            "strict": 64,
+            "worlds": 64
+          },
+          "opposite": {
+            "items": 2048,
+            "items_correct": 2048,
+            "strict": 64,
+            "worlds": 64
+          }
+        },
+        "targets": 98304
+      },
+      "1536": {
+        "checkpoint": "f34ee11c1110d8fdb47fbb57a7aa54911e58ba413c26c99e01c4fb5fd8a2bc0d",
+        "files": {
+          "held.1536.0.eval.json": "407d1b6d53b4f7710dc4f9fab8b728808aa864fbddbc2631b2843180466d6d5b",
+          "held.1536.1.eval.json": "27e40718055cd5b181f654267b29a0777e45fa06972261bf426192664e947938",
+          "held.1536.2.eval.json": "e6d55170df22bae428fd8a9626b79a82590d619fc1960affbbae30d0f3d238ae",
+          "held.1536.3.eval.json": "5197cfd822f5642b22378d2542b2b021b5283dcd4c768d74d595b7e788322cdf"
+        },
+        "by_scope": {
+          "agree": {
+            "items": 2048,
+            "items_correct": 2048,
+            "strict": 64,
+            "worlds": 64
+          },
+          "opposite": {
+            "items": 2048,
+            "items_correct": 2048,
+            "strict": 64,
+            "worlds": 64
+          }
+        },
+        "targets": 147456
+      }
+    }
+  },
+  "neutral": {
+    "512": {
+      "checkpoint": "1e2e044507fb3114986b4ff9756940d3b91c1ce34b113cead16963c6190e8321",
+      "files": {
+        "512.0.eval.json": "9f36d3a36ea619ff7264f919a125141399eadbbb1b64c67d45a4dfff0c4a10e2",
+        "512.1.eval.json": "76db0e3aa2152bca87c1f36f25fab1e8886d187b3e38fd7bca90c0d5f32758e8",
+        "512.2.eval.json": "a1a666968b3ac1b4dbb445dd6ece2bd6aea9c462a8a917b9eeb34037914e5aa1",
+        "512.3.eval.json": "8af12686802c735af8c91f11ad292a447c403877f0405a71b4e411b77272950e"
+      },
+      "by_scope": {
+        "agree": {
+          "items": 2048,
+          "items_correct": 2048,
+          "strict": 64,
+          "worlds": 64
+        },
+        "opposite": {
+          "items": 2048,
+          "items_correct": 1024,
+          "strict": 0,
+          "worlds": 64
+        }
+      },
+      "targets": 49152
+    },
+    "1024": {
+      "checkpoint": "4aad85cb6303815aef5273069cddaf41f5fdb19383a21ae06ed0c3b61bcee73b",
+      "files": {
+        "1024.0.eval.json": "dc360d750fb08ab85c91403fbfd278ae57461afcbe0bdeeba0968cc851b83c91",
+        "1024.1.eval.json": "1028b12311914e8a48e080cb09b488c344a31fcdab48706d369ae202e54283e8",
+        "1024.2.eval.json": "c161994c3e07bd263ada3948c11b578fb2eb2f89e0c35a28c468d2455e3fb285",
+        "1024.3.eval.json": "33db9317833a35cd522a83307812eaf072f9d5769fc32897e0513eb958ce9836"
+      },
+      "by_scope": {
+        "agree": {
+          "items": 2048,
+          "items_correct": 2048,
+          "strict": 64,
+          "worlds": 64
+        },
+        "opposite": {
+          "items": 2048,
+          "items_correct": 1024,
+          "strict": 0,
+          "worlds": 64
+        }
+      },
+      "targets": 98304
+    },
+    "1536": {
+      "checkpoint": "2b9335c22847b557347bc63308fab37f93944a646ce4b4e43b1711f735bbf876",
+      "files": {
+        "1536.0.eval.json": "4826c5eb3b3a06d9b189073df5e31511a680ead4767bda486236634cfac59830",
+        "1536.1.eval.json": "74180cb410e97ceda70ba7f162383ae26ef5acb708cd8fb61fd917e61c1fedf6",
+        "1536.2.eval.json": "7dbb5130c3403aeb85cc4f245608035bb27a02adf3bf7a562ada685e9743f0c0",
+        "1536.3.eval.json": "8ee67ad8b1eeedfeec43a6649e65bf6e53394546ea559511d36dade0b0870b84"
+      },
+      "by_scope": {
+        "agree": {
+          "items": 2048,
+          "items_correct": 2048,
+          "strict": 64,
+          "worlds": 64
+        },
+        "opposite": {
+          "items": 2048,
+          "items_correct": 1024,
+          "strict": 0,
+          "worlds": 64
+        }
+      },
+      "targets": 147456
+    }
+  }
+}
