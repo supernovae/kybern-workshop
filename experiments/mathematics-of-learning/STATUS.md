@@ -2,6 +2,15 @@
 
 ## Current decision: separate partial selection from reliable binding
 
+The [native addition qualification](../arithmetic-addition-carry/README.md)
+reached 493/512 exact operand pairs in its strongest paired endpoint, but
+no start cleared every carry stratum for two consecutive saves. Ordinary
+and least-significant-first output had different winners by start, and
+most remaining misses are sized like a single decimal carry. Do not
+promote the readout format or revive the unqualified grouping test. A
+next arithmetic experiment should isolate one carry column with fresh
+matched cases before moving back to composition.
+
 The [matched layout coverage screen and B70 repeat](../cue-layout-coverage/README.md#b70-repeat-and-untaught-field-order)
 both learned the second taught order (0/64 to 63/64 on ROCm, and
 0/64 to 61/64 on B70). The B70 repeat dropped the original order
