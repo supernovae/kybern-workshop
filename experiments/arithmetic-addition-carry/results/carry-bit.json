@@ -1,0 +1,450 @@
+{
+  "both_qualified_lead": false,
+  "gate_sha": "b69e9ad8f51cfe61c1e48cccbbf29757620f4ff2357fc85b3ccbe8d6c8c4ea44",
+  "matched": {
+    "937": {
+      "clear_lead": false,
+      "cue_first_sustained": null,
+      "cue_retained": false,
+      "non_tens_digit_count_delta": -10,
+      "sham_first_sustained": 2048,
+      "sham_retained": true
+    },
+    "941": {
+      "clear_lead": false,
+      "cue_first_sustained": 2048,
+      "cue_retained": true,
+      "non_tens_digit_count_delta": 69,
+      "sham_first_sustained": 2048,
+      "sham_retained": false
+    }
+  },
+  "native_sha": "bb6c957a6525cc1776172b330a7db362bd9cedadb4eb780a116c5175d1ce60d6",
+  "results": {
+    "cue-937": {
+      "arm": "cue",
+      "first_sustained": null,
+      "history": [
+        {
+          "complete_sums": 0,
+          "correct_digits_in_generation_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "eval_sha": "33c1eb208a9f0a257456bcea476a04eb4c0f44107f76328bab21ed2c42d6cb64",
+          "step": 0,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 4,
+          "correct_digits_in_generation_order": [
+            288,
+            35,
+            72,
+            247
+          ],
+          "eval_sha": "8331a981d3346416759cc52f2c9bf5c0d184d97292622477476e403505f06762",
+          "step": 256,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 31,
+          "correct_digits_in_generation_order": [
+            309,
+            35,
+            219,
+            312
+          ],
+          "eval_sha": "7efa7e06d28edbce3583d2032cb184d4ce2bddf5cef1ca7560529b0b62e652f9",
+          "step": 512,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 6,
+          "correct_digits_in_generation_order": [
+            320,
+            35,
+            93,
+            292
+          ],
+          "eval_sha": "f97fd95917e3254b4dbff005abac84733a54cf904fec7ad9159a4c442b139e96",
+          "step": 1024,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 24,
+          "correct_digits_in_generation_order": [
+            318,
+            30,
+            201,
+            304
+          ],
+          "eval_sha": "56745850cfc7a176ac1de79493449fe78fb43bac00415e1042707f5e15cc35ed",
+          "step": 1536,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 38,
+          "correct_digits_in_generation_order": [
+            320,
+            39,
+            239,
+            314
+          ],
+          "eval_sha": "42697aa4236ac6f270feaf861294dddf661a9eeb57eb9b0828684f3daf2c2c1d",
+          "step": 2048,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 139,
+          "correct_digits_in_generation_order": [
+            320,
+            150,
+            283,
+            315
+          ],
+          "eval_sha": "897f119339fbddc0adef53b71330fff675ddafa619cd92ab24df64797cc1be6d",
+          "step": 3072,
+          "tens_strict_worlds": 21
+        },
+        {
+          "complete_sums": 281,
+          "correct_digits_in_generation_order": [
+            318,
+            291,
+            307,
+            318
+          ],
+          "eval_sha": "9d6a379f978b983840740d6d5728cf3f593649b9f0e02c65a460ea064190e70b",
+          "step": 4096,
+          "tens_strict_worlds": 65
+        }
+      ],
+      "retained": false,
+      "seed": 937,
+      "start_sha": "8fa0f3c0a37bb2cd09ba8d34a357130f99fcfbff1373bfde652b6fd23cc6b867",
+      "trace_sha": "02e18ee1333738b00d04c640eab84c96d85f45f4780996712c3bea937b096805"
+    },
+    "cue-941": {
+      "arm": "cue",
+      "first_sustained": 2048,
+      "history": [
+        {
+          "complete_sums": 0,
+          "correct_digits_in_generation_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "eval_sha": "341705aa7ed56434d5769f00a923d68ab9b9800b5a8d50546cea9bd0e97a503c",
+          "step": 0,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 19,
+          "correct_digits_in_generation_order": [
+            298,
+            46,
+            162,
+            304
+          ],
+          "eval_sha": "6e2461ef53009184fdd1dab78b420a8ff6bbfa106981d325f847a93216626be7",
+          "step": 256,
+          "tens_strict_worlds": 1
+        },
+        {
+          "complete_sums": 205,
+          "correct_digits_in_generation_order": [
+            320,
+            241,
+            275,
+            320
+          ],
+          "eval_sha": "914aab8d9f7dee5c90985084033a823ba0833b640184afb1a0ef5470722367c3",
+          "step": 512,
+          "tens_strict_worlds": 44
+        },
+        {
+          "complete_sums": 199,
+          "correct_digits_in_generation_order": [
+            289,
+            255,
+            275,
+            319
+          ],
+          "eval_sha": "9453c8b6dbdaf1d21e75df84e157d94561574162332c697199f1d400c7e62e8a",
+          "step": 1024,
+          "tens_strict_worlds": 56
+        },
+        {
+          "complete_sums": 292,
+          "correct_digits_in_generation_order": [
+            320,
+            304,
+            308,
+            320
+          ],
+          "eval_sha": "20fd789e7fc1057d695899ef6a2ca7c47dadc498065e8174711c60feaf88a61a",
+          "step": 1536,
+          "tens_strict_worlds": 70
+        },
+        {
+          "complete_sums": 314,
+          "correct_digits_in_generation_order": [
+            317,
+            318,
+            317,
+            320
+          ],
+          "eval_sha": "bdcaecfb20bcfdbca68d25974387c9bdbee705da9a09c5f8a7bf5a9c23b6e6b1",
+          "step": 2048,
+          "tens_strict_worlds": 79
+        },
+        {
+          "complete_sums": 303,
+          "correct_digits_in_generation_order": [
+            309,
+            313,
+            319,
+            320
+          ],
+          "eval_sha": "e5f9753db17662d054cef9c603b3133a3447cd436a2400d0fad1624cedceed5f",
+          "step": 3072,
+          "tens_strict_worlds": 75
+        },
+        {
+          "complete_sums": 320,
+          "correct_digits_in_generation_order": [
+            320,
+            320,
+            320,
+            320
+          ],
+          "eval_sha": "e64acd5928cc8268141d8d9092c49f11bb3407438862893d39cce849a57a3013",
+          "step": 4096,
+          "tens_strict_worlds": 80
+        }
+      ],
+      "retained": true,
+      "seed": 941,
+      "start_sha": "eb204b09bb65f75930a776490989c473065f07e5d8dcd579c882b5122c63d23b",
+      "trace_sha": "1df91ec4cb490caa27aced8b5e09d393568714a13d1c694b8d3f67c928443488"
+    },
+    "sham-937": {
+      "arm": "sham",
+      "first_sustained": 2048,
+      "history": [
+        {
+          "complete_sums": 0,
+          "correct_digits_in_generation_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "eval_sha": "5d6c3c24623746d25f5681c2613c42a365b3a5a678ccdd6686c2786522feef35",
+          "step": 0,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 0,
+          "correct_digits_in_generation_order": [
+            40,
+            32,
+            21,
+            198
+          ],
+          "eval_sha": "2942c1448cfae245000e8a4f3fb1130ad9fd92925a7f8c56145cd0d61cded05f",
+          "step": 256,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 0,
+          "correct_digits_in_generation_order": [
+            23,
+            32,
+            40,
+            286
+          ],
+          "eval_sha": "920954ba85cba71cf6822e770341281321cfc1cfa82593ebdb62fb2577760dbc",
+          "step": 512,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 74,
+          "correct_digits_in_generation_order": [
+            269,
+            111,
+            210,
+            314
+          ],
+          "eval_sha": "96348479b30a6588e844539f3d8ccbb3ac37ebfb4b83fc38be1d39b27654f8fa",
+          "step": 1024,
+          "tens_strict_worlds": 2
+        },
+        {
+          "complete_sums": 86,
+          "correct_digits_in_generation_order": [
+            196,
+            207,
+            232,
+            315
+          ],
+          "eval_sha": "e3c0a1f4c84c4beff0b3f789f435a981787d4bdf47cd12a60ce8cfaa377da1e1",
+          "step": 1536,
+          "tens_strict_worlds": 34
+        },
+        {
+          "complete_sums": 297,
+          "correct_digits_in_generation_order": [
+            316,
+            306,
+            313,
+            320
+          ],
+          "eval_sha": "f1202be2a7bc9400cd383fbd213e88bc47d74cc36b9548a07c201883748f847b",
+          "step": 2048,
+          "tens_strict_worlds": 73
+        },
+        {
+          "complete_sums": 310,
+          "correct_digits_in_generation_order": [
+            320,
+            314,
+            316,
+            320
+          ],
+          "eval_sha": "d0e7d5e33c04ffa9f4d50fe50085c0847a5017c5a61c4c153581b275bde148d6",
+          "step": 3072,
+          "tens_strict_worlds": 77
+        },
+        {
+          "complete_sums": 309,
+          "correct_digits_in_generation_order": [
+            320,
+            316,
+            313,
+            320
+          ],
+          "eval_sha": "bc5c0e8d13754fa016c0498808191cc615cf4ef0f5a2c4e1cfbf9f061f132c99",
+          "step": 4096,
+          "tens_strict_worlds": 77
+        }
+      ],
+      "retained": true,
+      "seed": 937,
+      "start_sha": "8fa0f3c0a37bb2cd09ba8d34a357130f99fcfbff1373bfde652b6fd23cc6b867",
+      "trace_sha": "210da007b6bc91868eb47c96e3e7f6c0d9e660462f61b41dfc49784576ee39e5"
+    },
+    "sham-941": {
+      "arm": "sham",
+      "first_sustained": 2048,
+      "history": [
+        {
+          "complete_sums": 0,
+          "correct_digits_in_generation_order": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "eval_sha": "cc7026d13faddbcbf94051ecdb2dee26c24ca2162b6ffd747213454962effc43",
+          "step": 0,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 4,
+          "correct_digits_in_generation_order": [
+            32,
+            29,
+            218,
+            312
+          ],
+          "eval_sha": "153cdf720b45bb021bedeee5b54166819ed44bb9b4e8388b3d0e843cc77257ef",
+          "step": 256,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 0,
+          "correct_digits_in_generation_order": [
+            26,
+            30,
+            214,
+            306
+          ],
+          "eval_sha": "e856c9a71be3a10abc08e5ba352ce29783b665cd00f99424fd708e5cf60999c4",
+          "step": 512,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 41,
+          "correct_digits_in_generation_order": [
+            300,
+            45,
+            252,
+            313
+          ],
+          "eval_sha": "2df1fc2c99d4ab3a6457ec87bf7eeb25a6a38c4902e9017e755e9376cbdfab2e",
+          "step": 1024,
+          "tens_strict_worlds": 0
+        },
+        {
+          "complete_sums": 282,
+          "correct_digits_in_generation_order": [
+            320,
+            284,
+            297,
+            318
+          ],
+          "eval_sha": "47766679c9c105139566a623f5c5adf98eade09cc9fe8d79ad624e9281cb3d21",
+          "step": 1536,
+          "tens_strict_worlds": 62
+        },
+        {
+          "complete_sums": 304,
+          "correct_digits_in_generation_order": [
+            318,
+            312,
+            313,
+            315
+          ],
+          "eval_sha": "5835daa3a81655c2b2a5763b978f504b3aace0d1ae8456b9b38a5fd04dcd4281",
+          "step": 2048,
+          "tens_strict_worlds": 77
+        },
+        {
+          "complete_sums": 319,
+          "correct_digits_in_generation_order": [
+            320,
+            319,
+            320,
+            320
+          ],
+          "eval_sha": "b06fc0fac131d455ea76f3d25f0f959b922b9e309f25aaf199637020fafe3dca",
+          "step": 3072,
+          "tens_strict_worlds": 79
+        },
+        {
+          "complete_sums": 225,
+          "correct_digits_in_generation_order": [
+            263,
+            268,
+            310,
+            318
+          ],
+          "eval_sha": "e514797b5c807a396707587bf82133bd35c20ea5dcfeef02e9d8da73596c085f",
+          "step": 4096,
+          "tens_strict_worlds": 60
+        }
+      ],
+      "retained": false,
+      "seed": 941,
+      "start_sha": "eb204b09bb65f75930a776490989c473065f07e5d8dcd579c882b5122c63d23b",
+      "trace_sha": "98509ba6f7dbac0240eec5957f97694d594a31627e05318757a722d9161618f0"
+    }
+  },
+  "source_sha": "c93cf39f8687fae0739d69c7e8f4d0aae2243d8c22bbd01d4ab8a3c599aa4f7b"
+}

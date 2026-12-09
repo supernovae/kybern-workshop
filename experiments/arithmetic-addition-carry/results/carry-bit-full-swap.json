@@ -1,0 +1,211 @@
+{
+  "cue-937": {
+    "counts": {
+      "all": {
+        "other": 281,
+        "scope_n": 281,
+        "tens_as_if_injected": 237,
+        "units_unchanged": 1,
+        "upper_block_changed": 36,
+        "upper_block_coherent": 271
+      },
+      "boundary": {
+        "other": 28,
+        "scope_n": 28,
+        "tens_as_if_injected": 28,
+        "upper_block_changed": 27,
+        "upper_block_coherent": 27
+      },
+      "boundary_0_to_1": {
+        "other": 14,
+        "scope_n": 14,
+        "tens_as_if_injected": 14,
+        "upper_block_changed": 14,
+        "upper_block_coherent": 14
+      },
+      "boundary_1_to_0": {
+        "other": 14,
+        "scope_n": 14,
+        "tens_as_if_injected": 14,
+        "upper_block_changed": 13,
+        "upper_block_coherent": 13
+      },
+      "nonboundary": {
+        "other": 253,
+        "scope_n": 253,
+        "tens_as_if_injected": 209,
+        "units_unchanged": 1,
+        "upper_block_changed": 9,
+        "upper_block_coherent": 244
+      },
+      "nonboundary_0_to_1": {
+        "other": 132,
+        "scope_n": 132,
+        "tens_as_if_injected": 99,
+        "upper_block_changed": 2,
+        "upper_block_coherent": 130
+      },
+      "nonboundary_1_to_0": {
+        "other": 121,
+        "scope_n": 121,
+        "tens_as_if_injected": 110,
+        "units_unchanged": 1,
+        "upper_block_changed": 7,
+        "upper_block_coherent": 114
+      }
+    },
+    "native_eval_sha_after": "941ce8d46deb5aea0498612825f2965a7dbab518c62a837fd2ab798ba1ab4f74",
+    "native_eval_sha_before": "9d6a379f978b983840740d6d5728cf3f593649b9f0e02c65a460ea064190e70b"
+  },
+  "cue-941": {
+    "counts": {
+      "all": {
+        "both": 3,
+        "other": 317,
+        "scope_n": 320,
+        "tens_as_if_injected": 320,
+        "units_unchanged": 3,
+        "upper_block_changed": 32,
+        "upper_block_coherent": 320
+      },
+      "boundary": {
+        "other": 32,
+        "scope_n": 32,
+        "tens_as_if_injected": 32,
+        "upper_block_changed": 32,
+        "upper_block_coherent": 32
+      },
+      "boundary_0_to_1": {
+        "other": 16,
+        "scope_n": 16,
+        "tens_as_if_injected": 16,
+        "upper_block_changed": 16,
+        "upper_block_coherent": 16
+      },
+      "boundary_1_to_0": {
+        "other": 16,
+        "scope_n": 16,
+        "tens_as_if_injected": 16,
+        "upper_block_changed": 16,
+        "upper_block_coherent": 16
+      },
+      "nonboundary": {
+        "both": 3,
+        "other": 285,
+        "scope_n": 288,
+        "tens_as_if_injected": 288,
+        "units_unchanged": 3,
+        "upper_block_coherent": 288
+      },
+      "nonboundary_0_to_1": {
+        "other": 144,
+        "scope_n": 144,
+        "tens_as_if_injected": 144,
+        "upper_block_coherent": 144
+      },
+      "nonboundary_1_to_0": {
+        "both": 3,
+        "other": 141,
+        "scope_n": 144,
+        "tens_as_if_injected": 144,
+        "units_unchanged": 3,
+        "upper_block_coherent": 144
+      }
+    },
+    "native_eval_sha_after": "5f61b548040906b5da18b7ba9baf5ee473489625443b718fd71f8c926f96596f",
+    "native_eval_sha_before": "e64acd5928cc8268141d8d9092c49f11bb3407438862893d39cce849a57a3013"
+  },
+  "sham-937": {
+    "counts": {
+      "all": {
+        "scope_n": 309,
+        "unchanged": 309,
+        "units_unchanged": 309,
+        "upper_block_coherent": 278
+      },
+      "boundary": {
+        "scope_n": 31,
+        "unchanged": 31,
+        "units_unchanged": 31
+      },
+      "boundary_0_to_1": {
+        "scope_n": 15,
+        "unchanged": 15,
+        "units_unchanged": 15
+      },
+      "boundary_1_to_0": {
+        "scope_n": 16,
+        "unchanged": 16,
+        "units_unchanged": 16
+      },
+      "nonboundary": {
+        "scope_n": 278,
+        "unchanged": 278,
+        "units_unchanged": 278,
+        "upper_block_coherent": 278
+      },
+      "nonboundary_0_to_1": {
+        "scope_n": 138,
+        "unchanged": 138,
+        "units_unchanged": 138,
+        "upper_block_coherent": 138
+      },
+      "nonboundary_1_to_0": {
+        "scope_n": 140,
+        "unchanged": 140,
+        "units_unchanged": 140,
+        "upper_block_coherent": 140
+      }
+    },
+    "native_eval_sha_after": "9be75238c1dab3a7f1ce7d614b1759dfd8bbd170dfc5e293d9e8525c34bf05a6",
+    "native_eval_sha_before": "bc5c0e8d13754fa016c0498808191cc615cf4ef0f5a2c4e1cfbf9f061f132c99"
+  },
+  "sham-941": {
+    "counts": {
+      "all": {
+        "other": 1,
+        "scope_n": 225,
+        "unchanged": 224,
+        "units_unchanged": 225,
+        "upper_block_coherent": 209
+      },
+      "boundary": {
+        "scope_n": 16,
+        "unchanged": 16,
+        "units_unchanged": 16
+      },
+      "boundary_0_to_1": {
+        "scope_n": 6,
+        "unchanged": 6,
+        "units_unchanged": 6
+      },
+      "boundary_1_to_0": {
+        "scope_n": 10,
+        "unchanged": 10,
+        "units_unchanged": 10
+      },
+      "nonboundary": {
+        "other": 1,
+        "scope_n": 209,
+        "unchanged": 208,
+        "units_unchanged": 209,
+        "upper_block_coherent": 209
+      },
+      "nonboundary_0_to_1": {
+        "other": 1,
+        "scope_n": 92,
+        "unchanged": 91,
+        "units_unchanged": 92,
+        "upper_block_coherent": 92
+      },
+      "nonboundary_1_to_0": {
+        "scope_n": 117,
+        "unchanged": 117,
+        "units_unchanged": 117,
+        "upper_block_coherent": 117
+      }
+    },
+    "native_eval_sha_after": "54c69cc7650e0d8a75025eebe9a24117f38f5ebbf6eadf38ae37b302e7a039f1",
+    "native_eval_sha_before": "e514797b5c807a396707587bf82133bd35c20ea5dcfeef02e9d8da73596c085f"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "cue-937": {
+    "counts": {
+      "baseline_tens_exact": 291,
+      "followed_inverted_carry": 245,
+      "kept_arithmetic_tens": 33,
+      "other_output": 13
+    },
+    "eval_sha_after": "941ce8d46deb5aea0498612825f2965a7dbab518c62a837fd2ab798ba1ab4f74",
+    "eval_sha_before": "9d6a379f978b983840740d6d5728cf3f593649b9f0e02c65a460ea064190e70b"
+  },
+  "cue-941": {
+    "counts": {
+      "baseline_tens_exact": 320,
+      "followed_inverted_carry": 320
+    },
+    "eval_sha_after": "5f61b548040906b5da18b7ba9baf5ee473489625443b718fd71f8c926f96596f",
+    "eval_sha_before": "e64acd5928cc8268141d8d9092c49f11bb3407438862893d39cce849a57a3013"
+  },
+  "sham-937": {
+    "counts": {
+      "baseline_tens_exact": 316,
+      "kept_arithmetic_tens": 316
+    },
+    "eval_sha_after": "9be75238c1dab3a7f1ce7d614b1759dfd8bbd170dfc5e293d9e8525c34bf05a6",
+    "eval_sha_before": "bc5c0e8d13754fa016c0498808191cc615cf4ef0f5a2c4e1cfbf9f061f132c99"
+  },
+  "sham-941": {
+    "counts": {
+      "baseline_tens_exact": 268,
+      "kept_arithmetic_tens": 267,
+      "other_output": 1
+    },
+    "eval_sha_after": "54c69cc7650e0d8a75025eebe9a24117f38f5ebbf6eadf38ae37b302e7a039f1",
+    "eval_sha_before": "e514797b5c807a396707587bf82133bd35c20ea5dcfeef02e9d8da73596c085f"
+  }
+}

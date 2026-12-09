@@ -29,6 +29,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 | [Stable key binding](lookup-stable-key/README.md) | Compare repeated stable assignments with matched contradictory labels on novel candidate contexts. |
 | [Relational Knowledge Microlab](relational-knowledge/README.md) | Compare prose, triples, procedures, and alternate representations on the same miniature worlds. |
 | [Astronomy relations](astronomy-relations/README.md) | Compare equivalent relation encodings on pinned astronomy facts; measure held-out loss and composition as well as token count. |
+| [Addition carry-order qualification](arithmetic-addition-carry/README.md) | Does least-significant-first output make addition learn sooner across carry types? |
 | [LM-head gradient bottleneck](lm-head-bottleneck/README.md) | Test gradient projection and head rank at matched budgets on TinyStories. |
 | [Gradient routing](gradient-routing/README.md) | Test whether full-rank head factorization changes learning from a matched initial function. |
 | [Muon and AdamW rate controls](muon-rate-controls/README.md) | Separate group learning rates under fixed RMS matching instead of moving warmup, decay, and both optimizers at once. |
