@@ -1,0 +1,268 @@
+{
+  "oracle": {
+    "groups_correct": 256,
+    "items_correct": 6144
+  },
+  "pack_audit_sha256": "408d7472d08c264e8c9ae630baa29df8a1f9d4d033e918478f1eee148926e98f",
+  "passed_both": true,
+  "protocol_sha256": "52fc207c03c67b47191727bb09dea9d9dd7542c9b3732543c62ec57b7a516d83",
+  "runs": {
+    "619": {
+      "qualified": true,
+      "trajectory": {
+        "128": {
+          "checkpoint_sha256": "5387347839c978352d58a9fd41d00d99d092b6180e8185945029fce92398351a",
+          "eval_sha256": {
+            "seed-619/128.0.eval.json": "1826fed3835dd197516cdf30496a7054d2a82980ce14f09a728e2c590fdb237a",
+            "seed-619/128.1.eval.json": "881c4404b55cd13df2b557a3d711cf2dd3bff0a5123f6839daf2719fec7d4be5",
+            "seed-619/128.2.eval.json": "1d45822be128c7f897c064809678970922417acf2e35e898c79661a5e61ff538",
+            "seed-619/128.3.eval.json": "7364edcce1837f0883290fbb1fef228349b1d2fe0e806a25aa3f3e64a88d2e2f",
+            "seed-619/128.4.eval.json": "3def23501f11217e1002e8f421d16ac34af3da3da0ad46e596fde4bb76c57977",
+            "seed-619/128.5.eval.json": "e30d908f193ae9dd9300d4eec50e9f2b45d6e1b75ba0dc51eb250248d28c85e9"
+          },
+          "scopes": {
+            "missing-agree": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 0,
+              "strict": 64
+            },
+            "missing-conflict": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 1024,
+              "strict": 64
+            },
+            "supplied-agree": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            },
+            "supplied-conflict": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            }
+          }
+        },
+        "512": {
+          "checkpoint_sha256": "a7c9119c054ea82eb40ace6544c8196047f5ec76288cee3c0dd332272d60fbd5",
+          "eval_sha256": {
+            "seed-619/512.0.eval.json": "995696e681f624663e1525a0c1a1c49ce513bc1480bbb59948169887c775a3d5",
+            "seed-619/512.1.eval.json": "fb623c31ce5df1f00f2f0e67b9b72cac9cbe792dd8eef57b9379a5d5da493c4f",
+            "seed-619/512.2.eval.json": "f5224fe34ca3433277af4694a95853536f634804b8404baed46a1629ba564ea2",
+            "seed-619/512.3.eval.json": "fc72bc26b438cdc4106f494f28c2bdb7a7a0c370a33d7b04cbef1d4e64ee050a",
+            "seed-619/512.4.eval.json": "a4455189b9ada65348a2847f8a925e46fbec6894d49ab18cd5176009d126c484",
+            "seed-619/512.5.eval.json": "cb21727c6a20f943366e50acc0fe4d216c0b742d47fdc144891b5c8d68a45507"
+          },
+          "scopes": {
+            "missing-agree": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 0,
+              "strict": 64
+            },
+            "missing-conflict": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 1024,
+              "strict": 64
+            },
+            "supplied-agree": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            },
+            "supplied-conflict": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            }
+          }
+        },
+        "1024": {
+          "checkpoint_sha256": "cdab856f877f0aa5ce04ca36050adb99437b87484fda098dd932cb692f521f55",
+          "eval_sha256": {
+            "seed-619/1024.0.eval.json": "485b9facb538a5f4617e19fe86328a815e6227df1cf6c059941cafa743df1775",
+            "seed-619/1024.1.eval.json": "a0c0b6bad924b8712b6c8dc44c0797b600641c524a07596a52d092e652b6afb1",
+            "seed-619/1024.2.eval.json": "213e29d095303ef81f7d50fdd22eaaf131d1b851ad1bf0f0a08e932082d31e25",
+            "seed-619/1024.3.eval.json": "9f29c32be0edde2c65e843328fabddfd49449c1a124ce7b79a19416902491bd8",
+            "seed-619/1024.4.eval.json": "1584b02b9ce1128ebc4f5411c09c66839e498ae0fa9ce0cf5da22b4b8c3b4ed0",
+            "seed-619/1024.5.eval.json": "c491e4df24e39f7b53c30d507ee8b09397695bbb0b800691786fcf9478266599"
+          },
+          "scopes": {
+            "missing-agree": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 0,
+              "strict": 64
+            },
+            "missing-conflict": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 1024,
+              "strict": 64
+            },
+            "supplied-agree": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            },
+            "supplied-conflict": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            }
+          }
+        }
+      }
+    },
+    "773": {
+      "qualified": true,
+      "trajectory": {
+        "128": {
+          "checkpoint_sha256": "7c6fb09c2dc1dc560d877b3f8f2ecf130ac3efa0563ccb4d50c9a2ba642be702",
+          "eval_sha256": {
+            "seed-773/128.0.eval.json": "c6a24db6ec7e9b14511cc83a7d6b3586d8591907adbff653461101dd502b78be",
+            "seed-773/128.1.eval.json": "2196f798078abfdf9dabf61c9154ee427cb538202583d1a4657de74e52742e22",
+            "seed-773/128.2.eval.json": "e1a67b03e628d387ad85f5b59ac7711d4d0cabe192ea870ded38643aa8fe1052",
+            "seed-773/128.3.eval.json": "04acfc68f109183a46edf0cbe9a42063b3646583276930bb2939dd43569f163c",
+            "seed-773/128.4.eval.json": "db03be9bca8b5e1d9a961cc5b65fd9b9526fa209668149808e35e9ffec2a15d9",
+            "seed-773/128.5.eval.json": "c0a4125e62f21416545cffbe476503179929b83797bff391f3ee0e0dc44889c6"
+          },
+          "scopes": {
+            "missing-agree": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 0,
+              "strict": 64
+            },
+            "missing-conflict": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 1024,
+              "strict": 64
+            },
+            "supplied-agree": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            },
+            "supplied-conflict": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            }
+          }
+        },
+        "512": {
+          "checkpoint_sha256": "cf2d77c163612f1d7fc3636309d1cd3d76423131e25612a0d1bdebb3c2bf92ea",
+          "eval_sha256": {
+            "seed-773/512.0.eval.json": "118692b56a98b8643285329df491d68cac8089d2d64f5fdb52dfcfdb2ee9573c",
+            "seed-773/512.1.eval.json": "39c1457d9daa58dc5ed5cbb459e5cd39c46de8221adb7f3025127b2d82d5b9d6",
+            "seed-773/512.2.eval.json": "bb4e3ee5356279fc1736eabf46a71c2cdacefe8870b5787128810e2139be47a4",
+            "seed-773/512.3.eval.json": "686dee29e0cec033d901864bd1547ffbc9c6cc4c1f619c1d13457fb8f563ca64",
+            "seed-773/512.4.eval.json": "a431b63875e20d908e970c4b276f77971ff8586d4de637c443e20c19b43a1adf",
+            "seed-773/512.5.eval.json": "7f3c828e601c6e3bddd79f1f19931c951fb0bc99324c48f1248febc082f448bc"
+          },
+          "scopes": {
+            "missing-agree": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 0,
+              "strict": 64
+            },
+            "missing-conflict": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 1024,
+              "strict": 64
+            },
+            "supplied-agree": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            },
+            "supplied-conflict": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            }
+          }
+        },
+        "1024": {
+          "checkpoint_sha256": "f965874d403294c411451b9f40020e01034fb7eb27f825bdaded93e35d7cfad7",
+          "eval_sha256": {
+            "seed-773/1024.0.eval.json": "ba0b5c3e32cae29ab07ebd22f453711e8590e3bc8a9c7030f2c01b6b93365418",
+            "seed-773/1024.1.eval.json": "e0784331c07bc12fb0ee8128c6d83d87050504ed0adbbe701f0114b4472789f8",
+            "seed-773/1024.2.eval.json": "0f8f1ed9fa87316bf95fe64bef9cb73799dd183f340940c1eb1a92cbe98ca155",
+            "seed-773/1024.3.eval.json": "9b4751b3ffc1a057a15073f3edc87ac49b8c071f69f63753399c6b243de8d407",
+            "seed-773/1024.4.eval.json": "714c064fd56d67d7ee31367267c16f23a2966463cfe1244fac13502ad9d76c94",
+            "seed-773/1024.5.eval.json": "00b6d8214463447fd3e66a8322220a8343bc0b4e0dc23740f8b2e7586a34e233"
+          },
+          "scopes": {
+            "missing-agree": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 0,
+              "strict": 64
+            },
+            "missing-conflict": {
+              "correct_items": 1024,
+              "groups": 64,
+              "items": 1024,
+              "skips": 1024,
+              "strict": 64
+            },
+            "supplied-agree": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            },
+            "supplied-conflict": {
+              "correct_items": 2048,
+              "groups": 64,
+              "items": 2048,
+              "skips": 0,
+              "strict": 64
+            }
+          }
+        }
+      }
+    }
+  },
+  "schema_version": 1
+}

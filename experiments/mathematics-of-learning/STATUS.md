@@ -185,14 +185,21 @@ frozen pointer flip and retaining agreement. Keep it as a compact
 assay baseline: this is a two-seed shape comparison, not a general
 depth effect. Do not run an additional size or shape sweep here.
 
-**Next active question (MOL-08):** Can the model give the warranted
-verdict when enough evidence exists and abstain only when it does
-not? Use the positive supplied-pointer task as the starting point
-but hide the requested checkpoint ID in every new prompt. The
-target is one of two displayed records; L/R supplies the selected
-row and U supplies no selector. U with agreeing rows is still
-answerable; U with disagreeing rows is genuinely underdetermined.
-Compare all four strict held-out conditions at the same checkpoints
-in two starts; abstaining on every U or guessing on conflict must
-fail separately. This is a scoped feasibility test, not unmarked
-ID matching, open-world calibration or a claim about model awareness.
+**Selective answering qualified with known evidence boundaries.**
+The [receipt-pointer selectivity experiment](../receipt-pointer-selectivity/README.md)
+hid the requested ID in every case. Both seeds correctly answered all
+known-selector and no-selector agreement groups, and skipped all
+genuinely ambiguous no-selector conflicts (64/64 in each condition,
+at every scored save). This is a trained rule in a controlled setting,
+not unmarked ID recovery or general confidence calibration.
+
+**Next active question (MOL-07/08):** Can those decisions compose under
+a two-branch conjunction? Build a matched layout with two independent
+receipt bundles and ask for either branch or their AND. Require the
+individual decisions to pass in the same two-bundle context. Then
+check the four joint cases separately, especially whether a certain
+failure lets the model answer when the other branch is indeterminate,
+while a certain pass plus an indeterminate branch still calls for
+abstention. Preserve the typed truth oracle and independent branch
+interventions. If primitives fail in the new context, localize that
+first instead of attributing the failure to composition.
