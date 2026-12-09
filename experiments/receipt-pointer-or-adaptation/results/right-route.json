@@ -1,0 +1,131 @@
+{
+  "cells": {
+    "619": {
+      "adapted": {
+        "eval_sha256": {
+          "619.adapted.0.json": "424fe35923b042084584b4505dfd225a73fe32368129026a55d35a3bd3cd4199",
+          "619.adapted.1.json": "46be695467c01992ed236770494da6d0ea9f7a6633e78094df2e78391a5e5641",
+          "619.adapted.2.json": "1127d811548ae9c27a78a3f15de9e5ebaf5749197044eaa8890d05d2c8cf0ed4",
+          "619.adapted.3.json": "479084bbd0fe328b277bba705352e506f06ebcbcd043c7e702a002736d8c765d"
+        },
+        "scores": {
+          "direct": {
+            "broken": 0,
+            "items": 2144,
+            "recovered": 0,
+            "strict": 0
+          },
+          "sham": {
+            "broken": 1280,
+            "items": 864,
+            "recovered": 0,
+            "strict": 0
+          },
+          "swap": {
+            "broken": 0,
+            "items": 2304,
+            "recovered": 160,
+            "strict": 16
+          }
+        }
+      },
+      "frozen": {
+        "eval_sha256": {
+          "619.frozen.0.json": "df94fac3ca6e37c2cbe05dd32ad061dc2a31cae684ef753447828583377dcb62",
+          "619.frozen.1.json": "7e59cb9a68afa530dffd381de1f78ad4a3a697d103b5508d7a194e5e15dc7e28",
+          "619.frozen.2.json": "1c03c7d853d8c85b04149c7628aa1733bc94c9a77c2a4c4c001fc27afe942a09",
+          "619.frozen.3.json": "6d2c68143b246d45b527a43b3454d899a94c2be4a3f6745c9d3973edb48ae170"
+        },
+        "scores": {
+          "direct": {
+            "broken": 0,
+            "items": 2304,
+            "recovered": 0,
+            "strict": 16
+          },
+          "sham": {
+            "broken": 1440,
+            "items": 864,
+            "recovered": 0,
+            "strict": 0
+          },
+          "swap": {
+            "broken": 0,
+            "items": 2304,
+            "recovered": 0,
+            "strict": 16
+          }
+        }
+      }
+    },
+    "773": {
+      "adapted": {
+        "eval_sha256": {
+          "773.adapted.0.json": "f191cd9387e902109407fe654b2c88d15fd45fc6e1d8dfaed934153a25f8a824",
+          "773.adapted.1.json": "c8fc7ccec22c564e88c2961fefdca3c965da1f89f4e7df0fb3c8fa12fc204d9d",
+          "773.adapted.2.json": "e9650466fb4ac685ab46553818be8909ddecab5298b000e053731290530d9be7",
+          "773.adapted.3.json": "49d6df15e2f59825521aa8f84ee1f41971ab2ddcd8def8eadad82049ff74627c"
+        },
+        "scores": {
+          "direct": {
+            "broken": 0,
+            "items": 2240,
+            "recovered": 0,
+            "strict": 0
+          },
+          "sham": {
+            "broken": 1376,
+            "items": 864,
+            "recovered": 0,
+            "strict": 0
+          },
+          "swap": {
+            "broken": 0,
+            "items": 2304,
+            "recovered": 64,
+            "strict": 16
+          }
+        }
+      },
+      "frozen": {
+        "eval_sha256": {
+          "773.frozen.0.json": "435c43b67d55106b5596ddd29982aa6aba116f20e2d7c1b874a81d1b9ae021a1",
+          "773.frozen.1.json": "dff275b645ec2072fbd398326556c11eaf49e43a63a781c265c2edfabfc2bc43",
+          "773.frozen.2.json": "a6380e961f272ded8f3ccdaff7629bfe1d881e13b13c76ac7d1c29f138fa19d4",
+          "773.frozen.3.json": "01ac7d3adc02556445d6c75269fe9087ecc516db1fa4cf0167dad75ecc09f189"
+        },
+        "scores": {
+          "direct": {
+            "broken": 0,
+            "items": 2304,
+            "recovered": 0,
+            "strict": 16
+          },
+          "sham": {
+            "broken": 1440,
+            "items": 864,
+            "recovered": 0,
+            "strict": 0
+          },
+          "swap": {
+            "broken": 0,
+            "items": 2304,
+            "recovered": 0,
+            "strict": 16
+          }
+        }
+      }
+    }
+  },
+  "scope": "Exploratory no-update right-route intervention on the previously analyzed development worlds.",
+  "sources": {
+    "adaptation": "3fd101a44bd461f3cb13f23bfb048922ce6bf03c9ecb9288d443e85220bd0b8b",
+    "panels": {
+      "panel.0.json": "3794b1643ee11483da46f34160dd736e45f742018cbef6556bb2f39647698db8",
+      "panel.1.json": "729054fa33acc8e4cf37a7e0e60f19449c06caf26e9456c1b2b3da8fb4808a12",
+      "panel.2.json": "cbca318061c799d356e527ca88b39a9856ab0ce13ae6705ccbc97253936814e8",
+      "panel.3.json": "923d7ceeda6369ae4b496c2ac0d3956b015ab1c16d73bb9d6ca25cedaeb04386"
+    },
+    "parent": "38c5d7f21807dfc2874d6367fdc85b477752b77011fd0bd11cde3679f7bcf35d"
+  }
+}

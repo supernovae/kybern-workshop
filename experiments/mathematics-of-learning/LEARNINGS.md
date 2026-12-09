@@ -134,6 +134,13 @@ Use this index for conclusions that change a decision. Keep detailed measurement
   set, so greedy decoding alone cannot account for the gap.
   [MOL-02](mol-02/reciprocal-query-coverage/README.md#can-the-novel-answer-beat-familiar-completions).
 
+- **An old answer can remain accessible through another route.**
+  In the [OR adaptation](../receipt-pointer-or-adaptation/README.md),
+  moving the same right-hand evidence into the A interface recovered
+  all 224 B errors at the two endpoints; changing only the command
+  recovered none. Test access before claiming the model erased or
+  preserved an internal representation.
+
 ## Learnability watchlist
 
 Measure the boundary for a specified task, representation, architecture and
