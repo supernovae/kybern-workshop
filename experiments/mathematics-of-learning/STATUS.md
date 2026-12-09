@@ -301,3 +301,5 @@ Model Lab #889. The retained carry endpoint reproduced all 320 item rows:
 scorer replay, not a new model qualification and not the tens-only gate.
 The next candidate is an independently variable carry interface with a
 verified lower-digit invariant. Do not reopen prior cue or grouping runs.
+
+The [stratified coherence audit](methodology/structural-coherence/README.md) re-scored all 32 carry development receipts. Both cue and sham showed clustering of correct answers after the source carry-stratum adjustment; there was no informative nonzero save matched on exposure, individual accuracy, and lower-digit qualification. Keep coherence descriptive and do not reopen the training contrast.

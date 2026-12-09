@@ -123,3 +123,5 @@ the decision. A factorial interaction is a difference of differences, not
 proof of synergy on a different scale. Log prospective predictions and their
 errors separately from post-hoc explanations. If the ordinary measure wins
 or the new measurement cannot distinguish its controls, preserve that result.
+
+[Structural coherence calibration](structural-coherence/README.md) shows why joint correctness must keep pooled difficulty, intended effects, invariants, and composition separate.
