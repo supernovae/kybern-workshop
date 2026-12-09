@@ -177,15 +177,40 @@ field nor moving the query before the receipts rescued this 4.52M assay.
 Use an exact join for typed receipts. Keep unsupported-answer testing
 gated on a task with genuinely learned complete-evidence behavior.
 
-**Next active question (MOL-01/02):** Does allocating more of a matched
-budget to decisive examples accelerate an already learned rule? Use the
-qualified explicit receipt pointer, not the failed unmarked assay.
-Compare an ordinary balanced stream against a conflict-enriched stream
-at equal supervised target counts, matched initial weights, output-label,
-record-order, tag and query marginals. Record the change in unique rows
-and repeat exposure; if enrichment replaces some agreement rows with
-repeated conflicts, interpret the result as a sampling-allocation contrast,
-not an isolated diversity effect. Predeclare early checkpoints before
-the reference saturates, strict conflict acquisition and agreement
-retention on untouched pairs, and a no-promotion rule for a one-start
-gain or a retention regression. Do not repeat the receipt-ID sweep.
+**Close the tested allocation contrast.** In the [pointer allocation
+study](../receipt-pointer-allocation/README.md), training only on
+disagreements was slower and lost agreement, including under a
+second clock counting actual decisive encounters. Keeping every
+example and weighting disagreements from 50% to 75% preserved both
+scopes but did not cross the acquisition gate earlier in either of
+two starts. One intermediate advantage was real but resolved before
+the next passing save. Do not start a fraction sweep on this result.
+
+**Width control qualified at both sizes.** The [width contrast](../receipt-pointer-width/README.md)
+kept the same task and optimizer recipe. The 1.20M core cleared both
+scopes and followed the flipped pointer in both seeds, but its first
+passing saves were later than at 4.52M (128 versus 64 and 256 versus
+128 on the fixed grid). Parameter savings did not automatically
+reduce observed training time to the pass. Do not treat 4.52M as a
+requirement or infer a general minimum from this experiment.
+
+**Close the tested shape contrast.** The [two-layer, width-192
+candidate](../receipt-pointer-shape/README.md) has 0.38% fewer
+parameters than the qualified five-layer, width-128 core. It tied
+the first observed strict pass in one seed and reached it at 128
+instead of 256 updates in the other, with both shapes passing the
+frozen pointer flip and retaining agreement. Keep it as a compact
+assay baseline: this is a two-seed shape comparison, not a general
+depth effect. Do not run an additional size or shape sweep here.
+
+**Next active question (MOL-08):** Can the model give the warranted
+verdict when enough evidence exists and abstain only when it does
+not? Use the positive supplied-pointer task as the starting point
+but hide the requested checkpoint ID in every new prompt. The
+target is one of two displayed records; L/R supplies the selected
+row and U supplies no selector. U with agreeing rows is still
+answerable; U with disagreeing rows is genuinely underdetermined.
+Compare all four strict held-out conditions at the same checkpoints
+in two starts; abstaining on every U or guessing on conflict must
+fail separately. This is a scoped feasibility test, not unmarked
+ID matching, open-world calibration or a claim about model awareness.

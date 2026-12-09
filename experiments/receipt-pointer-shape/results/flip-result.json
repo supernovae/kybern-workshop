@@ -1,0 +1,39 @@
+{
+  "cells": {
+    "619": {
+      "candidate_joint_strict": {
+        "agree": 64,
+        "opposite": 64
+      },
+      "eval_sha256": {
+        "seed-619/flip-0.eval.json": "04720f0ef07712e783aee76ac1859c480fec9195940dfe5a991164eaa36f4606",
+        "seed-619/flip-1.eval.json": "136e6dd3032646083f5a9974067e400b89019b45e957c278a5b8022e68156897",
+        "seed-619/flip-2.eval.json": "63e23560e8e1f2253963bab0e294128887ff27b20132efb835d6d90401f8972a",
+        "seed-619/flip-3.eval.json": "841d75fcd09b4909478df7ce06537ba0d963795cb8238d4995afd5e6a85f2618"
+      },
+      "reference_joint_strict": {
+        "agree": 64,
+        "opposite": 64
+      }
+    },
+    "773": {
+      "candidate_joint_strict": {
+        "agree": 64,
+        "opposite": 64
+      },
+      "eval_sha256": {
+        "seed-773/flip-0.eval.json": "7bc79308063a88f175a779f84231ff996c5659888ef82eaa07b12836c1e8b772",
+        "seed-773/flip-1.eval.json": "beac2d5c8c99c253c0fe40d79bdc3c8ea65079d8e808f659661140d232689154",
+        "seed-773/flip-2.eval.json": "46b62e64e8fbb0f8dd19d522a4ca27f5da2222d587c7ca970854f50999f207c9",
+        "seed-773/flip-3.eval.json": "15f325bf856041340e21aea9ffe556faa3de4a455d14751cdc7a86f3a8da5def"
+      },
+      "reference_joint_strict": {
+        "agree": 64,
+        "opposite": 64
+      }
+    }
+  },
+  "posthoc": true,
+  "reference_flip_result_sha256": "18af6e1d28ac948e820b3fbca21d0fd8ddbec53d258f0057d55e057ae253e92d",
+  "schema_version": 1
+}

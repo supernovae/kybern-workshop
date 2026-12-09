@@ -1,0 +1,418 @@
+{
+  "arms": {
+    "enriched": {
+      "0": {
+        "applied_rows": 0,
+        "applied_targets": 0,
+        "checkpoint_sha256": "d717e422f4c9282e9f06a46fef00b969636f8a3f000481828b94e30ac87ebece",
+        "conflict_rows": 0,
+        "cursor": [
+          0,
+          0
+        ],
+        "distinct_conflict_prompts": 0,
+        "distinct_conflict_worlds": 0
+      },
+      "32": {
+        "applied_rows": 1024,
+        "applied_targets": 3072,
+        "checkpoint_sha256": "7d187cb1818a530cb8eab19f46ec5ad8c523ca1a3dd3f94ed2c7e1e0717a4d3d",
+        "conflict_rows": 1024,
+        "cursor": [
+          0,
+          1024
+        ],
+        "distinct_conflict_prompts": 957,
+        "distinct_conflict_worlds": 128
+      },
+      "64": {
+        "applied_rows": 2048,
+        "applied_targets": 6144,
+        "checkpoint_sha256": "7bddeabffbad4c69f9ba64445ecd2cb01f1087d4dab356c670417d1518f0bc74",
+        "conflict_rows": 2048,
+        "cursor": [
+          0,
+          2048
+        ],
+        "distinct_conflict_prompts": 1784,
+        "distinct_conflict_worlds": 128
+      },
+      "96": {
+        "applied_rows": 3072,
+        "applied_targets": 9216,
+        "checkpoint_sha256": "aa009c0d2d2a2a3c2ab5efafc4bba705f2aa86315d604eab34f3ba0f607d2dfa",
+        "conflict_rows": 3072,
+        "cursor": [
+          0,
+          3072
+        ],
+        "distinct_conflict_prompts": 2482,
+        "distinct_conflict_worlds": 128
+      },
+      "128": {
+        "applied_rows": 4096,
+        "applied_targets": 12288,
+        "checkpoint_sha256": "cb513577dd117ad850d87fffb7425e88352e08072ce10a782e182cc3011110cc",
+        "conflict_rows": 4096,
+        "cursor": [
+          0,
+          4096
+        ],
+        "distinct_conflict_prompts": 3067,
+        "distinct_conflict_worlds": 128
+      },
+      "160": {
+        "applied_rows": 5120,
+        "applied_targets": 15360,
+        "checkpoint_sha256": "5c2c84d749b9561aef04ce01f530dd3ade33527633129bda20c05ef3ee602495",
+        "conflict_rows": 5120,
+        "cursor": [
+          0,
+          5120
+        ],
+        "distinct_conflict_prompts": 3508,
+        "distinct_conflict_worlds": 128
+      },
+      "192": {
+        "applied_rows": 6144,
+        "applied_targets": 18432,
+        "checkpoint_sha256": "f70698401be4e38570e3e05473adf06fc79205f47d42cbb8ea471eaca5d25716",
+        "conflict_rows": 6144,
+        "cursor": [
+          0,
+          6144
+        ],
+        "distinct_conflict_prompts": 3830,
+        "distinct_conflict_worlds": 128
+      },
+      "224": {
+        "applied_rows": 7168,
+        "applied_targets": 21504,
+        "checkpoint_sha256": "753bfcd055e7fbe47be5e6c18eef1a5626bf27dfdf6d8a760a5e2cfd131b7ad6",
+        "conflict_rows": 7168,
+        "cursor": [
+          0,
+          7168
+        ],
+        "distinct_conflict_prompts": 4033,
+        "distinct_conflict_worlds": 128
+      },
+      "256": {
+        "applied_rows": 8192,
+        "applied_targets": 24576,
+        "checkpoint_sha256": "8aa7e4a25ccbdb2f784a93cf330b9a7d0687410e547dfc5acf9e7f3a2a689c00",
+        "conflict_rows": 8192,
+        "cursor": [
+          0,
+          8192
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "288": {
+        "applied_rows": 9216,
+        "applied_targets": 27648,
+        "checkpoint_sha256": "46ff762efe5e8998cd56f972871e8f02883e31d43b9c57f6cf085eae8e9e12cb",
+        "conflict_rows": 9216,
+        "cursor": [
+          1,
+          1024
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "320": {
+        "applied_rows": 10240,
+        "applied_targets": 30720,
+        "checkpoint_sha256": "5d2c0e78913244c63106a47a253c377fbee14c084b743c2df7cb731fbd2f814e",
+        "conflict_rows": 10240,
+        "cursor": [
+          1,
+          2048
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "352": {
+        "applied_rows": 11264,
+        "applied_targets": 33792,
+        "checkpoint_sha256": "775c4f09974b3cd9d5799552fb32314c2fd7a24e34e0b267a93619cf45c4287f",
+        "conflict_rows": 11264,
+        "cursor": [
+          1,
+          3072
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "384": {
+        "applied_rows": 12288,
+        "applied_targets": 36864,
+        "checkpoint_sha256": "3c6ac1def1717beaf845915e31d60d5a01a6d4ac9a3c0a6b9f21372779ac994e",
+        "conflict_rows": 12288,
+        "cursor": [
+          1,
+          4096
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "416": {
+        "applied_rows": 13312,
+        "applied_targets": 39936,
+        "checkpoint_sha256": "a831f52ec84face6ffd054c9442b38e68c5cbfcb16e51ce90e10df2d8ede6d73",
+        "conflict_rows": 13312,
+        "cursor": [
+          1,
+          5120
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "448": {
+        "applied_rows": 14336,
+        "applied_targets": 43008,
+        "checkpoint_sha256": "e2cc6c2bcdd4642c6a8ad89289e3bdb3e07b72748fd04028808d858caaebe60d",
+        "conflict_rows": 14336,
+        "cursor": [
+          1,
+          6144
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "480": {
+        "applied_rows": 15360,
+        "applied_targets": 46080,
+        "checkpoint_sha256": "5d900515658284a0bb3be43ef9d7073d7a4fed23528b3138b2ef0f2b334fbd6a",
+        "conflict_rows": 15360,
+        "cursor": [
+          1,
+          7168
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "512": {
+        "applied_rows": 16384,
+        "applied_targets": 49152,
+        "checkpoint_sha256": "3ed9645f6899b289515ed9723c79c6778088cf94fb9687a24df105f3f4445a77",
+        "conflict_rows": 16384,
+        "cursor": [
+          1,
+          8192
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      }
+    },
+    "ordinary": {
+      "0": {
+        "applied_rows": 0,
+        "applied_targets": 0,
+        "checkpoint_sha256": "50107c1fe5256cf2d3eb02365a9b1bdb355369056cf664d2a8a2b8d5214ec831",
+        "conflict_rows": 0,
+        "cursor": [
+          0,
+          0
+        ],
+        "distinct_conflict_prompts": 0,
+        "distinct_conflict_worlds": 0
+      },
+      "32": {
+        "applied_rows": 1024,
+        "applied_targets": 3072,
+        "checkpoint_sha256": "9bc36de396cff7543ca6cb0be09b63fef86fd9c09136ff43f0e062d0bd173514",
+        "conflict_rows": 523,
+        "cursor": [
+          0,
+          1024
+        ],
+        "distinct_conflict_prompts": 523,
+        "distinct_conflict_worlds": 126
+      },
+      "64": {
+        "applied_rows": 2048,
+        "applied_targets": 6144,
+        "checkpoint_sha256": "20ff3430b237eb83136eedef7d041d6f77b4d18a9b9bbb923be4eb52871ad4b1",
+        "conflict_rows": 1050,
+        "cursor": [
+          0,
+          2048
+        ],
+        "distinct_conflict_prompts": 1050,
+        "distinct_conflict_worlds": 128
+      },
+      "96": {
+        "applied_rows": 3072,
+        "applied_targets": 9216,
+        "checkpoint_sha256": "7436260e65592f5431532f9e3a047c928c570412456c23b0eaa31687100246e9",
+        "conflict_rows": 1572,
+        "cursor": [
+          0,
+          3072
+        ],
+        "distinct_conflict_prompts": 1572,
+        "distinct_conflict_worlds": 128
+      },
+      "128": {
+        "applied_rows": 4096,
+        "applied_targets": 12288,
+        "checkpoint_sha256": "33fda059820f910259ced4c5070df7f7f51b8bd17f062b1699edd42e3e24258e",
+        "conflict_rows": 2086,
+        "cursor": [
+          0,
+          4096
+        ],
+        "distinct_conflict_prompts": 2086,
+        "distinct_conflict_worlds": 128
+      },
+      "160": {
+        "applied_rows": 5120,
+        "applied_targets": 15360,
+        "checkpoint_sha256": "daf02f05ba5c8425917f9dd61a46ad2a9cc220c35a63e0af75faeb69adbea552",
+        "conflict_rows": 2584,
+        "cursor": [
+          0,
+          5120
+        ],
+        "distinct_conflict_prompts": 2584,
+        "distinct_conflict_worlds": 128
+      },
+      "192": {
+        "applied_rows": 6144,
+        "applied_targets": 18432,
+        "checkpoint_sha256": "ae412438a66cc349fad1e9fe0ee6cfdb9db073a46193c1d48f50b95a822d70df",
+        "conflict_rows": 3099,
+        "cursor": [
+          0,
+          6144
+        ],
+        "distinct_conflict_prompts": 3099,
+        "distinct_conflict_worlds": 128
+      },
+      "224": {
+        "applied_rows": 7168,
+        "applied_targets": 21504,
+        "checkpoint_sha256": "632ed97691da45f3718a7a34c9e7480d750015814909fed0b9f99567e42c870a",
+        "conflict_rows": 3604,
+        "cursor": [
+          0,
+          7168
+        ],
+        "distinct_conflict_prompts": 3604,
+        "distinct_conflict_worlds": 128
+      },
+      "256": {
+        "applied_rows": 8192,
+        "applied_targets": 24576,
+        "checkpoint_sha256": "0aebceccf13deefb3489de78575e1d5f28eddaf0c3ea9ce728ec49fea262aebc",
+        "conflict_rows": 4096,
+        "cursor": [
+          0,
+          8192
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "288": {
+        "applied_rows": 9216,
+        "applied_targets": 27648,
+        "checkpoint_sha256": "dd6794e1cf375a2fb31126b28b6bd1a05311ddc515b2b8dea3afd2e5c63c74e1",
+        "conflict_rows": 4625,
+        "cursor": [
+          1,
+          1024
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "320": {
+        "applied_rows": 10240,
+        "applied_targets": 30720,
+        "checkpoint_sha256": "b267065c39621441fad8d660dd7f72d01066312f470a1fce2a7ba19496f8bf04",
+        "conflict_rows": 5147,
+        "cursor": [
+          1,
+          2048
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "352": {
+        "applied_rows": 11264,
+        "applied_targets": 33792,
+        "checkpoint_sha256": "95df0ab95294ce1eab45963260613c02cf50a9f5b11eb6e7b2561a0181ae0b68",
+        "conflict_rows": 5642,
+        "cursor": [
+          1,
+          3072
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "384": {
+        "applied_rows": 12288,
+        "applied_targets": 36864,
+        "checkpoint_sha256": "773c891d8318a46dcee24158ae9af09940e92f68eee9c9acdd83c8ecaf41a371",
+        "conflict_rows": 6121,
+        "cursor": [
+          1,
+          4096
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "416": {
+        "applied_rows": 13312,
+        "applied_targets": 39936,
+        "checkpoint_sha256": "bdda2489bef1d2c97f7e49d6cd5569aba364e14fda0be9e794efea759ade03eb",
+        "conflict_rows": 6622,
+        "cursor": [
+          1,
+          5120
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "448": {
+        "applied_rows": 14336,
+        "applied_targets": 43008,
+        "checkpoint_sha256": "7d2f48de285205433c07a8d442db13dcec15b9d347565c1d096fcb70b3bd6b83",
+        "conflict_rows": 7183,
+        "cursor": [
+          1,
+          6144
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "480": {
+        "applied_rows": 15360,
+        "applied_targets": 46080,
+        "checkpoint_sha256": "c1082f2c7a8211e0260556f13467302ee9fac6ec285590b470da600a3a8f68e0",
+        "conflict_rows": 7704,
+        "cursor": [
+          1,
+          7168
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      },
+      "512": {
+        "applied_rows": 16384,
+        "applied_targets": 49152,
+        "checkpoint_sha256": "a996204acbd456339085714a113bda360042b273576e63644f9333ab7f5b9fd5",
+        "conflict_rows": 8192,
+        "cursor": [
+          1,
+          8192
+        ],
+        "distinct_conflict_prompts": 4096,
+        "distinct_conflict_worlds": 128
+      }
+    }
+  },
+  "native_loader": "klab.data.packing.epoch_order; applied checkpoint cursors and copied training data bound by native exposure protocol",
+  "schema_version": 1
+}

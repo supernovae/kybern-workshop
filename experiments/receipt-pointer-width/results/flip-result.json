@@ -1,0 +1,54 @@
+{
+  "cells": {
+    "619/narrow": {
+      "eval_sha256": {
+        "seed-619/flip-narrow/0.eval.json": "bec89e88adb03c11e287b572827a7f8eba78205e4e3fc0a50e21d170bf7e016e",
+        "seed-619/flip-narrow/1.eval.json": "6f2af67af280f4ca6f2924485070724ceac3c46dc2ab94f46f17c8bc5e28eb38",
+        "seed-619/flip-narrow/2.eval.json": "54a83a50b1f15cab7e6c8eb5991ab9e55b7f56fe8690e15b84530090a7e3266e",
+        "seed-619/flip-narrow/3.eval.json": "72abb3a1cc7603f9abf562ac5beb3192b931d44d90995c3018c50138c00ba53b"
+      },
+      "joint_strict": {
+        "agree": 64,
+        "opposite": 64
+      }
+    },
+    "619/wide": {
+      "eval_sha256": {
+        "seed-619/flip-wide/0.eval.json": "3832060351df2d7e356154fbc816f5ec7c93049d9f0ee5cd3bfad89ab2690cf4",
+        "seed-619/flip-wide/1.eval.json": "7e25a8b665e78c5d9c8ee60c22fe676fb21fb478fa93c6489f29bca370edb0da",
+        "seed-619/flip-wide/2.eval.json": "b3e4f65499e59dbe031f1a411cd8d52ee727092a0334b4dee4cc65877fdd4537",
+        "seed-619/flip-wide/3.eval.json": "4cc90582f82b36270fd2279127d3659e23c082862f77e9ca8fd7f93126e3c589"
+      },
+      "joint_strict": {
+        "agree": 64,
+        "opposite": 64
+      }
+    },
+    "773/narrow": {
+      "eval_sha256": {
+        "seed-773/flip-narrow/0.eval.json": "7dd7e85217a45421cc4a0bda6f321dd17ec8b105cacbab4767d80e7eebf57561",
+        "seed-773/flip-narrow/1.eval.json": "0086475ef935f093aaf1fa6511ddbf66b08e0d881d0917a81c3f5958497df1dc",
+        "seed-773/flip-narrow/2.eval.json": "ebef99a5f97dfc43998d8e8be7ec341164284efb2b79447ca672260eaa471b44",
+        "seed-773/flip-narrow/3.eval.json": "bfdcc5639202144007f0222bc9534eef8bac2fbbb29afef87e7a114bd1c6560c"
+      },
+      "joint_strict": {
+        "agree": 64,
+        "opposite": 64
+      }
+    },
+    "773/wide": {
+      "eval_sha256": {
+        "seed-773/flip-wide/0.eval.json": "c19d185a0a315e6b95c03a19e257fd85141ee455619a690c2f9b911d17ebb618",
+        "seed-773/flip-wide/1.eval.json": "72a3fbb57c747f0ca7e4ba628a8e8f0cfc9ef51a6d9cf18de5a3c6245bf957bc",
+        "seed-773/flip-wide/2.eval.json": "e7a8fd5cc606d8ea98f789317af29ca199015835ea50e1bef8bcc6d03a85a4d6",
+        "seed-773/flip-wide/3.eval.json": "e5e1bb1222503407eab1daedd6829d9b3b0ce3c253c0eab25efa09cf2c3bd647"
+      },
+      "joint_strict": {
+        "agree": 64,
+        "opposite": 64
+      }
+    }
+  },
+  "posthoc": true,
+  "schema_version": 1
+}
