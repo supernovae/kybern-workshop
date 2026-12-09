@@ -1,6 +1,6 @@
 # When a repeat changes the answer
 
-[Workshop catalog](../README.md) · [Replay](REPRODUCE.md) · [Qualification rule](gates.json) · [Baseline results](results/baseline.json) · [Late diagnostic](results/late.json)
+[Workshop catalog](../README.md) · [Replay](REPRODUCE.md) · [Qualification rule](gates.json) · [Baseline results](results/baseline.json) · [Late diagnostic](results/late.json) · [Verdict-order audit](VERDICT-ORDER.md)
 
 Does revisiting the same situation with a different correct answer teach
 an evidence-selection rule sooner than revisiting it with a harmless
@@ -68,3 +68,13 @@ threshold or of an effect of answer-changing revisits.
 examples were scored. Use genuinely different evidence to qualify a
 baseline before investing in a treatment comparison. Preserve the eight-update
 checkpoints: scoring a sparse grid hid the partial state.
+
+## What the strict score did not test
+
+The [frozen verdict-order audit](VERDICT-ORDER.md) adds the missing
+agreement cases. At update 216, seed 853 got 64/64 conflicting worlds,
+but 0/512 single-edit agreement items: it returned the opposite of
+the common visible verdict on every item. Seed 857's 30 endpoint passes
+were all in one of the two verdict orders. Future selection comparisons
+should require both orders and agreement before interpreting a strict
+score as a general rule. This does not change the original gate.
