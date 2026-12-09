@@ -159,15 +159,21 @@ field nor moving the query before the receipts rescued this 4.52M assay.
 Use an exact join for typed receipts. Keep unsupported-answer testing
 gated on a task with genuinely learned complete-evidence behavior.
 
-**Next active question (MOL-01/02):** Does allocating more of a matched
-budget to decisive examples accelerate an already learned rule? Use the
-qualified explicit receipt pointer, not the failed unmarked assay.
-Compare an ordinary balanced stream against a conflict-enriched stream
-at equal supervised target counts, matched initial weights, output-label,
-record-order, tag and query marginals. Record the change in unique rows
-and repeat exposure; if enrichment replaces some agreement rows with
-repeated conflicts, interpret the result as a sampling-allocation contrast,
-not an isolated diversity effect. Predeclare early checkpoints before
-the reference saturates, strict conflict acquisition and agreement
-retention on untouched pairs, and a no-promotion rule for a one-start
-gain or a retention regression. Do not repeat the receipt-ID sweep.
+**Close the tested allocation contrast.** In the [pointer allocation
+study](../receipt-pointer-allocation/README.md), training only on
+disagreements was slower and lost agreement, including under a
+second clock counting actual decisive encounters. Keeping every
+example and weighting disagreements from 50% to 75% preserved both
+scopes but did not cross the acquisition gate earlier in either of
+two starts. One intermediate advantage was real but resolved before
+the next passing save. Do not start a fraction sweep on this result.
+
+**Next active question (MOL-04):** Is the qualified pointer assay
+already learnable at materially lower width? Reuse the 50% support-
+preserving data, replay panel and two observed 4.52M controls. At the
+same target budget, compare 128 versus 256 hidden channels with five
+layers, eight heads and a fixed FFN expansion ratio. This necessarily
+changes per-head dimensions and parameter count; report acquisition,
+agreement retention and scope separately. It is one width-policy
+contrast, not a universal size threshold or permission for a size
+sweep.

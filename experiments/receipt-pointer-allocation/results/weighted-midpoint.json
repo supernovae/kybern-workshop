@@ -1,0 +1,45 @@
+{
+  "arms": {
+    "ordinary": {
+      "checkpoint_sha256": "76bcbcb41021cb0d5d7e3dca0307bd771512e92060b64cc9ea1eafefef1cd5cc",
+      "counts": {
+        "agree": {
+          "right": 2048,
+          "strict": 64
+        },
+        "opposite": {
+          "right": 2048,
+          "strict": 64
+        }
+      },
+      "native_eval_sha256": {
+        "seed-773/ordinary/96.0.eval.json": "787160c773ce7cf133ab366ed6e104a73a270e450492588a06232522070c7137",
+        "seed-773/ordinary/96.1.eval.json": "aac5386afb0c51747cf486c4fffd10277eb39e0a552b0cd3f7393e32aac8e484",
+        "seed-773/ordinary/96.2.eval.json": "1596df8be6e5c761486e7660bf9c8ade7f40775fcd98d0b7f624f8da7d682158",
+        "seed-773/ordinary/96.3.eval.json": "120a38598daa145d1adf85b7eb36c3c496fa59787612a204e042e90e13238e24"
+      }
+    },
+    "weighted": {
+      "checkpoint_sha256": "b3ce6ddae5773b59a85850348d882c5f21e73be1230489fd5c95004a56f37c74",
+      "counts": {
+        "agree": {
+          "right": 2048,
+          "strict": 64
+        },
+        "opposite": {
+          "right": 2048,
+          "strict": 64
+        }
+      },
+      "native_eval_sha256": {
+        "seed-773/weighted/96.0.eval.json": "34da3f0d12e911bbc089aa395f47a577545ae2bbd04a6e5f45b92b444cf060e2",
+        "seed-773/weighted/96.1.eval.json": "512bfe95f9d71bc533d86ec53f049baf67346706ffb20c668033977b8052d3ac",
+        "seed-773/weighted/96.2.eval.json": "222f43754236d8fd700193173c9de8522329a7854c50be909597618aa472792d",
+        "seed-773/weighted/96.3.eval.json": "86c1490dfd1b78d4573e69823d1c4bf65b1323e44f03ffa177fab3651c7d2a1a"
+      }
+    }
+  },
+  "posthoc": true,
+  "reason": "Both seed-773 arms first passed at 128 on the frozen grid; the weighted arm was stronger at step 64. The retained step 96 can narrow, not replace, that predeclared result.",
+  "schema_version": 1
+}
