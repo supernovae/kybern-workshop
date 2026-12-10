@@ -1,14 +1,16 @@
 # Current research status
 
-## Current decision: qualify the ordinary sparse-canary screen
+## Current decision: hold the sparse-canary cue contrast
 
 The [native sparse-canary qualification](../sparse-canary-qualification/README.md)
 applies the [merged design](methodology/learning-spillover/SPARSE-CANARY.md).
 The packed cue arms differ only at the declared A slot; both untagged
-canaries contribute 1% of supervised targets. The only run in this draft
-is the ordinary/sham baseline, with fixed early checkpoints and no
-confirmation readout. An informative-cue comparison needs a usable
-acquisition window on both canaries.
+canaries contribute 1% of supervised targets. In the ordinary/sham run,
+related lookup never met its group gate (peak 71/120, endpoint 23/120).
+Independent copy first passed at the earliest nonzero read, dipped, and
+recovered. Do not launch the cue arms or read confirmation here. A new
+run needs a question that directly addresses the measured acquisition
+failure, not another repetition of the same mixed stream.
 
 ## Prior decisions: separate partial selection from reliable binding
 

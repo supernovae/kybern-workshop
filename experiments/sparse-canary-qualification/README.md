@@ -2,7 +2,7 @@
 
 [Workshop catalog](../README.md) · [Design](../mathematics-of-learning/methodology/learning-spillover/SPARSE-CANARY.md) · [Native replay](REPRODUCE.md)
 
-**Draft: ordinary qualification.** The sparse-canary hypothesis requires
+**Completed ordinary qualification: the gate was not met.** The sparse-canary hypothesis requires
 a measurable acquisition interval in both the untagged two-hop lookup
 and the separate literal copy task. A successful source oracle does not
 establish that a model learns either one at sparse exposure.
@@ -14,7 +14,7 @@ rows, batch size 32, AdamW, BF16 XPU and the pinned 1,024-token tokenizer.
 This first ordinary screen uses seed 619 on one Arc Pro B70. Fix 2,000
 updates, 192,000 supervised targets, and the checkpoint grid
 0, 32, 64, 128, 256, 512, 768, 1,024, 1,536, 1,952, 1,984, 2,000.
-No adaptive choice after seeing results.
+No adaptive choice was made after seeing results.
 
 | Part | Packed rows | Supervised targets |
 | --- | ---: | ---: |
@@ -52,3 +52,54 @@ seed authorizes a treatment conclusion. If a canary never qualifies or
 is already at ceiling at the first nonzero save, record which capability
 and interval are unmeasurable before designing another comparison. No
 informative-cue arm will be started merely because the baseline finishes.
+
+## Result: the ordinary arm did not qualify
+
+Seed 619 completed all 2,000 updates on one B70 and all 12 verified
+checkpoints were scored with native exact CPU evaluation. The trainer
+process took 57 seconds including startup; scoring and receipt checks
+took another 17 seconds. [Machine-readable readout](result.json), including
+checkpoint and answer-receipt SHA-256 identities.
+
+| Update | Related complete groups | Related exact items | Independent complete groups |
+| ---: | ---: | ---: | ---: |
+| 0 | 0/120 | 0/720 | 0/30 |
+| 32 | 0/120 | 363/720 | 28/30 |
+| 64 | 0/120 | 307/720 | 30/30 |
+| 128 | 15/120 | 414/720 | 30/30 |
+| 256 | 6/120 | 381/720 | 0/30 |
+| 512 | 0/120 | 361/720 | 30/30 |
+| 768 | 0/120 | 502/720 | 30/30 |
+| 1,024 | 42/120 | 519/720 | 30/30 |
+| 1,536 | 71/120 | 645/720 | 30/30 |
+| 1,952 | 4/120 | 594/720 | 30/30 |
+| 1,984 | 24/120 | 615/720 | 30/30 |
+| 2,000 | 23/120 | 613/720 | 30/30 |
+
+Independent copy cleared the bar at updates 32 and 64, before any
+nonzero below-gate observation, dipped to 0/30 at 256 (all 60 `fail`
+answers were out of the accepted format), then recovered. That first pass
+is interval-censored, not a measured stable rate. Related lookup peaked at
+71/120 whole groups at update 1,536, below the required 108/120, and
+finished 23/120 even though 613/720 items were exact. The broad item average
+does not qualify the composed task.
+
+On the endpoint's 69 correctly answered base worlds, changing **which
+first receipt applies** gave the correct changed answer in only **24/69**.
+Editing its selected value, editing the selected final value, and editing
+the unselected final value each preserved or changed the answer correctly
+in 69/69; editing the unselected first value passed 68/69. Those are
+paired behavioral readouts on a selected subset, not proof of an internal
+algorithm or independent repeats. On all 120 base worlds the query-flip
+pair passed 24/120. The related readout does not reduce to a failed final
+format check, but it still does not establish why routing is unstable.
+
+**Decision:** close this 1.20M, 1%-per-canary ordinary qualification cell.
+Do not launch either informative arm, consume the confirmation panel, or
+claim an effect (or lack of effect) from the unrun contrasts. If the
+hypothesis is selected again, first qualify ordinary two-hop lookup with
+the *same* panel contract and one predeclared, more frequent route
+exposure or a qualified source regime. That would answer whether this
+task can be acquired reliably, not rescue the original 1% comparison.
+Set a finer early read on literal copy only if a usable related assay
+makes the comparison valuable.
