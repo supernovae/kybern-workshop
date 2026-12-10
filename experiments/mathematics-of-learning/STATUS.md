@@ -1,14 +1,16 @@
 # Current research status
 
-## Current decision: confirm the ordinary two-hop exposure result
+## Current decision: can a late cooldown retain ordinary two-hop lookup?
 
 The [1% ordinary baseline](../sparse-canary-qualification/README.md)
-missed the two-hop gate. With unchanged total targets, the
-[8% replay](../sparse-canary-qualification/DENSITY.md) passed the related
-gate at seed 619; the independent copy interval is unresolved and its
-scores briefly regressed. Replicate 1% and 8% on one new matched start
-using earlier fixed saves. No informative arms or confirmation scoring
-before both canaries have a measurable interval and retain competence.
+missed the two-hop gate. At fixed total targets,
+[8% ordinary exposure](../sparse-canary-qualification/DENSITY.md)
+reached 120/120 by update 768 on both matched starts without adding
+distinct lookup examples. Only one retained qualification at cutoff;
+the other fell to 106/120, with real wrong verdicts in late scoring.
+Hold both cue arms and the confirmation panel. Test one predeclared
+native cooldown at identical exposures and verified prefix weights.
+Do not infer a mechanism for the flat-LR regression.
 
 ## Prior decisions: separate partial selection from reliable binding
 

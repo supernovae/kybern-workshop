@@ -140,3 +140,106 @@ The native `packed.json` (SHA-256
 was rebuilt byte-for-byte using `prepare` in a separate scratch
 directory. Native GPU trajectory hashes are not assumed portable
 across backend, runtime, or accelerator changes.
+
+## Replay seed 631 with earlier saves
+
+Set `DENSE` to the completed 8% work directory from the previous section.
+Both `BASELINE` and `DENSE` must use the documented portable launch script.
+From a new empty directory, run the two arms sequentially on one verified
+idle B70. This reuses both prepared packs without reordering either pack.
+The early 8, 16 and 24 reads are additive and use the same cadence in both
+arms.
+
+~~~sh
+export BASELINE DENSE CPU_PY XPU_PY PROFILE
+cat > replicate.sh <<'SH'
+set -euo pipefail
+trap 'r=$?; printf "%s\n" "$r" > EXIT; date -u +%FT%TZ > END' EXIT
+D=$(pwd)
+P=${CPU_PY:?Set the Model Lab CPU interpreter}
+for dose in r01 r08; do
+  b=$1
+  if [ "$dose" = r08 ]; then b=$2; fi
+  (
+    mkdir -p "$D/$dose/sham"
+    cd "$D/$dose"
+    cp "$b"/{source.json,development.json,model-lab.sha,PACKED} .
+    ln -s "$b/pinned" pinned
+    export PYTHONPATH="$PWD/pinned/src"
+    "$P" -m klab config derive "$b/sham/run.yaml" --set 'seed=631' --set 'checkpoint.every_steps=8' \
+      --set "logging.root_dir=\"$PWD/sham/runs\"" --output "$PWD/sham/run.yaml"
+    # Reuse the exact existing packs; this changes seed and save cadence, not recipe.
+    "$P" -m klab config validate sham/run.yaml --kind run
+    old_id=$(basename "$(find "$b/sham/runs" -mindepth 1 -maxdepth 1 -type d -name 'mol-*' | head -n 1)")
+    test -n "$old_id"
+    new_id="mol-canary-density-$dose-631-b70"
+    sed -e "s/$old_id/$new_id/g" -e 's/0 32 64/0 8 16 24 32 64/' "$b/launch.sh" > launch.sh
+    sed -e "s/$old_id/$new_id/g" -e 's/(0,32,64,/(0,8,16,24,32,64,/' \
+        -e 's/qualified=all(s is not None and s>32 for s in firsts.values()) and/qualified=all(firsts[c] is not None and any(0 < j < firsts[c] and readout[j][c][0] < bar for j in steps) for c,bar in (("related",108),("independent",27))) and/' "$b/collect.py" > collect.py
+    bash launch.sh
+  ) > "$D/$dose.log" 2>&1
+done
+SH
+bash replicate.sh "$(realpath "$BASELINE")" "$(realpath "$DENSE")"
+~~~
+
+Compare the initial `weights-00001.safetensors` files at step 0. The
+same-seed pair must agree but different seeds need not. Replay the late
+diagnostic in the `r08` arm by verifying checkpoint steps 1960, 1968,
+1976 and 1992 and running the exact same `klab eval` command as in
+`launch.sh` on each. Group membership and slot order are declared in
+`development.json`; no new test examples are used. These extra
+checkpoints are diagnostic only, not substitutions for the fixed cutoff.
+
+## Replay the one late cooldown
+
+From a new scratch directory set `FLAT_631` to the seed-631 8% directory
+(previous section, `r08`) and `FLAT_619` to the original 8% work
+directory. Reuse their documented native launch scripts. Run:
+
+~~~sh
+export FLAT_631 FLAT_619 CPU_PY XPU_PY PROFILE
+cat > cooldown.sh <<'SH'
+set -euo pipefail
+ROOT=$(pwd)
+trap 'r=$?; printf "%s\n" "$r" > EXIT; date -u +%FT%TZ > END' EXIT
+P=${CPU_PY:?Set the CPU interpreter}
+export CPU_PY
+for seed in 631 619; do
+  old=$1
+  if [ "$seed" = 619 ]; then old=$2; fi
+  (
+    mkdir -p "$ROOT/$seed/sham"
+    cd "$ROOT/$seed"
+    cp "$old"/{source.json,development.json,model-lab.sha,PACKED} .
+    ln -s "$old/pinned" pinned
+    export PYTHONPATH="$PWD/pinned/src" KLAB_WORK_DIR="$PWD/sham/lab"
+    "$P" -m klab config derive "$old/sham/run.yaml" --set 'checkpoint.every_steps=8' \
+     --set 'training.stable_steps=1520' --set 'optimizer.lr_schedule="wsd"' \
+     --set 'optimizer.wsd_decay_steps=464' --set 'optimizer.floor=0.0001' \
+     --set "logging.root_dir=\"$PWD/sham/runs\"" --output "$PWD/sham/run.yaml"
+    "$P" -m klab config validate sham/run.yaml --kind run
+    oldid="mol-canary-density-r08-$seed-b70"
+    newid="mol-canary-density-wsd-$seed-b70"
+    sed -e "s/$oldid/$newid/g" -e 's/0 32 64/0 8 16 24 32 64/' \
+        -e 's/1952 1984 2000/1952 1960 1968 1976 1984 1992 2000/' "$old/launch.sh" > launch.sh
+    sed -e "s/$oldid/$newid/g" -e 's/"seeds":\[619\]/"seeds":['"$seed"']/' \
+        -e 's/(0,32,64,/(0,8,16,24,32,64,/' -e 's/1952,1984,2000/1952,1960,1968,1976,1984,1992,2000/' \
+        -e 's/qualified=all(s is not None and s>32 for s in firsts.values()) and/qualified=all(firsts[c] is not None and any(0 < j < firsts[c] and readout[j][c][0] < bar for j in steps) for c,bar in (("related",108),("independent",27))) and/' "$old/collect.py" > collect.py
+    bash launch.sh
+    for step in 00000000 00001536; do
+      p=("$old/sham/runs/$oldid/checkpoints/step_${step}"_gen_*/weights-00001.safetensors)
+      n=("$PWD/sham/runs/$newid/checkpoints/step_${step}"_gen_*/weights-00001.safetensors)
+      test "${#p[@]}" -eq 1 && test "${#n[@]}" -eq 1
+      cmp "${p[0]}" "${n[0]}"
+      printf '%s ' "$step"
+      sha256sum "${n[0]}" | cut -d' ' -f1
+    done > prefix-weights.txt
+  ) > "$ROOT/$seed.log" 2>&1
+done
+SH
+bash cooldown.sh "$(realpath "$FLAT_631")" "$(realpath "$FLAT_619")"
+~~~
+
+Do not treat a run as a matched schedule contrast unless its prefix
+weight comparisons pass.

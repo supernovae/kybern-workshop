@@ -64,6 +64,58 @@ examples can help a small model acquire this rule on new pairs, but this
 single matched seed does not separate the effects of order, dose and
 reduced competing A exposure or establish a general learning law.
 
+## Matched seed 631: acquisition replicated, retention failed
+
+The same packed files were replayed at seed 631 with checkpoint cadence
+eight for both arms. Step-zero weight bytes matched within the seed
+(SHA-256 `75afca2440934d496928ef3d62fb981b982d245b7d492a7d69bfbe0e7ca45c7d`).
+The earlier reads disambiguate initial literal-copy acquisition.
+
+| Update | 1% R groups /120 | 8% R groups /120 | 1% I groups /30 | 8% I groups /30 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 | 0 |
+| 8 | 0 | 0 | 0 | 0 |
+| 16 | 3 | 0 | 0 | 0 |
+| 24 | 0 | 0 | 26 | 2 |
+| 32 | 1 | 0 | 0 | 0 |
+| 64 | 1 | 6 | 30 | 30 |
+| 128 | 7 | 0 | 30 | 30 |
+| 256 | 0 | 0 | 30 | 30 |
+| 512 | 0 | 85 | 30 | 30 |
+| 768 | 2 | 120 | 30 | 29 |
+| 1024 | 0 | 120 | 30 | 30 |
+| 1536 | 83 | 120 | 30 | 30 |
+| 1952 | 96 | 120 | 30 | 30 |
+| 1984 | 82 | 118 | 30 | 30 |
+| 2000 | 33 | 106 | 30 | 30 |
+
+The 8% model again cleared the related threshold at the 768 observation,
+with 85/120 at 512 and 120/120 at 768 and 1,024. The 1% comparator peaked
+at 96/120, finishing at 33/120. Copy under both arms was below threshold
+at 32 and above at 64 and 128. However, the 8% model finished at 106/120,
+two short of qualification. The extra saved CPU checks at 1,960, 1,968,
+1,976 and 1,992 reveal 120, 120, 54 and 111 exact groups, respectively.
+At the 1,976 dip all 124 misses were valid but wrong verdicts; both
+final-map edit slots remained perfect. The fixed endpoint stays fixed.
+
+[1% native readout](density-r01-seed631.json) ·
+[8% native readout](density-r08-seed631.json) ·
+[Diagnostic late scores](density-late-seed631.json)
+
+## Retention check: one equal-budget cooldown
+
+Test a late schedule change rather than another density or size sweep.
+Keep the existing 8% pack per seed, 2,000 updates, all 192,000 supervised
+targets and the same panel. Keep LR at 0.001 after the identical warmup
+through step 1,536, then apply native WSD square-root decay over 464
+updates to a 0.0001 floor. Require byte-identical initial and step-1,536
+weights against each flat control before attributing differences to
+the cooldown. Require at least 108/120 related groups on every scored
+late save (1,952 through 2,000 at stride 8), plus the existing sustained
+acquisition and independent-copy gates. Earlier reads for seed 619 are
+additive. This is a bounded stability test on known starts, not a fresh
+population claim or permission to tune multiple schedules.
+
 ## Reproduce
 
 Follow the portable [density replay](REPRODUCE-DENSITY.md), which
