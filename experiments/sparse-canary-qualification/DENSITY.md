@@ -14,7 +14,7 @@ an optimum.
 Replace 4,480 of 64,000 background A rows with seven additional copies of
 each of the 640 existing R rows. Swap 35 instances per answer in each
 1,000-row block, using spread-out positions and the fixed seed in
-[density.py](density.py). This adds **no distinct R examples**. Related
+[the replay recipe](REPRODUCE-DENSITY.md). This adds **no distinct R examples**. Related
 targets rise from 1,920 to 15,360; total targets remain 192,000, and all
 1,920 independent-copy targets stay in the exact same rows. The remaining
 rows, complete sequence of supervised output IDs and packed validation
@@ -66,16 +66,5 @@ reduced competing A exposure or establish a general learning law.
 
 ## Reproduce
 
-Rebuild the source, tokenizer and stock Model Lab from
-[the original recipe](REPRODUCE.md). Set `BASELINE` to the resulting
-scratch directory with the prepared data and the documented scripts.
-Keep `CPU_PY`, `XPU_PY` and `PROFILE` as specified there. Use a new
-empty scratch directory:
- 
-```bash
-export BASELINE CPU_PY XPU_PY PROFILE
-bash /path/to/kybern-workshop/experiments/sparse-canary-qualification/replay-density.sh
-```
-
-Pass `prepare` to run only the CPU array check without training.
-`packed.json` from that command is the native packed-data receipt.
+Follow the portable [density replay](REPRODUCE-DENSITY.md), which
+uses the same documented Model Lab runner and immutable pack receipts.
