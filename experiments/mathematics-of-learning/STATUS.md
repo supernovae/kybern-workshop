@@ -1,6 +1,16 @@
 # Current research status
 
-## Current decision: separate partial selection from reliable binding
+## Current decision: qualify the ordinary sparse-canary screen
+
+The [native sparse-canary qualification](../sparse-canary-qualification/README.md)
+applies the [merged design](methodology/learning-spillover/SPARSE-CANARY.md).
+The packed cue arms differ only at the declared A slot; both untagged
+canaries contribute 1% of supervised targets. The only run in this draft
+is the ordinary/sham baseline, with fixed early checkpoints and no
+confirmation readout. An informative-cue comparison needs a usable
+acquisition window on both canaries.
+
+## Prior decisions: separate partial selection from reliable binding
 
 The [native addition qualification](../arithmetic-addition-carry/README.md)
 reached 493/512 exact operand pairs in its strongest paired endpoint, but
