@@ -1,6 +1,18 @@
 # Current research status
 
-## Current decision: separate partial selection from reliable binding
+## Current decision: hold the sparse-canary cue contrast
+
+The [native sparse-canary qualification](../sparse-canary-qualification/README.md)
+applies the [merged design](methodology/learning-spillover/SPARSE-CANARY.md).
+The packed cue arms differ only at the declared A slot; both untagged
+canaries contribute 1% of supervised targets. In the ordinary/sham run,
+related lookup never met its group gate (peak 71/120, endpoint 23/120).
+Independent copy first passed at the earliest nonzero read, dipped, and
+recovered. Do not launch the cue arms or read confirmation here. A new
+run needs a question that directly addresses the measured acquisition
+failure, not another repetition of the same mixed stream.
+
+## Prior decisions: separate partial selection from reliable binding
 
 The [native addition qualification](../arithmetic-addition-carry/README.md)
 reached 493/512 exact operand pairs in its strongest paired endpoint, but
