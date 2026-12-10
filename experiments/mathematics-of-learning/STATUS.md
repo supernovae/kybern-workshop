@@ -3,7 +3,9 @@
 ## Current decision: close the tested privileged-cue recipe
 
 The [matched cue experiment](../sparse-canary-qualification/CUE.md)
-did not find accelerated unassisted two-hop lookup. Both dropout
+did not find accelerated unassisted lookup on held-out name pairs.
+Those pairs use already-seen logical inputs; this is not a test of
+extrapolation to new logical tuples. Both dropout
 starts reached the first threshold at the same saved update as
 sham (768); both permanent starts did so later (1,952).
 Permanent cue training also made both endpoints follow an invalid

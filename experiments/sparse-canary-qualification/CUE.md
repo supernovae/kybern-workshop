@@ -44,6 +44,17 @@ and preserves correctness when supplied; it is not an intervention that
 isolates an internal mechanism. No wrong cues were part of the treatment
 training. The sham cue is arbitrary, not a corrupted-cue treatment.
 
+## Scope of the transfer claim
+
+R holds out rendered name pairs, not canonical logical tuples. The
+[exact source audit](DENSITY.md#what-the-development-split-actually-holds-out)
+shows all 32 logical tuples were seen in training and a name-invariant
+table can pass 120/120. This leaves the cue-delay and wrong-cue
+findings intact, but does not distinguish computation of the composed
+operation from reuse of a fully seen truth table. If a later question
+needs logical extrapolation, preflight a split on canonical tuples
+including the intervention descendants, not only on token sequences.
+
 ## Unassisted development acquisition and retention
 
 Related R counts are complete groups (out of 120), not average items.

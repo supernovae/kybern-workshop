@@ -26,6 +26,56 @@ Model, optimizer schedule and development cases are unchanged. This is a
 mixture-exposure contrast, not a way of varying repetition independently
 of the background rows it replaces or of the batches they change.
 
+## What the development split actually holds out
+
+The 30 development name pairs are disjoint from the 20 training name
+pairs, and the generator checks for duplicate rendered prompts. But
+every training name pair contains all 32 binary input tuples
+`(p, a0, a1, b0, b1)`; the 8% arm only repeats them. All 24 evaluated
+logical rows per development family are therefore present in training
+after stripping the names. A 32-entry lookup built from one training
+name pair passes all 120 strict development groups. That constructive
+alternative says what the assay cannot rule out, not what the network
+learned. The contrast measures unassisted transfer to held-out
+**name-pair combinations under a fully seen truth table**, not
+extrapolation to unseen logical combinations. The observed edit
+fidelity and the matched acquisition comparison still stand.
+
+<details>
+<summary>Rebuild the source-only lookup counterexample</summary>
+
+```python
+from itertools import product
+
+bits = (0, 1)
+pairs = lambda offsets: [(i, (i + d) % 10) for d in offsets for i in range(10)]
+train, dev = pairs((0, 1)), pairs((2, 3, 4))
+assert len(train) == 20 and len(dev) == 30 and not set(train) & set(dev)
+
+def oracle(t):
+    p, a0, a1, b0, b1 = t
+    return (b0, b1)[(a0, a1)[p]]
+
+# The generator gives every training pair this same logical support.
+table = {t: oracle(t) for t in product(bits, repeat=5)}
+assert len(table) == 32
+strict = 0
+for w, _ in enumerate(dev):
+    rows = []
+    for p, a0, b0 in product(bits, repeat=3):
+        if p ^ a0 ^ b0 != w % 2:
+            continue
+        base = (p, a0, 1 - a0, b0, 1 - b0)
+        group = [base] + [tuple(x ^ (j == k) for j, x in enumerate(base)) for k in range(5)]
+        rows.extend(group)
+        strict += all(t in table and table[t] == oracle(t) for t in group)
+    assert len(rows) == len(set(rows)) == 24 and set(rows) <= table.keys()
+assert strict == 120
+print("30 unseen name pairs, 24/24 seen logical rows per pair, lookup: 120/120 groups")
+```
+
+</details>
+
 ## Matched seed 619
 
 | Update | 1% R groups /120 | 8% R groups /120 | 1% I groups /30 | 8% I groups /30 |
