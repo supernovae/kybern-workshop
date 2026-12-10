@@ -7,6 +7,8 @@ a measurable acquisition interval in both the untagged two-hop lookup
 and the separate literal copy task. A successful source oracle does not
 establish that a model learns either one at sparse exposure.
 
+Follow-up: [matched ordinary density comparison](DENSITY.md).
+
 ## Frozen native preflight
 
 Use the existing 1,197,440-weight receipt core, isolated 64-token chat

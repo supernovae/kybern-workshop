@@ -1,16 +1,14 @@
 # Current research status
 
-## Current decision: hold the sparse-canary cue contrast
+## Current decision: confirm the ordinary two-hop exposure result
 
-The [native sparse-canary qualification](../sparse-canary-qualification/README.md)
-applies the [merged design](methodology/learning-spillover/SPARSE-CANARY.md).
-The packed cue arms differ only at the declared A slot; both untagged
-canaries contribute 1% of supervised targets. In the ordinary/sham run,
-related lookup never met its group gate (peak 71/120, endpoint 23/120).
-Independent copy first passed at the earliest nonzero read, dipped, and
-recovered. Do not launch the cue arms or read confirmation here. A new
-run needs a question that directly addresses the measured acquisition
-failure, not another repetition of the same mixed stream.
+The [1% ordinary baseline](../sparse-canary-qualification/README.md)
+missed the two-hop gate. With unchanged total targets, the
+[8% replay](../sparse-canary-qualification/DENSITY.md) passed the related
+gate at seed 619; the independent copy interval is unresolved and its
+scores briefly regressed. Replicate 1% and 8% on one new matched start
+using earlier fixed saves. No informative arms or confirmation scoring
+before both canaries have a measurable interval and retain competence.
 
 ## Prior decisions: separate partial selection from reliable binding
 
