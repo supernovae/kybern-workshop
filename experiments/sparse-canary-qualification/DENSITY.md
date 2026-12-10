@@ -116,6 +116,42 @@ acquisition and independent-copy gates. Earlier reads for seed 619 are
 additive. This is a bounded stability test on known starts, not a fresh
 population claim or permission to tune multiple schedules.
 
+### Cooldown result
+
+Both 8% starts met both acquisition gates and finished **120/120 R, 30/30 I**.
+They each stayed 120/120 R at all seven scored late saves. For seed 631,
+the matched flat-LR run fell to 54/120 at update 1,976 and 106/120 at cutoff;
+cooldown was 120/120 at both. Seed 619's flat run already passed where
+measured; cooldown preserved it. Both cooldowns matched their respective
+flat model's step-zero and step-1,536 weight bytes. This checks the
+intervention's prefix, not the identity of every saved optimizer file.
+
+| Seed | Step-1,536 weight file SHA-256 | R first observed pass, sustained at next save | I first observed pass, sustained at next save |
+| --- | --- | ---: | ---: |
+| 619 | `691528fc1fe21999d1215c664306b64181812b0942eae3975335f4f1666e3acd` | 768 | 32 |
+| 631 | `14a7fbf11e3c7e3e0046153cb1ef9f3f6085a0dd61d8a56affbb2668296fe635` | 768 | 64 |
+
+Seed 619's copy passed first in (24, 32] but dipped to 19/30 at 512
+before recovering; seed 631's first pass was in (32, 64].
+The R pass occurred in (512, 768] for both. Do not erase the known
+early copy regression when comparing subsequent treatments. Time to
+train was 58–61 s per cooldown run on one B70, not an estimate of
+training savings.
+
+[619 native readout](density-wsd-seed619.json) ·
+[631 native readout](density-wsd-seed631.json). Historical A-side
+[neutral-cue development replay](density-a-neutral.json) also got
+64/64 agreement and 64/64 opposing worlds at cutoff for each start,
+with all 4,096 items exact per start. That is not an untouched test.
+
+**Decision:** use this 8% related, 1% independent, late-cooldown ordinary
+mix as the two-start control for the next matched cue test. It
+qualifies the development assay, not the value of a cue, the optimal
+density, or a result for natural text. Do not use confirmation for
+selection. Preserve the exact canary bytes and follow the same
+endpoint, especially the copy dip. No further density or size sweep is
+needed to qualify this comparison.
+
 ## Reproduce
 
 Follow the portable [density replay](REPRODUCE-DENSITY.md), which

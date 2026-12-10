@@ -174,7 +174,7 @@ for dose in r01 r08; do
     test -n "$old_id"
     new_id="mol-canary-density-$dose-631-b70"
     sed -e "s/$old_id/$new_id/g" -e 's/0 32 64/0 8 16 24 32 64/' "$b/launch.sh" > launch.sh
-    sed -e "s/$old_id/$new_id/g" -e 's/(0,32,64,/(0,8,16,24,32,64,/' \
+    sed -e "s/$old_id/$new_id/g" -e 's/"seeds":\[619\]/"seeds":[631]/' -e 's/(0,32,64,/(0,8,16,24,32,64,/' \
         -e 's/qualified=all(s is not None and s>32 for s in firsts.values()) and/qualified=all(firsts[c] is not None and any(0 < j < firsts[c] and readout[j][c][0] < bar for j in steps) for c,bar in (("related",108),("independent",27))) and/' "$b/collect.py" > collect.py
     bash launch.sh
   ) > "$D/$dose.log" 2>&1
@@ -243,3 +243,74 @@ bash cooldown.sh "$(realpath "$FLAT_631")" "$(realpath "$FLAT_619")"
 
 Do not treat a run as a matched schedule contrast unless its prefix
 weight comparisons pass.
+
+## Neutral-cue A check on the trained endpoints
+
+From the cooldown root, set `SOURCE` to the rebuilt valid pointer
+source directory in [the pointer replay](../receipt-pointer/REPRODUCE.md)
+including its historical `held.0.json` through `held.3.json` and
+`groups.json`. This is development, not fresh confirmation. Append
+the ordinary neutral sentinel to the cue line and reuse the source
+answer and grouping.
+
+~~~sh
+set -euo pipefail
+: "${SOURCE:?Set the rebuilt pointer valid source directory}"
+P=${CPU_PY:?Set the CPU Model Lab interpreter}
+export PYTHONPATH="$PWD/631/pinned/src"
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+mkdir -p a-neutral-dev
+"$P" - "$SOURCE" <<'PY'
+import json
+from pathlib import Path
+import sys
+source=Path(sys.argv[1]); out=Path("a-neutral-dev")
+groups=json.loads((source/"groups.json").read_text())
+for k in range(4):
+    d=json.loads((source/f"held.{k}.json").read_text())
+    keys={q["id"] for q in d["items"]}
+    d["split"]="development"
+    d["name"]=f"mol-density-a-neutral-dev-{k}"
+    d["groups"]=[dict(id=f"{g['world']}:{g['scope']}",category=g["scope"],members=g["items"])
+                 for g in groups if set(g["items"])<=keys]
+    assert len(d["groups"])==32 and {a for g in d["groups"] for a in g["members"]}==keys
+    for q in d["items"]:
+        left,right,query,tag,result=q["prompt"].splitlines()
+        assert result=="Result:" and tag[-1] in "LR"
+        assert q["accepted"]==[(left,right)["LR".index(tag[-1])].split()[2]]
+        q["prompt"]="\n".join((left,right,query,tag+" C",result))
+    (out/f"panel.{k}.json").write_text(json.dumps(d,sort_keys=True)+"\n")
+PY
+for s in 619 631; do for k in 0 1 2 3; do printf '%s %s\n' "$s" "$k"; done; done |
+xargs -n2 -P6 bash -c '
+set -euo pipefail
+P=$0; s=$1; k=$2; id=mol-canary-density-wsd-$s-b70
+cp=("$s"/sham/runs/"$id"/checkpoints/step_00002000_gen_*)
+test "${#cp[@]}" -eq 1 && test -d "${cp[0]}"
+export KLAB_WORK_DIR="$PWD/$s/sham/lab"
+"$P" -m klab eval "$id" --runs-dir "$PWD/$s/sham/runs" --checkpoint "$PWD/${cp[0]}" --backend cpu --answers "a-neutral-dev/panel.$k.json" > "a-neutral-dev/$s.$k.json" 2> "a-neutral-dev/$s.$k.log"
+' "$P"
+"$P" - <<'PY' | tee a-neutral-dev/result.json
+import json
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+D=Path("a-neutral-dev")
+output={}
+for s in (619,631):
+    result=Counter(); hashes={}
+    for k in range(4):
+        path=D/f"{s}.{k}.json"; v=json.loads(path.read_text()); a=v["answers"]
+        p=D/f"panel.{k}.json"; source=json.loads(p.read_text())
+        assert v["identity"]["step"]==2000 and a["sha256"]==sha256(p.read_bytes()).hexdigest()
+        gold={i["id"]:i["accepted"] for i in source["items"]}
+        got={i["id"]:i for i in a["items"]}
+        assert len(gold)==len(got)==1024 and all(i["accepted"]==gold[t] for t,i in got.items())
+        for g in source["groups"]:
+            result[g["category"]+"_groups"]+=int(all(got[t]["correct"] for t in g["members"]))
+            result[g["category"]+"_items"]+=sum(got[t]["correct"] for t in g["members"])
+        hashes[str(k)]={"panel":a["sha256"],"eval":sha256(path.read_bytes()).hexdigest()}
+    output[s]={"readout":dict(result),"sha256":hashes}
+print(json.dumps(output,sort_keys=True))
+PY
+~~~

@@ -1,16 +1,22 @@
 # Current research status
 
-## Current decision: can a late cooldown retain ordinary two-hop lookup?
+## Current decision: test training-only cue spillover against a qualified control
 
-The [1% ordinary baseline](../sparse-canary-qualification/README.md)
-missed the two-hop gate. At fixed total targets,
-[8% ordinary exposure](../sparse-canary-qualification/DENSITY.md)
-reached 120/120 by update 768 on both matched starts without adding
-distinct lookup examples. Only one retained qualification at cutoff;
-the other fell to 106/120, with real wrong verdicts in late scoring.
-Hold both cue arms and the confirmation panel. Test one predeclared
-native cooldown at identical exposures and verified prefix weights.
-Do not infer a mechanism for the flat-LR regression.
+The [matched density and retention tests](../sparse-canary-qualification/DENSITY.md)
+qualify the 8% related / 1% independent ordinary mix with a late
+cooldown. At identical total targets, both 8% starts learned related
+lookup by the 768 check; 1% did not qualify. Flat LR did not retain the
+capability on one start. The matched cooldown preserved 120/120 at
+each of seven late reads, both starts. Independent copy has an
+observed acquisition interval in both, with a known seed-619 midrun dip.
+
+Next, compare permanently informative and roughly 20% missing A cues
+against the exact sham bytes, paired by initialization, with unchanged
+R and I streams and no change to the schedule. Audit the packed cue
+slot first. Measure unassisted R, independent I and unassisted A
+separately. Keep confirmation untouched until development adjudication.
+Do not infer mechanism from this qualification or tune density/schedule
+by looking at confirmation.
 
 ## Prior decisions: separate partial selection from reliable binding
 
