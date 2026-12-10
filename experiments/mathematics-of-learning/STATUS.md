@@ -1,16 +1,22 @@
 # Current research status
 
-## Current decision: hold the sparse-canary cue contrast
+## Current decision: test training-only cue spillover against a qualified control
 
-The [native sparse-canary qualification](../sparse-canary-qualification/README.md)
-applies the [merged design](methodology/learning-spillover/SPARSE-CANARY.md).
-The packed cue arms differ only at the declared A slot; both untagged
-canaries contribute 1% of supervised targets. In the ordinary/sham run,
-related lookup never met its group gate (peak 71/120, endpoint 23/120).
-Independent copy first passed at the earliest nonzero read, dipped, and
-recovered. Do not launch the cue arms or read confirmation here. A new
-run needs a question that directly addresses the measured acquisition
-failure, not another repetition of the same mixed stream.
+The [matched density and retention tests](../sparse-canary-qualification/DENSITY.md)
+qualify the 8% related / 1% independent ordinary mix with a late
+cooldown. At identical total targets, both 8% starts learned related
+lookup by the 768 check; 1% did not qualify. Flat LR did not retain the
+capability on one start. The matched cooldown preserved 120/120 at
+each of seven late reads, both starts. Independent copy has an
+observed acquisition interval in both, with a known seed-619 midrun dip.
+
+Next, compare permanently informative and roughly 20% missing A cues
+against the exact sham bytes, paired by initialization, with unchanged
+R and I streams and no change to the schedule. Audit the packed cue
+slot first. Measure unassisted R, independent I and unassisted A
+separately. Keep confirmation untouched until development adjudication.
+Do not infer mechanism from this qualification or tune density/schedule
+by looking at confirmation.
 
 ## Prior decisions: separate partial selection from reliable binding
 
