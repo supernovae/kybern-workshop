@@ -1,22 +1,19 @@
 # Current research status
 
-## Current decision: test training-only cue spillover against a qualified control
+## Current decision: close the tested privileged-cue recipe
 
-The [matched density and retention tests](../sparse-canary-qualification/DENSITY.md)
-qualify the 8% related / 1% independent ordinary mix with a late
-cooldown. At identical total targets, both 8% starts learned related
-lookup by the 768 check; 1% did not qualify. Flat LR did not retain the
-capability on one start. The matched cooldown preserved 120/120 at
-each of seven late reads, both starts. Independent copy has an
-observed acquisition interval in both, with a known seed-619 midrun dip.
-
-Next, compare permanently informative and roughly 20% missing A cues
-against the exact sham bytes, paired by initialization, with unchanged
-R and I streams and no change to the schedule. Audit the packed cue
-slot first. Measure unassisted R, independent I and unassisted A
-separately. Keep confirmation untouched until development adjudication.
-Do not infer mechanism from this qualification or tune density/schedule
-by looking at confirmation.
+The [matched cue experiment](../sparse-canary-qualification/CUE.md)
+did not find accelerated unassisted two-hop lookup. Both dropout
+starts reached the first threshold at the same saved update as
+sham (768); both permanent starts did so later (1,952).
+Permanent cue training also made both endpoints follow an invalid
+cue on every opposing-receipt item and fail the missing-cue A gate.
+Sham and dropout remained exact across the neutral and wrong-cue
+edits. The independent copy endpoint is intact, but its acquisition
+was not consistently faster and both 619 cue runs missed the delay
+gate. Keep the [8% ordinary cooldown](../sparse-canary-qualification/DENSITY.md)
+as the scoped positive control. Confirmation remains untouched.
+No further cue-rate or size sweep is justified here.
 
 ## Prior decisions: separate partial selection from reliable binding
 
