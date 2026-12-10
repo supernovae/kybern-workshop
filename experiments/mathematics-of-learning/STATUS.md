@@ -1,21 +1,22 @@
 # Current research status
 
-## Current decision: close the tested privileged-cue recipe
+## Current decision: close the current logical-transfer assay
 
-The [matched cue experiment](../sparse-canary-qualification/CUE.md)
-did not find accelerated unassisted lookup on held-out name pairs.
-Those pairs use already-seen logical inputs; this is not a test of
-extrapolation to new logical tuples. Both dropout
-starts reached the first threshold at the same saved update as
-sham (768); both permanent starts did so later (1,952).
-Permanent cue training also made both endpoints follow an invalid
-cue on every opposing-receipt item and fail the missing-cue A gate.
-Sham and dropout remained exact across the neutral and wrong-cue
-edits. The independent copy endpoint is intact, but its acquisition
-was not consistently faster and both 619 cue runs missed the delay
-gate. Keep the [8% ordinary cooldown](../sparse-canary-qualification/DENSITY.md)
-as the scoped positive control. Confirmation remains untouched.
-No further cue-rate or size sweep is justified here.
+The [matched logical holdout](../lookup-logical-holdout/README.md)
+removed ten canonical R tuples from optimizer support, not just names.
+At the same budget and starting weights, both held-logic runs got
+30/30 for seen logic under new names, but only 2/30 and 0/30 for the
+withheld logic. Both full-support controls got 30/30 in each slice.
+The ordinary validation cap sampled no two-hop examples; its near-one
+perplexity did not certify transfer. Verdict-level probabilities on
+the actual held-out items did separate the arms. No more training or
+confirmation is queued for this recipe.
+
+The [privileged-cue recipe](../sparse-canary-qualification/CUE.md)
+stays closed: dropout did not accelerate scoped lookup, and permanent
+cues delayed learning and made hints override receipts. Preserve its
+[ordinary cooldown](../sparse-canary-qualification/DENSITY.md) as the
+name-transfer positive control, not a logical extrapolation result.
 
 ## Prior decisions: separate partial selection from reliable binding
 
