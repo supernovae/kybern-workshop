@@ -27,3 +27,13 @@ Compiled and eager INT8 outputs were identical on the synthetic inputs. Compilat
 ## Is the integer matmul using XMX?
 
 Yes for these shapes. oneDNN verbose output confirmed a SYCL GPU JIT matmul for both dtypes. With JIT dumping enabled, Intel IGA's Xe2 decoder disassembled all six kernels successfully in dispatch order. The signed INT8 kernels contain signed-byte DPAS operands with INT32 accumulation. BF16 kernels use BF16 DPAS operands and FP32 accumulation. This establishes use of the matrix instruction path for these matmuls, not peak utilization or how many instructions actually executed. Packing and dequantization were not disassembled. [DPAS receipt](xpu-dpas-dispatch.json).
+
+## Fusing scale application and BF16 output
+
+At the same FFN contraction dimensions, `torch.ops.onednn.qlinear_pointwise.tensor` accepted signed INT8 inputs with scalar scale tensors, zero points of zero, one BF16 output, and no other post-op. Its complete BF16 output exactly matched the separate INT32-dot, FP32-scale, BF16-cast reference on this fixture. Using the same alternating measurement within this card:
+
+| BF16 | Native INT8 → BF16, prepacked | Compiled activation pack + split output | Compiled activation pack + fused output |
+| ---: | ---: | ---: | ---: |
+| 0.181 ms | 0.139 ms | 0.451 ms | 0.360 ms |
+
+The prepacked fused INT8 path was 1.30× BF16; with dynamic activation packing it was still 1.99× slower than BF16. The remaining opportunity here is activation packing/reuse, not the separate cast alone. It is a one-shape single-scale forward diagnostic with other cards in use, not equivalence or performance evidence for the row-grouped training path. [Raw samples](xpu-native-epilogue.json).
