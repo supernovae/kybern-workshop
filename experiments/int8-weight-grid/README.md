@@ -77,7 +77,7 @@ Ignoring temporary tensors, the proposed FP32-master A holds 12 persistent bytes
 
 ### B, C and D: native experimental weight grids
 
-Use the dedicated Model Lab [draft implementation](https://github.com/supernovae/model-lab/pull/893). The B/C pilot initially used `4e630067ea5c94b11e7e99fe91553a0f03206f98` and stopped at the strict model-reload gate after two finite XPU updates in each arm. The retry pins `b895716a3d4cc44b73d62c04e6749dc9bd7d4b30`, which fixes the pilot's verified packed-state reload. Matched BF16-source D pins its descendant `54954d42add0c03fb351da7950703227a1518a15`. Set `RUNTIME` to a verified one-card XPU runtime. Keep the scoring masks, prepared arrays, targets and seed fixed. Start each training arm only after its warmup passes. The synchronous checkpoint setting below is required by native B/C; use it in all arms for a new matched timing run rather than comparing checkpoint throughput against an asynchronous reference.
+Use the dedicated Model Lab [draft implementation](https://github.com/supernovae/model-lab/pull/893). The B/C pilot initially used `4e630067ea5c94b11e7e99fe91553a0f03206f98` and stopped at the strict model-reload gate after two finite XPU updates in each arm. The retry pins `b895716a3d4cc44b73d62c04e6749dc9bd7d4b30`, which fixes the pilot's verified packed-state reload. Matched BF16-source D on XPU pins `a45a3047f794a431b6179e6bac40fb926aae92fc`, which adds explicit runtime authorization for the conversion command. Set `RUNTIME` to a verified one-card XPU runtime. Keep the scoring masks, prepared arrays, targets and seed fixed. Start each training arm only after its warmup passes. The synchronous checkpoint setting below is required by native B/C; use it in all arms for a new matched timing run rather than comparing checkpoint throughput against an asynchronous reference.
 
 ```sh
 : "${RUNTIME:?Set the verified B70 runtime ID}"
@@ -101,7 +101,7 @@ for arm in a b c; do
 done
 : "${A_CHECKPOINT:?Set the verified A checkpoint to convert}"
 klab weights quantize int8-grid-a --runs-dir work/int8-grid-runs \\
-  --checkpoint "$A_CHECKPOINT" --backend xpu --bits 8 --group-size 64 \\
+  --checkpoint "$A_CHECKPOINT" --backend xpu --runtime "$RUNTIME" --bits 8 --group-size 64 \\
   --output work/quantized-d
 ```
 
