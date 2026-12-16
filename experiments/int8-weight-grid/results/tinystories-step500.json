@@ -1,0 +1,81 @@
+{
+  "scope": "First common TinyStories save, one seed, not endpoint noninferiority or throughput evidence",
+  "step": 500,
+  "applied_targets": 65536000,
+  "heldout_targets": 1048576,
+  "train_sha256": "6be6cf3717b2fdc2afd066c6b5039645c3e35351da46955c38fa652353e5c90d",
+  "a": {
+    "batch_size": 32,
+    "batches": 64,
+    "checkpoint": "step_00000500_gen_000002",
+    "checkpoint_sha256": "c07ca2d8ddca4a0eaaf94ffd3f8a5168cf23fd106c7681d048a24d4653a4d994",
+    "identities": {
+      "data/validation.npy": "6919226f74fc5784a9f7c0c790af3ef752e9ffa67174bbad6d731dfe82297ce8",
+      "protocol": "next-token-cross-entropy-v1",
+      "source_identity_sha256": "ee5ff11ffd3c9d75c5c1f285da7bac1028cfba18c229aeb2ecedadaad307b3b4",
+      "tokenizer.json": "2bd4d6d8a7039aa94ba8ef1508d8816beef0a121d902f8fd5e15cd9029b27de4"
+    },
+    "kind": "held_out_validation_v2",
+    "loss": 1.903218636289239,
+    "max_batches": 64,
+    "perplexity": 6.70744857360413,
+    "perplexity_unavailable_reason": null,
+    "seq_len": 512,
+    "sha256": "c3f90069b7283f469e55e069538edcc81847f5e0cffc326baaf8e408ae515417",
+    "step": 500,
+    "tokens_seen": 65536000,
+    "valid_targets": 1048576
+  },
+  "b": {
+    "batch_size": 32,
+    "batches": 64,
+    "checkpoint": "step_00000500_gen_000002",
+    "checkpoint_sha256": "aa0c7964083fabe99d81dff8fd17b6dcc40765172c05689bcf946f8a63d66a9c",
+    "identities": {
+      "data/validation.npy": "6919226f74fc5784a9f7c0c790af3ef752e9ffa67174bbad6d731dfe82297ce8",
+      "protocol": "next-token-cross-entropy-v1",
+      "source_identity_sha256": "e758e3ec01038596213811e9ce3e7c90743fdd6ee64df1a9ab24246d8468e1b3",
+      "tokenizer.json": "2bd4d6d8a7039aa94ba8ef1508d8816beef0a121d902f8fd5e15cd9029b27de4"
+    },
+    "kind": "held_out_validation_v2",
+    "loss": 1.898334976285696,
+    "max_batches": 64,
+    "perplexity": 6.674771532005904,
+    "perplexity_unavailable_reason": null,
+    "seq_len": 512,
+    "sha256": "1d78a2a7c390a68b62d41722ec27c07edd2bd3bbab2913882ebe9198a605ec02",
+    "step": 500,
+    "tokens_seen": 65536000,
+    "valid_targets": 1048576
+  },
+  "c": {
+    "batch_size": 32,
+    "batches": 64,
+    "checkpoint": "step_00000500_gen_000002",
+    "checkpoint_sha256": "4155e9d04b57cdb316623200029146cffeda255a8818ef7624f1055cd2ae5335",
+    "identities": {
+      "data/validation.npy": "6919226f74fc5784a9f7c0c790af3ef752e9ffa67174bbad6d731dfe82297ce8",
+      "protocol": "next-token-cross-entropy-v1",
+      "source_identity_sha256": "e758e3ec01038596213811e9ce3e7c90743fdd6ee64df1a9ab24246d8468e1b3",
+      "tokenizer.json": "2bd4d6d8a7039aa94ba8ef1508d8816beef0a121d902f8fd5e15cd9029b27de4"
+    },
+    "kind": "held_out_validation_v2",
+    "loss": 1.9067637361586094,
+    "max_batches": 64,
+    "perplexity": 6.7312693472292,
+    "perplexity_unavailable_reason": null,
+    "seq_len": 512,
+    "sha256": "1c3da224ec7f58aea6cdf57b9d12933e15d3a133041be3a165122ec90ef73470",
+    "step": 500,
+    "tokens_seen": 65536000,
+    "valid_targets": 1048576
+  },
+  "d": {
+    "loss": 1.9032337851822376,
+    "paired_source_loss": 1.903218636289239,
+    "loss_delta": 0.000015148892998695374,
+    "source_checkpoint_sha256": "c07ca2d8ddca4a0eaaf94ffd3f8a5168cf23fd106c7681d048a24d4653a4d994",
+    "quantized_weight_bytes": 162188288,
+    "source_weight_bytes": 236489728
+  }
+}

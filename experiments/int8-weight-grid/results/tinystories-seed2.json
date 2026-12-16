@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "seed": 2,
+  "dataset_revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+  "model_parameters_approximate": 58900000,
+  "model_lab_revision": "a45a3047f794a431b6179e6bac40fb926aae92fc",
+  "hardware": "Intel Arc Pro B70, one card per arm",
+  "framework": "2.15.0+xpu",
+  "run_id_by_arm": {
+    "A": "tinystories-int8-grid-s2-a",
+    "B": "tinystories-int8-grid-s2-b",
+    "C": "tinystories-int8-grid-s2-c"
+  },
+  "precision": "BF16 training compute in A/B/C; FP32 AdamW moments. D is same-checkpoint inference scoring, not training.",
+  "train_packed_sha256": "6be6cf3717b2fdc2afd066c6b5039645c3e35351da46955c38fa652353e5c90d",
+  "validation_packed_sha256": "6919226f74fc5784a9f7c0c790af3ef752e9ffa67174bbad6d731dfe82297ce8",
+  "tokenizer_sha256": "2bd4d6d8a7039aa94ba8ef1508d8816beef0a121d902f8fd5e15cd9029b27de4",
+  "loss_unit": "nats per supervised target",
+  "late_training_loss_tolerance": 0.02,
+  "uncertainty": "Matched aggregates on a single held-out stream; no per-document intervals available. The two seeds are a replication check, not population equivalence.",
+  "checkpoints": [
+    {
+      "step": 0,
+      "tokens_seen": 0,
+      "valid_targets": 1048576,
+      "arms": {
+        "A": {
+          "loss": 10.48899257183075,
+          "checkpoint_sha256": "3b99dd53cf5c08810e07e5cec06c3cc48305c0aae65acf6548b9310db0e6ded9",
+          "elapsed_seconds": 4.753,
+          "paired_delta": 0
+        },
+        "B": {
+          "loss": 10.488984510302544,
+          "checkpoint_sha256": "ba4bcb18739397a4ff7d63b054efe6f82c4b9a4bf53f2703105632b04996312c",
+          "elapsed_seconds": 4.77,
+          "paired_delta": -0.000008061528205871582
+        },
+        "C": {
+          "loss": 10.488984510302544,
+          "checkpoint_sha256": "045a8e211d8608777c395a4278e2215ac32138b2cf17ef9818d0c3fb633ba1e6",
+          "elapsed_seconds": 4.786,
+          "paired_delta": -0.000008061528205871582
+        }
+      }
+    },
+    {
+      "step": 500,
+      "tokens_seen": 65536000,
+      "valid_targets": 1048576,
+      "arms": {
+        "A": {
+          "loss": 1.8930795397609472,
+          "checkpoint_sha256": "5757737e8e2be47837f1267177bbe4b0d896b85313e97df37eb818558a782e2a",
+          "elapsed_seconds": 744.181,
+          "paired_delta": 0
+        },
+        "B": {
+          "loss": 1.9025820158421993,
+          "checkpoint_sha256": "35a86695e5f117d379131fd773c5fe27e4608e34fda2b6662deb30763e2a3765",
+          "elapsed_seconds": 748.84,
+          "paired_delta": 0.009502476081252098
+        },
+        "C": {
+          "loss": 1.8923566993325949,
+          "checkpoint_sha256": "cc3f94586951136d2a145d7b78ea82d668413101a832c88dfcfdbfc8c0f3a958",
+          "elapsed_seconds": 745.469,
+          "paired_delta": -0.000722840428352356
+        },
+        "D": {
+          "loss": 1.8931227084249258,
+          "paired_delta": 0.00004316866397857666
+        }
+      }
+    },
+    {
+      "step": 1000,
+      "tokens_seen": 131072000,
+      "valid_targets": 1048576,
+      "arms": {
+        "A": {
+          "loss": 1.643516480922699,
+          "checkpoint_sha256": "d9fa5e452694ca5901f9e5a2ff1ca0736d28162fabb18c700cf748638a039638",
+          "elapsed_seconds": 1483.434,
+          "paired_delta": 0
+        },
+        "B": {
+          "loss": 1.6520622596144676,
+          "checkpoint_sha256": "cf8cb38c6cecf50bcdb777d17f8caeb6139af577e28879d4c0b209e93c801207",
+          "elapsed_seconds": 1489.368,
+          "paired_delta": 0.008545778691768646
+        },
+        "C": {
+          "loss": 1.639195429161191,
+          "checkpoint_sha256": "c67c61c939c55f58b6a75580a2e31bbb4b3200ba08b511885716493543bdc0d2",
+          "elapsed_seconds": 1486.182,
+          "paired_delta": -0.004321051761507988
+        },
+        "D": {
+          "loss": 1.643566396087408,
+          "paired_delta": 0.000049915164709091187
+        }
+      }
+    },
+    {
+      "step": 1500,
+      "tokens_seen": 196608000,
+      "valid_targets": 1048576,
+      "arms": {
+        "A": {
+          "loss": 1.5460553970187902,
+          "checkpoint_sha256": "100dd09de8447a0d0b1a5e3bdef128c5cfa20a9750b5400e2e88238e6a113b02",
+          "elapsed_seconds": 2222.94,
+          "paired_delta": 0
+        },
+        "B": {
+          "loss": 1.555361546576023,
+          "checkpoint_sha256": "f23863e91c172363196c2d8794875be3c4f20cf485f54c12ab2689b2ff248b63",
+          "elapsed_seconds": 2231.837,
+          "paired_delta": 0.009306149557232857
+        },
+        "C": {
+          "loss": 1.5419494826346636,
+          "checkpoint_sha256": "587b7099b10db8d9c018e79c51c1e9c924001f2f368be0e28aed98cc4f100aea",
+          "elapsed_seconds": 2227.274,
+          "paired_delta": -0.004105914384126663
+        },
+        "D": {
+          "loss": 1.5460769962519407,
+          "paired_delta": 0.000021599233150482178
+        }
+      }
+    },
+    {
+      "step": 1526,
+      "tokens_seen": 200015872,
+      "valid_targets": 1048576,
+      "arms": {
+        "A": {
+          "loss": 1.5444102734327316,
+          "checkpoint_sha256": "a905821a2ac1ecad25e4e08e81d43226d1c601244b24fec6efcf9e697c1cfdea",
+          "elapsed_seconds": 2266.568,
+          "paired_delta": 0
+        },
+        "B": {
+          "loss": 1.5535529535263777,
+          "checkpoint_sha256": "f96c65c407e2a192a96323b9dbdbd74bab308b51eb92d9e38e29edb297270e13",
+          "elapsed_seconds": 2275.709,
+          "paired_delta": 0.00914268009364605
+        },
+        "C": {
+          "loss": 1.5398531891405582,
+          "checkpoint_sha256": "188dba7af991ee47a0adb88228be976591dc5c69a74295911c4cfcc25f661d2c",
+          "elapsed_seconds": 2270.667,
+          "paired_delta": -0.004557084292173386
+        },
+        "D": {
+          "loss": 1.5444620586931705,
+          "paired_delta": 0.00005178526043891907
+        }
+      }
+    }
+  ],
+  "timing": {
+    "basis": "Seconds from each native training-start event until the atomic validation file was produced. Includes in-run validation and synchronous checkpointing; excludes staging. Concurrent on separate B70 cards; not a controlled same-card timing comparison.",
+    "fixed_exact_target": 1.5444102734327316,
+    "fixed_practical_target": 1.5644102734327316,
+    "training_completion_by_arm": {
+      "A": {
+        "elapsed_seconds": 2266.5830842340365,
+        "targets_per_second": 88245.55049019652
+      },
+      "B": {
+        "elapsed_seconds": 2275.7250647060573,
+        "targets_per_second": 87891.05287893594
+      },
+      "C": {
+        "elapsed_seconds": 2270.6785966688767,
+        "targets_per_second": 88086.38628708907
+      }
+    },
+    "first_scored_exact_crossing_by_arm": {
+      "A": {
+        "step": 1526,
+        "tokens_seen": 200015872,
+        "elapsed_seconds": 2266.568,
+        "previous_score_elapsed_seconds": 2222.94
+      },
+      "B": null,
+      "C": {
+        "step": 1500,
+        "tokens_seen": 196608000,
+        "elapsed_seconds": 2227.274,
+        "previous_score_elapsed_seconds": 1486.182
+      }
+    },
+    "first_scored_practical_crossing_by_arm": {
+      "A": {
+        "step": 1500,
+        "tokens_seen": 196608000,
+        "elapsed_seconds": 2222.94,
+        "previous_score_elapsed_seconds": 1483.434
+      },
+      "B": {
+        "step": 1500,
+        "tokens_seen": 196608000,
+        "elapsed_seconds": 2231.837,
+        "previous_score_elapsed_seconds": 1489.368
+      },
+      "C": {
+        "step": 1500,
+        "tokens_seen": 196608000,
+        "elapsed_seconds": 2227.274,
+        "previous_score_elapsed_seconds": 1486.182
+      }
+    }
+  },
+  "late_checkpoint_integrity": {
+    "A": {
+      "1500": {
+        "errors": [],
+        "files": [
+          {
+            "name": "training_state.pt",
+            "sha256": "24e4a04510c3fb5bbb6d493f74af6053ac667f30dc79245ca0e8cce329d0895e"
+          },
+          {
+            "name": "weights-00001.safetensors",
+            "sha256": "8d966835ec1567fad490536ae0fd7cae67ab4f569984c81db562df4dec88c4cf"
+          }
+        ],
+        "resume_level": "full",
+        "valid": true
+      },
+      "1526": {
+        "errors": [],
+        "files": [
+          {
+            "name": "training_state.pt",
+            "sha256": "aed17e9d4ceed2829cd923ea32fffb066f5bdab4ef556d54e786d0710fd022af"
+          },
+          {
+            "name": "weights-00001.safetensors",
+            "sha256": "f9eb053e7b9dacd7098474e5a04136948e4c951d2e2b3ab4288ef973c92be323"
+          }
+        ],
+        "resume_level": "full",
+        "valid": true
+      }
+    },
+    "B": {
+      "1500": {
+        "errors": [],
+        "files": [
+          {
+            "name": "training_state.pt",
+            "sha256": "88b2d95282844fbe53f194d93fe948a5dcbcf6f7d222c4abcc9c0b39116326c9"
+          },
+          {
+            "name": "weights-00001.safetensors",
+            "sha256": "1d93b47ba01b211887e4ec566fa864eebe08afda655a3619ff7ae490178901c8"
+          }
+        ],
+        "resume_level": "full",
+        "valid": true
+      },
+      "1526": {
+        "errors": [],
+        "files": [
+          {
+            "name": "training_state.pt",
+            "sha256": "05b897c0a4e0755d776e70959188ad6d3fdf8544d777589c4146c3b9ea63dae6"
+          },
+          {
+            "name": "weights-00001.safetensors",
+            "sha256": "5e305b0cf7e81d3b0e2902a9c18b6d2c46c4e9ebcf2bfe0ca1f0ebc0df74ff21"
+          }
+        ],
+        "resume_level": "full",
+        "valid": true
+      }
+    },
+    "C": {
+      "1500": {
+        "errors": [],
+        "files": [
+          {
+            "name": "training_state.pt",
+            "sha256": "d7d2898214c2452f87475ab7b57ef163f9d7ed6b92c0597f25e85a312fc16119"
+          },
+          {
+            "name": "weights-00001.safetensors",
+            "sha256": "da9d4dc0effbc91de25c405949273dfd24dd50aaa1925c6deb0b7ed94c18118a"
+          }
+        ],
+        "resume_level": "full",
+        "valid": true
+      },
+      "1526": {
+        "errors": [],
+        "files": [
+          {
+            "name": "training_state.pt",
+            "sha256": "2fd19752b9c53ee40fbaa43064e27f6670a60f3b907c0bc8cedc1fa3e673740e"
+          },
+          {
+            "name": "weights-00001.safetensors",
+            "sha256": "1cc0136c5b3ade572095da14fe26d76c5240c8380df4e5821f96a11ffca91ffc"
+          }
+        ],
+        "resume_level": "full",
+        "valid": true
+      }
+    }
+  }
+}

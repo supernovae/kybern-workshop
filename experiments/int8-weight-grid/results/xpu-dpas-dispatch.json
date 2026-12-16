@@ -1,0 +1,95 @@
+{
+  "torch": "2.15.0+xpu",
+  "device": "Arc Pro B70",
+  "dispatch": "oneDNN SYCL gpu matmul jit:gemm:any",
+  "capture": "ONEDNN_VERBOSE=2 ONEDNN_JIT_DUMP=1",
+  "conclusion": "Both INT8 and BF16 GEMM kernels contain Xe2 DPAS instructions. Static disassembly, not an instruction utilization measurement. Packing and conversion kernels were not disassembled. Native B/C training dequantizes weights to BF16 for matmul.",
+  "iga": "1.1.0-c4270ed0d",
+  "platform": "Xe2",
+  "kernels": [
+    {
+      "mkn": [
+        16384,
+        512,
+        512
+      ],
+      "operands": "s8:s8",
+      "dump": "dnnl_dump_gpu_gemm_kernel.0.bin",
+      "sha256": "d3cfb1398e333d759d21a37abb18ab2bc739464f68bbb97096f1c77f61837803",
+      "bytes": 40000,
+      "iga_status": 0,
+      "dpas_instructions": 384,
+      "first_dpas": "(W)     dpas.8x8 (16|M0)         r108:d        r108:d            r74:b             r9.0:b           {Atomic}"
+    },
+    {
+      "mkn": [
+        16384,
+        512,
+        512
+      ],
+      "operands": "bf16:bf16",
+      "dump": "dnnl_dump_gpu_gemm_kernel.1.bin",
+      "sha256": "063e71aa647b57af149bcb9254979d6b131098d03d13de6798b57ddd2f65b4e5",
+      "bytes": 48992,
+      "iga_status": 0,
+      "dpas_instructions": 384,
+      "first_dpas": "(W)     dpas.8x8 (16|M0)         r108:f        r108:f            r42:bf            r9.0:bf          {Atomic}"
+    },
+    {
+      "mkn": [
+        16384,
+        512,
+        1376
+      ],
+      "operands": "s8:s8",
+      "dump": "dnnl_dump_gpu_gemm_kernel.2.bin",
+      "sha256": "d3cfb1398e333d759d21a37abb18ab2bc739464f68bbb97096f1c77f61837803",
+      "bytes": 40000,
+      "iga_status": 0,
+      "dpas_instructions": 384,
+      "first_dpas": "(W)     dpas.8x8 (16|M0)         r108:d        r108:d            r74:b             r9.0:b           {Atomic}"
+    },
+    {
+      "mkn": [
+        16384,
+        512,
+        1376
+      ],
+      "operands": "bf16:bf16",
+      "dump": "dnnl_dump_gpu_gemm_kernel.3.bin",
+      "sha256": "063e71aa647b57af149bcb9254979d6b131098d03d13de6798b57ddd2f65b4e5",
+      "bytes": 48992,
+      "iga_status": 0,
+      "dpas_instructions": 384,
+      "first_dpas": "(W)     dpas.8x8 (16|M0)         r108:f        r108:f            r42:bf            r9.0:bf          {Atomic}"
+    },
+    {
+      "mkn": [
+        16384,
+        1376,
+        512
+      ],
+      "operands": "s8:s8",
+      "dump": "dnnl_dump_gpu_gemm_kernel.4.bin",
+      "sha256": "d3cfb1398e333d759d21a37abb18ab2bc739464f68bbb97096f1c77f61837803",
+      "bytes": 40000,
+      "iga_status": 0,
+      "dpas_instructions": 384,
+      "first_dpas": "(W)     dpas.8x8 (16|M0)         r108:d        r108:d            r74:b             r9.0:b           {Atomic}"
+    },
+    {
+      "mkn": [
+        16384,
+        1376,
+        512
+      ],
+      "operands": "bf16:bf16",
+      "dump": "dnnl_dump_gpu_gemm_kernel.5.bin",
+      "sha256": "063e71aa647b57af149bcb9254979d6b131098d03d13de6798b57ddd2f65b4e5",
+      "bytes": 48992,
+      "iga_status": 0,
+      "dpas_instructions": 384,
+      "first_dpas": "(W)     dpas.8x8 (16|M0)         r108:f        r108:f            r42:bf            r9.0:bf          {Atomic}"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "arm": "A",
+  "run_id": "int8-grid-pointer-a",
+  "seed": 619,
+  "model_lab_commit": "4e630067ea5c94b11e7e99fe91553a0f03206f98",
+  "training_backend": "xpu",
+  "eval_backend": "cpu",
+  "verified_exact_data_arrays": [
+    "train.npy",
+    "validation.npy",
+    "train_supervision.npy",
+    "validation_supervision.npy"
+  ],
+  "source_study": "../../receipt-pointer-width/README.md",
+  "groups_per_scope": 64,
+  "gate_per_scope": 58,
+  "rows": [
+    {
+      "step": 32,
+      "applied_targets": 3072,
+      "agree": 64,
+      "opposite": 0,
+      "checkpoint_sha256": "4cd5d241f069ee7c3dc3f55c0d1f006f14adda4bc71a0d3bb9a03b9c1c883ffa",
+      "checkpoint_verified": true
+    },
+    {
+      "step": 64,
+      "applied_targets": 6144,
+      "agree": 64,
+      "opposite": 0,
+      "checkpoint_sha256": "f4c6019fc330239a4daa438db10f3fd27ba98256dbcc4557401571c730329563",
+      "checkpoint_verified": true
+    },
+    {
+      "step": 128,
+      "applied_targets": 12288,
+      "agree": 64,
+      "opposite": 64,
+      "checkpoint_sha256": "6dd318834a2674940667ad86abbe747da60e6bda6fe4bc2a308e07350cdbcb74",
+      "checkpoint_verified": true
+    },
+    {
+      "step": 256,
+      "applied_targets": 24576,
+      "agree": 64,
+      "opposite": 64,
+      "checkpoint_sha256": "e8c9bf423dbcfe2cb7d02149c488c20ed91ae5667b6a2e9a6409d315945e183f",
+      "checkpoint_verified": true
+    },
+    {
+      "step": 512,
+      "applied_targets": 49152,
+      "agree": 64,
+      "opposite": 64,
+      "checkpoint_sha256": "f5b700f268fee07878e892590b4ef2fcb0f78e48f6d0c72697f79716d67528b7",
+      "checkpoint_verified": true
+    }
+  ],
+  "paired_flip_at_512": {
+    "agree": 64,
+    "opposite": 64
+  },
+  "positive_qualifies": true,
+  "aggregate_sha256": "c718df91d8c934954496460718bb387c7e891814f8d8514fda64a2bb1e788edb"
+}

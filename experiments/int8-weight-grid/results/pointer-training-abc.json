@@ -1,0 +1,156 @@
+{
+  "scope": "One matched seed. B/C use stored INT8 grids with BF16 matmuls and FP32 AdamW moments; their optimizer differs by retention of FP32 projection master only.",
+  "seed": 619,
+  "training_backend": "one B70 per run",
+  "evaluation_backend": "cpu",
+  "groups_per_scope": 64,
+  "paired_flip_at_512": {
+    "a": [
+      64,
+      64
+    ],
+    "b": [
+      64,
+      64
+    ],
+    "c": [
+      64,
+      64
+    ]
+  },
+  "arrays_sha256": {
+    "validation.npy": "1bf653eadfdad191640052fffa083c2874a090c37bd4cfaa0002e901eb32ecf7",
+    "validation_supervision.npy": "8d5ff9ff2b6306f4594c40b06e891d8adf64dec484adf5132ed9f729acc43e97",
+    "train_supervision.npy": "b9b31bccadf73fb7f2446f74e0b2dafefb5e809d475b15e946b49915a40c1e2e",
+    "train.npy": "ff7dba311b7dfdcf71b6390cc0902e563f42444862a9fbaf8ffcb6a1a2cef8dd"
+  },
+  "arrays_equal": true,
+  "checkpoints": {
+    "a": [
+      {
+        "step": 32,
+        "applied_targets": 3072,
+        "checkpoint_sha256": "4cd5d241f069ee7c3dc3f55c0d1f006f14adda4bc71a0d3bb9a03b9c1c883ffa",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 0
+      },
+      {
+        "step": 64,
+        "applied_targets": 6144,
+        "checkpoint_sha256": "f4c6019fc330239a4daa438db10f3fd27ba98256dbcc4557401571c730329563",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 0
+      },
+      {
+        "step": 128,
+        "applied_targets": 12288,
+        "checkpoint_sha256": "6dd318834a2674940667ad86abbe747da60e6bda6fe4bc2a308e07350cdbcb74",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 64
+      },
+      {
+        "step": 256,
+        "applied_targets": 24576,
+        "checkpoint_sha256": "e8c9bf423dbcfe2cb7d02149c488c20ed91ae5667b6a2e9a6409d315945e183f",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 64
+      },
+      {
+        "step": 512,
+        "applied_targets": 49152,
+        "checkpoint_sha256": "f5b700f268fee07878e892590b4ef2fcb0f78e48f6d0c72697f79716d67528b7",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 64
+      }
+    ],
+    "b": [
+      {
+        "step": 32,
+        "applied_targets": 3072,
+        "checkpoint_sha256": "28bdef23a4820389bf35f726914955e9de753aae01bd911d1344da605a2e93ca",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 0
+      },
+      {
+        "step": 64,
+        "applied_targets": 6144,
+        "checkpoint_sha256": "a12d1093017efab81b039477b34277e4bbb17942f95c4b584c643426b0f9042f",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 0
+      },
+      {
+        "step": 128,
+        "applied_targets": 12288,
+        "checkpoint_sha256": "bda7bb3301d3ff688160797eb58da232d35331017b9d22fc252fa772f8cae1c3",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 64
+      },
+      {
+        "step": 256,
+        "applied_targets": 24576,
+        "checkpoint_sha256": "94395f883b85399cb156685c99a912a0667337eeb49def610d10fcd02b7dc467",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 64
+      },
+      {
+        "step": 512,
+        "applied_targets": 49152,
+        "checkpoint_sha256": "6d3fbc9fa44eb0eb4e9eddf9a3dcc258e4db8d070e12d32522c71fa54b18e9ee",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 64
+      }
+    ],
+    "c": [
+      {
+        "step": 32,
+        "applied_targets": 3072,
+        "checkpoint_sha256": "196e75d2c7c1c50f369a2d804c8ac89fc4328ae8ccbb2aad2393517f8078e89d",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 0
+      },
+      {
+        "step": 64,
+        "applied_targets": 6144,
+        "checkpoint_sha256": "277c3816e4018ef2c74688dcca0686c7f3016bc7cf6e4e7b316f0fcd18b578bc",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 0
+      },
+      {
+        "step": 128,
+        "applied_targets": 12288,
+        "checkpoint_sha256": "7f76929c900407c53ddecc58b3dff8298f0683f6f493f7d5f09f487245d0a036",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 64
+      },
+      {
+        "step": 256,
+        "applied_targets": 24576,
+        "checkpoint_sha256": "1de3bcf8d91a4dafcf1a9277b684db24fa4f639beddf4b0fe4ab583ec8f7a4b5",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 64
+      },
+      {
+        "step": 512,
+        "applied_targets": 49152,
+        "checkpoint_sha256": "f1195199fa52533614e4c447bdbc3572c2b1e7adc70cdaf0e29c974a9be56a65",
+        "checkpoint_verified": true,
+        "agree": 64,
+        "opposite": 64
+      }
+    ]
+  }
+}

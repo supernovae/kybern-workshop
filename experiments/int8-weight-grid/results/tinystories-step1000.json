@@ -1,0 +1,24 @@
+{
+  "scope": "Matched intermediate TinyStories validation save; one seed, not endpoint noninferiority",
+  "step": 1000,
+  "applied_targets": 131072000,
+  "valid_targets": 1048576,
+  "validation_sha256": "6919226f74fc5784a9f7c0c790af3ef752e9ffa67174bbad6d731dfe82297ce8",
+  "a": {
+    "loss": 1.6478225402534008,
+    "checkpoint_sha256": "672fc4190093aeebcdefb9151c0fc2c5af2ff8de4ee128df581bce7cdc9687f0"
+  },
+  "b": {
+    "loss": 1.6494169142097235,
+    "checkpoint_sha256": "6424b88dd2b9b651e252ce406df1e18f06d1d3f128da10b8e3b16d84ae485f28"
+  },
+  "c": {
+    "loss": 1.6532515864819288,
+    "checkpoint_sha256": "42f8b45e15de8313c2f65be914ce228d40d4da6f0a8ead7c59372ba2d232619c"
+  },
+  "d": {
+    "loss": 1.6478183642029762,
+    "paired_source_loss": 1.6478225402534008,
+    "loss_delta": -0.000004176050424575806
+  }
+}
