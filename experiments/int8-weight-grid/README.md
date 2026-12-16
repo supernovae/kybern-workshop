@@ -2,11 +2,27 @@
 
 [Experiment catalog](../README.md) · [TinyStories reference](../tinystories/README.md) · [Math of Learning: gradient flow and efficiency](../mathematics-of-learning/README.md)
 
-**Status: draft.** The [B70 forward timing screen](results/README.md) is measured. The native numerics and grouped conversion in [Model Lab #893](https://github.com/supernovae/model-lab/pull/893) passed CPU qualification. The matched language trajectories and training-speed claim are pending.
+**Status: two matched TinyStories seeds complete.** The direct and master-backed INT8 weight grids met the predeclared loss tolerance at both late saves. The [B70 forward timing screen](results/README.md) is a separate kernel study.
 
 On a fixed decoder, does INT8 constrain the learned function, the ability to update it, or both? Separately, does native INT8 arithmetic save time to the same quality on an Arc Pro B70 after charging conversions and optimizer work?
 
 [Direct Quantized Training](https://arxiv.org/html/2412.04787#S4.SS5) demonstrates no-master INT8 pretraining but reports a gap to FP32 (WikiText-2 perplexity 25.43 vs. 19.99 in its FineWeb 1B test). [Q-GaLore](https://arxiv.org/html/2407.08296#S4.SS2) reports 16.25 vs. 15.56 for 1B C4 against a full BF16 baseline and changes optimizer state and gradient projection as well. [Jetfire](https://proceedings.mlr.press/v235/xi24b.html) tests INT8 compute/dataflow against FP16. [ECO](https://proceedings.mlr.press/v306/nikdan26a.html) tests feedback of quantization error through optimizer momentum; its pretraining evidence is FP8. [DUET](https://arxiv.org/html/2612.18371v1#S5.SS1) reports ternary Gemma-1B pretraining without master weights over 20B C4 tokens, but changes the discrete update and momentum rules and compares against a ternary master-backed baseline, not BF16. These motivate a matched comparison, not a claim of novelty or B70 parity.
+
+
+## What ran and what changed
+
+The 58.9M TinyStories decoder trained to 200,015,872 supervised targets on one Intel Arc Pro B70 per arm. The matched [seed 1 receipt](results/tinystories-seed1.json) and [seed 2 receipt](results/tinystories-seed2.json) use the same packed training and validation inputs, tokenizer, checkpoint cadence, and 1,048,576 held-out targets per score. Seed 2 uses one pinned Model Lab revision across all arms and synchronous checkpoint writes. The final two A/B/C checkpoints verified with full resume state on both seeds.
+
+| Seed | BF16 endpoint | Direct INT8 Δ | INT8 + master Δ | Convert BF16 → INT8 Δ |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 1.545183 | +0.005601 | +0.005447 | +0.00004949 |
+| 2 | 1.544410 | +0.009143 | −0.004557 | +0.00005179 |
+
+Loss and differences are in nats per held-out target; lower is better. Both INT8 training arms stayed within the +0.02 engineering tolerance at both late saves on each seed (largest late penalty +0.00931). The pointer control also passed at the same sampled checkpoints with the same strict group scores. At 65.536M targets, direct INT8 led seed 1 and trailed seed 2; master-backed INT8 did the reverse. Seed 1 direct INT8 then slipped behind BF16 at the next save. The near-zero conversion differences answer a different question: what one rounding pass changes in a frozen model. The measurements are aggregate held-out losses, with no per-document uncertainty intervals. Two seeds establish a repeat of this bounded tolerance result, not a universal quality ranking or equivalence across model sizes.
+
+**Time to quality.** In seed 2, the time to the last scored save at 200M was 37:47 BF16, 37:56 direct INT8, and 37:51 master-backed INT8 (1,048,576 held-out targets at each save; normal validation and checkpoint overhead included, staging excluded). All three first cleared the fixed BF16-endpoint-plus-0.02 target at the 196.608M save. For the stricter BF16 endpoint of 1.544410, the master-backed arm cleared it by the 196.608M save at 37:07, about 39 seconds ahead of BF16's *first observed qualifying score*. The underlying crossing intervals overlap, so this does not identify which model reached the target first between saves. It did not repeat in seed 1, and direct INT8 never hit the exact target at a sampled save on either seed. The experiment does not estimate how many more tokens it needs. Timing is descriptive: concurrent runs on different B70 cards, all with BF16 matmuls. The end-to-end speed of native INT8 training remains unmeasured.
+
+**Where to use the result.** The tested 58.9M recipe already meets the declared practical tolerance. This is neither the smallest possible model nor an estimate of the parameter premium for matching exact loss. A larger direct INT8 model against the fixed 58.9M BF16 target would test compensation; comparing it with BF16 at that same larger size would test whether the gap changes with scale. We did not run either comparison.
 
 ## Precision matrix
 
