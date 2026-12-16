@@ -13,3 +13,13 @@ One Arc Pro B70, PyTorch 2.15.0+xpu, synthetic contiguous BF16 operands, no mode
 The unscaled prepacked INT8 operation was about 1.04–1.47× as fast. This eager conversion path erased that gain: even with weights already packed, it took 9–15× the BF16 time. This is a first result for the installed primitives, not a limit on fused kernels or a measurement of the group-64 representation or training throughput. A fused pack/output route is a better performance follow-up than extrapolating peak TOPS.
 
 **Timing recipe.** Use one B70 with the recorded XPU build, seed 45, and BF16 normal draws. For each shape create contiguous A and B with the specified dimensions. BF16 arm is `a @ b`; nearest INT8 packing uses `round(x.float() / (absmax(x)/127)).clamp(-127,127).to(torch.int8)`. The raw INT8 arm calls `torch._int_mm(qa,qb)` with prepacked inputs. The conversion arms recompute the named scale(s) and packs each dispatch; multiply the INT32 result cast to FP32 by the product of both scales and cast to BF16. Warm five dispatches per arm; alternate the order of four arms over 12 trials; call `torch.xpu.synchronize()` before and after four dispatches per sample. Divide elapsed wall time by four. Check the first 4 × 8 results of the raw INT32 output against CPU INT32 multiplication of the matching packed slices. No group-wise scales, backward, optimizer, training loss, kernel profiling, or multi-device comparison was included here.
+
+## Can compilation remove the packing penalty?
+
+On a second B70, compare four cases locally at 16,384 × 1,376 × 512 with the same alternating timing cadence. Keep weights prepacked and compile the packing and output conversion functions separately using `torch.compile(fullgraph=True, dynamic=False)`. The matmul still calls native `torch._int_mm` outside those functions. Compilation is excluded after warmup.
+
+| BF16 | INT8 prepacked | INT8 eager activation pack + output cast | INT8 compiled activation pack + output cast |
+| ---: | ---: | ---: | ---: |
+| 0.190 ms | 0.132 ms | 2.605 ms | 0.447 ms |
+
+Compiled and eager INT8 outputs were identical on the synthetic inputs. Compilation improved this INT8 path by 5.8×, but the remaining path ran 2.35× slower than BF16 in the same comparison. The first screen and this follow-up used different cards; compare within each table. The baseline preparation queue was separately active on the host. This still does not measure group-64 scaling, backward, an optimizer update, or time to train. [Raw timing samples](xpu-pack-fusion.json).
