@@ -37,3 +37,5 @@ At the same FFN contraction dimensions, `torch.ops.onednn.qlinear_pointwise.tens
 | 0.181 ms | 0.139 ms | 0.451 ms | 0.360 ms |
 
 The prepacked fused INT8 path was 1.30× BF16; with dynamic activation packing it was still 1.99× slower than BF16. The remaining opportunity here is activation packing/reuse, not the separate cast alone. It is a one-shape single-scale forward diagnostic with other cards in use, not equivalence or performance evidence for the row-grouped training path. [Raw samples](xpu-native-epilogue.json).
+
+At this shape the measured prepacked path leaves about **42 µs** before matching BF16 (0.181 − 0.139 ms). The observed dynamic-minus-prepacked difference was **221 µs**. Under an additive model with the same GEMM, it would need to shrink by about **5.3×**. These are differences between timing medians, not a component profile. Use this as a screening threshold for this scalar-scale forward shape only, not for group-64 or full training.
