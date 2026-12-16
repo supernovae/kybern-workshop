@@ -2,7 +2,7 @@
 
 [Experiment catalog](../README.md) · [TinyStories reference](../tinystories/README.md) · [Math of Learning: gradient flow and efficiency](../mathematics-of-learning/README.md)
 
-**Status: proposed protocol. No INT8 trajectory or native B70 speed result is claimed.**
+**Status: draft.** The [B70 forward timing screen](results/README.md) is measured. The native numerics and grouped conversion in [Model Lab #893](https://github.com/supernovae/model-lab/pull/893) passed CPU qualification. The matched language trajectories and training-speed claim are pending.
 
 On a fixed decoder, does INT8 constrain the learned function, the ability to update it, or both? Separately, does native INT8 arithmetic save time to the same quality on an Arc Pro B70 after charging conversions and optimizer work?
 
@@ -36,7 +36,7 @@ At each save, record saturation, scale changes, norms of intended and applied up
 
 ## Reproduction and receipts
 
-Start with the linked TinyStories materialization and receipt-pointer replay. Record Model Lab revision, resolved commands/configs, pinned dataset and packed array/tokenizer hashes, exact batches/seeds, runtime/driver and device identity, dtype inventory, and initial/periodic/endpoint checkpoint verification. Keep checkpoints outside Git. Commit compact per-arm receipts, observation and deviation notes, raw and aggregate evaluation counts, and native replay commands once the Lab path is verified. Do not relabel an inference-only quantization setting as a training arm. The executability of B/C/D and native XPU timing must be verified before marking this recipe ready to run.
+Start with the linked TinyStories materialization and receipt-pointer replay. Record Model Lab revision, resolved commands/configs, pinned dataset and packed array/tokenizer hashes, exact batches/seeds, runtime/driver and device identity, dtype inventory, and initial/periodic/endpoint checkpoint verification. Keep checkpoints outside Git. Commit compact per-arm receipts, observation and deviation notes, raw and aggregate evaluation counts, and native replay commands once the Lab path is verified. Do not relabel an inference-only quantization setting as a training arm. Verify the native B/C/D paths on XPU before interpreting a training result. The forward timing screen is a separate diagnostic.
 
 ### Arm A: derive and preflight on one B70
 
@@ -59,7 +59,7 @@ klab inspect work/int8-grid-a.yaml --explain
 klab stage work/int8-grid-a.yaml --through warmup --runtime b70-xpu --output work/int8-grid-a-stage
 ```
 
-The derivation and schema check were exercised at Model Lab `d8c737dfacfb6cbcdcd9188c5f02afadc316bb9d`. Inspection and XPU smoke are pending. Pin the actual runtime and verify prepared arrays before training. This reference command does not exercise direct INT8 updates. Model Lab's existing inference INT8 converter uses per-output-row scales and is not the matched group-64 D arm; record a per-row conversion separately if used as a diagnostic. B, C and matched D need their native weight-grid path qualified before the full matrix launches.
+The derivation and schema check were exercised at Model Lab `d8c737dfacfb6cbcdcd9188c5f02afadc316bb9d`. The one-card BF16 smoke and warmup passed on a B70. Pin the actual runtime and verify prepared arrays before training. This reference command does not exercise direct INT8 updates. Model Lab's existing inference INT8 converter uses per-output-row scales and is not the matched group-64 D arm; record a per-row conversion separately if used as a diagnostic. Use the opt-in group-size path below for D; the existing default converter remains an independent per-row diagnostic.
 
 ### B70 kernel ceiling versus the actual group-64 path
 
@@ -74,3 +74,35 @@ benchdnn --mode=P --matmul --engine=gpu --dt=s8:s8:s32 16384x512:512x512
 These are proposed commands, not executed B70 measurements. Swapping argument order across independent repeats is a check against run-order effects. Replace the shape using the other projections above. A single unscaled INT32 dot product also does **not** implement the experiment's weight format: scales differ along K, so each partial dot product must be scaled before it is summed. The FFN contraction includes a partial final 64-wide group. Verify scale-aware arithmetic against the decoded reference and charge activation quantization, group reduction, output casts and any packing. A per-row INT8 kernel or a plain INT8 benchdnn win is a useful upper bound, not that measurement.
 
 Ignoring temporary tensors, the proposed FP32-master A holds 12 persistent bytes per weight including AdamW moments. B's affected tensors use one byte for the code, eight for the moments, and roughly 4/64 for scales (slightly more in groups with a partial tail). Report exempt matrices, any resident forward views, and opt-in buffers separately.
+
+### B, C and D: native experimental weight grids
+
+Use the dedicated Model Lab [draft implementation](https://github.com/supernovae/model-lab/pull/893). The B/C pilot uses `4e630067ea5c94b11e7e99fe91553a0f03206f98`; matched D is in its descendant `4ffe06f27a3e642a0d312b8ea503bb0440594923`. Set `RUNTIME` to a verified one-card XPU runtime. Keep the scoring masks, prepared arrays, targets and seed fixed. Start each training arm only after its warmup passes. The synchronous checkpoint setting below is required by native B/C; use it in all arms for a new matched timing run rather than comparing checkpoint throughput against an asynchronous reference.
+
+```sh
+: "${RUNTIME:?Set the verified B70 runtime ID}"
+for arm in a b c; do
+  case "$arm" in
+    a) set -- ;;
+    b) set -- --set 'runtime.int8_training={"storage":"direct","group_size":64}' ;;
+    c) set -- --set 'runtime.int8_training={"storage":"master","group_size":64}' ;;
+  esac
+  klab config derive work/int8-grid-a.yaml \\
+    --set "name=\"int8-grid-${arm}\"" \\
+    --set 'checkpoint.background=false' \\
+    --set 'runtime.compile_transformer_blocks=false' \\
+    --set 'runtime.compile_output_head_loss=false' \\
+    "$@" --output "work/int8-grid-${arm}-match.yaml"
+  klab config validate "work/int8-grid-${arm}-match.yaml" --kind run
+  klab stage "work/int8-grid-${arm}-match.yaml" --through warmup \\
+    --runtime "$RUNTIME" --output "work/stage-${arm}"
+  klab train "work/int8-grid-${arm}-match.yaml" --runtime "$RUNTIME" \\
+    --require-prepared --run-id "int8-grid-${arm}"
+done
+: "${A_CHECKPOINT:?Set the verified A checkpoint to convert}"
+klab weights quantize int8-grid-a --runs-dir work/int8-grid-runs \\
+  --checkpoint "$A_CHECKPOINT" --backend xpu --bits 8 --group-size 64 \\
+  --output work/quantized-d
+```
+
+Prepare the pinned dataset as described above before running these commands. Use a fresh quantized output directory for each A checkpoint. The conversion receipt includes paired held-out losses; `klab eval --quantized` can score the same loaded artifact on behavioral panels. This mode dequantizes into the BF16 compute path. Neither the CPU replay nor this training path claims native INT8 matmul throughput.
