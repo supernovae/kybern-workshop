@@ -1,0 +1,60 @@
+{
+  "arm": "D",
+  "source_run": "int8-grid-pointer-a",
+  "source_step": 512,
+  "model_lab_commit": "54954d42add0c03fb351da7950703227a1518a15",
+  "trained_checkpoint_backend": "xpu",
+  "evaluation_backend": "cpu",
+  "items_per_panel": 4096,
+  "groups_per_scope": 64,
+  "scope": "Post-training conversion of one qualified receipt-pointer endpoint. Loss is already near zero; this does not establish portability to TinyStories, a training benefit, or a kernel speedup.",
+  "source_checkpoint_sha256": "f5b700f268fee07878e892590b4ef2fcb0f78e48f6d0c72697f79716d67528b7",
+  "scheme": {
+    "bits": 8,
+    "granularity": "group",
+    "group_size": 64,
+    "name": "int8",
+    "rounding": "nearest_even",
+    "scale_policy": "absmax"
+  },
+  "storage_dtype": "float32",
+  "quantizer_source_dtype": "bfloat16",
+  "heldout_settings": {
+    "scoring_precision": "bf16",
+    "max_batches": 16,
+    "validation_sha256": "1bf653eadfdad191640052fffa083c2874a090c37bd4cfaa0002e901eb32ecf7"
+  },
+  "heldout_source": {
+    "batches": 16,
+    "loss": 2.781549900040166e-7,
+    "perplexity": 1.0000002781550288,
+    "precision": "fp32"
+  },
+  "heldout_quantized": {
+    "batches": 16,
+    "loss": 2.781549900040166e-7,
+    "perplexity": 1.0000002781550288,
+    "precision": "int8"
+  },
+  "loss_delta": 0,
+  "source_based_weight_bytes": {
+    "quantized": 1682080,
+    "source": 4810400
+  },
+  "row_scores": {
+    "original": 4096,
+    "flip": 4096
+  },
+  "strict_original": {
+    "agree": 64,
+    "opposite": 64
+  },
+  "strict_flip": {
+    "agree": 64,
+    "opposite": 64
+  },
+  "strict_paired_flip": {
+    "agree": 64,
+    "opposite": 64
+  }
+}
