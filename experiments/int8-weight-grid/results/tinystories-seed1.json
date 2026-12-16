@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "seed": 1,
+  "model_parameters_approximate": 58900000,
+  "model_lab_revision_by_arm": {
+    "A": "d8c737dfacfb6cbcdcd9188c5f02afadc316bb9d",
+    "B": "b895716a3d4cc44b73d62c04e6749dc9bd7d4b30",
+    "C": "b895716a3d4cc44b73d62c04e6749dc9bd7d4b30",
+    "D": "a45a3047f794a431b6179e6bac40fb926aae92fc"
+  },
+  "hardware": "Intel Arc Pro B70, one device per arm",
+  "parallel_training_timing_comparable": false,
+  "precision": "BF16 training compute in A/B/C; FP32 AdamW moments. D is same-checkpoint inference scoring, not training.",
+  "train_packed_sha256": "6be6cf3717b2fdc2afd066c6b5039645c3e35351da46955c38fa652353e5c90d",
+  "validation_packed_sha256": "6919226f74fc5784a9f7c0c790af3ef752e9ffa67174bbad6d731dfe82297ce8",
+  "tokenizer_sha256": "2bd4d6d8a7039aa94ba8ef1508d8816beef0a121d902f8fd5e15cd9029b27de4",
+  "loss_unit": "nats per supervised target",
+  "late_training_loss_tolerance": 0.02,
+  "late_checkpoints_verified_full_resume": true,
+  "uncertainty": "Aggregate held-out receipts; per-document uncertainty not estimated in this receipt.",
+  "checkpoints": [
+    {
+      "step": 0,
+      "tokens_seen": 0,
+      "valid_targets": 1048576,
+      "arms": {
+        "B": {
+          "loss": 10.553984493017197,
+          "checkpoint_sha256": "0e6c774a58cfb6c2fa4479c11c4d332439a0e66dd40bfdba08c5c72a96f3bf9a",
+          "paired_delta": 0.0001713782548904419
+        },
+        "C": {
+          "loss": 10.553984493017197,
+          "checkpoint_sha256": "732c5bd77d952662067725de0ff9902f2aa886f67969aa09a2c41c39e5d6c36f",
+          "paired_delta": 0.0001713782548904419
+        },
+        "A": {
+          "loss": 10.553813114762306,
+          "checkpoint_sha256": "dcb65495ff61c5cc1c7991a5b296d90bbcd8082aefd44d1853c38df2d84612bf"
+        }
+      }
+    },
+    {
+      "step": 500,
+      "tokens_seen": 65536000,
+      "valid_targets": 1048576,
+      "arms": {
+        "B": {
+          "loss": 1.898334976285696,
+          "checkpoint_sha256": "aa0c7964083fabe99d81dff8fd17b6dcc40765172c05689bcf946f8a63d66a9c",
+          "paired_delta": -0.0048836600035429
+        },
+        "C": {
+          "loss": 1.9067637361586094,
+          "checkpoint_sha256": "4155e9d04b57cdb316623200029146cffeda255a8818ef7624f1055cd2ae5335",
+          "paired_delta": 0.0035450998693704605
+        },
+        "A": {
+          "loss": 1.903218636289239,
+          "checkpoint_sha256": "c07ca2d8ddca4a0eaaf94ffd3f8a5168cf23fd106c7681d048a24d4653a4d994"
+        },
+        "D": {
+          "loss": 1.9032337851822376,
+          "paired_delta": 0.000015148892998695374
+        }
+      }
+    },
+    {
+      "step": 1000,
+      "tokens_seen": 131072000,
+      "valid_targets": 1048576,
+      "arms": {
+        "B": {
+          "loss": 1.6494169142097235,
+          "checkpoint_sha256": "6424b88dd2b9b651e252ce406df1e18f06d1d3f128da10b8e3b16d84ae485f28",
+          "paired_delta": 0.00159437395632267
+        },
+        "C": {
+          "loss": 1.6532515864819288,
+          "checkpoint_sha256": "42f8b45e15de8313c2f65be914ce228d40d4da6f0a8ead7c59372ba2d232619c",
+          "paired_delta": 0.005429046228528023
+        },
+        "A": {
+          "loss": 1.6478225402534008,
+          "checkpoint_sha256": "672fc4190093aeebcdefb9151c0fc2c5af2ff8de4ee128df581bce7cdc9687f0"
+        },
+        "D": {
+          "loss": 1.6478183642029762,
+          "paired_delta": -0.000004176050424575806
+        }
+      }
+    },
+    {
+      "step": 1500,
+      "tokens_seen": 196608000,
+      "valid_targets": 1048576,
+      "arms": {
+        "B": {
+          "loss": 1.5528983175754547,
+          "checkpoint_sha256": "6b745fd1fdffdb60efa25c6ccb70ff8cecd9a6ec3a61ac3c0320a27d157c866a",
+          "paired_delta": 0.005710866302251816
+        },
+        "C": {
+          "loss": 1.552976654842496,
+          "checkpoint_sha256": "eaf381f5a5bd86c6b6e9d276bdda5742df0206e20888f127616a89cda7390d30",
+          "paired_delta": 0.005789203569293022
+        },
+        "A": {
+          "loss": 1.547187451273203,
+          "checkpoint_sha256": "8c6ff4d156e8039f9811f7ad002a8db297bdb0bbac7203f2821c033dc24d7bbc"
+        },
+        "D": {
+          "loss": 1.5471878908574581,
+          "paired_delta": 4.3958425521850586e-7
+        }
+      }
+    },
+    {
+      "step": 1526,
+      "tokens_seen": 200015872,
+      "valid_targets": 1048576,
+      "arms": {
+        "B": {
+          "loss": 1.550784470513463,
+          "checkpoint_sha256": "5a57b167811296f8b93e0356d4bb0faed7822a070a9ad9a37773a2d738c6962d",
+          "paired_delta": 0.00560116209089756
+        },
+        "C": {
+          "loss": 1.5506300665438175,
+          "checkpoint_sha256": "5c8fa91a174fe0e1d8433f5b5f05a038283449b5cdcfd686fd878b3a25e53998",
+          "paired_delta": 0.00544675812125206
+        },
+        "A": {
+          "loss": 1.5451833084225655,
+          "checkpoint_sha256": "e4e043bac4b06c47b74398e134ffe20e1d5eab22b1f720fa8eddd6f171562657"
+        },
+        "D": {
+          "loss": 1.5452328007668257,
+          "paired_delta": 0.00004949234426021576
+        }
+      }
+    }
+  ]
+}
