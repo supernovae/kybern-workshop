@@ -9,6 +9,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 | Experiment | Question |
 | --- | --- |
 | [Mathematics of Learning](mathematics-of-learning/README.md) | Which acquisition and learning choices help on reproducible small worlds? |
+| [Logical holdout for two-hop lookup](lookup-logical-holdout/README.md) | Does a matched model transfer to unseen rule pairings, and does ordinary validation detect the gap? |
 | [Sparse-canary qualification](sparse-canary-qualification/README.md) | Can ordinary training acquire both sparse canaries on held-out combinations? |
 | [Checkpoint receipt binding](receipt-binding/README.md) | Can the model select the requested checkpoint when receipts disagree? |
 | [Explicit receipt pointer](receipt-pointer/README.md) | Can the model use a supplied row pointer when receipts disagree? |
