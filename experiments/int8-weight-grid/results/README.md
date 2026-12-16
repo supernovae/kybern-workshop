@@ -23,3 +23,7 @@ On a second B70, compare four cases locally at 16,384 × 1,376 × 512 with the s
 | 0.190 ms | 0.132 ms | 2.605 ms | 0.447 ms |
 
 Compiled and eager INT8 outputs were identical on the synthetic inputs. Compilation improved this INT8 path by 5.8×, but the remaining path ran 2.35× slower than BF16 in the same comparison. The first screen and this follow-up used different cards; compare within each table. The baseline preparation queue was separately active on the host. This still does not measure group-64 scaling, backward, an optimizer update, or time to train. [Raw timing samples](xpu-pack-fusion.json).
+
+## Is the integer matmul using XMX?
+
+Yes for these shapes. oneDNN verbose output confirmed a SYCL GPU JIT matmul for both dtypes. With JIT dumping enabled, Intel IGA's Xe2 decoder disassembled all six kernels successfully in dispatch order. The signed INT8 kernels contain signed-byte DPAS operands with INT32 accumulation. BF16 kernels use BF16 DPAS operands and FP32 accumulation. This establishes use of the matrix instruction path for these matmuls, not peak utilization or how many instructions actually executed. Packing and dequantization were not disassembled. [DPAS receipt](xpu-dpas-dispatch.json).
