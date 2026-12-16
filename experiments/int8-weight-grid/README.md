@@ -37,3 +37,26 @@ At each save, record saturation, scale changes, norms of intended and applied up
 ## Reproduction and receipts
 
 Start with the linked TinyStories materialization and receipt-pointer replay. Record Model Lab revision, resolved commands/configs, pinned dataset and packed array/tokenizer hashes, exact batches/seeds, runtime/driver and device identity, dtype inventory, and initial/periodic/endpoint checkpoint verification. Keep checkpoints outside Git. Commit compact per-arm receipts, observation and deviation notes, raw and aggregate evaluation counts, and native replay commands once the Lab path is verified. Do not relabel an inference-only quantization setting as a training arm. The executability of B/C/D and native XPU timing must be verified before marking this recipe ready to run.
+
+### Arm A: derive and preflight on one B70
+
+In a writable local copy of the TinyStories recipe, materialize the inputs using the [base workflow](../tinystories/README.md#2-data). The first language screen uses the 1,526-update / 200,015,872-target one-card calibration schedule and the chosen 0.003 peak, not the default 0.001 sweep anchor. From that local recipe copy:
+
+```sh
+export KLAB_WORK_DIR="$PWD/work/int8-grid-lab"
+mkdir -p "$PWD/work"
+klab config derive calibration/lr-base.yaml \
+  --set 'name="tinystories-int8-grid-a"' \
+  --set optimizer.peak=0.003 --set optimizer.floor=0.0003 \
+  --set 'optimizer.state_dtype="fp32"' \
+  --set 'runtime.master_weight_dtype="fp32"' \
+  --set 'runtime.gradient_dtype="fp32"' \
+  --set checkpoint.keep_periodic=true \
+  --set "logging.root_dir=\"$PWD/work/int8-grid-runs\"" \
+  --output "$PWD/work/int8-grid-a.yaml"
+klab config validate work/int8-grid-a.yaml --kind run
+klab inspect work/int8-grid-a.yaml --explain
+klab stage work/int8-grid-a.yaml --through warmup --runtime b70-xpu --output work/int8-grid-a-stage
+```
+
+The derivation and schema check were exercised at Model Lab `d8c737dfacfb6cbcdcd9188c5f02afadc316bb9d`. Inspection and XPU smoke are pending. Pin the actual runtime and verify prepared arrays before training. This reference command does not exercise direct INT8 updates. Model Lab's existing inference INT8 converter uses per-output-row scales and is not the matched group-64 D arm; record a per-row conversion separately if used as a diagnostic. B, C and matched D need their native weight-grid path qualified before the full matrix launches.
