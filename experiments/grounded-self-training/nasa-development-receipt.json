@@ -1,0 +1,46 @@
+{
+  "answer_counts": {
+    "development:A": 332,
+    "development:B": 311,
+    "development:unknown": 643,
+    "seed:A": 1651,
+    "seed:B": 1624,
+    "seed:unknown": 3275
+  },
+  "counts": {
+    "development": {
+      "families": 493,
+      "planets": 643
+    },
+    "final": {
+      "families": 492,
+      "planets": 638
+    },
+    "proposals": {
+      "families": 732,
+      "planets": 953
+    },
+    "release": {
+      "families": 711,
+      "planets": 979
+    },
+    "seed": {
+      "families": 2448,
+      "planets": 3275
+    }
+  },
+  "host_names": 4877,
+  "identifier_components": 4876,
+  "input_sha256": {
+    "facts": "3a6a43f420210ea0190be305a22cded11ba9ed259f8053b932bbca2e33c06dae",
+    "identities": "83fd0366d528e88f44fede874cf5bddfe0441ed3432c3629db3a0fa6388c6c5d"
+  },
+  "output_sha256": {
+    "answers.json": "ccf019e445f066e08725ce16e29f32d156f2f50f66b9a112c343de529ff16c9d",
+    "development.jsonl": "b9827052e94c8aee5109ad3ff4f30c2e053f60cc18e044708266c9608393d6fb",
+    "seed.jsonl": "4d21edf49ccb35fcd97429a2e8a5e747f65965aa4f8719f841f6eb15df2cb1a6"
+  },
+  "identity_query": "select pl_name,hostname,hd_name,hip_name,tic_id,gaia_dr3_id from ps where default_flag=1 order by hostname,pl_name",
+  "model_lab_revision": "80dc790cffa5341e4a9d0517b9c05f918e8cef41",
+  "native_run": "not started"
+}
