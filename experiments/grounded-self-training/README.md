@@ -134,3 +134,18 @@ python score_teachers.py generated/answers.json \
 ```
 
 The scorer reports exact whole-line agreement with the catalog-derived key, abstention, unsupported assertions on withheld cases, and each pair's shared wrong assertions among the cases both got wrong. Malformed outputs are separate, not agreement. It refuses missing or duplicate case IDs rather than comparing different denominators, and records hashes of each input. A four-case constructed CPU fixture verified these distinctions and the failure paths; no actual teacher output has been scored yet. A model repeating a true year without the withheld supporting receipt still fails the evidence requirement; it is an unsupported assertion, not necessarily a false year.
+
+### Exact finite transition: loss versus recovery
+
+Independently propagate the binomial distribution of rare counts from the fixed start of one rare item per sixteen. From count `i`, the next count is `Binomial(n, (1-a)*i/n+a/16)`. For the ever-absent column, run the same recursion but discard transitions into zero, then subtract surviving mass from one. The propagated mean remained 6.25% in each condition.
+
+| Draws per round | Closed: absent at round 64 | 10% refresh: absent at round 64 | 10% refresh: absent at least once |
+| --- | ---: | ---: | ---: |
+| 32 | 91.50% | 43.33% | 99.29% |
+| 64 | 86.31% | 19.25% | 94.41% |
+| 128 | 76.38% | 3.80% | 59.83% |
+| 256 | 59.70% | 0.15% | 5.88% |
+
+In the closed arm zero is absorbing, so point absence at round 64 and having ever been absent agree. With refresh the category can return: a good endpoint does not imply continuous retention. Here size means **samples per round**, not parameters; fixed rounds also mean changing the total draws. Neither this null nor the Monte Carlo establishes any neural threshold.
+
+Follow-up diagnostic, not part of the primary exact score: split wrong receipt from wrong year, and join withheld assertions to the independently stored catalog year to distinguish unsupported true years from unsupported false years. Never give that join to a teacher. An embedded identifier year is not a gold value: [NASA’s KMT-2018-BLG-1990L b entry](https://exoplanetarchive.ipac.caltech.edu/overview/KMT-2018-BLG-1990L) lists discovery in 2019. Count the naturally conflicting cases first; keep it descriptive if sparse. For inherited errors, measure newly adopted wrong answers relative to the frozen student and a matched non-teacher update, not post-training teacher agreement alone.
