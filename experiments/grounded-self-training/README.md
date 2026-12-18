@@ -2,7 +2,7 @@
 
 [All experiments](../README.md) · [Mathematics of Learning](../mathematics-of-learning/THESIS.md) · [Model Lab post-training](https://github.com/supernovae/model-lab/blob/main/docs/post-training.md)
 
-**Status: proposed, not run.** “RSI” here means repeated generate → select → update of model weights, not autonomous redesign or unbounded improvement. A second model is an external *teacher*, not necessarily independent evidence. A verifier can reject a wrong answer without introducing a new fact. A newly released catalog record can introduce a fact the previous round did not have. Test those effects separately.
+**Status: CPU control and catalog preflight run; neural experiment not yet qualified.** “RSI” here means repeated generate → select → update of model weights, not autonomous redesign or unbounded improvement. A second model is an external *teacher*, not necessarily independent evidence. A verifier can reject a wrong answer without introducing a new fact. A newly released catalog record can introduce a fact the previous round did not have. Test those effects separately.
 
 ## What is already known
 
@@ -71,3 +71,33 @@ klab eval-distribution "$RECEIPT_MANIFEST" > comparison.json
 Start individual generation from the [native Lab generation interface](https://github.com/supernovae/model-lab#quickstart); record sampling settings, seed, cap and exact parent for every pool. If batching selected continuations with provenance proves to be the bottleneck, file a tightly scoped native generation-receipt contribution after measuring it. Do not add a second trainer, ensemble engine or model judge infrastructure just for this study. Before launch, check materialization hashes, leakage/alias splits, fresh optimizer and parent receipts, R0 scoring parity, masks and actual packing/exposure; verify budget and holdouts with a two-update disposable integration check. Retain large data/checkpoints outside Git and publish compact receipts, native commands, stopped arms and deviations here.
 
 **First scientific decision:** Can a source-supervised model acquire this real task without floor/ceiling effects, and can the frozen controls tell apart a second model's agreement from independently verified correctness? Only then spend compute on rounds.
+
+## First measurements: catalog scale and an exact drift control
+
+The [NASA preflight receipt](nasa-ps-preflight.json) records the query and hash for 6,488 canonical planet rows across 5,097 normalized host names. The provisional final partition has 492 hosts; its predeclared low-frequency slices (seed answer frequency 1–10) have only 5 hosts for method, 4 for year and 14 for facility. These counts are **not** enough to measure a five-point rare-tail effect separately by field. Before locking the scientific split, crosswalk aliases and either reserve more independent rare hosts with strata fixed from the source rather than performance, choose a broader preregistered support band, or label narrow-tail results descriptive. The audit reports counts, not model scores. Its natural-host partition is provisional, not the final blind split.
+
+```sh
+# Use the frozen export to reproduce the receipt. A fresh query may differ.
+python audit_nasa_ps.py nasa-ps.csv
+python drift_control.py
+```
+
+In the CPU control, a population of 64 starts with four rare items. Each round resamples 64 items from the previous empirical distribution, or from a mixture with 10% draws from the fixed original distribution. At round 64 the rare item is absent in 85.8% of 3,000 closed trajectories versus 19.8% with refresh; the mean rare rate across trajectories remains near 6.25% in both. A population average can hide severe loss within individual runs. This is a finite-sampling control, **not** a neural checkpoint or a measurement of what 10% grounding does in a language model.
+
+For a current rare fraction (p_t), sample count (n), reference fraction (p_0), and refresh fraction (a), the next sample probability is (q_t=(1-a)p_t+a p_0). With a fixed start at (p_0), the mean stays (p_0) and variance obeys:
+
+```text
+V[t+1] = p0*(1-p0)/n + (1-1/n)*(1-a)^2*V[t]
+```
+
+There is no gradient descent or minimum model size in that mechanism. In a neural control, distinguish it from optimizer sampling noise: freeze labels, proposals and initial checkpoint; measure gradient variance across independently sampled minibatches at the same checkpoint and compare against the full-batch gradient on the same fixed pool. Then vary feedback labels at fixed training schedule and batch structure. Noise in unbiased gradient estimates is different from converging accurately to a biased objective. Report batch size, accumulation, update count, tokens and compute; when matching one budget changes another, report both rather than calling it a pure size effect.
+
+## Incomplete and biased teachers
+
+Run **local** DeepSeek, Qwen 27B, and the candidate 35B checkpoint as frozen teachers only after inventorying the exact available checkpoints, quantization, prompts, context, runtime and device. Don't infer a size effect across different families/quantizations. No hosted endpoint, work data or provider comparisons are required. Use shared proposals and matched case IDs, answer length limits and fixed sampling budgets. Start on development only. Save raw decisions, support IDs, abstentions and token counts. Compare:
+
+1. Full evidence versus a paired packet with one decisive record withheld. Hold prompt wording, distractors and independently known answer constant. Score inaccessible items for unsupported completion and abstention, not as if the missing answer could be deduced. Include an exact masked-evidence oracle as a positive control for knowing when to abstain.
+2. Preserve “unknown” as explicit supervision versus let the teacher complete the missing answer, from the same case pool. Keep delivery/exposure explicit; if representations change token counts, report them and use a matched-budget contrast. A skip-only policy is a separate operational comparison because it changes training support.
+3. Same fixed teacher every round versus an A→B/B→A sequence from matched student starts, only if teacher errors differ enough to identify a contrast. Compare errors on the same held-out cases, stratified by support, and track whether the student newly adopts the teacher's exact wrong answer after updating. Report false agreement and error correlation, with abstention and coverage, before treating independent checkpoints as independent evidence. Cap the first comparison at the qualification horizon; add rounds or model sizes only for a resolved question.
+
+A useful null for a *fixed* incomplete teacher: if a fraction (a) of targets is supplied by an independent source, the rest by a teacher with error (b), and the source error is (g), the target error is ((1-a)b+ag) under random assignment. This is a decomposition of labels, not a convergence law for a student. With nonrandom missing evidence, report per-stratum coverage and (P(\text{wrong and asserted}\mid\text{withheld})) directly; a pooled error can hide systematic harm. Track teachers and student separately rather than assuming any model acts as ground truth.
