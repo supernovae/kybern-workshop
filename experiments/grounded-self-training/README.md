@@ -2,7 +2,7 @@
 
 [All experiments](../README.md) · [Mathematics of Learning](../mathematics-of-learning/THESIS.md) · [Model Lab post-training](https://github.com/supernovae/model-lab/blob/main/docs/post-training.md)
 
-**Status: CPU control and catalog preflight run; neural experiment not yet qualified.** “RSI” here means repeated generate → select → update of model weights, not autonomous redesign or unbounded improvement. A second model is an external *teacher*, not necessarily independent evidence. A verifier can reject a wrong answer without introducing a new fact. A newly released catalog record can introduce a fact the previous round did not have. Test those effects separately.
+**Status: CPU drift control, NASA source audit and native two-update smoke completed; neural acquisition not yet qualified.** “RSI” here means repeated generate → select → update of model weights, not autonomous redesign or unbounded improvement. A second model is an external *teacher*, not necessarily independent evidence. A verifier can reject a wrong answer without introducing a new fact. A newly released catalog record can introduce a fact the previous round did not have. Test those effects separately.
 
 ## What is already known
 
@@ -74,7 +74,7 @@ Start individual generation from the [native Lab generation interface](https://g
 
 ## First measurements: catalog scale and an exact drift control
 
-The [NASA preflight receipt](nasa-ps-preflight.json) records the query and hash for 6,488 canonical planet rows across 5,097 normalized host names. The provisional final partition has 492 hosts; its predeclared low-frequency slices (seed answer frequency 1–10) have only 5 hosts for method, 4 for year and 14 for facility. These counts are **not** enough to measure a five-point rare-tail effect separately by field. Before locking the scientific split, crosswalk aliases and either reserve more independent rare hosts with strata fixed from the source rather than performance, choose a broader preregistered support band, or label narrow-tail results descriptive. The audit reports counts, not model scores. Its natural-host partition is provisional, not the final blind split.
+The [NASA preflight receipt](nasa-ps-preflight.json) records the query and hash for 6,488 canonical planet rows across 4,877 normalized host names. The provisional final partition has 492 hosts; its predeclared low-frequency slices (seed answer frequency 1–10) have only 5 hosts for method, 4 for year and 14 for facility. These counts are **not** enough to measure a five-point rare-tail effect separately by field. Before locking the scientific split, crosswalk aliases and either reserve more independent rare hosts with strata fixed from the source rather than performance, choose a broader preregistered support band, or label narrow-tail results descriptive. The audit reports counts, not model scores. Its natural-host partition is provisional, not the final blind split.
 
 ```sh
 # Use the frozen export to reproduce the receipt. A fresh query may differ.
@@ -101,3 +101,27 @@ Run **local** DeepSeek, Qwen 27B, and the candidate 35B checkpoint as frozen tea
 3. Same fixed teacher every round versus an A→B/B→A sequence from matched student starts, only if teacher errors differ enough to identify a contrast. Compare errors on the same held-out cases, stratified by support, and track whether the student newly adopts the teacher's exact wrong answer after updating. Report false agreement and error correlation, with abstention and coverage, before treating independent checkpoints as independent evidence. Cap the first comparison at the qualification horizon; add rounds or model sizes only for a resolved question.
 
 A useful null for a *fixed* incomplete teacher: if a fraction (a) of targets is supplied by an independent source, the rest by a teacher with error (b), and the source error is (g), the target error is ((1-a)b+ag) under random assignment. This is a decomposition of labels, not a convergence law for a student. With nonrandom missing evidence, report per-stratum coverage and (P(\text{wrong and asserted}\mid\text{withheld})) directly; a pooled error can hide systematic harm. Track teachers and student separately rather than assuming any model acts as ground truth.
+
+## Native qualification replay
+
+[NASA development receipt](nasa-development-receipt.json): two clean builds matched byte for byte. The second NASA export matched every planet to its original host and provided shared HD, HIP, TIC, and Gaia DR3 identifiers. It merged one pair of distinct normalized host names (4,877 names → 4,876 components); it does not rule out aliases absent from those fields. Count these as conservative source groups. Final and release questions were not materialized. The first neural assay targets a narrow question, **can a model bind a real discovery year to the matching record and say unknown when that record is withheld?** It is not a test of memorizing those years from the planet name.
+
+Use the two frozen PS CSVs and their SHA-256s from the receipts. The exact TAP queries are in the JSONs. A fresh query is not a frozen replay unless hashes match. Cite the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) and keep raw exports and generated panels out of Git.
+
+```sh
+# From this experiment directory, with Model Lab 80dc790cffa5341e4a9d0517b9c05f918e8cef41
+# installed and the two pinned public inputs available:
+python build_nasa_assay.py nasa-ps.csv nasa-ps-identities.csv generated
+export KLAB_WORK_DIR="$PWD/work"
+klab config validate qualify.yaml --kind run
+klab tokenizer train tokenizer.yaml
+klab data prepare qualify.yaml
+# Inspect tokenizer and prepared checksums before staging on a verified B70.
+klab stage qualify.yaml --through warmup --runtime "$RUNTIME" --output work/b70-stage
+klab train qualify.yaml --runtime "$RUNTIME" --run-id nasa-year-seed41
+klab eval nasa-year-seed41 --runs-dir work/runs --checkpoint "$GENERATION" --answers generated/answers.json
+```
+
+**Measured CPU preflight, not a qualification pass.** Native validation and packing succeeded on the pinned Lab revision. The source-only BPE requested at 4,096 entries fitted only 3,074, so the committed recipe explicitly uses a verified 2,048-entry vocabulary and the same 8-layer, width-512 block shape. The resulting training pack is 426,960 positions / 19,653 supervised targets; development is 86,907 / 3,861. For all 1,286 development rows, the exact native evaluation prompt tokens matched the unsupervised prefix in the pack and the decoded supervised suffix matched the gold answer; longest development sequence was 84 tokens against a 160-token limit. A same-shape FP32 CPU smoke (microbatch 4, accumulation 1, 2 updates, 1 warmup step) completed 56 targets and produced a verified full-resume checkpoint. Native evaluation loaded it and ran eight examples, 0/8 correct and 0/8 valid; this deliberate undertraining is only a plumbing check. B70 warmup and evidence-binding acquisition remain unmeasured.
+
+For qualification, score supported accuracy and withheld abstention separately and retain both gates across seeds. A fixed A/B choice cannot establish binding; the year must also match. Recompute any lexical/position shortcuts from the sealed generated development panel before observing training outcomes. Advance no recursive arm on the basis of the CPU smoke.
