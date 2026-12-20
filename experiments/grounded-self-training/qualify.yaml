@@ -1,0 +1,57 @@
+schema_version: 2
+name: grounded-nasa-year-qualification
+seed: 41
+model:
+  vocab_size: 2048
+  hidden_dim: 512
+  num_layers: 8
+  num_heads: 8
+  ffn_dim: 1376
+  max_seq_len: 160
+  tie_embeddings: false
+attention:
+  kind: dense
+  implementation: sdpa
+tokenizer:
+  path: work/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: plain
+  license: NASA Exoplanet Archive (source attribution in Workshop README)
+  train_path: generated/seed.jsonl
+  validation_path: generated/development.jsonl
+  cache_dir: work/data
+  train_max_documents: 6550
+  validation_max_documents: 1286
+  train_max_tokens: 2000000
+  validation_max_tokens: 500000
+training:
+  seq_len: 160
+  micro_batch_size: 32
+  gradient_accumulation: 2
+  max_steps: 800
+  max_tokens: 8192000
+  grad_clip_norm: 1.0
+optimizer:
+  name: adamw
+  peak: 0.001
+  floor: 0.0001
+  warmup_steps: 80
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+evaluation:
+  every_steps: 200
+  max_batches: 16
+checkpoint:
+  every_steps: 200
+logging:
+  root_dir: work/runs
+  every_steps: 20
+runtime:
+  engine: pytorch
+  backend: xpu
+  precision: bf16
+  device_index: 0
+staging:
+  smoke_steps: 2
+  warmup_steps: 5

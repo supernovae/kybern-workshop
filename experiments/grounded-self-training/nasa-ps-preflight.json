@@ -1,0 +1,85 @@
+{
+  "exclusions": {},
+  "identity_scope": "canonical hostname only; alias crosswalk not certified",
+  "raw_sha256": "3a6a43f420210ea0190be305a22cded11ba9ed259f8053b932bbca2e33c06dae",
+  "splits": {
+    "development": {
+      "facts": {
+        "disc_facility": 643,
+        "disc_year": 643,
+        "discoverymethod": 643
+      },
+      "hosts": 493,
+      "low_frequency_hosts": {
+        "disc_facility": 16,
+        "disc_year": 10,
+        "discoverymethod": 5
+      },
+      "missing": {},
+      "planets": 643
+    },
+    "final": {
+      "facts": {
+        "disc_facility": 638,
+        "disc_year": 638,
+        "discoverymethod": 638
+      },
+      "hosts": 492,
+      "low_frequency_hosts": {
+        "disc_facility": 14,
+        "disc_year": 4,
+        "discoverymethod": 5
+      },
+      "missing": {},
+      "planets": 638
+    },
+    "proposals": {
+      "facts": {
+        "disc_facility": 953,
+        "disc_year": 953,
+        "discoverymethod": 953
+      },
+      "hosts": 733,
+      "low_frequency_hosts": {
+        "disc_facility": 20,
+        "disc_year": 12,
+        "discoverymethod": 5
+      },
+      "missing": {},
+      "planets": 953
+    },
+    "release": {
+      "facts": {
+        "disc_facility": 979,
+        "disc_year": 979,
+        "discoverymethod": 979
+      },
+      "hosts": 711,
+      "low_frequency_hosts": {
+        "disc_facility": 22,
+        "disc_year": 12,
+        "discoverymethod": 7
+      },
+      "missing": {},
+      "planets": 979
+    },
+    "seed": {
+      "facts": {
+        "disc_facility": 3275,
+        "disc_year": 3275,
+        "discoverymethod": 3275
+      },
+      "hosts": 2448,
+      "low_frequency_hosts": {
+        "disc_facility": 75,
+        "disc_year": 30,
+        "discoverymethod": 20
+      },
+      "missing": {},
+      "planets": 3275
+    }
+  },
+  "query": "select pl_name,hostname,discoverymethod,disc_year,disc_facility,disc_refname from ps where default_flag=1 order by hostname,pl_name",
+  "retrieved_utc_day": "2026-12-18",
+  "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
+}
