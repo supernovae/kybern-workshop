@@ -1,5 +1,7 @@
 # Frozen NASA receipt-edit diagnostic
 
+For runnable study helpers, start from [the pinned replay worktree](REPLAY.md).
+
 Same seed-41 B70 baseline, saves at 600 and 800 updates. No training. Take every supported development item, swap the two printed names while leaving years in place, change only the matching row's year, or change only the distractor's year. Each edited prompt is evaluated separately; the printed years are fictional counterfactuals, not new factual labels. The exact match-and-read oracle passed all 643 per edit. Always picking either position gets only 311 or 332. Freezing the original correct answer passes only the unselected-year edit.
 
 | Step | Original exact | Swap names | Edit matching year | Edit distractor year | Original + all three |

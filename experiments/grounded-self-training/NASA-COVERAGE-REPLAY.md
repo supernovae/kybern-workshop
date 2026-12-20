@@ -1,5 +1,7 @@
 # Replaying the NASA coverage and width comparisons
 
+For runnable study helpers, start from [the pinned replay worktree](REPLAY.md).
+
 Use the source snapshots and tokenizer recipe referenced by the [initial native run](NASA-B70-BASELINE.md). Pin Model Lab to `80dc790cffa5341e4a9d0517b9c05f918e8cef41` and repack with its native trainer. These commands assume the original input preparation has produced `generated/seed.jsonl`, `generated/development.jsonl`, `generated/answers.json` and `work/tokenizer/tokenizer.json`. The tokenizer file SHA-256 is `03c59edb5dd9863b14180b1d5c5f446e48ce0eb34edc74c16a4ef89e5dda50e5` (distinct from its reported semantic identity).
 
 ```sh

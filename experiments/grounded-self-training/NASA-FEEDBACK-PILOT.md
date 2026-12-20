@@ -1,5 +1,7 @@
 # NASA feedback pilot: closed loop vs source refresh
 
+For runnable study helpers, start from [the pinned replay worktree](REPLAY.md).
+
 **Independent record labels improved receipt selection in this pilot, not reliable end-to-end answers. The closed loop did not collapse.**
 
 ## Contrast

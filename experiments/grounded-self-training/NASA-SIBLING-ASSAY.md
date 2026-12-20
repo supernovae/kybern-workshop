@@ -1,5 +1,7 @@
 # Same-host receipts: select the right planet or abstain
 
+For runnable study helpers, start from [the pinned replay worktree](REPLAY.md).
+
 This development-only diagnostic reuses the frozen NASA exports and the original Seed 41 checkpoints. The [coverage audit](NASA-COVERAGE-AUDIT.md) found that a catalog-assisted host-only rule could solve every original prompt. Here both displayed planets belong to the same reconciled host, so that rule cannot distinguish the planets. For a given pair, query both planets in both row orders; where possible also query an absent sibling in both orders, reusing the very same packet. No model updates or final-holdout evaluation.
 
 The 1,122 prompts use 210 unordered pairs across 104 hosts; missing-sibling prompts come from 35 hosts. The independent exact-planet oracle checked every answer. A fixed receipt-position rule that copies the displayed year scores 420/840 supported items and zero complete supported groups. An always-unknown rule scores 282/282 absent items but zero complete six-item groups. Neither is a model result.

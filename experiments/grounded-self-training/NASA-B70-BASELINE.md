@@ -1,5 +1,7 @@
 # NASA discovery-year baseline: seed 41, one B70
 
+For runnable study helpers, start from [the pinned replay worktree](REPLAY.md).
+
 The pinned source-supervised task learned output format and some evidence use, but did not qualify as a reliable parent for recursive training. This is development-only, one initialization. No teacher, recursive update, preference update, or final holdout was scored.
 
 All checkpoints were evaluated with the native unmodified greedy first-line answer path on the same 643 supported and 643 withheld cases (493 catalog host components). The paired column requires both the correct label/year and abstention on the corresponding withheld case.
