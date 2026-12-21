@@ -1,0 +1,31 @@
+# Intel Arc Pro B70 XPU execution overlay for DarkMatter-Zero Seed 15M sweeps.
+# Compose via `klab config compose darkmatter-seed-15m-ssa.yaml xpu-b70.overlay.yaml --output ...`
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 512
+  micro_batch_size: 16
+  gradient_accumulation: 2
+  max_steps: 1000
+  max_tokens: 16384000
+  grad_clip_norm: 1.0
+  deterministic: false
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
