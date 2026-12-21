@@ -4,6 +4,14 @@ This campaign isolates the smallest end-to-end verification fabric for a
 **Zero-Identity Symbolic Transducer + Waymark-Seed Gate**, without altering
 existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 
+**Latest Record & Iteration Ladder:** [2026-12-21 Intel Arc Pro B70 Seed Pilot & 5-Rung Ladder](results/2026-12-21-seed-xpu-pilot.md)
+
+## Status Snapshot (Rung 0 Completed)
+
+- **Throughput & hybrid health (1× Intel Arc Pro B70, BF16 + FlexAttention):** `~12.5K tok/s`, zero PKM slot collapse (`max_top1_slot_share = 0.065`), healthy working rank (`erank_working_ratio = 0.33–0.37`), positive final `SSI` (`+0.429` SSA, `+1.371` SExpr).
+- **Waymark-Seed 4M (`best.json`, 800 disjoint held-out triples):** `100.0%` accuracy on 5 of 7 failure modes (`A`, `B`, `C`, `F`, `G`), `90.2%` positive acceptance (`H`), and **`96.0%` hybrid corruption rejection** when composed after `klab.ir.verify_static_provenance`.
+- **Primary Rung 1 targets identified:** Enable `pointer_head` (CPLM) for unseen key/float copying in `[INGRESS]` and `[EGRESS]`, replace 6 repeated training keys with high-cardinality unique keys + `32,000` skeletons (`10+` paraphrases/op), and use a closed canonical `OUT_OF_SCOPE` taxonomy. See the full [Rung 0–4 ladder](results/2026-12-21-seed-xpu-pilot.md#5-iteration-ladder-toward-a-working-hybrid-computational-intelligence).
+
 ## Architecture & Zero-Identity Contract
 
 1. **`[INGRESS]` (`darkmatter-seed-15m-ssa.yaml` / `darkmatter-seed-15m-sexpr.yaml`):**
