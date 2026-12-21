@@ -4,6 +4,19 @@ This campaign isolates the smallest end-to-end verification fabric for a
 **Zero-Identity Symbolic Transducer + Waymark-Seed Gate**, without altering
 existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 
+**Records & Iteration Ladder:**
+- [2026-12-21 Rung 1 Intel Arc Pro B70 Pilot](results/2026-12-21-rung1-xpu-pilot.md) *(latest — CPLM pointer-copy + 32K high-cardinality corpus + Waymark-Rung1 97.75% hybrid rejection)*
+- [2026-12-21 Rung 0 Intel Arc Pro B70 Seed Pilot & 5-Rung Ladder](results/2026-12-21-seed-xpu-pilot.md)
+
+## Status Snapshot (Rung 1 Completed — Rung 1b Next)
+
+- **Rung 1 Transducer (`CPLMPointerHead` + 32K high-cardinality corpus, 1× Intel Arc Pro B70, 2,000 steps/arm):**
+  - Counterfactual `[EGRESS]` jumped from **`0.000` (Rung 0) → `0.750` (`12/16`) on `heldout`** (`12/12 = 100%` on all `complete_compute`, `multi_row_compare`, and `out_of_scope` traces; `16/16 = 100%` on `dev`; zero lexicon violations or prompt leaks).
+  - In-distribution procedural copy (`dev`, 24K unique keys) surged to **`0.875` exact counterfactual execution on SExpr (`14/16`, `comp=0.936`)** and **`0.688` on SSA (`11/16`, `comp=0.844`)**.
+  - Held-out validation loss dropped by more than 1.0 nat (`SSA: 1.76 → 0.6855`, `SExpr: 1.90 → 0.5752`).
+- **Rung 1 Waymark-Seed 4M (`best.json`, 6,400 disjoint held-out triples):** Class `E` (false OOS refusal) jumped **`48.4% → 82.0%`**, classes `B`/`F`/`G` hit **`100.0%`**, and **hybrid `klab.ir` + `Waymark-Rung1 4M` corruption rejection rose to `97.75%` (`3,128/3,200`)**.
+- **Rung 1b surgical targets (to clear Rung 1 held-out gate before Rung 2):** Hash/modulo key partitioning across `0000..9999` + single-digit splitting, procedural compositional `missing` symbols (500+ variable-length identifiers), random train metadata-tag augmentation (`[OPS_xx]`), and `max_ingress_tokens = 160`. See [2026-12-21 Rung 1 Pilot](results/2026-12-21-rung1-xpu-pilot.md#6-root-cause-diagnosis--rung-1b-surgical-plan).
+
 ## Architecture & Zero-Identity Contract
 
 1. **`[INGRESS]` (`darkmatter-seed-15m-ssa.yaml` / `darkmatter-seed-15m-sexpr.yaml`):**
@@ -49,7 +62,13 @@ existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 | `darkmatter-seed-15m-sexpr.yaml` | Exact matched-FLOP twin of the SSA arm trained on nested SExpr IR |
 | `waymark-seed-4m.yaml` | ~4M isolated Waymark-Seed discriminative gate over `(prompt, schema, candidate_ir)` triples |
 | `try-sexpr-vs-ssa.yaml` | `kind: run_config` candidate pointing to `darkmatter-seed-15m-sexpr.yaml` for `klab try` |
-| `xpu-b70.overlay.yaml` | Intel Arc Pro B70 BF16 + FlexAttention execution overlay |
+| `xpu-b70.overlay.yaml` | Intel Arc Pro B70 BF16 + FlexAttention execution overlay (Rung 0, 1,000 steps) |
+| `tokenizer-rung1.yaml` | Rung 1 `2048`-vocab zero-identity tokenizer fitted on the 32K-skeleton high-cardinality corpus |
+| `darkmatter-rung1-15m-ssa.yaml` | Rung 1 15M SSA variant adding `CPLMPointerHead` (`proj_dim=128, max_window=512, max_copy_prob=0.85`) over the 32K corpus |
+| `darkmatter-rung1-15m-sexpr.yaml` | Exact matched-FLOP SExpr twin of `darkmatter-rung1-15m-ssa.yaml` |
+| `waymark-rung1-4m.yaml` | Rung 1 4M Waymark gate targeting the 32K-skeleton (~57.6K train triples) corpus |
+| `try-rung1-sexpr-vs-ssa.yaml` | `kind: run_config` candidate pointing to `darkmatter-rung1-15m-sexpr.yaml` for Rung 1 `klab try` |
+| `xpu-b70-rung1.overlay.yaml` | Intel Arc Pro B70 BF16 + FlexAttention execution overlay for Rung 1 (2,000 steps ≈ 1.11 epochs) |
 
 ## Commands
 
