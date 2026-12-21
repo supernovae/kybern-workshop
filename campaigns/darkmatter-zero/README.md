@@ -5,16 +5,17 @@ This campaign isolates the smallest end-to-end verification fabric for a
 existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 
 **Records & Iteration Ladder:**
-- [2026-12-21 Rung 2a Intel Arc Pro B70 Pilot](results/2026-12-21-rung2a-xpu-pilot.md) *(latest — 3 of 4 held-out gates cleared on `n=64`: `parse=0.938`, `abstain_f1=0.933`, `zero_identity_egress=1.000` with 0 persona leaks, `composite=0.796`)*
+- [2026-12-21 Rung 2b Intel Arc Pro B70 Pilot](results/2026-12-21-rung2b-xpu-pilot.md) *(latest — 98.3M-token zero-ID lexical base + gentle `1.5e-4`/`sparse 1.5×` + 4-bit Waymark: PKM blowout fixed (`SSI=+0.109`, `val_loss=0.0349`), `parse=0.922`, `abstain_f1=0.915–0.933`, `zero_id_egress=1.000`, `cf_exec_acc=0.453–0.469`, `composite=0.823` on `n=64`; `1.000` parse/abstain/egress on salt 0 at `T=1.0`)*
+- [2026-12-21 Rung 2a Intel Arc Pro B70 Pilot](results/2026-12-21-rung2a-xpu-pilot.md)
 - [2026-12-21 Rung 1b Intel Arc Pro B70 Pilot](results/2026-12-21-rung1b-xpu-pilot.md)
 - [2026-12-21 Rung 1 Intel Arc Pro B70 Pilot](results/2026-12-21-rung1-xpu-pilot.md)
 - [2026-12-21 Rung 0 Intel Arc Pro B70 Seed Pilot & 5-Rung Ladder](results/2026-12-21-seed-xpu-pilot.md)
 
-## Status Snapshot (Rung 2a Completed — 3 of 4 Held-Out Gates Cleared)
+## Status Snapshot (Rung 2b Completed — New Best Composite `0.823`, PKM Health Restored)
 
-- **Ablation 2a-1 (15% byte-level OOV copy) completely solved counterfactual `[EGRESS]`:** `zero_identity_pass_rate` jumped from `0.750` (`0/16` on `underspecified`) to **`1.000` (`64/64`, `non_oos = 1.000`, `0` lexicon violations, `0` prompt leaks)** across both scratch and warm-start arms (`SCRATCH` `exec` jumped >2.2× to `0.422`).
-- **Ablation 2a-2 (32.8M-token zero-identity lexical base warm-start + `K=4` `klab.ir` + `Waymark-Rung2a 4M`):** Comparable `klab try` verdict **`CANDIDATE_LOWER_LOSS`** (`Δ held-out loss -0.0721`, `-45.1%`, `val_loss = 0.0683` best / `0.0876` latest, `ECE = 0.012`). On `n = 64` held-out (`WARMSTART best`, `K=4` + Waymark): **`parse_valid = 0.938`** (clears `>= 0.90`), **`abstain_f1 = 0.933`** (clears `>= 0.90`), **`zero_identity_egress = 1.000`** (clears `>= 0.85`), **`composite = 0.796`** (`16/64` non-greedy rerank picks, zero persona leakage).
-- **Rung 2b targets (closing the final `cf_exec_acc >= 0.80` gate):** Align leading-space BPE token boundary in `HALT_CLARIFY(missing=[ ... ])` (eliminating byte-0 copy misses like `dustoms_duty_pct`), lower warm-start fine-tuning LR (`1.5e-4`) + 10% lexical replay to stop post-step-400 PKM drift, add a 4th `op_entailment_ok` Waymark bit for best-of-`K` op reranking, and introduce conservative input accounting (`UNPARSED_RESIDUAL` / `HALT_RESIDUAL`) in `crates/klab-ir`. See [2026-12-21 Rung 2a Pilot](results/2026-12-21-rung2a-xpu-pilot.md#6-three-surgical-discoveries-for-rung-2b-closing-the-final-cf_exec_acc-gate).
+- **PKM blowout solved & validation loss halved:** Scaling the zero-identity lexical base to `98.3M` persona-filtered tokens (`lexicon_violations = 0`) and taming warm-start specialization (`cosine 1.5e-4 -> 1.5e-5`, `sparse_lr_multiplier = 1.5`, `memory_table_lr_multiplier = 1.5`, `10%` zero-ID lexical replay) cut validation loss from `0.0683` to **`0.0349@1500`** (`0.0383@3000`), lifted `erank` to `0.585`, flipped `SSI` from `-0.096` to **`+0.109`**, and held `pkm_max_top1_slot_share = 0.089` across a full 3,000 steps (~1.5 epochs).
+- **`missing=[ sym ]` ByteLevel alignment + 4-bit Waymark (`op_entailment_ok`, 16 states `A..P`):** Unseen identifier copying reached 100% character accuracy (`customs_duty_pct`, `vignette_falloff_db`), lexically warm-started `Waymark-Rung2b-4bit` hit **`79.5%` (`F1 = 0.843`)** `op_entailment_ok` accuracy (`99.7%` sufficiency, `99.5%` scope), and `WS-1.5e4` + `K=4` Waymark-4bit reached **`parse = 0.922`**, **`abstain_f1 = 0.915` (`best`: `0.933`)**, **`zero_id_egress = 1.000`** (`64/64`, `0` leaks), **`cf_exec_acc = 0.453` (`K=1`: `0.469`, +50% over Rung 2a WarmStart; `multi_row_compare` 7×, `out_of_scope` `12/16`)**, **`composite = 0.823`** on `n = 64` held-out (`1.000` on `dev`).
+- **Rung 2c targets (closing `cf_exec_acc >= 0.80` before Rung 3 `UNPARSED_RESIDUAL`):** Deterministic symbolic op-hypothesis enumeration for Waymark-4bit (eliminating `avg_unique = 1.19/4` temperature-sampling collapse), expanded train-only phrasing diversity (keeping `validation`/`heldout`/`final` strictly disjoint), and optional Tier-1 (~30M–50M active) scale-up. See [2026-12-21 Rung 2b Pilot](results/2026-12-21-rung2b-xpu-pilot.md#5-error-analysis--surgical-next-steps-rung-2c---rung-3).
 
 ## Architecture & Zero-Identity Contract
 
@@ -81,6 +82,13 @@ existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 | `waymark-rung2a-4m.yaml` | Rung 2a 4.5M Waymark gate (4,096-vocab twin for best-of-`K` candidate IR reranking) |
 | `try-rung2a-warmstart-vs-scratch.yaml` | Single-variable comparable `klab try` comparing lexical warm-start vs scratch |
 | `xpu-b70-rung2a-lexical.overlay.yaml` | Intel Arc Pro B70 BF16 + FlexAttention overlay for 32.8M-token zero-identity lexical pretraining (`153K tok/s`) |
+| `darkmatter-rung2b-15m-lexical-base.yaml` | Rung 2b 15.7M zero-identity lexical base (`98.3M` persona-filtered FineWiki/FineMath/FineWeb-Edu/Python tokens, `174.7K tok/s`) |
+| `waymark-rung2b-4m-lexical-base.yaml` | Rung 2b 4.5M zero-identity lexical base (`98.3M` tokens, `499.1K tok/s`) giving Waymark-4bit English synonym priors |
+| `waymark-rung2b-4m.yaml` | Rung 2b 4-bit (`16`-state `A..P`, adding `op_entailment_ok`) Waymark gate warm-started from `waymark-rung2b-4m-lexical-base` |
+| `darkmatter-rung2b-15m-ssa-warmstart.yaml` | Rung 2b gentle warm-start (`cosine 1.5e-4 -> 1.5e-5`, `sparse 1.5×`, `missing=[ sym ]`, 15% byte-OOV, 10% zero-ID replay) |
+| `darkmatter-rung2b-15m-ssa-scratch.yaml` | Rung 2b matched-corpus scratch control isolating ByteLevel alignment + replay from gentle lexical warm-start |
+| `xpu-b70-rung2b-lexical.overlay.yaml` | Intel Arc Pro B70 BF16 + FlexAttention overlay for 98.3M-token lexical bases (`6,000` steps with 1,000-step WSD cooldown) |
+| `xpu-b70-rung2b-warmstart.overlay.yaml` | Intel Arc Pro B70 BF16 + FlexAttention overlay for 3,000-step gentle warm-start (`cosine 1.5e-4 -> 1.5e-5`, `memory_table_lr_multiplier=1.5`) |
 
 ## Commands
 
