@@ -1,0 +1,19 @@
+# DarkMatter-Zero Rung 2a Shared Tokenizer (4096 vocab <= 4096, Xe2 256-aligned, pure ByteLevel)
+# Fitted strictly on the persona-filtered zero-identity lexical corpus (Wikipedia + FineMath + Python,
+# 0 lexicon violations) while reserving all waymark_gate_v1 structural control tokens atomically.
+schema_version: 1
+vocab_size: 4096
+min_frequency: 2
+max_documents: 70000
+output_dir: ../../work/darkmatter-zero-rung2a/tokenizer
+chat_template: waymark_gate_v1
+dataset:
+  source: local_text
+  train_path: ../../work/darkmatter-zero-rung2a/lexical-corpus/lexical_zero_id.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung2a/lexical-corpus/lexical_zero_id.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung2a/prepared/tokenizer-cache
+  train_max_documents: 70000
+  validation_max_documents: 2000
+  train_max_tokens: 40000000
+  validation_max_tokens: 2000000
+  license: Apache-2.0
