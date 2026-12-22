@@ -2,7 +2,7 @@
 
 **Campaign path:** [`campaigns/darkmatter-zero/`](README.md)  
 **Engine:** [Kybern Model Lab](https://github.com/supernovae/model-lab) (`klab`, Python 3.14 + Rust `crates/klab-ir`)  
-**Current stage:** Rungs 0–3d completed on Intel Arc Pro B70 (`xpu`, single seed `42`; `final` evaluation split unopened for Rung 4)
+**Current stage:** Rung 4 completed — **3-seed qualified (`seeds 41, 42, 43`) + one-shot `final` split unsealed** on 4× Intel Arc Pro B70 (`xpu`): `v2 heldout` `0.930 ± 0.010` composite (`0.767 ± 0.034` exec) -> one-shot `v2 final` **`0.919 ± 0.015` composite (`0.753 ± 0.024` exec, `0.991 ± 0.009` `abstain_f1`, `0.993 ± 0.012` egress, `0/576` prompt leaks, `0/576` lexicon violations)**
 
 ---
 
@@ -173,12 +173,12 @@ Enabling `CPLMPointerHead` (`+66K` params at `15M`, `proj_dim=256` at `43M`) gav
 
 ---
 
-## 5. Complete Empirical Ladder (Rung 0 -> Rung 3d, Measured Receipts)
+## 5. Complete Empirical Ladder (Rung 0 -> Rung 4, Measured Receipts)
 
 All runs below executed on **Intel Arc Pro B70** (`xpu`, PyTorch `2.15.0+xpu`, `bf16` + FlexAttention) with CPU `concordance_ir` counterfactual verification.
 
 > [!IMPORTANT]
-> **Caveats & Statistical Scope:** Every result in Tables 5.1 and 5.2 is **single-seed (`seed = 42`)**—within-run variance has not yet been measured across seeds. The held-back **`final` split** (`rail_bogies`, `cleanroom_bays`, `hydro_sluices` + `spline_interpolation`, `prorata_quota`, `hysteresis_debounce`) remains **100% unopened** for one-shot Rung 4 qualification.
+> **Statistical Scope:** Rungs 0–3d (Tables 5.1 and 5.2) are single-seed (`seed = 42`) developmental diagnostics on `heldout`. **Rung 4 (Table 5.3)** confirms the locked Rung 3d architecture across **3 independent paired `(Transducer, Waymark)` seeds (`41, 42, 43`)** on `v2 heldout` (`288` items) and executes a **single, zero-retune unsealing of the held-back `final` split (`288` items)** (`rail_bogies`, `cleanroom_bays`, `hydro_sluices` + `spline_interpolation`, `prorata_quota`, `hysteresis_debounce`).
 
 ### 5.1 V1 Scaling Curve (`n = 64` 4-Salt Disjoint Held-Out, 4 Regimes)
 
@@ -205,12 +205,29 @@ Reusing the Rung 3a `43.23M`-active (`dm3a-lexical-base-40m-xpu`) and `15.54M`-a
 | **3d (`K=1`)** | [#916](https://github.com/supernovae/model-lab/pull/916) (`27891921`) | **`0.01978`** | `0.969` | `0.781` | **`1.000`** | **`0.958`** | `0.927` | **16/16** | **16/16** | 9/16 (`0.562`) | **16** / **9** / **14** | **`0.9992`** / `0.8983` | [Rung 3d](results/2026-12-22-rung3d-xpu-pilot.md) |
 | **3d (`K=4` veto)** | [#916](https://github.com/supernovae/model-lab/pull/916) (`27891921`) | **`0.01978`** | **`0.979`** | **`0.792`** | **`1.000`** | **`0.958`** | **`0.932`** | **16/16** | **16/16** | **10/16 (`0.625`)** | **16** / **9** / **14** | **`0.9992`** / `0.8983` | [Rung 3d](results/2026-12-22-rung3d-xpu-pilot.md) |
 
+### 5.3 Rung 4 — 3-Seed Qualification (`seeds 41, 42, 43`) & One-Shot `final` Unsealing (`576` Total V2 Items)
+
+Full report: [2026-12-22 Rung 4 3-Seed Qualification & One-Shot `final` Unsealing](results/2026-12-22-rung4-final-qualification.md). Paired 3-seed training converged tightly (`best val_loss = 0.01843 ± 0.00037`; 3-seed `wm4` on `9,600` triples: `provenance_ok = 0.9988 ± 0.0005`, `sufficiency_ok = 0.9952 ± 0.0012`, `scope_ok = 0.9954 ± 0.0010`, `op_entailment_ok = 0.9131 ± 0.0094`, `joint_acc = 0.9110 ± 0.0094`). Checkpoints (`best.json`) were locked before unsealing `final`:
+
+| Split & Mode (`3-seed mean ± std`, `n = 96 × 3`) | `parse_valid` | `cf_exec_acc` | `abstain_f1` | `zero_id_egress` | `composite` | `multi_hop` | `halt_residual` | `unseen_schema` | Leaks / Lexicon |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `v2 heldout` — `K=1` greedy | `0.972 ± 0.012` | `0.753 ± 0.039` | `0.977 ± 0.005` | `0.979 ± 0.018` | `0.920 ± 0.009` | `0.938 ± 0.062` | `0.438 ± 0.165` | `0.646 ± 0.036` | **`0/288` / `0/288`** |
+| **`v2 heldout` — `K=4` `wm4` veto** | **`0.983 ± 0.012`** | **`0.767 ± 0.034`** | **`0.991 ± 0.009`** | **`0.979 ± 0.018`** | **`0.930 ± 0.010`** | **`0.979 ± 0.036`** | `0.438 ± 0.165` | **`0.667 ± 0.036`** | **`0/288` / `0/288`** |
+| `v2 final` (one-shot) — `K=1` greedy | `0.934 ± 0.012` | `0.747 ± 0.022` | `0.988 ± 0.005` | **`0.993 ± 0.012`** | `0.915 ± 0.011` | `0.958 ± 0.072` | `0.938 ± 0.062` | `0.521 ± 0.144` | **`0/288` / `0/288`** |
+| **`v2 final` (one-shot) — `K=4` `wm4` veto** | **`0.938 ± 0.018`** | **`0.753 ± 0.024`** | **`0.991 ± 0.009`** | **`0.993 ± 0.012`** | **`0.919 ± 0.015`** | **`0.958 ± 0.072`** | **`0.958 ± 0.036`** | **`0.542 ± 0.130`** | **`0/288` / `0/288`** |
+
+Key takeaways from unsealing `final`:
+- **Minimal held-out-to-final gap (`K=4` veto):** `-1.1 pts` composite (`0.930 -> 0.919`), `-1.4 pts` execution (`0.767 -> 0.753`), `-0.03 pts` `abstain_f1` (`0.991 -> 0.991`), `+1.4 pts` egress (`0.979 -> 0.993`, hitting `96/96 = 1.000` on seeds `41` and `42` and `1.000 ± 0.000` across all 3 unseen `final` schemas).
+- **Conservative input accounting (`HALT_RESIDUAL`) generalized cleanly:** `0.958 ± 0.036` (`46/48` exact verbatim span matches across `spline_interpolation`, `prorata_quota`, `hysteresis_debounce`, `1.000 ± 0.000` parse).
+- **Zero regressions from `--waymark-veto-only`** across all 6 evaluations (3 seeds × 2 splits), and **`0/576` prompt leaks or lexicon violations**.
+- **Honest remaining headroom on `final`:** `zero_shot_unseen_schema` (`0.542 ± 0.130`; `15/18` total `final` rejections were `SyntaxReject(INVALID_FIELD_ACCESS)` on brand-new column names), `single_hop` (`0.604 ± 0.036`), and `out_of_scope` (`0.583 ± 0.144`) on completely unseen `final` verb/category phrasings.
+
 ---
 
 ## 6. What You Can Build (Exploratory Directions — Not Yet Measured)
 
 > [!NOTE]
-> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–3d runs executed on the hermetic `SqliteMicroWorld` benchmark. Everything in this section describes architectural extensions enabled by the same `klab-ir` compiler wall, Waymark veto gate, and air-gapped `[EGRESS]` contract—none of the backends or features below have been benchmarked yet.
+> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–4 runs executed on the hermetic `SqliteMicroWorld` benchmark (including 3-seed qualification and one-shot `final` unsealing). Everything in this section describes architectural extensions enabled by the same `klab-ir` compiler wall, Waymark veto gate, and air-gapped `[EGRESS]` contract—none of the backends or features below have been benchmarked yet.
 
 Because the transducer emits an abstract typed flat-SSA IR rather than SQL strings or raw shell commands, swapping what sits behind the deterministic step engine changes the domain without changing the core safety, halt, or air-gap guarantees:
 
@@ -237,8 +254,6 @@ Because the transducer emits an abstract typed flat-SSA IR rather than SQL strin
    Shrink the compiler lobe to `~1–2M` active INT8 parameters paired with XIP Flash-mapped Engram tables, `no_std` Rust `klab-ir` verification, and deterministic template egress for offline sensor telemetry and local control rollups.
 7. **Ad-Hoc Web Evidence Attestation (`Waypath`):**
    Apply the exact same static forensics (SimHash syndication collapse, freshness checks, verbatim span grounding, source policy) plus a `~15M` discriminative verifier warm-started from the zero-identity lexical base to live web retrieval—emitting a structured **Attestation Contract** (`independent_clusters`, `freshness`, `specificity`, `CONFLICT`, `HALT_INSUFFICIENT_EVIDENCE`) rather than compressing a stale web into weights.
-8. **Immediate Next Scientific Gate — Rung 4 (Multi-Seed Qualification & One-Shot `final` Unsealing):**
-   Train 3 independent paired `(Transducer, Waymark)` seeds (`41, 42, 43`) on Intel Arc Pro B70 to establish mean ± std on `v2 heldout` (`n = 96`), then unseal the held-back `final` split (`rail_bogies`, `cleanroom_bays`, `hydro_sluices` + `spline_interpolation`, `prorata_quota`, `hysteresis_debounce`) once.
 
 ---
 
