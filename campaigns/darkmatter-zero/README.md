@@ -5,7 +5,8 @@ This campaign isolates the smallest end-to-end verification fabric for a
 existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 
 **Records & Iteration Ladder:**
-- [2026-12-22 Rung 3b Intel Arc Pro B70 Capability Pilot](results/2026-12-22-rung3b-xpu-pilot.md) *(latest — `SUITE_VERSION=10` v2 capability expansion on the `43.23M`-active core: **`multi_hop_calc` (2–4 ops) = `16/16` (`1.000`)**, **`underspecified` = `16/16` (`1.000`)**, **`v1` regression = `0.875` exec / `1.000` parse/abstain/egress**, **`wm3b` 15.54M Waymark = `0.9281` 16-state joint acc & `0.9322` `op_entailment_ok`** on 9,600 v2 triples, `zero_shot_unseen_schema` = `0.875` parse / `0.438` exec, `0` persona leaks; Engram ablation `-19.8 pts` vs PKM near-zero)*
+- [2026-12-22 Rung 3c Intel Arc Pro B70 Remediation Pilot](results/2026-12-22-rung3c-xpu-pilot.md) *(latest — surgical v2 corpus/probe fixes on the `43.23M`-active core: `K=4` `wm3c` veto-only **`parse=0.938` (`90/96`)**, **`cf_exec_acc=0.740` (`71/96`, `+4.2 pts`)**, **`abstain_f1=0.953`**, **`composite=0.887` (`+3.4 pts`)**, **`0` `MISSING_ROW` errors**, `halt_residual` parse `0.500 -> 0.812` (`+31.2 pts`) & exec `0.250 -> 0.438` (`+18.8 pts`), `zero_shot_unseen_schema` `0.375 -> 0.500`, `wm3c` `0.9985` prov / `0.9964` suff; isolates ByteLevel `Ġ` quote/bracket boundary on word 0 before unsealing `final`)*
+- [2026-12-22 Rung 3b Intel Arc Pro B70 Capability Pilot](results/2026-12-22-rung3b-xpu-pilot.md)
 - [2026-12-22 Rung 3a Intel Arc Pro B70 Scaling Pilot](results/2026-12-22-rung3a-xpu-pilot.md)
 - [2026-12-22 Rung 2d Intel Arc Pro B70 Pilot](results/2026-12-22-rung2d-xpu-pilot.md)
 - [2026-12-22 Rung 2c Intel Arc Pro B70 Pilot](results/2026-12-22-rung2c-xpu-pilot.md)
@@ -15,18 +16,13 @@ existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 - [2026-12-21 Rung 1 Intel Arc Pro B70 Pilot](results/2026-12-21-rung1-xpu-pilot.md)
 - [2026-12-21 Rung 0 Intel Arc Pro B70 Seed Pilot & 5-Rung Ladder](results/2026-12-21-seed-xpu-pilot.md)
 
-## Status Snapshot (Rung 3b Completed — `1.000` Multi-Hop Chains, `0.928` 15M Waymark, Zero-Shot Unseen Schemas Active)
+## Status Snapshot (Rung 3c Completed — `0.938` Parse, `0.740` V2 Exec, `0` `MISSING_ROW`, `0.9985` Waymark Prov)
 
-- **V2 Capability Expansion (`dm3b-ssa-warmstart-xpu`, `43.23M` active / `72.02M` total, warm-started from `dm3a-lexical-base-40m-xpu`):** Trained on `48,000` v2 skeletons (10 train domains, 2–4 hop `CALC` chains, 8 train `HALT_RESIDUAL` modifier families, 15% byte-OOV, 10% zero-ID replay; `best_val = 0.02783@1000`, `grmc/ssi = +0.2153`, `dev = 1.000` across all 24 items). On the `n = 96` v2 held-out suite (`SUITE_VERSION = 10`, 6 capability slices × 16 items):
-  - **`multi_hop_calc` (2–4 ops):** **`1.000` (`16/16`)** parse, counterfactual execution, and zero-identity egress at `K=1` greedy.
-  - **`underspecified` (`HALT_CLARIFY`):** **`1.000` (`16/16`)** parse, execution, and egress.
-  - **`out_of_scope`:** `1.000` parse/egress, `0.875` (`14/16`) execution.
-  - **`zero_shot_unseen_schema` (`turbine_blades`, `freight_vessels`, `cryo_tanks`):** `0.812` (`K=1`) / `0.875` (`K=4` veto) parse, `0.375` (`best`) / `0.438` (`latest`) exact execution.
-  - **`halt_residual` (3 unseen modifier families):** `0.500` (`K=1`) / `0.625` (`K=4` veto) parse, `0.250` (`4/16`) exact span match, `0.625` egress (`0` prompt leaks and `0` lexicon violations across all 96 items).
-  - **Overall (`n = 96`):** `K=1` `0.885` parse / `0.698` exec / `0.913` abstain F1 / `0.917` egress / `0.853` composite; `K=4` `wm3b` veto-only **`0.917` parse / `0.698` exec / `0.933` abstain F1 / `0.866` composite** (`+3` rescued, `0` regressions). On unchanged `v1` (`n = 64`), `dm3b best` holds **`1.000` parse/abstain/egress and `0.875` exec (`0.969` composite)**.
-- **V2 15.54M Waymark-4bit (`wm3b-waymark-4bit-15m-xpu`):** Campaign-best **`0.9281` 16-state joint accuracy** (`joint_nll = 0.2119`, `0.9975` provenance, `0.9951` sufficiency, `0.9952` scope, **`0.9322` `op_entailment_ok`**, `0.8833` corruption rejection) across `9,600` held-out v2 triples.
-- **V2 Surgical Memory Ablation (`n = 96`):** Zeroing Engram drops `cf_exec_acc` by **`-19.8 pts`** (`0.698 -> 0.500`; `out_of_scope 14/16 -> 4/16`, `multi_hop_calc 16/16 -> 12/16`), while zeroing `UltraMem v2` PKM on top leaves ingress execution unchanged on 5 of 6 slices (`pkm_rms = 0.0315`) and trims `-3` `[EGRESS]` items.
-- **Next step (Rung 3c before unsealing `final` in Rung 4):** Replace the 8 fixed training `HALT_RESIDUAL` phrases with procedural/combinatorial span generation, restrict `complete_compute` `LOOKUP.fields` to prompt-referenced columns so unseen-schema tasks do not require guessing an unmentioned column, and add procedural 3-letter key prefixes to eliminate the `"VSL6597" -> "SL6597"` quote-boundary drop. See [2026-12-22 Rung 3b Capability Pilot](results/2026-12-22-rung3b-xpu-pilot.md).
+- **Targeted V2 Remediation (`dm3c-ssa-warmstart-xpu`, `43.23M` active / `72.02M` total, warm-started from `dm3a-lexical-base-40m-xpu`):** Trained on the 48K-skeleton Rung 3c v2 corpus (combinatorial/procedural `HALT_RESIDUAL` spans, 20% procedural 3-letter OOV key prefixes, minimal `v2` `MUL` `LOOKUP.fields`, 15% byte-OOV, 10% zero-ID replay; `best_val = 0.02594@750`, `latest_val = 0.02980@4500`, `dev = 1.000`). On the `n = 96` v2 held-out suite (`SUITE_VERSION = 10`):
+  - **`K=1` greedy (`best@750`):** `parse = 0.927` (`+4.2 pts`), `cf_exec_acc = 0.729` (`+3.1 pts`), `abstain_f1 = 0.953` (`+4.0 pts`), `egress = 0.917`, `composite = 0.882` (`+2.9 pts`), **`0` `MISSING_ROW` errors** (down from `3`), `0` leaks, `0` lexicon violations.
+  - **`K=4` `wm3c` veto-only (`best@750`):** **`parse = 0.938` (`90/96`)**, **`cf_exec_acc = 0.740` (`71/96`, `+4.2 pts` vs Rung 3b)**, **`abstain_f1 = 0.953`**, **`composite = 0.887` (`+3.4 pts`)** (`multi_hop_calc 16/16`, `underspecified 15/16` / `16/16 latest`, `out_of_scope 14/16`, `single_hop 11/16` / `13/16 latest`, `zero_shot_unseen_schema 8/16`, `halt_residual 13/16` parse / `7/16` exec).
+- **Rung 3c 15.54M Waymark-4bit (`wm3c-waymark-4bit-15m-xpu`):** Campaign-best structural provenance (`0.9985`, `BCE 0.0045`) and sufficiency (`0.9964`) across `9,600` held-out v2 triples (`0.9950` scope, `0.9208` `op_entailment_ok`, `0.9181` 16-state joint acc).
+- **Next step (Rung 3d ByteLevel `Ġ` alignment before unsealing `final` in Rung 4):** Salt-0 inspection isolated one remaining tokenization boundary across both `halt_residual` word 0 (`"quantized` -> `"scaled`, `"rounded` -> `"raised` while words 2–N copy 100% verbatim) and unseen-schema `fields=[col_a, ...]` col 0 (`[draft_id` while `, max_draft_m` copies verbatim). Fixing that ByteLevel `Ġ` boundary in Rung 3d keeps `final` unopened until `v2 heldout` clears `>= 0.85` exec and `>= 0.98` egress for Rung 4 3-seed + `final` unsealing. See [2026-12-22 Rung 3c Remediation Pilot](results/2026-12-22-rung3c-xpu-pilot.md).
 
 ## Architecture & Zero-Identity Contract
 
@@ -111,6 +107,8 @@ existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 | `xpu-b70-rung3a-warmstart.overlay.yaml` | Single-B70 `bf16_sr` + FlexAttention specialization overlay (`3,000` steps, `cosine 1.2e-4 -> 1.2e-5`, `memory_table_lr_multiplier=1.5`) |
 | `darkmatter-rung3b-40m-ssa-warmstart.yaml` | Rung 3b `43.23M`-active v2 SSA specialization (10 train domains, 2–4 hop `CALC`, `HALT_RESIDUAL`, warm-started from `dm3a-lexical-base-40m-xpu`) |
 | `waymark-rung3b-15m.yaml` | Rung 3b `15.54M`-active v2 4-bit Waymark gate (`0.9281` 16-state joint acc, `0.9322` `op_entailment_ok` across 9,600 held-out v2 triples) |
+| `darkmatter-rung3c-40m-ssa-warmstart.yaml` | Rung 3c `43.23M`-active v2 SSA remediation (procedural `HALT_RESIDUAL` spans, 20% OOV 3-letter key prefixes, minimal `MUL` lookup fields) |
+| `waymark-rung3c-15m.yaml` | Rung 3c `15.54M`-active v2 4-bit Waymark gate (`0.9985` provenance, `0.9964` sufficiency across 9,600 held-out v2 triples) |
 
 ## Commands
 
