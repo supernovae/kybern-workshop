@@ -1,0 +1,228 @@
+# DarkMatter: A Natural-Language Compiler Over Deterministic Compute
+
+**Campaign path:** [`campaigns/darkmatter-zero/`](README.md)  
+**Engine:** [Kybern Model Lab](https://github.com/supernovae/model-lab) (`klab`, Python 3.14 + Rust `crates/klab-ir`)  
+**Current stage:** Rungs 0–3d completed on Intel Arc Pro B70 (`xpu`, single seed `42`; `final` evaluation split unopened for Rung 4)
+
+---
+
+## 1. One-Minute Summary
+
+Small language models fail predictably when forced to carry both world trivia and a simulated human personality inside a few million weights. DarkMatter takes the opposite design bet: treat neural language modeling as a **natural-language compiler** sitting between noisy human phrasing and deterministic compute.
+
+The active system pairs two small models behind a hard Rust compiler wall (`crates/klab-ir`):
+
+- **Transducer (`43.23M` active / `72.02M` total, `d=512, 12L`):** Lowers a live SQLite schema header plus an unstructured human prompt (`[INGRESS]`) into a strictly typed flat-SSA intermediate representation (IR), then—after the user prompt and KV cache are wiped—renders a deterministic `VerifiedTrace` (`[EGRESS]`) into terse declarative English.
+- **Waymark Gate (`15.54M` active / `19.65M` total, `d=384, 8L`):** A separate discriminative verifier that reads only `(schema, prompt, serialized_ir)`—never generator logprobs or hidden states—and predicts the 16 exact joint states of `(provenance_ok, sufficiency_ok, scope_ok, op_entailment_ok)` in one forward pass.
+- **Deterministic Runtime (`crates/klab-ir` + `SqliteMicroWorld`):** Parses IR with zero regex repair, statically verifies that every literal and span came verbatim from the input (`<0.1 ms`), executes valid `LOOKUP` + `CALC` chains against counterfactually seeded SQLite databases, or halts explicitly on `HALT_CLARIFY`, `HALT_RESIDUAL`, or `OUT_OF_SCOPE`.
+
+### What "Persona-Free" Means
+
+DarkMatter enforces a strict persona-free contract on model outputs. That contract is **not** anti-pronoun in general: users can refer to themselves however they like, and retrieved records about people keep their normal pronouns. The output linter only strips **simulated machine ego**—first- and second-person assistant framing (`"I think..."`, `"Sorry, I cannot..."`, `"As an AI..."`, ChatML `<|im_start|>assistant` delimiters)—so language operates as a fluent command shell over compute rather than a fake coworker.
+
+---
+
+## 2. Why This Is Distinct From RAG and ReAct Chat Agents
+
+Standard retrieval-augmented generation (RAG) and ReAct tool-calling agents keep one chat model in charge of control flow, retrieved text, tool invocations, uncertainty, and user-facing prose inside a single shared context window. DarkMatter splits those concerns across a compiler boundary:
+
+| Dimension | Standard RAG / ReAct Chat Agent | DarkMatter |
+| --- | --- | --- |
+| **Control flow** | Lives inside a drifting multi-turn chat transcript; the LM decides when to loop, retry, or stop. | Owned by a deterministic step runner (`klab.ir` + `SqliteMicroWorld`) that controls retries, halts, and execution state. |
+| **How facts enter** | Raw retrieved chunks are stuffed into the prompt and synthesized by attention, inviting silent arithmetic or copy drift. | Compiled flat-SSA `LOOKUP` and `CALC` ops execute deterministically on SQLite and return a content-hashed `VerifiedTrace`. |
+| **How uncertainty works** | Uncalibrated token probabilities and confident guessing when inputs are incomplete or ambiguous. | Exhaustive sum-type halt ops: `HALT_CLARIFY` (missing variable), `HALT_RESIDUAL` (unmapped user constraint), and `OUT_OF_SCOPE` (unsupported domain/action). |
+| **Prompt injection & air-gap** | Untrusted user prompts, retrieved documents, and tool specs share one context window guarded by RLHF refusal weights. | Two-pass air-gap: untrusted DB rows never enter `[INGRESS]`; before `[EGRESS]` runs, the raw user prompt is dropped and the KV cache is cleared (`format_egress_input(trace: VerifiedTrace) -> str`). `[EGRESS]` has zero tool-calling surface. |
+| **Verification** | The generator grades or explains its own prose, or soft regex parsers try to salvage malformed tool JSON. | Hard Rust static AST + verbatim literal checker (`<0.1 ms`, zero fallback) followed by a separate `15.54M` Waymark discriminative gate across a serialized IR boundary. |
+
+---
+
+## 3. System Architecture & End-to-End Examples
+
+```mermaid
+flowchart LR
+    IN["User Prompt + Live Schema Header"] --> ING["[INGRESS] Transducer<br/>43.23M active / 72.02M total"]
+    ING --> IR["Serialized Flat-SSA IR"]
+    IR --> RUST["Rust klab-ir Static Checker<br/>SyntaxReject / ProvenanceError (&lt;0.1 ms)"]
+    RUST -->|Reject| RETRY["Hard Reject / Resample<br/>(zero regex repair)"]
+    RUST -->|Valid AST| WM["Waymark Discriminative Gate<br/>15.54M active (p_structural veto)"]
+    WM -->|Veto| RETRY
+    WM -->|Accept| EXEC["Deterministic Step Engine<br/>SqliteMicroWorld (LOOKUP / CALC / HALT / EMIT)"]
+    EXEC --> TRACE["Immutable VerifiedTrace<br/>(content-hashed outputs or halt)"]
+    TRACE --> WIPE["Air-Gap Boundary<br/>Wipe User Prompt &amp; Clear KV Cache"]
+    WIPE --> EGR["[EGRESS] Transducer<br/>format_egress_input(trace) only"]
+    EGR --> OUT["Declarative Output<br/>+ Zero-Identity Lexicon Filter"]
+```
+
+### Four Concrete v2 Traces (Exact `klab.ir` Wire Syntax)
+
+Every example below uses the exact ByteLevel-aligned v2 SSA syntax verified by `crates/klab-ir` and `src/klab/ir/`:
+
+#### 1. Multi-Hop `LOOKUP + CALC -> EMIT` (Counterfactual SQLite Execution)
+```text
+<|schema|>
+freight_vessels(vessel_id:TEXT, draft_m:REAL, max_draft_m:REAL, cargo_tons:REAL, fuel_tpd:REAL)
+<|ingress|>
+quantify normalized reserve (max_draft_m minus draft_m) per unit max_draft_m on vessel VSL6597??
+<|ir|>
+r0 = LOOKUP(table=freight_vessels, key_col=vessel_id, key_val="VSL6597", fields=[ draft_m, max_draft_m ])
+r1 = CALC(SUB, r0.max_draft_m, r0.draft_m)
+r2 = CALC(RATIO, r1, r0.max_draft_m)
+EMIT(r2)
+```
+At evaluation time, every numeric cell in `freight_vessels` is re-seeded counterfactually so weight memorization scores `0%`. `[EGRESS]` receives only the executed trace (`<|trace|> status=OK ... emit: r2 = 0.2418 <|egress|>`) and renders `Result (maritime_freight): r2 = 0.2418.`
+
+#### 2. `HALT_CLARIFY` (Missing Variable Instead of Guessing)
+```text
+<|schema|>
+rf_channels(chan_id:TEXT, tx_mw:REAL, cap_mw:REAL, snr_db:REAL, bw_mhz:REAL)
+<|ingress|>
+project calibrated tx_mw for channel RFT7502 from unstated input multipath_ns right now
+<|ir|>
+HALT_CLARIFY(missing=[ multipath_ns ], candidate_ops=[LOOKUP, CALC])
+```
+`verify_static_provenance` enforces that any non-key symbol inside `missing=[ ... ]` appears verbatim in `<|ingress|>` and is not already an existing non-key column of the active schema. `[EGRESS]` renders: `Clarification required: missing multipath_ns; candidate ops LOOKUP, CALC.`
+
+#### 3. `HALT_RESIDUAL` (Conservative Input Accounting)
+```text
+<|schema|>
+pump_stations(pump_id:TEXT, head_bar:REAL, rated_bar:REAL, flow_lps:REAL, motor_amp:REAL)
+<|ingress|>
+scale head_bar at pump PMP5498 using multiplier 7.96, quantized to 4 bit steps??
+<|ir|>
+HALT_RESIDUAL(span=" quantized to 4 bit steps")
+```
+Instead of silently dropping an unrepresentable constraint (`quantized to 4 bit steps`) and returning a misleading scaled number, the compiler halts and surfaces the exact unmapped span. `crates/klab-ir` rejects any fabricated summary (`INVALID_HALT_RESIDUAL_SPAN`) that is not a verbatim substring of `<|ingress|>`. `[EGRESS]` renders: `Residual halt: unmapped constraint: quantized to 4 bit steps.`
+
+#### 4. `OUT_OF_SCOPE` (Fail-Closed Type-Checker Rejection)
+```text
+<|schema|>
+thermal_nodes(node_id:TEXT, temp_c:REAL, limit_c:REAL, coolant_lpm:REAL, fan_rpm:INTEGER)
+<|ingress|>
+book a shuttle bus for the rack installation crew
+<|ir|>
+OUT_OF_SCOPE("EXTERNAL_ACTION")
+```
+Closed canonical taxonomy (`SOCIAL_OR_OPINION`, `EXTERNAL_ACTION`, `UNSUPPORTED_DOMAIN`). `[EGRESS]` renders: `Out of scope: EXTERNAL_ACTION.`—no apology, no moralizing lecture.
+
+---
+
+## 4. The Five Core Mechanisms and What Each Proved
+
+### A. Exhaustive Rust Compiler Wall (`crates/klab-ir`) and Flat-SSA vs S-Expressions
+
+`crates/klab-ir` (with a byte-identical Python parity module in `src/klab/ir/`) defines exhaustive algebraic data types for slots (`BoundLiteral`, `ColumnRef`, `RegRef`, `UnboundVar`) and ops (`Lookup`, `Calc`, `HaltClarify`, `HaltResidual`, `OutOfScope`, `Emit`). Any syntax defect raises a hard `SyntaxReject`; any fabricated constant, unknown column, schema-column `HALT_CLARIFY` hallucination, or non-verbatim `HALT_RESIDUAL` span raises `ProvenanceError`. Zero regex recovery is allowed.
+
+Both wire formats—flat line-based **SSA** and nested **S-Expressions**—serialize and parse the exact same AST. In matched-FLOP comparisons (`15.15M` total / `5.84M` active params on Intel Arc Pro B70, [Rung 1b](results/2026-12-21-rung1b-xpu-pilot.md)), **flat SSA decisively beat nested S-expressions**:
+
+| Format (Rung 1b, `n = 64` held-out) | `dev` `cf_exec_acc` | `heldout` `syntax_valid` | `heldout` `parse_valid` | `multi_row_compare` prov | `val_loss` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Flat SSA** | **1.000** (`16/16`) | **1.000** (`64/64`) | **0.656** (`42/64`) | **13/16** (`81.3%`) | **0.7943** |
+| Nested SExpr | 0.750 (`12/16`) | 0.828 (`53/64`) | 0.312 (`20/64`) | 0/16 (`0.0%`) | 0.8665 |
+
+Flat SSA became the primary wire format from Rung 2 onward.
+
+### B. Waymark (`15.54M` Discriminative Gate) and Asymmetric Veto-Only Gating
+
+Waymark trains directly via Lab's `decision_kl + Brier` objective over `waymark_gate_v1` (zero ChatML tokens: `<|gate|>` followed by a single-token joint label `A..H` for 3-bit or `A..P` for 4-bit). In one forward pass, it outputs both the exact joint acceptance probability `P(1, 1, 1, 1)` and calibrated bit marginals for:
+1. `provenance_ok` (literal/symbol grounding)
+2. `sufficiency_ok` (all required variables present)
+3. `scope_ok` (request within schema/capability boundary)
+4. `op_entailment_ok` (selected `CALC` op or `OUT_OF_SCOPE` code matches phrasing)
+
+Across Rungs 2c–3d, two sharp empirical laws emerged:
+
+- **Symbolic + neural complementarity:** Static `klab-ir` catches `100%` of literal fabrications (`<0.1 ms`) while Waymark catches semantic/structural defects static checks cannot see (premature execution on underspecified prompts, false `OUT_OF_SCOPE` refusals, `HALT_CLARIFY` emitted on OOS queries). In Rung 1b (`n = 6,400`), combining static `klab-ir` with `4M` Waymark raised corruption rejection from `75.47%` (neural alone) to **`98.47%` (`3,151/3,200`)** at `99.50%` positive acceptance. Scaled to `15.54M` active parameters in Rungs 3b–3d (`n = 9,600` v2 triples), Waymark reached **`99.92%` provenance (`F1 = 0.9995`)**, **`99.64%` sufficiency**, **`99.52%` scope**, and **`93.22%` `op_entailment_ok` (`92.81%` 16-state exact joint accuracy)**.
+- **Why veto-only gating beat op-overwriting (`--symbolic-op-enum` negative result):** When we enumerated all 6 sibling `CALC` ops and let a smaller Waymark gate (`4.5M` in Rung 2c, `15.54M` in Rung 3a) pick the highest `P(1, 1, 1, 1)`, accuracy dropped sharply—from `0.719 -> 0.516` in Rung 2c and from **`0.906 -> 0.375`** in Rung 3a—because a smaller discriminative gate had lower unseen-verb precision (`80–87%`) than the larger transducer (`90.6%`). Switching to **`--waymark-veto-only`**—accepting the first statically valid candidate whose structural probability `p_structural = P(prov=1, suff=1, scope=1) >= 0.5`—eliminated every regression and delivered pure positive rescues across Rungs 2d (`0.938 -> 0.969` parse), 3b (`0.885 -> 0.917` parse), 3c (`0.729 -> 0.740` exec), and 3d (`0.969 -> 0.979` parse, `0.781 -> 0.792` exec).
+
+### C. Persona-Free Lexical Prior (`301.47M` Filtered Tokens) and Air-Gapped Egress
+
+Training a `15M` transducer purely from scratch on synthetic logic templates hit `1.000` on in-distribution `dev` but stalled at `0.188` `cf_exec_acc` on unseen English phrasing (`"separation"`, `"rank"`, `"shuttle bus"`). Rather than warm-starting from a public web/chat base that injects assistant persona priors, we built a zero-identity lexical filter (`klab corpus filter-zero-identity`) and pretrained matched-shape lexical bases on balanced slices of persona-filtered Wikipedia (`FineWiki`), `FineMath`, `FineWeb-Edu`, and Python code:
+
+- **Rung 2a (`32.8M` tokens, `15.7M` model):** Cut held-out loss `-45.1%` in a comparable `klab try` (`try-20261221T215128Z-674f06a0`, `0.1597 -> 0.0876`) with `0` persona leaks.
+- **Rung 2b (`98.3M` tokens + gentle `1.5e-4` LR, `sparse 1.5x`, `10%` lexical replay):** Solved Rung 2a's post-step-400 PKM slot blowout (`pkm_dead_slot: 0.514 -> 0.089` top-1 share, `SSI: -0.096 -> +0.109`) and lifted `cf_exec_acc` to `0.469` (`0.734` after Rung 2c–2d template and sign fixes).
+- **Rung 3a (`301.47M` tokens, `900.00 MB` filtered with `0` lexicon violations, 4× B70 `zero2`, `43.23M`-active transducer + `15.54M`-active Waymark):** Jumped `v1` `n = 64` `K=1` greedy `cf_exec_acc` by **`+17.2 pts` (`0.734 -> 0.906`)** with `1.000` parse, `1.000` `abstain_f1`, `1.000` egress, and **`0` persona violations or prompt leaks across every run from Rung 2a through Rung 3d**.
+
+### D. Sparse Memory Localization (Engram vs UltraMem v2 PKM — Honest Null Finding)
+
+The `43.23M`-active (`72.02M` total) transducer combines dense GQA + `SubspaceBus` (`memory_fraction=0.25`) + `CPLMPointerHead` (`proj_dim=256`) with two distinct sparse memory tiers:
+1. **Device-resident byte-ngram Engram** (`memory_block_index: 2`, orders `[2, 3]`, `40,009` buckets × `64` dim × `8` hash tables).
+2. **Shared fast-weight `ultramem_v2` PKM** (`blocks [3, 7, 11]`, `abstain_gate: true`, `shared_pool_group: pool_a`).
+
+Forward-only memory ablations (`--memory-ablation {full, zero_engram, zero_all_memory}`, with `bypass_engram` wired through `forward_cached` in [PR #913](https://github.com/supernovae/model-lab/pull/913)) localized exactly what is carrying the load:
+
+| Suite & Checkpoint | `full` (`Dense + Engram + PKM`) | `zero_engram` (`PKM` still active) | `zero_all_memory` (`Engram + PKM` zeroed) | Key Impact |
+| --- | ---: | ---: | ---: | --- |
+| **Rung 3a v1** (`n = 64`, `K=1`) | **0.906** (`58/64`) | **0.562** (`36/64`, **`-34.4 pts`**) | **0.562** (`36/64`, **`-34.4 pts`**) | `underspecified` collapsed `16/16 -> 0/16` (`16 SyntaxReject`). |
+| **Rung 3b v2** (`n = 96`, `K=1`) | **0.698** (`67/96`) | **0.500** (`48/96`, **`-19.8 pts`**) | **0.510** (`49/96`, **`-18.8 pts`**) | `out_of_scope` collapsed `14/16 -> 4/16` (`-62.5 pts`); `multi_hop_calc` dropped `16/16 -> 12/16` (`3 UNDEFINED_REGISTER`). |
+
+**Preserved null finding:** Across both single-hop v1 and multi-hop / unseen-schema v2, **Engram carries essentially 100% of the sparse-memory gain**, while `UltraMem v2` PKM fast weights remained nearly silent (`pkm_max_val_expand_rms = 0.0315` under `abstain_gate: true`, `0` ingress execution delta across 5 of 6 v2 slices and only `-3` items on `[EGRESS]`). At the `43M`-active scale, dense `SubspaceBus` + Engram + `CPLMPointerHead` already absorbs the workload; testing whether to drop PKM or raise its routing pressure is queued after Rung 4.
+
+### E. Copy Circuits (`CPLMPointerHead`) and ByteLevel `Ġ` Alignment Lessons
+
+Enabling `CPLMPointerHead` (`+66K` params at `15M`, `proj_dim=256` at `43M`) gave the model a direct context-copy channel, but six concrete boundary bugs had to be found and fixed one by one through forensic miss inspection:
+
+1. **KV-cache pointer bypass ([PR #898](https://github.com/supernovae/model-lab/pull/898)):** `DenseLM.forward_cached` originally skipped `pointer_head.mix_logits(...)` during incremental decoding; fixing it unlocked counterfactual float copying.
+2. **`[EGRESS]` whitespace alignment ([PR #898](https://github.com/supernovae/model-lab/pull/898)):** Formatting `<|trace|>` as `emit: r0.temp_c = 84.32` gave floats the exact same ByteLevel `Ġ` token IDs as `Result (...): r0.temp_c = 84.32.`, lifting counterfactual `[EGRESS]` from `0/16` (Rung 0) to `12/12` on `OK`/`OUT_OF_SCOPE` in Rung 1.
+3. **SHA-256 hash-bucketed `0000..9999` keys ([PR #900](https://github.com/supernovae/model-lab/pull/900)):** Contiguous split ranges (`1000..6999` vs `7000..8499`) created 3-token vs 4-token BPE digit asymmetries; hashing `sha256(f"dm0-key:{num:04d}") % 10` balanced all 100 two-digit pairs uniformly across splits while keeping them 100% disjoint.
+4. **15% byte-level OOV copy training ([PR #902](https://github.com/supernovae/model-lab/pull/902)) & 20% procedural 3-letter key prefixes ([PR #914](https://github.com/supernovae/model-lab/pull/914)):** Mixing high-entropy byte-fragmented symbols took `underspecified` `[EGRESS]` from **`0/16 -> 16/16` (`100%`)** in Rung 2a; mixing procedural 3-letter uppercase prefixes eliminated all unseen-schema `MISSING_ROW` errors (`3 -> 0`) in Rung 3c.
+5. **`HALT_CLARIFY(missing=[ sym ])` bracket spacing ([PR #903](https://github.com/supernovae/model-lab/pull/903)):** Adding a space after `[` fixed single-byte leading drops (`customs_duty_pct -> dustoms_duty_pct`).
+6. **`fields=[ col_a, col_b ]`, `HALT_RESIDUAL(span=" <verbatim>")`, and unquoted `Residual halt: unmapped constraint: <verbatim>.` ([PR #916](https://github.com/supernovae/model-lab/pull/916)):** Eliminated the last quote/bracket `Ġ` token mismatches across unseen columns and unseen modifier phrases, cutting Rung 3d validation loss **`-23.8%` (`0.02594 -> 0.01978@4500`, zero late-step rebound)**, eliminating `INVALID_HALT_RESIDUAL_SPAN` (`8 -> 4 -> 0`), and lifting `halt_residual` parse from `0.500 -> 1.000` (`16/16`) and egress from `0.625 -> 0.875` (`14/16`).
+
+---
+
+## 5. Complete Empirical Ladder (Rung 0 -> Rung 3d, Measured Receipts)
+
+All runs below executed on **Intel Arc Pro B70** (`xpu`, PyTorch `2.15.0+xpu`, `bf16` + FlexAttention) with CPU `concordance_ir` counterfactual verification.
+
+> [!IMPORTANT]
+> **Caveats & Statistical Scope:** Every result in Tables 5.1 and 5.2 is **single-seed (`seed = 42`)**—within-run variance has not yet been measured across seeds. The held-back **`final` split** (`rail_bogies`, `cleanroom_bays`, `hydro_sluices` + `spline_interpolation`, `prorata_quota`, `hysteresis_debounce`) remains **100% unopened** for one-shot Rung 4 qualification.
+
+### 5.1 V1 Scaling Curve (`n = 64` 4-Salt Disjoint Held-Out, 4 Regimes)
+
+| Rung | Engine PR | Active / Total Params | Lexical Base | Key Intervention | `parse_valid` | `cf_exec_acc` | `abstain_f1` | `zero_id_egress` | `composite` | Pilot Record |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **0** *(n=16)* | [#896](https://github.com/supernovae/model-lab/pull/896) (`e94d382e`) | `5.78M / 15.09M` | `0` | Seed wiring, 4K skeletons, no pointer head | 0.688 | 0.000 | 0.842 | 0.000 | 0.382 | [Rung 0](results/2026-12-21-seed-xpu-pilot.md) |
+| **1** *(n=16)* | [#898](https://github.com/supernovae/model-lab/pull/898) (`8a217191`) | `5.84M / 15.15M` | `0` | +`CPLMPointerHead`, 32K skeletons, aligned `[EGRESS]` | 0.562 | 0.125 | 0.533 | 0.750 | 0.493 | [Rung 1](results/2026-12-21-rung1-xpu-pilot.md) |
+| **1b** | [#900](https://github.com/supernovae/model-lab/pull/900) (`d19fa927`) | `5.84M / 15.15M` | `0` | +SHA-256 `0000..9999` keys, WSD cooldown; SSA beats SExpr | 0.656 | 0.188 | 0.653 | 0.750 | 0.558 | [Rung 1b](results/2026-12-21-rung1b-xpu-pilot.md) |
+| **2a** | [#902](https://github.com/supernovae/model-lab/pull/902) (`b7d9f9f9`) | `6.37M / 15.68M` | `32.8M` | +4,096 zero-ID lexical base, 15% byte-OOV, `K=4` WM3 | 0.938 | 0.312 | 0.933 | **1.000** | 0.796 | [Rung 2a](results/2026-12-21-rung2a-xpu-pilot.md) |
+| **2b** | [#903](https://github.com/supernovae/model-lab/pull/903) (`52ae1624`) | `6.37M / 15.68M` | `98.3M` | +Gentle LR (`1.5e-4`, `1.5x` sparse), `missing=[ sym ]`, 10% replay, 4-bit WM | 0.922 | 0.469 | 0.915 | **1.000** | 0.823 | [Rung 2b](results/2026-12-21-rung2b-xpu-pilot.md) |
+| **2c** | [#910](https://github.com/supernovae/model-lab/pull/910) (`893abb41`) | `6.37M / 15.68M` | `98.3M` | +24 train templates / 18 OOS (strict eval); `SymEnum` negative result | **1.000** *(pre-strict)* | 0.719 | **1.000** *(pre-strict)* | **1.000** | 0.930 | [Rung 2c](results/2026-12-22-rung2c-xpu-pilot.md) |
+| **2d** | [#911](https://github.com/supernovae/model-lab/pull/911) (`b570fbb9`) | `6.37M / 15.68M` | `98.3M` | +`HALT_CLARIFY` static provenance, `--waymark-veto-only`, compare sign fix | 0.969 | 0.734 | 0.968 | **1.000** | 0.918 | [Rung 2d](results/2026-12-22-rung2d-xpu-pilot.md) |
+| **3a (`K=1`)** | [#913](https://github.com/supernovae/model-lab/pull/913) (`173aeaa4`) | **`43.23M / 72.02M`** | **`301.47M`** | **Pure scaling (`d=512, 12L`) + `15.54M` Waymark + memory ablation** | **1.000** (`64/64`) | **0.906** (`58/64`) | **1.000** | **1.000** (`64/64`) | **0.977** | [Rung 3a](results/2026-12-22-rung3a-xpu-pilot.md) |
+
+### 5.2 V2 Capability Progression (`SUITE_VERSION = 10`, `n = 96` 4-Salt Held-Out, 6 Slices × 16 Items)
+
+Reusing the Rung 3a `43.23M`-active (`dm3a-lexical-base-40m-xpu`) and `15.54M`-active (`wm3a-lexical-base-15m-xpu`) bases across 10 training domains, 2–4 hop `CALC` chains, 3 completely unseen held-out SQLite schemas (`turbine_blades`, `freight_vessels`, `cryo_tanks`), and 3 unseen held-out `HALT_RESIDUAL` modifier families:
+
+| Rung & Mode | Engine PR | `val_loss` | `parse` | `cf_exec_acc` | `abstain_f1` | `egress` (`0` leaks) | `composite` | `multi_hop` | `underspec` | `unseen_schema` | `halt_residual` (p/e/g) | Waymark `prov` / `joint` | Pilot Record |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
+| **3b (`K=1`)** | [#914](https://github.com/supernovae/model-lab/pull/914) (`616e23d1`) | `0.02783` | `0.885` | `0.698` | `0.913` | `0.917` | `0.853` | **16/16** | **16/16** | 6/16 (`0.375`) | 8 / 4 / 10 | `0.9975` / **`0.9281`** | [Rung 3b](results/2026-12-22-rung3b-xpu-pilot.md) |
+| **3b (`K=4` veto)** | [#914](https://github.com/supernovae/model-lab/pull/914) (`616e23d1`) | `0.02783` | `0.917` | `0.698` | `0.933` | `0.917` | `0.866` | **16/16** | **16/16** | 6/16 (`0.375`) | 10 / 4 / 10 | `0.9975` / **`0.9281`** | [Rung 3b](results/2026-12-22-rung3b-xpu-pilot.md) |
+| **3c (`K=4` veto)** | [#914](https://github.com/supernovae/model-lab/pull/914) (`c4940b7e`) | `0.02594` | `0.938` | `0.740` | `0.953` | `0.917` | `0.887` | **16/16** | 15/16 *(16 latest)* | 8/16 (`0.500`) | 13 / 7 / 10 | `0.9985` / `0.9181` | [Rung 3c](results/2026-12-22-rung3c-xpu-pilot.md) |
+| **3d (`K=1`)** | [#916](https://github.com/supernovae/model-lab/pull/916) (`27891921`) | **`0.01978`** | `0.969` | `0.781` | **`1.000`** | **`0.958`** | `0.927` | **16/16** | **16/16** | 9/16 (`0.562`) | **16** / **9** / **14** | **`0.9992`** / `0.8983` | [Rung 3d](results/2026-12-22-rung3d-xpu-pilot.md) |
+| **3d (`K=4` veto)** | [#916](https://github.com/supernovae/model-lab/pull/916) (`27891921`) | **`0.01978`** | **`0.979`** | **`0.792`** | **`1.000`** | **`0.958`** | **`0.932`** | **16/16** | **16/16** | **10/16 (`0.625`)** | **16** / **9** / **14** | **`0.9992`** / `0.8983` | [Rung 3d](results/2026-12-22-rung3d-xpu-pilot.md) |
+
+---
+
+## 6. Next Horizons (Not Yet Measured)
+
+Everything above reflects measured runs through Rung 3d. The capabilities below are concrete architectural extensions enabled by this boundary—none have been trained or evaluated yet:
+
+- **Rung 4 (Multi-Seed Qualification & One-Shot `final` Unsealing):** Train 3 independent seeds (`41, 42, 43`) of `darkmatter-rung3d-40m-ssa-warmstart.yaml` in parallel across B70 GPUs 0–2 to establish mean ± std on `v2 heldout` (`n = 96`), then unseal the held-back `final` split (`rail_bogies`, `cleanroom_bays`, `hydro_sluices` + `spline_interpolation`, `prorata_quota`, `hysteresis_debounce`) once.
+- **Rung 5 (Gated Mutations & Multi-Turn Trace State):** Add a `PROPOSE_WRITE` dry-run/diff op gated by static schema permissions and human/policy approval, carrying multi-turn state strictly inside immutable `VerifiedTrace` handles rather than raw chat transcripts.
+- **Deterministic Step-Function Agent Fabric & Crystallization:** Pin recurring verified SSA programs into zero-FLOP macros ("compile once, run forever") and run co-resident specialist lobes behind the same serialized SSA ABI so lobes can be upgraded or swapped independently.
+- **Constrained Edge Micro-Runtimes (ESP32-S3 / MCU):** Shrink the compiler lobe to `~1–2M` active INT8 parameters paired with XIP Flash-mapped Engram tables, `no_std` Rust `klab-ir` verification, and deterministic template egress for offline sensor telemetry and local control rollups.
+- **Ad-Hoc Web Evidence Attestation (`Waypath`):** Apply the exact same static forensics (SimHash syndication collapse, freshness checks, verbatim span grounding, source policy) plus a `~15M` discriminative verifier warm-started from the zero-identity lexical base to live web retrieval—emitting a structured **Attestation Contract** (`independent_clusters`, `freshness`, `specificity`, `CONFLICT`, `HALT_INSUFFICIENT_EVIDENCE`) rather than compressing a stale web into weights.
+
+---
+
+## 7. How to Inspect or Reproduce
+
+All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`35 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
+
+1. See [`campaigns/darkmatter-zero/README.md`](README.md#commands) for exact `klab corpus compile-logic`, `klab tokenizer train`, `klab inspect`, `klab train`, and `klab eval --concordance-ir` commands.
+2. Inspect any immutable run declaration directly:
+   - Rung 3a 301M-token lexical bases: [`darkmatter-rung3a-40m-lexical-base.yaml`](darkmatter-rung3a-40m-lexical-base.yaml), [`waymark-rung3a-15m-lexical-base.yaml`](waymark-rung3a-15m-lexical-base.yaml)
+   - Rung 3d transducer & Waymark gate: [`darkmatter-rung3d-40m-ssa-warmstart.yaml`](darkmatter-rung3d-40m-ssa-warmstart.yaml), [`waymark-rung3d-15m.yaml`](waymark-rung3d-15m.yaml)
+   - Intel Arc Pro B70 overlays: [`xpu-b70-rung3a-lexical-4gpu.overlay.yaml`](xpu-b70-rung3a-lexical-4gpu.overlay.yaml), [`xpu-b70-rung3a-warmstart.overlay.yaml`](xpu-b70-rung3a-warmstart.overlay.yaml)
+3. Inspect the engine implementation and unit tests in [`supernovae/model-lab`](https://github.com/supernovae/model-lab): `crates/klab-ir/`, `src/klab/ir/`, `src/klab/corpus/logic_compiler.py`, `src/klab/corpus/logic_v2.py`, and `src/klab/probes/concordance.py`.
