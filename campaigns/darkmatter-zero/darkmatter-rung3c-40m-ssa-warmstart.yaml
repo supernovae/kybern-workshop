@@ -1,0 +1,121 @@
+# DarkMatter-Zero Rung 3c ~43M Active SSA — Procedural HALT_RESIDUAL + OOV Key Prefixes + Minimal MUL Fields
+# Warm-starts from dm3a-lexical-base-40m-xpu (301.47M persona-filtered zero-ID tokens)
+# and specializes on the 48K-skeleton Rung 3c v2 SSA corpus (10 train domains, 2-4 hop
+# CALC chains, high-cardinality procedural HALT_RESIDUAL spans, 20% procedural 3-letter
+# OOV key prefixes, minimal MUL lookup fields, 15% byte-OOV, 10% zero-ID replay;
+# 3 unseen heldout schemas and 3 unseen modifier families never appear in training).
+schema_version: 2
+name: darkmatter-rung3c-40m-ssa-warmstart
+seed: 42
+model:
+  vocab_size: 4096
+  hidden_dim: 512
+  num_layers: 12
+  num_heads: 8
+  num_kv_heads: 4
+  ffn_dim: 1536
+  max_seq_len: 512
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  subspace_bus:
+    enabled: true
+    memory_fraction: 0.25
+  pointer_head:
+    enabled: true
+    proj_dim: 256
+    max_window: 512
+    max_copy_prob: 0.85
+  ffn: dense
+  layers:
+    - blocks: [3, 7, 11]
+      ffn:
+        kind: ultramem_v2
+        params:
+          num_heads: 4
+          key_dim: 32
+          num_subkeys: 128
+          top_m: 16
+          top_k: 16
+          tucker_rank: 4
+          value_dim: 512
+          operator_mode: fast_weight
+          operator_rank: 8
+          abstain_gate: true
+          sparse_lr_multiplier: 1.5
+          shared_pool_group: pool_a
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_index: 2
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 64
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 40009
+  memory_independent_init: true
+attention:
+  kind: dense
+  implementation: sdpa
+  rope_base: 10000.0
+tokenizer:
+  path: ../../work/darkmatter-zero-rung3c/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: zero_transducer_v1
+  chat_packing: isolated
+  train_path: ../../work/darkmatter-zero-rung3c/corpus/corpus_ssa.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung3c/corpus/corpus_ssa.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung3c/prepared/ssa
+  train_max_documents: 140000
+  validation_max_documents: 16000
+  train_max_tokens: 65000000
+  validation_max_tokens: 8000000
+  license: Apache-2.0
+training:
+  seq_len: 512
+  micro_batch_size: 4
+  gradient_accumulation: 2
+  max_steps: 50
+  max_tokens: 204800
+  grad_clip_norm: 1.0
+  deterministic: false
+  parent_checkpoint: ../../work/darkmatter-zero-rung3a/runs/dm3a-lexical-base-40m-xpu/checkpoints/latest.json
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.00012
+  floor: 1.2e-05
+  warmup_steps: 10
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.5
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 25
+  max_batches: 8
+  grmc:
+    enabled: true
+    probe_interval: 25
+    seq_len: 128
+    batch_size: 2
+    seed: 1337
+checkpoint:
+  every_steps: 50
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  root_dir: ../../work/darkmatter-zero-rung3c/runs
+  every_steps: 10
+  paper_ledger:
+    enabled: true
+    experiment_id: darkmatter-zero-rung3c
+    ledger_root: ../../work/darkmatter-zero-rung3c/ledger
+    write_parquet: false
+    ablation_tier: rung3c_40m_ssa_warmstart
+runtime:
+  engine: pytorch
+  backend: cpu
