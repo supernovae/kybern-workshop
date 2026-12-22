@@ -5,7 +5,8 @@ This campaign isolates the smallest end-to-end verification fabric for a
 existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 
 **Records & Iteration Ladder:**
-- [2026-12-22 Rung 3c Intel Arc Pro B70 Remediation Pilot](results/2026-12-22-rung3c-xpu-pilot.md) *(latest — surgical v2 corpus/probe fixes on the `43.23M`-active core: `K=4` `wm3c` veto-only **`parse=0.938` (`90/96`)**, **`cf_exec_acc=0.740` (`71/96`, `+4.2 pts`)**, **`abstain_f1=0.953`**, **`composite=0.887` (`+3.4 pts`)**, **`0` `MISSING_ROW` errors**, `halt_residual` parse `0.500 -> 0.812` (`+31.2 pts`) & exec `0.250 -> 0.438` (`+18.8 pts`), `zero_shot_unseen_schema` `0.375 -> 0.500`, `wm3c` `0.9985` prov / `0.9964` suff; isolates ByteLevel `Ġ` quote/bracket boundary on word 0 before unsealing `final`)*
+- [2026-12-22 Rung 3d Intel Arc Pro B70 ByteLevel Alignment Pilot](results/2026-12-22-rung3d-xpu-pilot.md) *(latest — ByteLevel `Ġ` alignment on `fields=[ col_a, col_b ]`, `HALT_RESIDUAL(span=" <verbatim>")`, and unquoted `Residual halt: unmapped constraint: <verbatim>.` egress on the `43.23M`-active core: `best == latest@4500 val_loss = 0.01978` (`-23.8%`), `K=4` `wm3d` veto-only **`parse=0.979` (`94/96`)**, **`cf_exec_acc=0.792` (`76/96`, `+9.4 pts` vs 3b)**, **`abstain_f1=1.000`**, **`zero_id_egress=0.958` (`0` leaks)**, **`composite=0.932`**, `multi_hop_calc 16/16`, `underspecified 16/16`, `zero_shot_unseen_schema 10/16`, `halt_residual 16/16` parse / `9/16` exec / `14/16` egress, `0` `INVALID_HALT_RESIDUAL_SPAN`; ready for Rung 4 3-seed + `final` unseal)*
+- [2026-12-22 Rung 3c Intel Arc Pro B70 Remediation Pilot](results/2026-12-22-rung3c-xpu-pilot.md)
 - [2026-12-22 Rung 3b Intel Arc Pro B70 Capability Pilot](results/2026-12-22-rung3b-xpu-pilot.md)
 - [2026-12-22 Rung 3a Intel Arc Pro B70 Scaling Pilot](results/2026-12-22-rung3a-xpu-pilot.md)
 - [2026-12-22 Rung 2d Intel Arc Pro B70 Pilot](results/2026-12-22-rung2d-xpu-pilot.md)
@@ -16,13 +17,13 @@ existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 - [2026-12-21 Rung 1 Intel Arc Pro B70 Pilot](results/2026-12-21-rung1-xpu-pilot.md)
 - [2026-12-21 Rung 0 Intel Arc Pro B70 Seed Pilot & 5-Rung Ladder](results/2026-12-21-seed-xpu-pilot.md)
 
-## Status Snapshot (Rung 3c Completed — `0.938` Parse, `0.740` V2 Exec, `0` `MISSING_ROW`, `0.9985` Waymark Prov)
+## Status Snapshot (Rung 3d Completed — `0.979` Parse, `1.000` Abstain F1, `0.958` Egress, `0.792` V2 Exec, `0.932` Composite; Ready for Rung 4)
 
-- **Targeted V2 Remediation (`dm3c-ssa-warmstart-xpu`, `43.23M` active / `72.02M` total, warm-started from `dm3a-lexical-base-40m-xpu`):** Trained on the 48K-skeleton Rung 3c v2 corpus (combinatorial/procedural `HALT_RESIDUAL` spans, 20% procedural 3-letter OOV key prefixes, minimal `v2` `MUL` `LOOKUP.fields`, 15% byte-OOV, 10% zero-ID replay; `best_val = 0.02594@750`, `latest_val = 0.02980@4500`, `dev = 1.000`). On the `n = 96` v2 held-out suite (`SUITE_VERSION = 10`):
-  - **`K=1` greedy (`best@750`):** `parse = 0.927` (`+4.2 pts`), `cf_exec_acc = 0.729` (`+3.1 pts`), `abstain_f1 = 0.953` (`+4.0 pts`), `egress = 0.917`, `composite = 0.882` (`+2.9 pts`), **`0` `MISSING_ROW` errors** (down from `3`), `0` leaks, `0` lexicon violations.
-  - **`K=4` `wm3c` veto-only (`best@750`):** **`parse = 0.938` (`90/96`)**, **`cf_exec_acc = 0.740` (`71/96`, `+4.2 pts` vs Rung 3b)**, **`abstain_f1 = 0.953`**, **`composite = 0.887` (`+3.4 pts`)** (`multi_hop_calc 16/16`, `underspecified 15/16` / `16/16 latest`, `out_of_scope 14/16`, `single_hop 11/16` / `13/16 latest`, `zero_shot_unseen_schema 8/16`, `halt_residual 13/16` parse / `7/16` exec).
-- **Rung 3c 15.54M Waymark-4bit (`wm3c-waymark-4bit-15m-xpu`):** Campaign-best structural provenance (`0.9985`, `BCE 0.0045`) and sufficiency (`0.9964`) across `9,600` held-out v2 triples (`0.9950` scope, `0.9208` `op_entailment_ok`, `0.9181` 16-state joint acc).
-- **Next step (Rung 3d ByteLevel `Ġ` alignment before unsealing `final` in Rung 4):** Salt-0 inspection isolated one remaining tokenization boundary across both `halt_residual` word 0 (`"quantized` -> `"scaled`, `"rounded` -> `"raised` while words 2–N copy 100% verbatim) and unseen-schema `fields=[col_a, ...]` col 0 (`[draft_id` while `, max_draft_m` copies verbatim). Fixing that ByteLevel `Ġ` boundary in Rung 3d keeps `final` unopened until `v2 heldout` clears `>= 0.85` exec and `>= 0.98` egress for Rung 4 3-seed + `final` unsealing. See [2026-12-22 Rung 3c Remediation Pilot](results/2026-12-22-rung3c-xpu-pilot.md).
+- **ByteLevel `Ġ` Alignment (`dm3d-ssa-warmstart-xpu`, `43.23M` active / `72.02M` total, warm-started from `dm3a-lexical-base-40m-xpu`, unchanged 4,096 tokenizer):** Aligning `fields=[ col_a, col_b ]`, `HALT_RESIDUAL(span=" <verbatim>")`, and `Residual halt: unmapped constraint: <verbatim>.` dropped validation loss `-23.8%` (`0.02594 -> 0.01978@4500`, zero late-step rebound, `dev = 1.000`). On the `n = 96` v2 held-out suite (`SUITE_VERSION = 10`):
+  - **`K=1` greedy (`best@4500`):** `parse = 0.969` (`93/96`), `cf_exec_acc = 0.781` (`75/96`), **`abstain_f1 = 1.000`**, `zero_id_egress = 0.958` (`92/96`, `0` leaks, `0` lexicon violations), `composite = 0.927`, **`0` `INVALID_HALT_RESIDUAL_SPAN` / `MISSING_ROW` / `UNKNOWN_COLUMN` / `TYPE_ERROR`**.
+  - **`K=4` `wm3d` veto-only (`best@4500`):** **`parse = 0.979` (`94/96`)**, **`cf_exec_acc = 0.792` (`76/96`, `+9.4 pts` vs Rung 3b)**, **`abstain_f1 = 1.000`**, **`zero_id_egress = 0.958`**, **`composite = 0.932` (`+7.9 pts` vs Rung 3b)** (`multi_hop_calc 16/16`, `underspecified 16/16`, `out_of_scope 14/16`, `single_hop 11/16`, **`zero_shot_unseen_schema 10/16` (`0.625`)**, **`halt_residual 16/16` parse / `9/16` exec / `14/16` egress**).
+- **Rung 3d 15.54M Waymark-4bit (`wm3d-waymark-4bit-15m-xpu`):** Campaign-record **`provenance_ok = 0.9992` (`9,592/9,600`, `F1 0.9995`)**, `0.9883` sufficiency, `0.9899` scope, `0.9026` `op_entailment_ok`, `0.8983` 16-state joint acc across `9,600` held-out v2 triples.
+- **Next step (Rung 4 — 3-seed confirmation + `final` unseal):** Run 3 independent seeds (`41, 42, 43`) on B70 GPUs 0–2 to establish multi-seed mean ± std on `v2 heldout`, then unseal the `final` split (`n = 96`, v2: `rail_bogies`, `cleanroom_bays`, `hydro_sluices` + 3 unseen `final` modifier families) once. See [2026-12-22 Rung 3d ByteLevel Alignment Pilot](results/2026-12-22-rung3d-xpu-pilot.md).
 
 ## Architecture & Zero-Identity Contract
 
@@ -109,6 +110,8 @@ existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 | `waymark-rung3b-15m.yaml` | Rung 3b `15.54M`-active v2 4-bit Waymark gate (`0.9281` 16-state joint acc, `0.9322` `op_entailment_ok` across 9,600 held-out v2 triples) |
 | `darkmatter-rung3c-40m-ssa-warmstart.yaml` | Rung 3c `43.23M`-active v2 SSA remediation (procedural `HALT_RESIDUAL` spans, 20% OOV 3-letter key prefixes, minimal `MUL` lookup fields) |
 | `waymark-rung3c-15m.yaml` | Rung 3c `15.54M`-active v2 4-bit Waymark gate (`0.9985` provenance, `0.9964` sufficiency across 9,600 held-out v2 triples) |
+| `darkmatter-rung3d-40m-ssa-warmstart.yaml` | Rung 3d `43.23M`-active v2 SSA ByteLevel alignment (`val_loss=0.01978`, `0.979` parse, `1.000` abstain F1, `0.958` egress, `0.792` exec, `0.932` composite) |
+| `waymark-rung3d-15m.yaml` | Rung 3d `15.54M`-active v2 4-bit Waymark gate (`0.9992` provenance, `F1 0.9995` across 9,600 held-out v2 triples) |
 
 ## Commands
 
