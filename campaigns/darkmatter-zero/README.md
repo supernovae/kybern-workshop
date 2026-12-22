@@ -5,20 +5,19 @@ This campaign isolates the smallest end-to-end verification fabric for a
 existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 
 **Records & Iteration Ladder:**
-- [2026-12-22 Rung 2c Intel Arc Pro B70 Pilot](results/2026-12-22-rung2c-xpu-pilot.md) *(latest — 15.7M / 6.4M-active greedy `K=1` on `n=64`: **`parse=1.000`**, **`abstain_f1=1.000`**, **`zero_id_egress=1.000`**, **`cf_exec_acc=0.719`** (+25 pts), **`composite=0.930`**, `SSI=+0.116`, `0` persona leaks; 2c-0/2c-1 prove 4M Waymark is a `100%` sufficiency verifier but capacity-capped on sibling-op routing)*
+- [2026-12-22 Rung 2d Intel Arc Pro B70 Pilot](results/2026-12-22-rung2d-xpu-pilot.md) *(latest — strict `HALT_CLARIFY` static provenance + `--waymark-veto-only` + compare-sign alignment; `best_val=0.02168`, `SSI=+0.1182`, `heldout/15` `0/4 -> 3/4`, `n=64` held-out **`parse=0.969–0.984`**, **`abstain_f1=0.968–0.984`**, **`zero_id_egress=1.000`**, **`cf_exec_acc=0.734–0.766`**, establishing the 6.37M-active semantic ceiling before scaling for Rung 3)*
+- [2026-12-22 Rung 2c Intel Arc Pro B70 Pilot](results/2026-12-22-rung2c-xpu-pilot.md)
 - [2026-12-21 Rung 2b Intel Arc Pro B70 Pilot](results/2026-12-21-rung2b-xpu-pilot.md)
 - [2026-12-21 Rung 2a Intel Arc Pro B70 Pilot](results/2026-12-21-rung2a-xpu-pilot.md)
 - [2026-12-21 Rung 1b Intel Arc Pro B70 Pilot](results/2026-12-21-rung1b-xpu-pilot.md)
 - [2026-12-21 Rung 1 Intel Arc Pro B70 Pilot](results/2026-12-21-rung1-xpu-pilot.md)
 - [2026-12-21 Rung 0 Intel Arc Pro B70 Seed Pilot & 5-Rung Ladder](results/2026-12-21-seed-xpu-pilot.md)
 
-## Status Snapshot (Rung 2c Completed — `1.000` Parse/Abstain/Egress, `0.719` Exec, `0.930` Composite)
+## Status Snapshot (Rung 2d Completed — 15.7M / 6.37M-Active Ceiling Characterized; Ready for Rung 3 Scaling)
 
-- **Ablation 2c-0 (zero-cost symbolic sibling-op enumeration on Rung 2b checkpoints):** Handing all provenance-valid sibling ops to 4M Waymark (`WM4-gentle` / `WM4-5e5`) dropped `cf_exec_acc` from `0.469 -> 0.266 / 0.250` (`out_of_scope` `12/16 -> 4/16`), proving that a 4M gate trained on 8 narrow templates cannot out-vote a 15.7M transducer on unseen-synonym op entailment.
-- **Ablation 2c-1 (15.7M + 4.5M on expanded 24-template / 18-OOS disjoint train phrasing, identical sealed `validation`/`heldout`):**
-  - `dm2c-ssa-warmstart-xpu` cut validation loss another `-31%` (`0.0349 -> 0.0242@1500`, `SSI = +0.116`, `erank = 0.587`, `pkm_top1 = 0.091`) and jumped **`+25.0 pts`** on `n = 64` held-out greedy `K=1`: **`parse_valid = 1.000` (`64/64`)**, **`abstain_f1 = 1.000` (`32/32`)**, **`zero_id_egress = 1.000` (`64/64`, `0` leaks)**, **`cf_exec_acc = 0.719` (`46/64`; `out_of_scope 16/16`, `complete_compute 12/16`, `underspecified 12/16`)**, **`composite = 0.930`** (`1.000` on `dev`).
-  - `dm2c-waymark-4bit-4m-gentle-xpu` hit **`1.000` (`6,400/6,400`) sufficiency accuracy** (`op_entailment_ok = 0.800`) and lifted `multi_row_compare` (`6/16 -> 8/16`) under `SymEnum`, while still underperforming the 15.7M generator on `complete_compute`/`out_of_scope` (`0.516` overall)—confirming Waymark-4M as a structural veto gate until gate capacity scales alongside the backbone.
-- **Next step (5 items from `cf_exec_acc >= 0.80` before Rung 3 `UNPARSED_RESIDUAL`):** Tighten `HALT_CLARIFY` prompt-grounding in `klab.ir` static provenance (rejecting unmentioned schema-column hallucinations like `coolant_lpm`), align `"from X to Y"` sign consistency in `train`, and optionally step to Tier-1 (~30M–50M active + 15M Waymark). See [2026-12-22 Rung 2c Pilot](results/2026-12-22-rung2c-xpu-pilot.md#5-key-causal-takeaways--exact-taxonomy-of-remaining-1864-misses).
+- **Ablation 2d-0 (zero-cost strict `HALT_CLARIFY` static provenance + `K=4 T=1.0` `--waymark-veto-only` on Rung 2c checkpoint):** `klab.ir` deterministically caught `4/4` `coolant_delta_c -> coolant_lpm` prefix collisions (`INVALID_HALT_MISSING`), and veto-only gating produced zero regressions on valid greedy ops (`parse = 0.969–0.984`, `abstain_f1 = 0.968–0.984`, `cf_exec_acc = 0.719–0.766`, `zero_id_egress = 1.000`, `composite = 0.914–0.934` across two 64-item salt slices).
+- **Rung 2d-1 (`dm2d-ssa-warmstart-xpu`, compare-sign-aligned train corpus + word-boundary `_TYPO_SWAPS`):** Cut validation loss another `-10.4%` (`0.0242 -> 0.02168@2000`, `SSI = +0.1182`, `dev = 1.000`), lifted `"measure spread ... from A to B"` from `0/4 -> 3/4`, and reached `parse = 0.969`, `cf_exec_acc = 0.734` (`47/64`), `abstain_f1 = 0.968`, `zero_id_egress = 1.000`, `composite = 0.918` under `K=4` veto-only (`latest`, canonical salts `0..3`).
+- **Next step (Rung 3):** With `12/17` remaining misses concentrated on unseen English verb generalization (`separation -> SUB`, `rank relative to -> CMP`, `rescale with gain -> MUL`), scale to ~35M–50M active (`d=512, 12L`) + ~15M Waymark on ~300M persona-filtered tokens and add `UNPARSED_RESIDUAL` / `HALT_RESIDUAL` + multi-hop `CALC` chains. See [2026-12-22 Rung 2d Pilot](results/2026-12-22-rung2d-xpu-pilot.md).
 
 ## Architecture & Zero-Identity Contract
 
@@ -94,6 +93,7 @@ existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
 | `xpu-b70-rung2b-warmstart.overlay.yaml` | Intel Arc Pro B70 BF16 + FlexAttention overlay for 3,000-step gentle warm-start (`cosine 1.5e-4 -> 1.5e-5`, `memory_table_lr_multiplier=1.5`) |
 | `darkmatter-rung2c-15m-ssa-warmstart.yaml` | Rung 2c 15.7M SSA warm-start over expanded 24-template / 18-OOS disjoint train phrasing (`1.000` parse/abstain/egress, `0.719` exec, `0.930` composite) |
 | `waymark-rung2c-4m.yaml` | Rung 2c 4-bit Waymark gate over expanded 24-template train phrasing (`1.000` sufficiency, `0.800` `op_entailment_ok` on 6,400 triples) |
+| `darkmatter-rung2d-15m-ssa-warmstart.yaml` | Rung 2d 15.7M SSA warm-start over compare-sign-aligned train corpus (`best_val=0.02168`, `SSI=+0.1182`, `0.734` exec / `0.969` parse / `1.000` egress under `K=4` veto-only) |
 
 ## Commands
 
