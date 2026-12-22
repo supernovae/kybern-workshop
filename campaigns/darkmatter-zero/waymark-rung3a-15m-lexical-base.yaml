@@ -1,0 +1,79 @@
+# Waymark-Seed Rung 3a ~15M Active Zero-Identity Lexical Base (d=384, 8L)
+# Exact tensor-shape & tokenizer twin of waymark-rung3a-15m.yaml (no pointer_head,
+# compatible with decision_kl). Pretrained on ~300M persona-filtered tokens.
+schema_version: 2
+name: waymark-rung3a-15m-lexical-base
+seed: 42
+model:
+  vocab_size: 4096
+  hidden_dim: 384
+  num_layers: 8
+  num_heads: 6
+  num_kv_heads: 2
+  ffn_dim: 1152
+  max_seq_len: 512
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  ffn: dense
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_index: 2
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 32
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 16001
+  memory_independent_init: true
+attention:
+  kind: dense
+  implementation: sdpa
+  rope_base: 10000.0
+tokenizer:
+  path: ../../work/darkmatter-zero-rung3a/tokenizer/tokenizer.json
+dataset:
+  source: local_text
+  train_path: ../../work/darkmatter-zero-rung3a/lexical-corpus/lexical_zero_id.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung3a/lexical-corpus/lexical_zero_id.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung3a/prepared/lexical-base
+  train_max_documents: 688000
+  validation_max_documents: 14000
+  train_max_tokens: 320000000
+  validation_max_tokens: 10000000
+  license: Apache-2.0
+training:
+  seq_len: 512
+  micro_batch_size: 4
+  gradient_accumulation: 2
+  max_steps: 50
+  max_tokens: 204800
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: wsd
+  peak: 0.0008
+  floor: 0.00008
+  warmup_steps: 10
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 2.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 25
+  max_batches: 8
+checkpoint:
+  every_steps: 50
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  root_dir: ../../work/darkmatter-zero-rung3a/runs
+  every_steps: 10
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32
