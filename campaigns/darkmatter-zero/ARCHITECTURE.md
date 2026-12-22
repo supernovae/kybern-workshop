@@ -12,9 +12,12 @@ Small language models fail predictably when forced to carry both world trivia an
 
 The active system pairs two small models behind a hard Rust compiler wall (`crates/klab-ir`):
 
-- **Transducer (`43.23M` active / `72.02M` total, `d=512, 12L`):** Lowers a live SQLite schema header plus an unstructured human prompt (`[INGRESS]`) into a strictly typed flat-SSA intermediate representation (IR), then—after the user prompt and KV cache are wiped—renders a deterministic `VerifiedTrace` (`[EGRESS]`) into terse declarative English.
+- **Transducer (`43.23M` active / `72.02M` total, `d=512, 12L`):** Lowers a live capability/schema header plus an unstructured human prompt (`[INGRESS]`) into a strictly typed flat-SSA intermediate representation (IR), then—after the user prompt and KV cache are wiped—renders a deterministic `VerifiedTrace` (`[EGRESS]`) into terse declarative English.
 - **Waymark Gate (`15.54M` active / `19.65M` total, `d=384, 8L`):** A separate discriminative verifier that reads only `(schema, prompt, serialized_ir)`—never generator logprobs or hidden states—and predicts the 16 exact joint states of `(provenance_ok, sufficiency_ok, scope_ok, op_entailment_ok)` in one forward pass.
-- **Deterministic Runtime (`crates/klab-ir` + `SqliteMicroWorld`):** Parses IR with zero regex repair, statically verifies that every literal and span came verbatim from the input (`<0.1 ms`), executes valid `LOOKUP` + `CALC` chains against counterfactually seeded SQLite databases, or halts explicitly on `HALT_CLARIFY`, `HALT_RESIDUAL`, or `OUT_OF_SCOPE`.
+- **Deterministic Runtime (`crates/klab-ir` + Pluggable Execution Backend):** Parses IR with zero regex repair, statically verifies that every literal and span came verbatim from the input (`<0.1 ms`), executes valid typed op chains against a deterministic backend, or halts explicitly on `HALT_CLARIFY`, `HALT_RESIDUAL`, or `OUT_OF_SCOPE`.
+
+> [!NOTE]
+> **Why SQLite today:** Rungs 0–3d execute against an ephemeral in-memory SQLite backend (`SqliteMicroWorld`) specifically because it is a fast, hermetic scientific test bench: we can re-seed every cell counterfactually in microseconds offline so weight memorization scores `0%` and domain schemas can be held out strictly. Neither the transducer nor Waymark emits SQL or couples to SQLite—they target an abstract flat-SSA IR (`crates/klab-ir`). The deterministic runner behind the compiler wall can bind typed opcodes to **DuckDB**, **PyPy / WASM** math kernels, **`ripgrep` / `git`**, **GitHub / REST / CLI** APIs, or **`terraform plan` / `apply`** dry-run engines (see [Section 6](#6-what-you-can-build-exploratory-directions--not-yet-measured)).
 
 ### What "Persona-Free" Means
 
@@ -28,8 +31,8 @@ Standard retrieval-augmented generation (RAG) and ReAct tool-calling agents keep
 
 | Dimension | Standard RAG / ReAct Chat Agent | DarkMatter |
 | --- | --- | --- |
-| **Control flow** | Lives inside a drifting multi-turn chat transcript; the LM decides when to loop, retry, or stop. | Owned by a deterministic step runner (`klab.ir` + `SqliteMicroWorld`) that controls retries, halts, and execution state. |
-| **How facts enter** | Raw retrieved chunks are stuffed into the prompt and synthesized by attention, inviting silent arithmetic or copy drift. | Compiled flat-SSA `LOOKUP` and `CALC` ops execute deterministically on SQLite and return a content-hashed `VerifiedTrace`. |
+| **Control flow** | Lives inside a drifting multi-turn chat transcript; the LM decides when to loop, retry, or stop. | Owned by a deterministic step runner (`klab.ir` + pluggable backend; `SqliteMicroWorld` in Rungs 0–3d) that controls retries, halts, and execution state. |
+| **How facts enter** | Raw retrieved chunks are stuffed into the prompt and synthesized by attention, inviting silent arithmetic or copy drift. | Compiled flat-SSA ops execute deterministically against the bound backend (SQLite in our current benchmark; DuckDB, PyPy, CLI, or API engines in general) and return a content-hashed `VerifiedTrace`. |
 | **How uncertainty works** | Uncalibrated token probabilities and confident guessing when inputs are incomplete or ambiguous. | Exhaustive sum-type halt ops: `HALT_CLARIFY` (missing variable), `HALT_RESIDUAL` (unmapped user constraint), and `OUT_OF_SCOPE` (unsupported domain/action). |
 | **Prompt injection & air-gap** | Untrusted user prompts, retrieved documents, and tool specs share one context window guarded by RLHF refusal weights. | Two-pass air-gap: untrusted DB rows never enter `[INGRESS]`; before `[EGRESS]` runs, the raw user prompt is dropped and the KV cache is cleared (`format_egress_input(trace: VerifiedTrace) -> str`). `[EGRESS]` has zero tool-calling surface. |
 | **Verification** | The generator grades or explains its own prose, or soft regex parsers try to salvage malformed tool JSON. | Hard Rust static AST + verbatim literal checker (`<0.1 ms`, zero fallback) followed by a separate `15.54M` Waymark discriminative gate across a serialized IR boundary. |
@@ -46,7 +49,7 @@ flowchart LR
     RUST -->|Reject| RETRY["Hard Reject / Resample<br/>(zero regex repair)"]
     RUST -->|Valid AST| WM["Waymark Discriminative Gate<br/>15.54M active (p_structural veto)"]
     WM -->|Veto| RETRY
-    WM -->|Accept| EXEC["Deterministic Step Engine<br/>SqliteMicroWorld (LOOKUP / CALC / HALT / EMIT)"]
+    WM -->|Accept| EXEC["Deterministic Step Engine<br/>Pluggable Backend (SQLite bench today;<br/>DuckDB / PyPy / ripgrep / GitHub / CLI)"]
     EXEC --> TRACE["Immutable VerifiedTrace<br/>(content-hashed outputs or halt)"]
     TRACE --> WIPE["Air-Gap Boundary<br/>Wipe User Prompt &amp; Clear KV Cache"]
     WIPE --> EGR["[EGRESS] Transducer<br/>format_egress_input(trace) only"]
@@ -204,15 +207,38 @@ Reusing the Rung 3a `43.23M`-active (`dm3a-lexical-base-40m-xpu`) and `15.54M`-a
 
 ---
 
-## 6. Next Horizons (Not Yet Measured)
+## 6. What You Can Build (Exploratory Directions — Not Yet Measured)
 
-Everything above reflects measured runs through Rung 3d. The capabilities below are concrete architectural extensions enabled by this boundary—none have been trained or evaluated yet:
+> [!NOTE]
+> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–3d runs executed on the hermetic `SqliteMicroWorld` benchmark. Everything in this section describes architectural extensions enabled by the same `klab-ir` compiler wall, Waymark veto gate, and air-gapped `[EGRESS]` contract—none of the backends or features below have been benchmarked yet.
 
-- **Rung 4 (Multi-Seed Qualification & One-Shot `final` Unsealing):** Train 3 independent seeds (`41, 42, 43`) of `darkmatter-rung3d-40m-ssa-warmstart.yaml` in parallel across B70 GPUs 0–2 to establish mean ± std on `v2 heldout` (`n = 96`), then unseal the held-back `final` split (`rail_bogies`, `cleanroom_bays`, `hydro_sluices` + `spline_interpolation`, `prorata_quota`, `hysteresis_debounce`) once.
-- **Rung 5 (Gated Mutations & Multi-Turn Trace State):** Add a `PROPOSE_WRITE` dry-run/diff op gated by static schema permissions and human/policy approval, carrying multi-turn state strictly inside immutable `VerifiedTrace` handles rather than raw chat transcripts.
-- **Deterministic Step-Function Agent Fabric & Crystallization:** Pin recurring verified SSA programs into zero-FLOP macros ("compile once, run forever") and run co-resident specialist lobes behind the same serialized SSA ABI so lobes can be upgraded or swapped independently.
-- **Constrained Edge Micro-Runtimes (ESP32-S3 / MCU):** Shrink the compiler lobe to `~1–2M` active INT8 parameters paired with XIP Flash-mapped Engram tables, `no_std` Rust `klab-ir` verification, and deterministic template egress for offline sensor telemetry and local control rollups.
-- **Ad-Hoc Web Evidence Attestation (`Waypath`):** Apply the exact same static forensics (SimHash syndication collapse, freshness checks, verbatim span grounding, source policy) plus a `~15M` discriminative verifier warm-started from the zero-identity lexical base to live web retrieval—emitting a structured **Attestation Contract** (`independent_clusters`, `freshness`, `specificity`, `CONFLICT`, `HALT_INSUFFICIENT_EVIDENCE`) rather than compressing a stale web into weights.
+Because the transducer emits an abstract typed flat-SSA IR rather than SQL strings or raw shell commands, swapping what sits behind the deterministic step engine changes the domain without changing the core safety, halt, or air-gap guarantees:
+
+| Backend Family | Example Engines Behind the Compiler Wall | What Changes | What Stays Identical |
+| --- | --- | --- | --- |
+| **Hermetic Science Bench *(Measured Rungs 0–3d)*** | In-memory SQLite (`SqliteMicroWorld`) | Ephemeral counterfactual tables per query (`LOOKUP`, `CALC`, `EMIT`) | Rust static AST/provenance wall, Waymark veto gate, air-gapped `[EGRESS]`, explicit halts |
+| **Analytical & Sandboxed Compute** | **DuckDB**, Polars, Parquet/Arrow scans, **PyPy** / WASM / Rust numerical kernels | Register ops bind to columnar scans, unit-checked physics, matrix/financial solvers | Zero arithmetic in weights; every constant checked verbatim; content-hashed `VerifiedTrace` |
+| **Code, Repo & DevOps Forensics** | **`ripgrep`**, **`git`**, **GitHub** / Linear / Jira APIs, Prometheus / ClickHouse | Typed read ops (`SEARCH_CODE`, `GIT_LOG`, `PR_STATUS`, `QUERY_METRICS`) | `HALT_RESIDUAL` surfaces unsupported filters (e.g. *"excluding vendored files"*) instead of silently dropping them |
+| **Gated Mutations & Infrastructure** | **`terraform plan` / `apply`**, Kubernetes diff, Ansible dry-run, local CLIs | `PROPOSE_WRITE` emits an auditable dry-run plan + diff trace before any side effect | Human/policy approval gate outside the LM; zero untrusted payload bleed into tool planning |
+
+### Concrete Explorations Enabled by This Pattern
+
+1. **`terraform plan` / `terraform apply` for Natural Language (Rung 5 — Gated Mutations):**
+   Compile an unstructured ops or workflow request into a typed dry-run mutation plan (`PROPOSE_WRITE`), statically verify every resource ID, flag, and threshold verbatim through `crates/klab-ir` + Waymark, compute the exact dry-run diff in a deterministic runner, render the diff cleanly from `VerifiedTrace`, and execute only on explicit human or policy sign-off. Multi-turn state stays inside immutable `VerifiedTrace` handles rather than a drifting chat transcript.
+2. **Compiled CLIs & Zero-FLOP Crystallization ("Compile Once, Run Forever"):**
+   The first time a user asks a multi-hop question across `ripgrep`, `git`, DuckDB logs, or GitHub PRs, DarkMatter lowers it into verified flat-SSA. Recurring verified SSA programs can be pinned as deterministic, parameterized local CLI macros (`0` neural FLOPs on repeat runs), turning messy English into a growing library of type-checked, inspectable tools.
+3. **Multi-Backend Code & Data Forensics (`ripgrep` + `git` + DuckDB + GitHub):**
+   Expose heterogeneous local tools behind one live capability header—for example, joining `ripgrep` symbol hits with `git blame` ownership and DuckDB CI latency logs inside one flat-SSA DAG—while `HALT_CLARIFY` catches ambiguous targets and `HALT_RESIDUAL` refuses to silently ignore qualifiers the bound tools cannot express.
+4. **Sandboxed Numerical Compute (`PyPy` / WASM / Rust Kernels):**
+   Bind `CALC` (or extended domain ops) to a deterministic PyPy or WASM sandbox for unit-checked engineering calculations, amortization schedules, or signal-processing rollups—preserving strict zero-arithmetic-in-weights execution and verbatim trace reporting.
+5. **Co-Resident Swappable Specialist Lobes:**
+   Because lobes communicate strictly across the serialized SSA ABI (zero shared hidden states or logprobs), an `ops` lobe, a `code-forensics` lobe, a `finance` lobe, and a `Waymark` policy verifier can be upgraded, audited, or hot-swapped independently like microservices behind a Rust-checked wire protocol.
+6. **Constrained Edge Micro-Runtimes (ESP32-S3 / MCU):**
+   Shrink the compiler lobe to `~1–2M` active INT8 parameters paired with XIP Flash-mapped Engram tables, `no_std` Rust `klab-ir` verification, and deterministic template egress for offline sensor telemetry and local control rollups.
+7. **Ad-Hoc Web Evidence Attestation (`Waypath`):**
+   Apply the exact same static forensics (SimHash syndication collapse, freshness checks, verbatim span grounding, source policy) plus a `~15M` discriminative verifier warm-started from the zero-identity lexical base to live web retrieval—emitting a structured **Attestation Contract** (`independent_clusters`, `freshness`, `specificity`, `CONFLICT`, `HALT_INSUFFICIENT_EVIDENCE`) rather than compressing a stale web into weights.
+8. **Immediate Next Scientific Gate — Rung 4 (Multi-Seed Qualification & One-Shot `final` Unsealing):**
+   Train 3 independent paired `(Transducer, Waymark)` seeds (`41, 42, 43`) on Intel Arc Pro B70 to establish mean ± std on `v2 heldout` (`n = 96`), then unseal the held-back `final` split (`rail_bogies`, `cleanroom_bays`, `hydro_sluices` + `spline_interpolation`, `prorata_quota`, `hysteresis_debounce`) once.
 
 ---
 
