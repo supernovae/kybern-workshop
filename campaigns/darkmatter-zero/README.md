@@ -1,8 +1,8 @@
-# DarkMatter-Zero Seed Fabric
+# DarkMatter — Zero-Identity Symbolic Compiler & Waymark Gate
 
-This campaign isolates the smallest end-to-end verification fabric for a
-**Zero-Identity Symbolic Transducer + Waymark-Seed Gate**, without altering
-existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
+> **Start here:** Read the full **[Architecture & Empirical Review (`ARCHITECTURE.md`)](ARCHITECTURE.md)** for the end-to-end system design, why this differs from RAG and ReAct chat agents, and the complete Rung 0–3d receipts.
+
+This campaign holds the immutable YAML declarations, commands, and pilot records for **DarkMatter**—a persona-free natural-language symbolic transducer (`43.23M` active / `72.02M` total) paired with a deterministic Rust compiler boundary (`crates/klab-ir`) and a separate `15.54M`-active **Waymark** discriminative gate.
 
 **Records & Iteration Ladder:**
 - [2026-12-22 Rung 3d Intel Arc Pro B70 ByteLevel Alignment Pilot](results/2026-12-22-rung3d-xpu-pilot.md) *(latest — ByteLevel `Ġ` alignment on `fields=[ col_a, col_b ]`, `HALT_RESIDUAL(span=" <verbatim>")`, and unquoted `Residual halt: unmapped constraint: <verbatim>.` egress on the `43.23M`-active core: `best == latest@4500 val_loss = 0.01978` (`-23.8%`), `K=4` `wm3d` veto-only **`parse=0.979` (`94/96`)**, **`cf_exec_acc=0.792` (`76/96`, `+9.4 pts` vs 3b)**, **`abstain_f1=1.000`**, **`zero_id_egress=0.958` (`0` leaks)**, **`composite=0.932`**, `multi_hop_calc 16/16`, `underspecified 16/16`, `zero_shot_unseen_schema 10/16`, `halt_residual 16/16` parse / `9/16` exec / `14/16` egress, `0` `INVALID_HALT_RESIDUAL_SPAN`; ready for Rung 4 3-seed + `final` unseal)*
@@ -37,10 +37,10 @@ existing `experiments/darkmatter/` or `experiments/waymark/` declarations.
    discriminative gate predicting the 8 exact joint states of
    `[provenance_ok, sufficiency_ok, scope_ok]` in one forward pass after
    `<|gate|>` using `waymark_gate_v1` (`decision_kl + Brier`, zero ChatML).
-3. **4-Op SQLite Micro-World (`SqliteMicroWorld`):**
+3. **Deterministic SQLite Micro-World (`SqliteMicroWorld`):**
    Deterministically executes valid `LOOKUP`, `CALC`, `HALT_CLARIFY`,
-   `OUT_OF_SCOPE`, and `EMIT` programs against counterfactually seeded SQLite
-   worlds, returning an immutable `VerifiedTrace`.
+   `HALT_RESIDUAL`, `OUT_OF_SCOPE`, and `EMIT` programs against counterfactually
+   seeded SQLite worlds, returning an immutable content-hashed `VerifiedTrace`.
 4. **`[EGRESS]` (Context-Wiped):**
    `format_egress_input(trace: VerifiedTrace) -> str` feeds only the
    `VerifiedTrace` (`<|trace|> ... <|egress|>`) into the transducer to render

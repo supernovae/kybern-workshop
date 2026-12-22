@@ -18,7 +18,7 @@
   <a href="components/README.md">Custom Components</a> ·
   <a href="experiments/waymark/README.md">Waymark</a> ·
   <a href="experiments/devmind/README.md">Devmind</a> ·
-  <a href="experiments/darkmatter/README.md">DarkMatter</a> ·
+  <a href="campaigns/darkmatter-zero/ARCHITECTURE.md">DarkMatter</a> ·
   <a href="experiments/README.md">Experiment Catalog</a> ·
   <a href="#community-experiments--forks">Community Experiments</a> ·
   <a href="docs/research/README.md">Research Knowledge Base</a> ·
@@ -61,7 +61,7 @@ Open the [experiment directory](experiments/README.md) to choose a study by ques
 | **Basic Synthetic CPU** | An offline end-to-end check: synthetic text, BPE tokenizer, one training step, evaluation and a run report. | **Ready to run.** Offline on CPU, no downloads. | [Recipe Guide](examples/synthetic-cpu/README.md) · [Offline Check (kybern.dev)](https://kybern.dev/models/cpu-smoke/) |
 | **Waymark (`258M` -> `400M` active -> `1.20B+` hybrid)** | A pure from-scratch, capability-directed Hybrid Engram-GQA-MTP typed System-One decision model (`choice`, `truth`/`noul`, `ordinal`/`score` in one forward pass): `[2, 3]`-gram Engram (`sparse_row_adagrad`), 1-block MTP, multi-worker procedural world simulation (`klab corpus mechanisms`), isolated soft-target `decision_kl + Brier` SFT across 30 task families, and per-kind temperature + `truth_yes_bias` calibration. | **Baseline (`258M` active / `400M` total) completed on four Arc Pro B70s** (`2.252` nats Stage-1a loss, `51.96%` retrieval test, `65.58%` binary donor, `0.689` JevBench Brier, `0.057` ECE, `18.0 ms` p50). **Next target configured:** `400M-active` (`671M` total, `8.0B` tokens, HuggingFace release candidate), followed by `1.20B` (`25B–40B` tokens) and `2.40B` scale-ups. | [Recipe & Training Goals](experiments/waymark/README.md) · [400M-Active Target](experiments/waymark/stage1a-400m-active-8b.yaml) · [Baseline Results](experiments/waymark/results/2026-11-30-baseline.md) |
 | **Devmind (1.25B, 845M active)** | A from-scratch, development-leaning decoder with dense attention, pretrained at 4,096 tokens and extended to 32,768, with n-gram memory from the first update: pinned sources, a 12B-token mixture, pretraining, long-context, chat and preference stages. | **Defined, not trained.** Declarations load with Lab; the pretraining configuration was measured on four Arc Pro B70s at about 36k targets/s (synthetic tokens). The README lists the measured numbers and the open Lab gaps. | [Recipe](experiments/devmind/README.md) · [Corpus](experiments/devmind/corpus/README.md) · [Post-training](experiments/devmind/post-training/README.md) |
-| **DarkMatter (60.35B hybrid, 2.25B dense / 1.92B active)** | A 60B-class hybrid decoder engineered for four Arc Pro B70 cards (`84 GiB` host RAM cap): 2.23B dense GQA trunk + 1-block MTP head (`--mtp-draft`), 18.12B GPU-sharded `ultramem_v2` PKM across 6 layers, 40.00B `tiered_nvme` Engram (`fp8_e4m3_rowscale`, `16 GiB` Zipfian Hot Cache, turn/tool resets `[3, 5, 13]`, structural thinking tag skipping `[8, 9, 14..17]`), 63-source 300B-token corpus (`books_pd`/`books_textbooks`, `open_science`, `civic_standards`, CC0 Wikidata prose cards, SWE-bench exclusions, isolated `CC-BY-SA`, `semantic_knn` + `gold-ref-300m` Rho-1), Day-0 `agentic_v1` tool calling & Interleaved Thinking (`<\|effort_none..high\|>`, Layer-0 `role_embeddings`), `muon_adamw` WSD (`bf16_sr`, `ffn_only`), 32K RoPE ABF/YaRN + `5%` reasoning-primed cooldowns, RSD distillation (`klab data distill-rsd`), sparse-damped SFT, memory-frozen preference, and memory-frozen budgeted RLVR (`klab rlvr`). | **Defined, not trained.** Declarations compose and inspect with Lab (`60.35B` total, `1.92B` active/token, `16.04 GiB` Rank-0 host hot cache, `39.00 GiB` NVMe store; 63-source 300B corpus project loads cleanly). No training run has started yet. | [Model Card](experiments/darkmatter/README.md) · [Corpus](experiments/darkmatter/corpus/README.md) · [Post-Training](experiments/darkmatter/post-training/README.md) · [Status](experiments/darkmatter/STATUS.md) |
+| **DarkMatter (`43.2M` active + `15.5M` Waymark gate)** | A persona-free natural-language symbolic compiler over deterministic compute: a `43.23M`-active (`72.02M` total, `d=512, 12L`) hybrid transducer (`SubspaceBus`, byte-ngram Engram, `CPLMPointerHead`, `ultramem_v2`) lowers noisy prompts + live SQLite schemas into flat-SSA IR behind a hard Rust compiler wall (`crates/klab-ir`) and a separate `15.54M`-active 4-bit **Waymark** veto gate (`waymark_gate_v1`), executes valid `LOOKUP`/`CALC` chains or explicit `HALT_CLARIFY`/`HALT_RESIDUAL`/`OUT_OF_SCOPE` halts against counterfactually seeded SQLite worlds, then wipes the user prompt and KV cache before rendering declarative `[EGRESS]` prose. | **Trained on Intel Arc Pro B70 (Rungs 0–3d, single seed `42`; `final` split unopened for Rung 4).** Pretrained on `301.47M` persona-filtered tokens across 4× B70 `zero2`. On `v1` (`n = 64` held-out, Rung 3a `K=1`): **`1.000` parse / abstain / egress**, **`0.906` counterfactual exec**, **`0.977` composite**. On `v2` (`n = 96` held-out, Rung 3d `K=4` veto): **`0.979` parse**, **`1.000` abstain F1**, **`0.958` egress (`0` leaks, `0` lexicon violations)**, **`0.792` exec** (`16/16` 2–4 hop `CALC`, `16/16` `HALT_CLARIFY`, `10/16` zero-shot unseen schemas), **`0.932` composite**; Waymark `0.9992` provenance. | [Architecture](campaigns/darkmatter-zero/ARCHITECTURE.md) · [Campaign](campaigns/darkmatter-zero/README.md) · [Rung 3d Results](campaigns/darkmatter-zero/results/2026-12-22-rung3d-xpu-pilot.md) |
 
 ---
 
@@ -171,13 +171,14 @@ The website walks through these recipes in more detail:
 
 ```text
 kybern-workshop/
+├── campaigns/
+│   └── darkmatter-zero/       # DarkMatter: zero-identity symbolic compiler, Waymark gate & Rung 0–3d receipts
 ├── components/                # Python package for custom model parts (the only Python here)
 ├── examples/
 │   ├── custom-attention/      # Train with an attention kind from components/
 │   ├── synthetic-cpu/         # Offline synthetic CPU smoke recipe
 │   └── tinystories-microlab/  # The LM-head experiment on CPU: try, then a rank sweep
 ├── experiments/
-│   ├── darkmatter/            # DarkMatter: 60.35B hybrid model, 32K cooldowns, RSD SFT, preference & RLVR
 │   ├── devmind/               # Devmind: model, corpus, training stages and post-training
 │   ├── tinystories/           # TinyStories base model and original study records
 │   ├── waymark/               # Waymark: from-scratch capability-directed hybrid typed decision model
