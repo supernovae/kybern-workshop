@@ -1,0 +1,59 @@
+# Intel Arc Pro B70 XPU execution overlay for DarkMatter-Zero Rung 1b 15M.
+# Uses WSD with a 400-step 1-sqrt cooldown tail (100 warmup + 1500 stable + 400 decay = 2000 steps)
+# and gentler peak LR (6e-4 -> 6e-5) to prevent Rung 1's late-step validation loss rebound.
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 512
+  micro_batch_size: 16
+  gradient_accumulation: 2
+  max_steps: 2000
+  stable_steps: 1500
+  max_tokens: 32768000
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: wsd
+  peak: 0.0006
+  floor: 6.0e-05
+  warmup_steps: 100
+  wsd_decay_steps: 400
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 5.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 200
+  max_batches: 16
+  grmc:
+    enabled: true
+    probe_interval: 200
+    seq_len: 128
+    batch_size: 4
+    seed: 1337
+checkpoint:
+  every_steps: 500
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false

@@ -1,0 +1,84 @@
+# Waymark-Seed Rung 2b 4M — 4-Bit (16-State A..P) Zero-Identity Discriminative Gate
+# Adds op_entailment_ok as bit 0 -> positive P=(1,1,1,1), rejecting wrong CALC op
+# swaps, wrong missing symbols, and wrong OOS codes (O=(1,1,1,0)). Warm-started from
+# waymark-rung2b-4m-lexical-base so unseen English synonyms carry lexical priors.
+schema_version: 2
+name: waymark-rung2b-4m
+seed: 42
+model:
+  vocab_size: 4096
+  hidden_dim: 256
+  num_layers: 4
+  num_heads: 4
+  num_kv_heads: 2
+  ffn_dim: 512
+  max_seq_len: 512
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  ffn: dense
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_index: 1
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 16
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 8009
+  memory_independent_init: true
+attention:
+  kind: dense
+  implementation: sdpa
+  rope_base: 10000.0
+tokenizer:
+  path: ../../work/darkmatter-zero-rung2b/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: waymark_gate_v1
+  chat_packing: isolated
+  train_path: ../../work/darkmatter-zero-rung2b/corpus/waymark_gate.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung2b/corpus/waymark_gate.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung2b/prepared/waymark-gate-4bit
+  train_max_documents: 100000
+  validation_max_documents: 12000
+  train_max_tokens: 40000000
+  validation_max_tokens: 5000000
+  license: Apache-2.0
+training:
+  seq_len: 512
+  micro_batch_size: 4
+  gradient_accumulation: 2
+  max_steps: 50
+  max_tokens: 204800
+  grad_clip_norm: 1.0
+  deterministic: false
+  decision_brier_weight: 0.25
+  parent_checkpoint: ../../work/darkmatter-zero-rung2b/runs/wm2b-lexical-base-4m-xpu/checkpoints/latest.json
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.00025
+  floor: 2.5e-05
+  warmup_steps: 10
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 25
+  max_batches: 8
+checkpoint:
+  every_steps: 50
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  root_dir: ../../work/darkmatter-zero-rung2b/runs
+  every_steps: 10
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32
