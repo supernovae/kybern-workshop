@@ -1,0 +1,117 @@
+# DarkMatter-Zero Rung 3a Zero-Identity Lexical Base (~40M active, d=512, 12L)
+# Exact tensor-shape & tokenizer twin of darkmatter-rung3a-40m-ssa-warmstart.yaml.
+# Pretrained strictly on ~300M persona-filtered FineWiki + FineMath + FineWeb-Edu
+# + Python tokens (0 first/second-person pronouns, 0 ChatML tags).
+schema_version: 2
+name: darkmatter-rung3a-40m-lexical-base
+seed: 42
+model:
+  vocab_size: 4096
+  hidden_dim: 512
+  num_layers: 12
+  num_heads: 8
+  num_kv_heads: 4
+  ffn_dim: 1536
+  max_seq_len: 512
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  subspace_bus:
+    enabled: true
+    memory_fraction: 0.25
+  pointer_head:
+    enabled: true
+    proj_dim: 256
+    max_window: 512
+    max_copy_prob: 0.85
+  ffn: dense
+  layers:
+    - blocks: [3, 7, 11]
+      ffn:
+        kind: ultramem_v2
+        params:
+          num_heads: 4
+          key_dim: 32
+          num_subkeys: 128
+          top_m: 16
+          top_k: 16
+          tucker_rank: 4
+          value_dim: 512
+          operator_mode: fast_weight
+          operator_rank: 8
+          abstain_gate: true
+          sparse_lr_multiplier: 5.0
+          shared_pool_group: pool_a
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_index: 2
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 64
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 40009
+  memory_independent_init: true
+attention:
+  kind: dense
+  implementation: sdpa
+  rope_base: 10000.0
+tokenizer:
+  path: ../../work/darkmatter-zero-rung3a/tokenizer/tokenizer.json
+dataset:
+  source: local_text
+  train_path: ../../work/darkmatter-zero-rung3a/lexical-corpus/lexical_zero_id.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung3a/lexical-corpus/lexical_zero_id.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung3a/prepared/lexical-base
+  train_max_documents: 688000
+  validation_max_documents: 14000
+  train_max_tokens: 320000000
+  validation_max_tokens: 10000000
+  license: Apache-2.0
+training:
+  seq_len: 512
+  micro_batch_size: 4
+  gradient_accumulation: 2
+  max_steps: 50
+  max_tokens: 204800
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: wsd
+  peak: 0.0006
+  floor: 0.00006
+  warmup_steps: 10
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 5.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 25
+  max_batches: 8
+  grmc:
+    enabled: true
+    probe_interval: 25
+    seq_len: 128
+    batch_size: 2
+    seed: 1337
+checkpoint:
+  every_steps: 50
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  root_dir: ../../work/darkmatter-zero-rung3a/runs
+  every_steps: 10
+  paper_ledger:
+    enabled: true
+    experiment_id: darkmatter-zero-rung3a
+    ledger_root: ../../work/darkmatter-zero-rung3a/ledger
+    write_parquet: false
+    ablation_tier: rung3a_40m_lexical_base
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32
