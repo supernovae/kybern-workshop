@@ -2,7 +2,7 @@
 
 **Campaign path:** [`campaigns/darkmatter-zero/`](README.md)  
 **Engine:** [Kybern Model Lab](https://github.com/supernovae/model-lab) (`klab`, Python 3.14 + Rust `crates/klab-ir`)  
-**Current stage:** Rung 4 completed — **3-seed qualified (`seeds 41, 42, 43`) + one-shot `final` split unsealed** on 4× Intel Arc Pro B70 (`xpu`): `v2 heldout` `0.930 ± 0.010` composite (`0.767 ± 0.034` exec) -> one-shot `v2 final` **`0.919 ± 0.015` composite (`0.753 ± 0.024` exec, `0.991 ± 0.009` `abstain_f1`, `0.993 ± 0.012` egress, `0/576` prompt leaks, `0/576` lexicon violations)**
+**Current stage:** Rung 5 single-seed pilot completed — **Multi-Backend Step-Function Fabric (`sqlite` + `units` + `sympy` + `repo` + `state`) + Gated `PROPOSE_WRITE` (`PLAN_READY`)** on Intel Arc Pro B70 (`v3 heldout` `n=96`: **`1.000` egress (`0/96` leaks)**, **`16/16` `sympy+sqlite`**, **`14/16` multi-turn `state`**, `0.938` parse / `0.677` exec under `K=4` `wm5` 4-bit joint; `wm5` `1.0000` prov/suff/scope & `0.9771` joint on `9,600` triples; `v3 final` sealed) | Rung 4 3-seed qualified on `v2` (`0.930 ± 0.010` heldout -> `0.919 ± 0.015` one-shot `final`, `0/576` leaks)
 
 ---
 
@@ -17,7 +17,7 @@ The active system pairs two small models behind a hard Rust compiler wall (`crat
 - **Deterministic Runtime (`crates/klab-ir` + Pluggable Execution Backend):** Parses IR with zero regex repair, statically verifies that every literal and span came verbatim from the input (`<0.1 ms`), executes valid typed op chains against a deterministic backend, or halts explicitly on `HALT_CLARIFY`, `HALT_RESIDUAL`, or `OUT_OF_SCOPE`.
 
 > [!NOTE]
-> **Why SQLite today:** Rungs 0–3d execute against an ephemeral in-memory SQLite backend (`SqliteMicroWorld`) specifically because it is a fast, hermetic scientific test bench: we can re-seed every cell counterfactually in microseconds offline so weight memorization scores `0%` and domain schemas can be held out strictly. Neither the transducer nor Waymark emits SQL or couples to SQLite—they target an abstract flat-SSA IR (`crates/klab-ir`). The deterministic runner behind the compiler wall can bind typed opcodes to **DuckDB**, **PyPy / WASM** math kernels, **`ripgrep` / `git`**, **GitHub / REST / CLI** APIs, or **`terraform plan` / `apply`** dry-run engines (see [Section 6](#6-what-you-can-build-exploratory-directions--not-yet-measured)).
+> **Pluggable backends proven in Rung 5:** Rungs 0–4 executed against an ephemeral in-memory SQLite bench (`SqliteMicroWorld`) so every cell could be re-seeded counterfactually offline. In **Rung 5** ([`model-lab#917`](https://github.com/supernovae/model-lab/pull/917)), the compiler ABI (`crates/klab-ir`) and `StepFabricRunner` were extended with generic `CALL(backend=..., op=..., args=[ ... ])` and terminal dry-run `PROPOSE_WRITE(...) -> PLAN_READY`, executing a single flat-SSA DAG simultaneously across **5 heterogeneous deterministic backends** (`sqlite`, pint-compatible dimensional `units`, exact `sympy` algebra, `ripgrep`-style `repo` forensics, and air-gapped multi-turn `VerifiedTrace` `state`)—proving the architecture is a general symbolic compiler fabric, not an SQL wrapper. Additional backends (**DuckDB**, **PyPy / WASM**, **GitHub / CLI**, **`terraform`**) remain exploratory (Section 6).
 
 ### What "Persona-Free" Means
 
@@ -157,8 +157,9 @@ Forward-only memory ablations (`--memory-ablation {full, zero_engram, zero_all_m
 | --- | ---: | ---: | ---: | --- |
 | **Rung 3a v1** (`n = 64`, `K=1`) | **0.906** (`58/64`) | **0.562** (`36/64`, **`-34.4 pts`**) | **0.562** (`36/64`, **`-34.4 pts`**) | `underspecified` collapsed `16/16 -> 0/16` (`16 SyntaxReject`). |
 | **Rung 3b v2** (`n = 96`, `K=1`) | **0.698** (`67/96`) | **0.500** (`48/96`, **`-19.8 pts`**) | **0.510** (`49/96`, **`-18.8 pts`**) | `out_of_scope` collapsed `14/16 -> 4/16` (`-62.5 pts`); `multi_hop_calc` dropped `16/16 -> 12/16` (`3 UNDEFINED_REGISTER`). |
+| **Rung 5 v3** (`n = 96`, `K=1`) | **0.656** (`63/96`) | **0.500** (`48/96`, **`-15.6 pts`**) | **0.500** (`48/96`, **`-15.6 pts`**) | **`gated_propose_write` collapsed `11/16` parse / `8/16` exec -> `0/16` (`0.0%`)**; `0/96` exec delta from PKM. |
 
-**Preserved null finding:** Across both single-hop v1 and multi-hop / unseen-schema v2, **Engram carries essentially 100% of the sparse-memory gain**, while `UltraMem v2` PKM fast weights remained nearly silent (`pkm_max_val_expand_rms = 0.0315` under `abstain_gate: true`, `0` ingress execution delta across 5 of 6 v2 slices and only `-3` items on `[EGRESS]`). At the `43M`-active scale, dense `SubspaceBus` + Engram + `CPLMPointerHead` already absorbs the workload; testing whether to drop PKM or raise its routing pressure is queued after Rung 4.
+**Three-suite confirmed null finding (`v1`, `v2`, and `v3`):** Across single-hop `v1`, multi-hop/unseen-schema `v2`, and 5-backend Step-Function Fabric `v3`, **Engram acts as the causal regime/opcode router** (accounting for `-15.6` to `-34.4 pts` and 100% of `PROPOSE_WRITE` emission), while `UltraMem v2` PKM fast weights stayed asleep (`pkm_max_val_expand_rms = 0.0315` under `abstain_gate: true`, `0/96` exec difference in Rung 5). For Rung 6+ backbone expansion, the evidence is clear: drop the `28.8M` unused PKM parameters and reinvest them into dual-depth Engram (`block 2 + block 6`), longer `max_seq_len` (`1024–2048`), and either a wider dense trunk or co-resident specialist lobes.
 
 ### E. Copy Circuits (`CPLMPointerHead`) and ByteLevel `Ġ` Alignment Lessons
 
@@ -222,12 +223,29 @@ Key takeaways from unsealing `final`:
 - **Zero regressions from `--waymark-veto-only`** across all 6 evaluations (3 seeds × 2 splits), and **`0/576` prompt leaks or lexicon violations**.
 - **Honest remaining headroom on `final`:** `zero_shot_unseen_schema` (`0.542 ± 0.130`; `15/18` total `final` rejections were `SyntaxReject(INVALID_FIELD_ACCESS)` on brand-new column names), `single_hop` (`0.604 ± 0.036`), and `out_of_scope` (`0.583 ± 0.144`) on completely unseen `final` verb/category phrasings.
 
+### 5.4 Rung 5 — Multi-Backend Step-Function Fabric & Gated `PROPOSE_WRITE` (`SUITE_VERSION = 11`, Single Seed `42`, `v3 final` Sealed)
+
+Full report: [2026-12-22 Rung 5 Multi-Backend Step-Function Fabric Pilot](results/2026-12-22-rung5-step-fabric-pilot.md) ([`supernovae/model-lab#917`](https://github.com/supernovae/model-lab/pull/917)). Reusing the exact Rung 3a `43.23M`-active and `15.54M`-active lexical bases (`0` new special tokens, `max = 357` tokens under all 5 backends, `0` truncations), `dm5-ssa-warmstart-xpu` (`48e7f96b9fbb484ab459549fdbbfb101`, `grmc_ssi = +0.2277`) and `wm5-waymark-4bit-15m-xpu` (`8eed264307864166b41aad3ae45394d1`) trained on `48,000` multi-backend skeletons spanning `sqlite`, `units`, `sympy`, `repo`, `state`, and dry-run `PROPOSE_WRITE`:
+
+- **`wm5` 4-Bit Gate (`n = 9,600` held-out v3 triples):** **`1.0000` provenance / `1.0000` sufficiency / `1.0000` scope**, **`0.9771` `op_entailment_ok`**, **`0.9771` 16-state joint accuracy** (`joint_nll = 0.0888`, `joint_brier = 0.0378`).
+- **Transducer (`v3 dev` `n = 24`, `v3 heldout` `n = 96` across 4 counterfactual salts):**
+
+| Mode (`seed = 42`, `v3`) | `parse` | `cf_exec_acc` | `egress` (`0` leaks) | `comp` | `sympy+sqlite` | `state` | `units+sqlite` | `repo+sqlite` | `propose_write` | `unseen+halt` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `v3 dev` (`n=24`, `K=1`) | **1.000** | **1.000** | **1.000** | **1.000** | **4/4** | **4/4** | **4/4** | **4/4** | **4/4** | **4/4** |
+| `v3 heldout` (`n=96`, `K=1`) | `0.906` | `0.656` | **1.000** | `0.807` | **16/16** | **14/16** | `9/16` | `8/16` | `8/16` | `8/16` |
+| `v3 heldout` (`K=4` `wm5` veto) | **0.938** | `0.667` | **1.000** | `0.811` | **16/16** | **14/16** | `9/16` | `8/16` | **9/16** | `8/16` |
+| **`v3 heldout` (`K=4` `wm5` 4-bit joint)** | **0.938** | **0.677** | **1.000** | **0.814** | **16/16** | `13/16` | **10/16** | **9/16** | `8/16` | **9/16** |
+
+- **Live end-to-end gated mutation & multi-turn receipt:** On held-out `chiller_units CHL7101`, `dm5` compiled `units.CONVERT(240, "degF", "degC") -> PROPOSE_WRITE(..., field=return_c)` -> `PLAN_READY` (`before=29.94`, `after_dryrun=29.94`, `plan_after=115.5556`, `delta=85.6156`), `apply_plan(approved=False)` raised `APPROVAL_REQUIRED`, `apply_plan(approved=True)` committed `115.5556`, re-apply raised `STALE_PLAN`, and Turn 2 (`StateBackend.from_traces` with zero Turn 1 prompt context) converted `cached_limit` to `388.7056 degK` with exact zero-identity egress.
+- **Identified Rung 5b/6 expansion levers:** (1) rebalance `HALT_CLARIFY` above `4.17%` train share (all `4/4` `HALT_CLARIFY` misses collapsed to `HALT_RESIDUAL`); (2) fix ByteLevel `Ġ` glue on `(kg to g)` and `field=<col>`; (3) drop inert PKM (`-28.8M` params) in favor of dual-depth Engram + `max_seq_len: 1024–2048` + `klab.backends` plugins.
+
 ---
 
 ## 6. What You Can Build (Exploratory Directions — Not Yet Measured)
 
 > [!NOTE]
-> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–4 runs executed on the hermetic `SqliteMicroWorld` benchmark (including 3-seed qualification and one-shot `final` unsealing). Everything in this section describes architectural extensions enabled by the same `klab-ir` compiler wall, Waymark veto gate, and air-gapped `[EGRESS]` contract—none of the backends or features below have been benchmarked yet.
+> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–5 runs (Rungs 0–4 on `SqliteMicroWorld`, including 3-seed qualification and one-shot `v2 final` unsealing; Rung 5 single-seed pilot on the 5-backend `StepFabricRunner`: `sqlite`, `units`, `sympy`, `repo`, `state`, and dry-run `PROPOSE_WRITE`). Everything below describes further backends and platform extensions not yet benchmarked (`v3 final` remains sealed).
 
 Because the transducer emits an abstract typed flat-SSA IR rather than SQL strings or raw shell commands, swapping what sits behind the deterministic step engine changes the domain without changing the core safety, halt, or air-gap guarantees:
 
@@ -259,11 +277,12 @@ Because the transducer emits an abstract typed flat-SSA IR rather than SQL strin
 
 ## 7. How to Inspect or Reproduce
 
-All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`35 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
+All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`37 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
 
 1. See [`campaigns/darkmatter-zero/README.md`](README.md#commands) for exact `klab corpus compile-logic`, `klab tokenizer train`, `klab inspect`, `klab train`, and `klab eval --concordance-ir` commands.
 2. Inspect any immutable run declaration directly:
    - Rung 3a 301M-token lexical bases: [`darkmatter-rung3a-40m-lexical-base.yaml`](darkmatter-rung3a-40m-lexical-base.yaml), [`waymark-rung3a-15m-lexical-base.yaml`](waymark-rung3a-15m-lexical-base.yaml)
-   - Rung 3d transducer & Waymark gate: [`darkmatter-rung3d-40m-ssa-warmstart.yaml`](darkmatter-rung3d-40m-ssa-warmstart.yaml), [`waymark-rung3d-15m.yaml`](waymark-rung3d-15m.yaml)
+   - Rung 3d/4 `v2` transducer & Waymark gate: [`darkmatter-rung3d-40m-ssa-warmstart.yaml`](darkmatter-rung3d-40m-ssa-warmstart.yaml), [`waymark-rung3d-15m.yaml`](waymark-rung3d-15m.yaml)
+   - Rung 5 `v3` multi-backend Step-Function Fabric: [`darkmatter-rung5-40m-ssa-warmstart.yaml`](darkmatter-rung5-40m-ssa-warmstart.yaml), [`waymark-rung5-15m.yaml`](waymark-rung5-15m.yaml)
    - Intel Arc Pro B70 overlays: [`xpu-b70-rung3a-lexical-4gpu.overlay.yaml`](xpu-b70-rung3a-lexical-4gpu.overlay.yaml), [`xpu-b70-rung3a-warmstart.overlay.yaml`](xpu-b70-rung3a-warmstart.overlay.yaml)
-3. Inspect the engine implementation and unit tests in [`supernovae/model-lab`](https://github.com/supernovae/model-lab): `crates/klab-ir/`, `src/klab/ir/`, `src/klab/corpus/logic_compiler.py`, `src/klab/corpus/logic_v2.py`, and `src/klab/probes/concordance.py`.
+3. Inspect the engine implementation and unit tests in [`supernovae/model-lab`](https://github.com/supernovae/model-lab): `crates/klab-ir/`, `src/klab/ir/` (including `backends.py`), `src/klab/corpus/logic_compiler.py`, `src/klab/corpus/logic_v2.py`, `src/klab/corpus/logic_v3.py`, and `src/klab/probes/concordance.py`.
