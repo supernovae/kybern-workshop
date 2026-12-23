@@ -2,7 +2,7 @@
 
 **Campaign path:** [`campaigns/darkmatter-zero/`](README.md)  
 **Engine:** [Kybern Model Lab](https://github.com/supernovae/model-lab) (`klab`, Python 3.14 + Rust `crates/klab-ir`)  
-**Current stage:** Rung 6b completed — **`108.58M`-active dual-depth Engram transducer (`0` PKM, `d=768, 16L`, `max_seq_len: 2048`) + proportional `35.01M`-active shortcut-free Waymark gate (`wm6b`), both pretrained on `1.003B` zero-ID tokens** (`0/2,160` prompt leaks / lexicon violations): on the exact 5-condition frozen-candidate audit over locked `dm6a` 3-seed pools (`1,080` single/multi-turn decisions), shortcut-free `wm6b` beats `K=4 first_valid` on **all four splits** (`v3 heldout` `0.885 -> 0.892`, `v3 final` `0.781 -> 0.792`, `ep heldout` `0.778 -> 0.806`, `ep final` `0.602 -> 0.630`; `+14` net rescues closing `25–60%` of the `K=4` oracle gap) and wakes up fail-closed `GATE_EXHAUSTED` from `0` fires (`wm5b`) to **`80.0%` wrong-execution blocking precision (`24/30`, `15/15 = 100.0%` on `ep final`)**; [`model-lab#921`](https://github.com/supernovae/model-lab/pull/921) ships `klab.backends` plugin discovery, the first-class `klab fabric` CLI (`run`/`plan`/`apply --plan-hash`/`explain`), and zero-FLOP SSA macro crystallization (`klab.ir.crystallize`).
+**Current stage:** Rung 6c completed — **`108.58M`-active dual-depth Engram transducer (`0` PKM, `d=768, 16L`, `max_seq_len: 2048`) + `35.01M`-active shortcut-free Waymark gate (`wm6b`), both pretrained on `1.003B` zero-ID tokens** (`0/2,160` prompt leaks / lexicon violations): [`model-lab#922`](https://github.com/supernovae/model-lab/pull/922) closes 3 P0/P1 Fabric/Macro security bugs (durable SQLite `world_identity` plan binding blocking DB A -> DB B retargeting, pre-dispatch `MUTATING` plugin op enforcement with `0` exec calls in `run`/`plan`, and Merkle-DAG transitive `macro_id` digests) and ships `--waymark-veto-then-joint` + P1 polarity minimal pairs; zero-training **3×3 cross-seed lobe audit** (`3,240` decisions) proves hot-swappable lobe independence (`wm6b s41` achieves **`26/26 = 100.0%` `GATE_EXHAUSTED` precision / `0.00%` FRR** across all 3 `dm6a` generators) and shows `--waymark-veto-then-joint` achieves the lowest wrong-execution rate on all 9 cells (`13.60% -> 10.32%`, **`-24.1%` relative reduction**).
 
 ---
 
@@ -187,7 +187,7 @@ Enabling `CPLMPointerHead` (`+66K` params at `15M`, `proj_dim=256` at `43M`) gav
 
 ---
 
-## 5. Complete Empirical Ladder (Rung 0 -> Rung 6b, Measured Receipts)
+## 5. Complete Empirical Ladder (Rung 0 -> Rung 6c, Measured Receipts)
 
 All runs below executed on **Intel Arc Pro B70** (`xpu`, PyTorch `2.15.0+xpu`, `bf16` + FlexAttention) with CPU `concordance_ir` counterfactual verification.
 
@@ -306,6 +306,16 @@ Full report: [2026-12-23 Rung 6b Shortcut-Free `35M` Waymark Audit, `klab.backen
   - *Error prevention:* `wm6b` fired **`117 / 4,138` individual candidate vetoes (`78.6%` wrong-candidate precision)** and **`30` `GATE_EXHAUSTED` halts (`24/30 = 80.0%` precision, `0.66%` correct-plan FRR)**, cutting wrong-execution rate among accepted plans from **`13.58%` (`first_valid`) -> `11.63%` (veto) -> `10.36%` (`-23.7%` relative reduction via hybrid `p_structural >= 0.50` veto + `4-bit joint` ranking)**. Calibration separated cleanly: candidates with `p_structural < 0.20` failed **`85.2%` (`75/88`)** vs **`10.0%` (`395/3,946`)** in `[0.95, 1.00]` (`8.5×` risk separation).
   - *P1 Semantic Sufficiency Challenge Panel (`n = 104`, 2-feature `(repeated_lookup_key, long_comma_suffix)` shortcut pinned to `0.500` chance on the 2×2 matrix):* `wm6b` jumped from `wm5b`'s `0.500` (`4.2%` no-comma omission recall) to **`0.740 ± 0.018` on the 2×2 matrix** and **`95.8%` silent-omission recall (`4.2%` FAR)** on single-lookup no-comma omissions, while honestly exposing two residual Rung 7 corpus biases (`with_comma_supported = 0.000` and `position_front/middle = 0.000 / 0.042` because `v3` training placed 100% of residual modifiers at the end of prompts and zero benign trailing clauses on positive queries).
 - **Platform layer shipped (`model-lab#921`):** `klab.backends` entry-point plugin discovery, cross-turn `StateBackend` / `CommittedReceipt` / `VerifiedTrace` unit preservation (blocking cross-turn `V -> kg` conversions with `COLUMN_DIMENSION_MISMATCH`), the interactive `klab fabric` CLI (`backends` / `run` / `plan` / `apply --plan-hash` / `explain` / `macro`), SHA-256 content-addressed zero-FLOP SSA macro crystallization (`klab.ir.crystallize`), and the permanent P1 Semantic Sufficiency Challenge Panel (`build_p1_sufficiency_challenge_panel`).
+
+### 5.8 Rung 6c — Fabric Security Hardening, Combined `Veto -> Joint` Policy & 3×3 Cross-Lobe Matrix (Zero Training, `model-lab#922`)
+
+Full report: [2026-12-23 Rung 6c Fabric Security Hardening, `Veto -> Joint` Policy & 3×3 Cross-Lobe Audit](results/2026-12-23-rung6c-fabric-security-and-crosslobe.md) ([`supernovae/model-lab#922`](https://github.com/supernovae/model-lab/pull/922)). With zero retraining over the locked `dm6a` and `wm6b` checkpoints:
+
+- **Three P0/P1 security fixes (`137 passed, 1 skipped`, `8/8` Rust):** (1) durable SQLite `world_identity` (resolved path + `(st_dev, st_ino)` + schema DDL) hashed into `plan_hash` and `receipt_hash`, blocking DB A -> DB B retargeting with `WORLD_MISMATCH`; (2) pre-dispatch `MUTATING` plugin op enforcement refusing `run` with `MUTATING_OP_REQUIRES_PLAN` (`0` calls) and routing `plan` strictly to dry-run `propose() -> PLAN_READY`; (3) Merkle-DAG `dependency_digests` inside `macro_id` with `--macro-id` pinned replay (`MACRO_ID_MISMATCH` on transitive child drift).
+- **3×3 Cross-Seed Lobe Matrix (`dm6a s{41,42,43} × wm6b s{41,42,43}`, `3,240` decisions):**
+  - Hot-swappable lobe independence proven: **`wm6b s41`** achieved **`26/26 = 100.0%` `GATE_EXHAUSTED` precision (`0.00%` FRR)** and `+11` net rescues across all 3 generators (`1,080` decisions), while `11/16` (`68.8%`) of all false rejections tracked strictly to the early-spiked `wm6b s42` verifier column.
+  - **`--waymark-veto-then-joint`** beat `first_valid`, `veto-only`, and `4-bit joint` on wrong-execution rate among accepted plans on **every single cell** (`13.60% -> 10.32%`, **`-24.1%` relative reduction** across all 9 cells) while delivering `+17` net rescues (`+11` on `wm41`, `+9` on `wm43`).
+- **P1 Polarity Paired-Correctness Baseline (`136` items, `16` `ignore` vs `apply` minimal pairs):** Both `wm5b` (`both_accepted = 15–16/16`) and `wm6b` (`both_rejected = 15–16/16`) scored **`0.000` polarity paired correctness** (vs `0.875–1.000` `without_comma` paired correctness for `wm6b`), locking an objective pre-Rung-7 de-biasing gate.
 
 ---
 
