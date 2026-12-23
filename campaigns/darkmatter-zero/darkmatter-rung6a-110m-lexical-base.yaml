@@ -1,0 +1,104 @@
+# DarkMatter Rung 6a Zero-Identity Lexical Base (~108M active, d=768, 16L, Dual-Depth Engram, zero PKM)
+# Replaces inert 28.8M UltraMem v2 PKM with wider pure-dense trunk + data-driven dual-depth
+# device-resident Engram at blocks [2, 10] (asymmetric per-order tables sized via klab data engram-sizing:
+# ~131K rows/head for 2-grams, ~524K rows/head for 3-grams, memory_dim=32 -> 256 dims/site matching
+# Rung 5b's measured ~260 output effective rank), max_seq_len: 2048, and CPLMPointerHead.max_window: 2048.
+# Pretrained strictly on ~1.0B persona-filtered FineWiki + FineMath + FineWeb-Edu + Python tokens
+# (0 first/second-person pronouns, 0 ChatML tags) using the unchanged 4,096-vocab tokenizer.
+schema_version: 2
+name: darkmatter-rung6a-110m-lexical-base
+seed: 42
+model:
+  vocab_size: 4096
+  hidden_dim: 768
+  num_layers: 16
+  num_heads: 12
+  num_kv_heads: 4
+  ffn_dim: 2048
+  max_seq_len: 2048
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  subspace_bus:
+    enabled: true
+    memory_fraction: 0.25
+  pointer_head:
+    enabled: true
+    proj_dim: 256
+    max_window: 2048
+    max_copy_prob: 0.85
+  ffn: dense
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_indices: [2, 10]
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 32
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 131101
+  memory_table_sizes: [131101, 131111, 131113, 131129, 524309, 524341, 524347, 524351, 131143, 131149, 131171, 131203, 524369, 524387, 524389, 524413]
+  memory_independent_init: true
+attention:
+  kind: dense
+  implementation: sdpa
+  rope_base: 10000.0
+tokenizer:
+  path: ../../work/darkmatter-zero-rung6a/tokenizer/tokenizer.json
+dataset:
+  source: local_text
+  train_path: ../../work/darkmatter-zero-rung6a/lexical-corpus/lexical_zero_id.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung6a/lexical-corpus/lexical_zero_id.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung6a/prepared/lexical-base-1024
+  train_max_documents: 2260000
+  validation_max_documents: 46000
+  train_max_tokens: 1100000000
+  validation_max_tokens: 25000000
+  license: Apache-2.0
+training:
+  seq_len: 1024
+  micro_batch_size: 2
+  gradient_accumulation: 1
+  max_steps: 20
+  max_tokens: 40960
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: wsd
+  peak: 0.00045
+  floor: 0.000045
+  warmup_steps: 5
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 5.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 10
+  max_batches: 4
+  grmc:
+    enabled: true
+    probe_interval: 10
+    seq_len: 128
+    batch_size: 2
+    seed: 1337
+checkpoint:
+  every_steps: 20
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  root_dir: ../../work/darkmatter-zero-rung6a/runs
+  every_steps: 5
+  paper_ledger:
+    enabled: true
+    experiment_id: darkmatter-zero-rung6a
+    ledger_root: ../../work/darkmatter-zero-rung6a/ledger
+    write_parquet: false
+    ablation_tier: rung6a_110m_lexical_base
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32
