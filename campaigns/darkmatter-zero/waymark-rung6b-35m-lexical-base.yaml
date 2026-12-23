@@ -1,0 +1,82 @@
+# Waymark Rung 6b Zero-Identity Lexical Base (~35M active, d=512, 12L, Compact Asymmetric Engram)
+# Proportional ~35M discriminative gate backbone matched to Rung 6a's 108.6M transducer
+# (same 4,096 zero-identity tokenizer and same ~1.0B persona-filtered FineWiki + FineMath +
+# FineWeb-Edu + Python lexical corpus; no pointer_head for decision_kl compatibility).
+# Uses a single early asymmetric Engram site at block 2 (2-gram 32K / 3-gram 131K, dim=32).
+schema_version: 2
+name: waymark-rung6b-35m-lexical-base
+seed: 42
+model:
+  vocab_size: 4096
+  hidden_dim: 512
+  num_layers: 12
+  num_heads: 8
+  num_kv_heads: 2
+  ffn_dim: 1344
+  max_seq_len: 1024
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  ffn: dense
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_index: 2
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 32
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 32771
+  memory_table_sizes: [32771, 32779, 32783, 32789, 131101, 131111, 131113, 131129]
+  memory_independent_init: true
+attention:
+  kind: dense
+  implementation: sdpa
+  rope_base: 10000.0
+tokenizer:
+  path: ../../work/darkmatter-zero-rung6b/tokenizer/tokenizer.json
+dataset:
+  source: local_text
+  train_path: ../../work/darkmatter-zero-rung6b/lexical-corpus/lexical_zero_id.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung6b/lexical-corpus/lexical_zero_id.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung6b/prepared/lexical-base-1024
+  train_max_documents: 2260000
+  validation_max_documents: 46000
+  train_max_tokens: 1100000000
+  validation_max_tokens: 25000000
+  license: Apache-2.0
+training:
+  seq_len: 1024
+  micro_batch_size: 2
+  gradient_accumulation: 1
+  max_steps: 20
+  max_tokens: 40960
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: wsd
+  peak: 0.0006
+  floor: 0.00006
+  warmup_steps: 5
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 5.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 10
+  max_batches: 4
+checkpoint:
+  every_steps: 20
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  root_dir: ../../work/darkmatter-zero-rung6b/runs
+  every_steps: 5
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32
