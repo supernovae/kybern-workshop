@@ -2,7 +2,7 @@
 
 **Campaign path:** [`campaigns/darkmatter-zero/`](README.md)  
 **Engine:** [Kybern Model Lab](https://github.com/supernovae/model-lab) (`klab`, Python 3.14 + Rust `crates/klab-ir`)  
-**Current stage:** Rung 5 single-seed pilot completed — **Multi-Backend Step-Function Fabric (`sqlite` + `units` + `sympy` + `repo` + `state`) + Gated `PROPOSE_WRITE` (`PLAN_READY`)** on Intel Arc Pro B70 (`v3 heldout` `n=96`: **`1.000` egress (`0/96` leaks)**, **`16/16` `sympy+sqlite`**, **`14/16` multi-turn `state`**, `0.938` parse / `0.677` exec under `K=4` `wm5` 4-bit joint; `wm5` `1.0000` prov/suff/scope & `0.9771` joint on `9,600` triples; `v3 final` sealed) | Rung 4 3-seed qualified on `v2` (`0.930 ± 0.010` heldout -> `0.919 ± 0.015` one-shot `final`, `0/576` leaks)
+**Current stage:** Rung 5b completed — **3-seed Multi-Backend Step-Function Fabric (`sqlite` + `units` + `sympy` + `repo` + `state` + `PROPOSE_WRITE`) qualified, live air-gapped multi-turn interactive episodes benchmarked, and one-shot `v3 final` unsealed** (`1,080` total outputs, **`0/1,080` prompt leaks / lexicon violations**): `v3 heldout` (`K=4` `wm5b`) **`0.939 ± 0.017` composite (`0.806 ± 0.039` exec, `0.986` parse, `1.000` egress)** -> one-shot `v3 final` **`0.846 ± 0.033` composite (`0.660 ± 0.039` exec, `0.927` parse, `0.993` egress)**; live multi-turn interactive episodes `0.537` `heldout` / `0.315` `final` full episode pass (`0.976` / `0.929` turn parse, `1.000` / `0.960` turn egress); 3-seed `wm5b` **`1.0000 ± 0.0000` prov / `0.9840 ± 0.0060` 16-state joint** (`28,800` triples)
 
 ---
 
@@ -240,12 +240,29 @@ Full report: [2026-12-22 Rung 5 Multi-Backend Step-Function Fabric Pilot](result
 - **Live end-to-end gated mutation & multi-turn receipt:** On held-out `chiller_units CHL7101`, `dm5` compiled `units.CONVERT(240, "degF", "degC") -> PROPOSE_WRITE(..., field=return_c)` -> `PLAN_READY` (`before=29.94`, `after_dryrun=29.94`, `plan_after=115.5556`, `delta=85.6156`), `apply_plan(approved=False)` raised `APPROVAL_REQUIRED`, `apply_plan(approved=True)` committed `115.5556`, re-apply raised `STALE_PLAN`, and Turn 2 (`StateBackend.from_traces` with zero Turn 1 prompt context) converted `cached_limit` to `388.7056 degK` with exact zero-identity egress.
 - **Identified Rung 5b/6 expansion levers:** (1) rebalance `HALT_CLARIFY` above `4.17%` train share (all `4/4` `HALT_CLARIFY` misses collapsed to `HALT_RESIDUAL`); (2) fix ByteLevel `Ġ` glue on `(kg to g)` and `field=<col>`; (3) drop inert PKM (`-28.8M` params) in favor of dual-depth Engram + `max_seq_len: 1024–2048` + `klab.backends` plugins.
 
+### 5.5 Rung 5b — 3-Seed `v3` Qualification, Live Multi-Turn Interactive Episodes & One-Shot `v3 final` Unsealing (`1,080` Total Outputs)
+
+Full report: [2026-12-23 Rung 5b 3-Seed Multi-Backend Qualification & Multi-Turn Episodes](results/2026-12-23-rung5b-multiturn-qualification.md) ([`supernovae/model-lab#918`](https://github.com/supernovae/model-lab/pull/918)). Rebalancing `v3` to 8 equal regimes (`12.5%` each for `HALT_CLARIFY`, `HALT_RESIDUAL`, `OUT_OF_SCOPE`), aligning `PROPOSE_WRITE(..., field= <col>, ...)` + static ByteLevel alignment linting (`0` warnings), and training 3 paired seeds (`41, 42, 43`) cut 3-seed mean validation loss **`-53.9%` (`0.02788 -> 0.01285 ± 0.00058`)** and lifted 3-seed `wm5b` (`28,800` held-out triples) to **`1.0000 ± 0.0000` provenance**, **`0.9982 ± 0.0032` sufficiency**, **`0.9998 ± 0.0003` scope**, and **`0.9840 ± 0.0060` 16-state exact joint accuracy** (`brier 0.0291`).
+
+| Benchmark & Mode (`3-seed mean ± std`, locked `best.json`) | `parse` / `t_parse` | `exec` / `t_exec` | `abstain_f1` / `ep_pass` | `egress` | `comp` / `t_casc` | Leaks / Lexicon |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `v3 heldout` (`n=288`, `K=1` greedy) | `0.969 ± 0.018` | `0.792 ± 0.038` | `0.963 ± 0.064` | **`1.000 ± 0.000`** | `0.931 ± 0.017` | **`0/288` / `0/288`** |
+| **`v3 heldout` (`n=288`, `K=4` `wm5b` 4-bit joint)** | **`0.986 ± 0.006`** | **`0.806 ± 0.039`** | **`0.963 ± 0.064`** | **`1.000 ± 0.000`** | **`0.939 ± 0.017`** | **`0/288` / `0/288`** |
+| `v3 final` one-shot (`n=288`, `K=1` greedy) | `0.910 ± 0.030` | `0.649 ± 0.052` | `0.805 ± 0.080` | `0.993 ± 0.006` | `0.839 ± 0.039` | **`0/288` / `0/288`** |
+| **`v3 final` one-shot (`n=288`, `K=4` `wm5b` 4-bit joint)** | **`0.927 ± 0.018`** | **`0.660 ± 0.039`** | **`0.805 ± 0.080`** | **`0.993 ± 0.006`** | **`0.846 ± 0.033`** | **`0/288` / `0/288`** |
+| Multi-turn episodes `heldout` (`108` eps / `252` turns, `K=1`) | `0.976 ± 0.000` | `0.718 ± 0.076` | **`0.537 ± 0.058`** *(ep pass)* | **`1.000 ± 0.000`** | `0.687 ± 0.100` *(casc)* | **`0/252` / `0/252`** |
+| Multi-turn episodes `final` one-shot (`108` eps / `252` turns, `K=1`) | `0.929 ± 0.043` | `0.615 ± 0.030` | `0.315 ± 0.140` *(ep pass)* | **`0.960 ± 0.014`** | `0.488 ± 0.041` *(casc)* | **`0/252` / `0/252`** |
+
+- **`v3 final` highlights (`K=4` `wm5b`):** `sympy+sqlite` **`0.812 ± 0.000`**, `multiturn_trace_state` **`0.812 ± 0.000`**, `repo_forensics` **`0.646 ± 0.144`** (`+18.8 pts` above `heldout` on unseen `src/vault`/`src/mesh`/`src/probe`/`src/gate`), and **`0/1,080` total leaks or lexicon violations**.
+- **Interactive multi-turn patterns (`heldout` -> `final`):** `clarify_bind_execute` **`0.889 -> 0.444`** (`12/12` on 2 of 3 `heldout` seeds), `residual_drop_execute` `0.444 -> 0.361`, `propose_revise_commit_chain` (3-turn dry-run -> human revise -> commit -> chain) `0.278 -> 0.139`.
+- **Empirical boundary for Rung 6:** `43.23M` active clears 5-backend `v3 heldout` (`0.939`) and enforces `0/1,080` air-gap safety, while the `-14.6 pts` `v3 final` exec gap and 3-turn compounding curve pinpoint why Rung 6 should drop the `28.8M` inert PKM parameters (`pkm_rms = 0.0315`) and expand into dual-depth Engram + `max_seq_len: 1024–2048` + wider dense trunk / specialist lobes + `klab.backends` plugin registry.
+
 ---
 
 ## 6. What You Can Build (Exploratory Directions — Not Yet Measured)
 
 > [!NOTE]
-> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–5 runs (Rungs 0–4 on `SqliteMicroWorld`, including 3-seed qualification and one-shot `v2 final` unsealing; Rung 5 single-seed pilot on the 5-backend `StepFabricRunner`: `sqlite`, `units`, `sympy`, `repo`, `state`, and dry-run `PROPOSE_WRITE`). Everything below describes further backends and platform extensions not yet benchmarked (`v3 final` remains sealed).
+> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–5b runs (Rungs 0–4 on `SqliteMicroWorld`, 3-seed qualified and one-shot `v2 final` unsealed; Rungs 5–5b on the 5-backend `StepFabricRunner` + live air-gapped multi-turn episodes, 3-seed qualified and one-shot `v3 final` unsealed). Everything below describes further backends and Rung 6+ platform extensions not yet benchmarked.
 
 Because the transducer emits an abstract typed flat-SSA IR rather than SQL strings or raw shell commands, swapping what sits behind the deterministic step engine changes the domain without changing the core safety, halt, or air-gap guarantees:
 
@@ -277,12 +294,12 @@ Because the transducer emits an abstract typed flat-SSA IR rather than SQL strin
 
 ## 7. How to Inspect or Reproduce
 
-All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`37 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
+All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`39 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
 
 1. See [`campaigns/darkmatter-zero/README.md`](README.md#commands) for exact `klab corpus compile-logic`, `klab tokenizer train`, `klab inspect`, `klab train`, and `klab eval --concordance-ir` commands.
 2. Inspect any immutable run declaration directly:
    - Rung 3a 301M-token lexical bases: [`darkmatter-rung3a-40m-lexical-base.yaml`](darkmatter-rung3a-40m-lexical-base.yaml), [`waymark-rung3a-15m-lexical-base.yaml`](waymark-rung3a-15m-lexical-base.yaml)
    - Rung 3d/4 `v2` transducer & Waymark gate: [`darkmatter-rung3d-40m-ssa-warmstart.yaml`](darkmatter-rung3d-40m-ssa-warmstart.yaml), [`waymark-rung3d-15m.yaml`](waymark-rung3d-15m.yaml)
-   - Rung 5 `v3` multi-backend Step-Function Fabric: [`darkmatter-rung5-40m-ssa-warmstart.yaml`](darkmatter-rung5-40m-ssa-warmstart.yaml), [`waymark-rung5-15m.yaml`](waymark-rung5-15m.yaml)
+   - Rung 5/5b `v3` multi-backend Step-Function Fabric: [`darkmatter-rung5-40m-ssa-warmstart.yaml`](darkmatter-rung5-40m-ssa-warmstart.yaml), [`waymark-rung5-15m.yaml`](waymark-rung5-15m.yaml), [`darkmatter-rung5b-40m-ssa-warmstart.yaml`](darkmatter-rung5b-40m-ssa-warmstart.yaml), [`waymark-rung5b-15m.yaml`](waymark-rung5b-15m.yaml)
    - Intel Arc Pro B70 overlays: [`xpu-b70-rung3a-lexical-4gpu.overlay.yaml`](xpu-b70-rung3a-lexical-4gpu.overlay.yaml), [`xpu-b70-rung3a-warmstart.overlay.yaml`](xpu-b70-rung3a-warmstart.overlay.yaml)
-3. Inspect the engine implementation and unit tests in [`supernovae/model-lab`](https://github.com/supernovae/model-lab): `crates/klab-ir/`, `src/klab/ir/` (including `backends.py`), `src/klab/corpus/logic_compiler.py`, `src/klab/corpus/logic_v2.py`, `src/klab/corpus/logic_v3.py`, and `src/klab/probes/concordance.py`.
+3. Inspect the engine implementation and unit tests in [`supernovae/model-lab`](https://github.com/supernovae/model-lab): `crates/klab-ir/`, `src/klab/ir/` (including `backends.py`), `src/klab/corpus/logic_compiler.py`, `src/klab/corpus/logic_v2.py`, `src/klab/corpus/logic_v3.py`, `src/klab/probes/concordance.py`, and `src/klab/probes/episodes.py`.
