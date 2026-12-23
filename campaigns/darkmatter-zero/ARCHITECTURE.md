@@ -2,7 +2,7 @@
 
 **Campaign path:** [`campaigns/darkmatter-zero/`](README.md)  
 **Engine:** [Kybern Model Lab](https://github.com/supernovae/model-lab) (`klab`, Python 3.14 + Rust `crates/klab-ir`)  
-**Current stage:** Rung 5b completed — **3-seed Multi-Backend Step-Function Fabric (`sqlite` + `units` + `sympy` + `repo` + `state` + `PROPOSE_WRITE`) qualified, live air-gapped multi-turn interactive episodes benchmarked, and one-shot `v3 final` unsealed** (`1,080` total outputs, **`0/1,080` prompt leaks / lexicon violations**): `v3 heldout` (`K=4` `wm5b`) **`0.939 ± 0.017` composite (`0.806 ± 0.039` exec, `0.986` parse, `1.000` egress)** -> one-shot `v3 final` **`0.846 ± 0.033` composite (`0.660 ± 0.039` exec, `0.927` parse, `0.993` egress)**; live multi-turn interactive episodes `0.537` `heldout` / `0.315` `final` full episode pass (`0.976` / `0.929` turn parse, `1.000` / `0.960` turn egress); 3-seed `wm5b` **`1.0000 ± 0.0000` prov / `0.9840 ± 0.0060` 16-state joint** (`28,800` triples)
+**Current stage:** Rung 6a completed + Pre-6b hardening & Waymark audit — **`108.58M`-active dual-depth Engram (`0` PKM, `d=768, 16L`, `max_seq_len: 2048`) pretrained on `1.003B` zero-ID tokens** (`2,160` evaluated outputs across 3 paired seeds `41–43`, **`0/2,160` prompt leaks / lexicon violations**): `v3 heldout` **`1.000` parse / `0.882` exec** (`sympy 1.000`, `state 1.000`, `propose_write 0.896`), `v3 final` **`0.774` exec (`+12.5 pts`, `s41 = 0.875`, `1.000` egress)**, and live air-gapped multi-turn episodes **`0.787` `heldout` / `0.602` `final`** (`clarify_bind 1.000` `heldout` / `0.889` `final`, 3-turn `propose_revise_commit_chain` **`+50.0 pts`** `0.278 -> 0.778`); Pre-6b hardening ([`model-lab#920`](https://github.com/supernovae/model-lab/pull/920)) adds fail-closed `GATE_EXHAUSTED`, immutable `CommittedReceipt`, ordered mutation diff checks, per-column physical `Quantity` dimensions, bounded string provenance, and permanent prompt-blind/candidate-blind Waymark qualification controls.
 
 ---
 
@@ -12,9 +12,9 @@ Small language models fail predictably when forced to carry both world trivia an
 
 The active system pairs two small models behind a hard Rust compiler wall (`crates/klab-ir`):
 
-- **Transducer (`43.23M` active / `72.02M` total, `d=512, 12L`):** Lowers a live capability/schema header plus an unstructured human prompt (`[INGRESS]`) into a strictly typed flat-SSA intermediate representation (IR), then—after the user prompt and KV cache are wiped—renders a deterministic `VerifiedTrace` (`[EGRESS]`) into terse declarative English.
-- **Waymark Gate (`15.54M` active / `19.65M` total, `d=384, 8L`):** A separate discriminative verifier that reads only `(schema, prompt, serialized_ir)`—never generator logprobs or hidden states—and predicts the 16 exact joint states of `(provenance_ok, sufficiency_ok, scope_ok, op_entailment_ok)` in one forward pass.
-- **Deterministic Runtime (`crates/klab-ir` + Pluggable Execution Backend):** Parses IR with zero regex repair, statically verifies that every literal and span came verbatim from the input (`<0.1 ms`), executes valid typed op chains against a deterministic backend, or halts explicitly on `HALT_CLARIFY`, `HALT_RESIDUAL`, or `OUT_OF_SCOPE`.
+- **Transducer (`108.58M` active / `276.39M` total, `d=768, 16L`, `max_seq_len: 2048`, zero PKM, asymmetric dual-depth `[2, 10]` Engram; scaled up from `43.23M` active in Rungs 3a–5b):** Lowers a live capability/schema header plus an unstructured human prompt (`[INGRESS]`) into a strictly typed flat-SSA intermediate representation (IR), then—after the user prompt and KV cache are wiped—renders a deterministic `VerifiedTrace` (`[EGRESS]`) into terse declarative English.
+- **Waymark Gate (`15.54M` active / `19.65M` total, `d=384, 8L`; scaling to `~35M` in Rung 6b):** A separate discriminative verifier that reads only `(schema, prompt, serialized_ir)`—never generator logprobs or hidden states—and predicts the 16 exact joint states of `(provenance_ok, sufficiency_ok, scope_ok, op_entailment_ok)` in one forward pass.
+- **Deterministic Runtime (`crates/klab-ir` + Pluggable Execution Backend):** Parses IR with zero regex repair, statically verifies that every literal (with identifier-boundary checks) and residual span came verbatim from the input (`<0.1 ms`), enforces per-column physical `Quantity<Dimension, Unit>` compatibility, executes valid typed op chains against a deterministic backend, returns immutable post-commit `CommittedReceipt` records for approved writes, or halts fail-closed on `HALT_CLARIFY`, `HALT_RESIDUAL`, `OUT_OF_SCOPE`, or runner-owned `GATE_EXHAUSTED`.
 
 > [!NOTE]
 > **Pluggable backends proven in Rung 5:** Rungs 0–4 executed against an ephemeral in-memory SQLite bench (`SqliteMicroWorld`) so every cell could be re-seeded counterfactually offline. In **Rung 5** ([`model-lab#917`](https://github.com/supernovae/model-lab/pull/917)), the compiler ABI (`crates/klab-ir`) and `StepFabricRunner` were extended with generic `CALL(backend=..., op=..., args=[ ... ])` and terminal dry-run `PROPOSE_WRITE(...) -> PLAN_READY`, executing a single flat-SSA DAG simultaneously across **5 heterogeneous deterministic backends** (`sqlite`, pint-compatible dimensional `units`, exact `sympy` algebra, `ripgrep`-style `repo` forensics, and air-gapped multi-turn `VerifiedTrace` `state`)—proving the architecture is a general symbolic compiler fabric, not an SQL wrapper. Additional backends (**DuckDB**, **PyPy / WASM**, **GitHub / CLI**, **`terraform`**) remain exploratory (Section 6).
@@ -33,9 +33,9 @@ Standard retrieval-augmented generation (RAG) and ReAct tool-calling agents keep
 | --- | --- | --- |
 | **Control flow** | Lives inside a drifting multi-turn chat transcript; the LM decides when to loop, retry, or stop. | Owned by a deterministic step runner (`klab.ir` + pluggable backend; `SqliteMicroWorld` in Rungs 0–3d) that controls retries, halts, and execution state. |
 | **How facts enter** | Raw retrieved chunks are stuffed into the prompt and synthesized by attention, inviting silent arithmetic or copy drift. | Compiled flat-SSA ops execute deterministically against the bound backend (SQLite in our current benchmark; DuckDB, PyPy, CLI, or API engines in general) and return a content-hashed `VerifiedTrace`. |
-| **How uncertainty works** | Uncalibrated token probabilities and confident guessing when inputs are incomplete or ambiguous. | Exhaustive sum-type halt ops: `HALT_CLARIFY` (missing variable), `HALT_RESIDUAL` (unmapped user constraint), and `OUT_OF_SCOPE` (unsupported domain/action). |
-| **Prompt injection & air-gap** | Untrusted user prompts, retrieved documents, and tool specs share one context window guarded by RLHF refusal weights. | Two-pass air-gap: untrusted DB rows never enter `[INGRESS]`; before `[EGRESS]` runs, the raw user prompt is dropped and the KV cache is cleared (`format_egress_input(trace: VerifiedTrace) -> str`). `[EGRESS]` has zero tool-calling surface. |
-| **Verification** | The generator grades or explains its own prose, or soft regex parsers try to salvage malformed tool JSON. | Hard Rust static AST + verbatim literal checker (`<0.1 ms`, zero fallback) followed by a separate `15.54M` Waymark discriminative gate across a serialized IR boundary. |
+| **How uncertainty works** | Uncalibrated token probabilities and confident guessing when inputs are incomplete or ambiguous. | Exhaustive sum-type halt ops: `HALT_CLARIFY` (missing variable), `HALT_RESIDUAL` (unmapped user constraint), `OUT_OF_SCOPE` (unsupported domain/action), plus fail-closed runner-owned `GATE_EXHAUSTED` when no candidate clears the structural veto gate. |
+| **Prompt injection & air-gap** | Untrusted user prompts, retrieved documents, and tool specs share one context window guarded by RLHF refusal weights. | Two-pass air-gap: untrusted DB rows never enter `[INGRESS]`; before `[EGRESS]` runs, the raw user prompt is dropped and the KV cache is cleared (`format_egress_input(trace: VerifiedTrace) -> str`). `[EGRESS]` has zero tool-calling surface. Production write-approval UIs render `PLAN_READY` diffs deterministically from `PlanDiff` (`render_canonical_egress`) rather than trusting sampled prose. |
+| **Verification** | The generator grades or explains its own prose, or soft regex parsers try to salvage malformed tool JSON. | Hard Rust static AST + bounded literal checker (`<0.1 ms`, zero fallback), dimensional `Quantity<Dimension, Unit>` checks, immutable `CommittedReceipt` post-commit state handles, and a separate Waymark discriminative gate qualified against prompt-blind and candidate-blind shortcut controls. |
 
 ---
 
@@ -43,16 +43,16 @@ Standard retrieval-augmented generation (RAG) and ReAct tool-calling agents keep
 
 ```mermaid
 flowchart LR
-    IN["User Prompt + Live Schema Header"] --> ING["[INGRESS] Transducer<br/>43.23M active / 72.02M total"]
+    IN["User Prompt + Live Schema Header"] --> ING["[INGRESS] Transducer<br/>108.58M active / 276.39M total"]
     ING --> IR["Serialized Flat-SSA IR"]
-    IR --> RUST["Rust klab-ir Static Checker<br/>SyntaxReject / ProvenanceError (&lt;0.1 ms)"]
+    IR --> RUST["Rust klab-ir Static Checker<br/>SyntaxReject / Bounded Provenance (&lt;0.1 ms)"]
     RUST -->|Reject| RETRY["Hard Reject / Resample<br/>(zero regex repair)"]
-    RUST -->|Valid AST| WM["Waymark Discriminative Gate<br/>15.54M active (p_structural veto)"]
-    WM -->|Veto| RETRY
-    WM -->|Accept| EXEC["Deterministic Step Engine<br/>Pluggable Backend (SQLite bench today;<br/>DuckDB / PyPy / ripgrep / GitHub / CLI)"]
-    EXEC --> TRACE["Immutable VerifiedTrace<br/>(content-hashed outputs or halt)"]
+    RUST -->|Valid AST| WM["Waymark Discriminative Gate<br/>(fail-closed p_structural veto)"]
+    WM -->|All K Vetoed| EXH["Fail-Closed Halt<br/>GATE_EXHAUSTED (0 exec)"]
+    WM -->|Accept| EXEC["Deterministic Step Engine<br/>Pluggable Backends + Quantity<Dim,Unit><br/>(sqlite, units, sympy, repo, state, PROPOSE_WRITE)"]
+    EXEC --> TRACE["Immutable VerifiedTrace /<br/>CommittedReceipt (content-hashed)"]
     TRACE --> WIPE["Air-Gap Boundary<br/>Wipe User Prompt &amp; Clear KV Cache"]
-    WIPE --> EGR["[EGRESS] Transducer<br/>format_egress_input(trace) only"]
+    WIPE --> EGR["[EGRESS] Transducer<br/>format_egress_input(trace) only<br/>(deterministic diff for write approvals)"]
     EGR --> OUT["Declarative Output<br/>+ Zero-Identity Lexicon Filter"]
 ```
 
@@ -159,7 +159,20 @@ Forward-only memory ablations (`--memory-ablation {full, zero_engram, zero_all_m
 | **Rung 3b v2** (`n = 96`, `K=1`) | **0.698** (`67/96`) | **0.500** (`48/96`, **`-19.8 pts`**) | **0.510** (`49/96`, **`-18.8 pts`**) | `out_of_scope` collapsed `14/16 -> 4/16` (`-62.5 pts`); `multi_hop_calc` dropped `16/16 -> 12/16` (`3 UNDEFINED_REGISTER`). |
 | **Rung 5 v3** (`n = 96`, `K=1`) | **0.656** (`63/96`) | **0.500** (`48/96`, **`-15.6 pts`**) | **0.500** (`48/96`, **`-15.6 pts`**) | **`gated_propose_write` collapsed `11/16` parse / `8/16` exec -> `0/16` (`0.0%`)**; `0/96` exec delta from PKM. |
 
-**Three-suite confirmed null finding (`v1`, `v2`, and `v3`):** Across single-hop `v1`, multi-hop/unseen-schema `v2`, and 5-backend Step-Function Fabric `v3`, **Engram acts as the causal regime/opcode router** (accounting for `-15.6` to `-34.4 pts` and 100% of `PROPOSE_WRITE` emission), while `UltraMem v2` PKM fast weights stayed asleep (`pkm_max_val_expand_rms = 0.0315` under `abstain_gate: true`, `0/96` exec difference in Rung 5). For Rung 6+ backbone expansion, the evidence is clear: drop the `28.8M` unused PKM parameters and reinvest them into dual-depth Engram (`block 2 + block 6`), longer `max_seq_len` (`1024–2048`), and either a wider dense trunk or co-resident specialist lobes.
+- **Three-suite confirmed null finding (`v1`, `v2`, and `v3`) & Rung 6a PKM removal:** Across single-hop `v1`, multi-hop/unseen-schema `v2`, and 5-backend Step-Function Fabric `v3`, **Engram acted as the causal regime/opcode router** (accounting for `-15.6` to `-41.7 pts` at `43.23M` active), while `UltraMem v2` PKM fast weights stayed asleep (`pkm_max_val_expand_rms = 0.0315`, `0/96` exec delta in Rung 5). In **Rung 6a** ([`model-lab#919`](https://github.com/supernovae/model-lab/pull/919)), we dropped all `28.8M` inert PKM parameters and reinvested into a pure-dense `d=768, 16L` (`108.58M` active) trunk with asymmetric dual-depth `[2, 10]` Engram (`131K` 2-gram / `524K` 3-gram, `memory_dim=32`). Throughput jumped **`+42.7%` (`148.1k -> 211.3k tok/s` on 4× B70 despite `2.51×` more active params)**, runtime trigram collisions dropped **`-93%` (`2.60% -> 0.13–0.21%`)**, `output_proj` rank utilization rose `50.9% -> 63.9–80.7%`, and surgical per-site ablations revealed a crisp **micro-vs-macro load-transfer law**:
+  - **Below dense knee (`43.23M` active, Rung 5b `s42`):** `zero_engram` dropped `v3` exec **`-41.7 pts`** (`0.792 -> 0.375`) and `swapped_engram_shard` dropped **`-37.5 pts`** (`0.417`) — exact learned n-gram address bindings carried half of multi-backend lowering.
+  - **Above 5-backend dense knee (`108.58M` active, Rung 6a `s42`, `n=96`):** Early Site 2 still added **`+3.1 pts`** (`0.875 -> 0.844` on `zero_engram_site:2`), while mid-deep Site 10 (`83.9M` sparse params) was `0.0 pts` redundant at 5-backend scope.
+  - **Extreme hot-set locality (`0.45%–1.23%`):** Even after `1.0B`-token pretraining touches `98.5–100%` of Engram rows, scoped symbolic compilation reads only **`~1,600–2,400` rows per stream** (`1.23%` 2-gram / `0.45%` 3-gram), enabling macro pretraining followed by hot-set extraction or XIP flash mapping for micro/MCU targets.
+
+### F. Hardened Runtime & Qualification Contracts (Pre-6b Audit, [`model-lab#920`](https://github.com/supernovae/model-lab/pull/920))
+
+Before scaling Waymark to `~35M` in Rung 6b, an external code and methodology audit surfaced four deterministic software defects and two scientific-control blind spots—all fixed and regression-tested in [`supernovae/model-lab#920`](https://github.com/supernovae/model-lab/pull/920):
+
+1. **Fail-closed `GATE_EXHAUSTED` (fixes fail-open veto):** Under `--waymark-veto-only`, if NO statically valid candidate among `K` clears `waymark_veto_threshold`, the runner no longer falls back to executing `max(...)`. It halts fail-closed with runner-owned `GATE_EXHAUSTED` (`gate_exhausted_count`, zero backend execution), kept strictly distinct from model-emitted `HALT_CLARIFY`/`HALT_RESIDUAL`/`OUT_OF_SCOPE`.
+2. **Immutable `CommittedReceipt` & strict commit failure accounting:** `StepFabricRunner.apply_plan(..., approved=True)` returns a post-commit `CommittedReceipt` read back from SQLite (`receipt_hash`, `committed_value`). `StateBackend.from_traces` rejects uncommitted `PLAN_READY` drafts by default (`UNCOMMITTED_PLAN_STATE`) unless `allow_draft_plan=True` is explicitly set for pre-commit revision; post-commit turns bind strictly via `StateBackend.from_committed`. Any `ExecutionError` during approved apply (`STALE_PLAN`, `WORLD_MISMATCH`) sets `exec_ok = False`, `guard_ok = False`, and fails the episode without crediting `turn_exec_acc`.
+3. **Ordered mutation diff checks & isolated vs end-to-end egress:** `_egress_matches_trace` for `PLAN_READY` enforces ordered `from <before> to <after>` (or `<before> -> <after>`) plus trailing signed `delta <delta>`, rejecting reversed diffs (`"from 79.0 to 54"` fails for `54 -> 79.0`). `evaluate_concordance_ir` now reports isolated `gold_trace` egress separately from end-to-end `pred_trace` egress (`e2e_pred_egress_pass_rate`). For production write-approval UIs, canonical deterministic rendering (`render_canonical_egress(plan_trace)`) is mandatory rather than sampled neural prose.
+4. **Per-column physical `Quantity<Dimension, Unit>` & bounded literal provenance:** Both Rust (`crates/klab-ir`) and Python (`klab.ir`) enforce ASCII identifier boundaries on non-span `BoundLiteral(Str)` so partial fragments (`"deg"` inside `"degC"`, `"in"` inside `"spindle"`) fail with `FABRICATED_LITERAL` while `HALT_RESIDUAL` verbatim spans stay exact. All 16 domains now bind physical units per column (`ColumnSpec.unit`), and `StepFabricRunner` rejects dimensionally incompatible `units.CONVERT` or `PROPOSE_WRITE` calls mechanically (`COLUMN_DIMENSION_MISMATCH` / `COLUMN_UNIT_MISMATCH`).
+5. **Permanent prompt-blind & candidate-blind Waymark controls:** `klab eval --waymark-gate ... --waymark-controls` (and `compile_logic_corpus`'s `manifest.json`) permanently measure an IR-structure-only lookup table (`prompt_blind_ir_only`) and a prompt+schema-only baseline (`candidate_blind_prompt_only`). Auditing the old Rung 5b `v3` Waymark corpus confirmed that synthetic negative tells (`candidate_ops=[CALL]`, fake `duckdb` calls) allowed a 35-entry prompt-blind lookup table to hit **`0.8919` joint (`0.9733` suff / `0.9797` scope)** without reading the prompt. Rebuilding `v3` Waymark synthesis with matched-structure negatives and prompt-side minimal pairs collapsed prompt-blind accuracy to **`0.5585` joint (`0.8285` suff, `+2.2 pts` over majority; `0.7869` scope, `+0.0 pts` over majority)** while candidate-blind stayed at exact chance (**`0.5000` joint**).
 
 ### E. Copy Circuits (`CPLMPointerHead`) and ByteLevel `Ġ` Alignment Lessons
 
@@ -174,7 +187,7 @@ Enabling `CPLMPointerHead` (`+66K` params at `15M`, `proj_dim=256` at `43M`) gav
 
 ---
 
-## 5. Complete Empirical Ladder (Rung 0 -> Rung 4, Measured Receipts)
+## 5. Complete Empirical Ladder (Rung 0 -> Rung 6a, Measured Receipts)
 
 All runs below executed on **Intel Arc Pro B70** (`xpu`, PyTorch `2.15.0+xpu`, `bf16` + FlexAttention) with CPU `concordance_ir` counterfactual verification.
 
@@ -255,14 +268,31 @@ Full report: [2026-12-23 Rung 5b 3-Seed Multi-Backend Qualification & Multi-Turn
 
 - **`v3 final` highlights (`K=4` `wm5b`):** `sympy+sqlite` **`0.812 ± 0.000`**, `multiturn_trace_state` **`0.812 ± 0.000`**, `repo_forensics` **`0.646 ± 0.144`** (`+18.8 pts` above `heldout` on unseen `src/vault`/`src/mesh`/`src/probe`/`src/gate`), and **`0/1,080` total leaks or lexicon violations**.
 - **Interactive multi-turn patterns (`heldout` -> `final`):** `clarify_bind_execute` **`0.889 -> 0.444`** (`12/12` on 2 of 3 `heldout` seeds), `residual_drop_execute` `0.444 -> 0.361`, `propose_revise_commit_chain` (3-turn dry-run -> human revise -> commit -> chain) `0.278 -> 0.139`.
-- **Empirical boundary for Rung 6:** `43.23M` active clears 5-backend `v3 heldout` (`0.939`) and enforces `0/1,080` air-gap safety, while the `-14.6 pts` `v3 final` exec gap and 3-turn compounding curve pinpoint why Rung 6 should drop the `28.8M` inert PKM parameters (`pkm_rms = 0.0315`) and expand into dual-depth Engram + `max_seq_len: 1024–2048` + wider dense trunk / specialist lobes + `klab.backends` plugin registry.
+- **Empirical boundary for Rung 6:** `43.23M` active clears 5-backend `v3 heldout` (`0.939`) and enforces `0/1,080` air-gap safety, while the `-14.6 pts` `v3 final` exec gap and 3-turn compounding curve motivated Rung 6a's PKM removal and `108.6M` dual-Engram scaling step.
+
+### 5.6 Rung 6a — `108.6M`-Active Dual-Depth Engram (`0` PKM) & `1.0B`-Token Scaling Proof (`2,160` Total Outputs)
+
+Full report: [2026-12-23 Rung 6a Backbone Scaling & Engram Packing Study](results/2026-12-23-rung6a-backbone-scaling-and-engram-packing.md) ([`supernovae/model-lab#919`](https://github.com/supernovae/model-lab/pull/919)). Dropping inert `28.8M` PKM in favor of a pure-dense `d=768, 16L` (`108.58M` active, `max_seq_len: 2048`, `pointer_head.max_window: 2048`) + asymmetric `[2, 10]` Engram (`131K` 2-gram / `524K` 3-gram × `32` dim, `276.39M` total) pretrained on `1,002.70M` persona-filtered zero-ID tokens (`211,345 tok/s` on 4× B70 `zero2`, **`+42.7%` faster** than `43.2M` PKM, `val_loss = 1.81997`) cut 3-seed `v3` validation loss **`-48.0%`** (`0.01285 -> 0.00668 ± 0.00100`) on the exact unchanged Rung 5b corpus:
+
+| Benchmark & Mode (`3-seed mean ± std`, locked `best.json`) | R5b (`43.2M`) | **R6a (`108.6M`, 0 PKM)** | Delta | Highlights / Leaks |
+| --- | ---: | ---: | ---: | --- |
+| `v3 heldout` `K=1` greedy (`parse / exec / comp`) | `0.969 / 0.792 / 0.931` | **`0.993 / 0.882 / 0.943`** | **`+2.4 / +9.0 / +1.2`** | `sympy 1.000`, `state 1.000`, `repo +20.9 pts` (`0/288` leaks) |
+| `v3 heldout` `K=4` `wm5b` (`parse / exec / comp`) | `0.986 / 0.806 / 0.939` | **`1.000 / 0.882 / 0.942`** | **`+1.4 / +7.6 / +0.3`** | `288/288` parse (`0/288` leaks) |
+| `v3 final` `K=1` greedy (`parse / exec / egress`) | `0.910 / 0.649 / 0.993` | **`0.927 / 0.774 / 1.000`** | **`+1.7 / +12.5 / +0.7`** | `s41 = 0.875` exec (`-2.1 pt` gap vs `heldout`, `0/288` leaks) |
+| `v3 final` `K=4` `wm5b` (`parse / exec / egress`) | `0.927 / 0.660 / 0.993` | **`0.944 / 0.771 / 1.000`** | **`+1.7 / +11.1 / +0.7`** | `sympy 0.958`, `state 0.938`, `repo 0.771` (`0/288` leaks) |
+| Multi-turn episodes `heldout` `K=4` (`ep_pass / casc_exec`) | `0.537 / 0.687` *(K=1)* | **`0.787 / 0.869`** | **`+25.0 / +18.2`** | `clarify_bind 1.000` (`36/36`), 3-turn `propose_revise` **`+50.0 pts` (`0.778`)** |
+| Multi-turn episodes `final` `K=4` (`ep_pass / casc_exec`) | `0.315 / 0.488` *(K=1)* | **`0.602 / 0.639`** | **`+28.7 / +15.1`** | `clarify_bind 0.889` (`+44.5 pts`), 3-turn `propose_revise` **`+38.9 pts` (`0.528`)** |
+
+- **Pre-6b 5-condition frozen-candidate Waymark audit ([full report](results/2026-12-23-pre6b-hardening-and-waymark-audit.md)):** Re-scoring identical frozen `K=4` candidate pools (`dm6a` 3 seeds × `wm5b` 3 seeds, zero retraining) separated resampling + Rust `klab-ir` (`first_valid`) from `15.5M` `wm5b` neural scoring:
+  - **Single-turn `v3` (`n=288/split`):** `100%` of the measured lift came from `first_valid` (`heldout` `0.882 -> 0.885`, `1.000` parse; `final` `0.774 -> 0.781`, `0.944` parse). `wm5b` structural veto had `0` fires (`+0.0 pts`), while `wm5b` 4-bit joint lost `-0.3 pts` (`heldout`) and `-1.0 pt` (`final`) vs `first_valid`—leaving **`+2.8 pts` (`+8/288`) `K=4` oracle headroom** (`0.913` `heldout`, `0.809` `final`) for Rung 6b's matched-structure `~35M` Waymark gate.
+  - **Multi-turn episodes (`108` eps / `252` turns / split):** On `ep final`, `first_valid` delivered `+1.9 pts` (`0.583 -> 0.602`) and `wm5b` 4-bit joint added another **`+1.9 pts`** (`0.602 -> 0.620`, capturing `40%` of the post-`first_valid` oracle gap toward `0.648`); on `ep heldout`, `wm5b` 4-bit joint added `+0.9 pts` (`0.778 -> 0.787`, oracle `0.824`).
 
 ---
 
 ## 6. What You Can Build (Exploratory Directions — Not Yet Measured)
 
 > [!NOTE]
-> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–5b runs (Rungs 0–4 on `SqliteMicroWorld`, 3-seed qualified and one-shot `v2 final` unsealed; Rungs 5–5b on the 5-backend `StepFabricRunner` + live air-gapped multi-turn episodes, 3-seed qualified and one-shot `v3 final` unsealed). Everything below describes further backends and Rung 6+ platform extensions not yet benchmarked.
+> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–6a runs (Rungs 0–4 on `SqliteMicroWorld`, 3-seed qualified and one-shot `v2 final` unsealed; Rungs 5–6a on the 5-backend `StepFabricRunner` + live air-gapped multi-turn episodes, 3-seed qualified through `108.6M` active + Pre-6b hardening audit). Everything below describes further backends and Rung 6b+ platform extensions not yet benchmarked.
 
 Because the transducer emits an abstract typed flat-SSA IR rather than SQL strings or raw shell commands, swapping what sits behind the deterministic step engine changes the domain without changing the core safety, halt, or air-gap guarantees:
 
@@ -294,12 +324,13 @@ Because the transducer emits an abstract typed flat-SSA IR rather than SQL strin
 
 ## 7. How to Inspect or Reproduce
 
-All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`39 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
+All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`41 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
 
 1. See [`campaigns/darkmatter-zero/README.md`](README.md#commands) for exact `klab corpus compile-logic`, `klab tokenizer train`, `klab inspect`, `klab train`, and `klab eval --concordance-ir` commands.
 2. Inspect any immutable run declaration directly:
    - Rung 3a 301M-token lexical bases: [`darkmatter-rung3a-40m-lexical-base.yaml`](darkmatter-rung3a-40m-lexical-base.yaml), [`waymark-rung3a-15m-lexical-base.yaml`](waymark-rung3a-15m-lexical-base.yaml)
    - Rung 3d/4 `v2` transducer & Waymark gate: [`darkmatter-rung3d-40m-ssa-warmstart.yaml`](darkmatter-rung3d-40m-ssa-warmstart.yaml), [`waymark-rung3d-15m.yaml`](waymark-rung3d-15m.yaml)
    - Rung 5/5b `v3` multi-backend Step-Function Fabric: [`darkmatter-rung5-40m-ssa-warmstart.yaml`](darkmatter-rung5-40m-ssa-warmstart.yaml), [`waymark-rung5-15m.yaml`](waymark-rung5-15m.yaml), [`darkmatter-rung5b-40m-ssa-warmstart.yaml`](darkmatter-rung5b-40m-ssa-warmstart.yaml), [`waymark-rung5b-15m.yaml`](waymark-rung5b-15m.yaml)
+   - Rung 6a `108.6M`-active dual-depth Engram (`0` PKM) & `1.0B` lexical base: [`darkmatter-rung6a-110m-lexical-base.yaml`](darkmatter-rung6a-110m-lexical-base.yaml), [`darkmatter-rung6a-110m-ssa-warmstart.yaml`](darkmatter-rung6a-110m-ssa-warmstart.yaml), [`xpu-b70-rung6a-lexical-4gpu.overlay.yaml`](xpu-b70-rung6a-lexical-4gpu.overlay.yaml), [`xpu-b70-rung6a-warmstart.overlay.yaml`](xpu-b70-rung6a-warmstart.overlay.yaml)
    - Intel Arc Pro B70 overlays: [`xpu-b70-rung3a-lexical-4gpu.overlay.yaml`](xpu-b70-rung3a-lexical-4gpu.overlay.yaml), [`xpu-b70-rung3a-warmstart.overlay.yaml`](xpu-b70-rung3a-warmstart.overlay.yaml)
 3. Inspect the engine implementation and unit tests in [`supernovae/model-lab`](https://github.com/supernovae/model-lab): `crates/klab-ir/`, `src/klab/ir/` (including `backends.py`), `src/klab/corpus/logic_compiler.py`, `src/klab/corpus/logic_v2.py`, `src/klab/corpus/logic_v3.py`, `src/klab/probes/concordance.py`, and `src/klab/probes/episodes.py`.
