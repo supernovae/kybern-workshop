@@ -1,0 +1,63 @@
+# 4x Intel Arc Pro B70 XPU overlay (ZeRO-2, BF16_SR, FlexAttention) for Rung 6a
+# ~1.0B-token zero-identity lexical base pretraining on Dual-Depth Engram (~108M active, d=768, 16L).
+# 4 GPUs x micro_batch_size 16 x seq_len 1024 x 2 microbatches/GPU (gradient_accumulation 8)
+# = 131,072 tokens/step; 7,650 steps = 1,002.70M tokens with 1,200-step WSD cooldown.
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 1024
+  micro_batch_size: 16
+  gradient_accumulation: 8
+  max_steps: 7650
+  stable_steps: 6150
+  max_tokens: 1002700800
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: wsd
+  peak: 0.00045
+  floor: 0.000045
+  warmup_steps: 300
+  wsd_decay_steps: 1200
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 5.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 500
+  max_batches: 16
+  grmc:
+    enabled: true
+    probe_interval: 1000
+    seq_len: 128
+    batch_size: 4
+    seed: 1337
+checkpoint:
+  every_steps: 1000
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  secondary_device_indices: [1, 2, 3]
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  parallel:
+    mode: zero2
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
