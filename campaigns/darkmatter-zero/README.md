@@ -1,11 +1,12 @@
 # DarkMatter — Zero-Identity Symbolic Compiler & Waymark Gate
 
-> **Start here:** Read the full **[Architecture & Empirical Review (`ARCHITECTURE.md`)](ARCHITECTURE.md)** for the end-to-end system design, why this differs from RAG and ReAct chat agents, and the complete Rung 0–6a + Pre-6b receipts.
+> **Start here:** Read the full **[Architecture & Empirical Review (`ARCHITECTURE.md`)](ARCHITECTURE.md)** for the end-to-end system design, why this differs from RAG and ReAct chat agents, and the complete Rung 0–6b receipts.
 
-This campaign holds the immutable YAML declarations, commands, and pilot records for **DarkMatter**—a persona-free natural-language symbolic transducer (`43.23M -> 108.58M` active, dual-depth Engram, zero PKM) paired with a deterministic Rust compiler boundary (`crates/klab-ir`), pluggable multi-backend `StepFabricRunner`, and a separate `15.54M`-active **Waymark** discriminative gate.
+This campaign holds the immutable YAML declarations, commands, and pilot records for **DarkMatter**—a persona-free natural-language symbolic transducer (`43.23M -> 108.58M` active, dual-depth Engram, zero PKM) paired with a deterministic Rust compiler boundary (`crates/klab-ir`), pluggable `klab.backends` / `klab fabric` multi-backend `StepFabricRunner`, zero-FLOP SSA macro crystallization (`klab.ir.crystallize`), and a separate `35.01M`-active shortcut-free **Waymark** discriminative gate.
 
 **Records & Iteration Ladder:**
-- [2026-12-23 Pre-6b Hardening, 5-Condition Frozen-Candidate Waymark Audit & Qualification Controls](results/2026-12-23-pre6b-hardening-and-waymark-audit.md) *(latest — [`model-lab#920`](https://github.com/supernovae/model-lab/pull/920): fail-closed `GATE_EXHAUSTED`, immutable `CommittedReceipt` + `StateBackend.from_committed`, ordered `PLAN_READY` diff checks + isolated vs end-to-end `pred_trace` egress, per-column `Quantity<Dimension, Unit>` + bounded string provenance, `UNKNOWN_UNIT` preposition forensics, 5-condition frozen `K=4` audit separating Rust `first_valid` from `wm5b` & `K=4` oracle across `1,080` single/multi-turn trials, and permanent `--waymark-controls` closing the old `0.892` prompt-blind shortcut to `0.558` joint / `0.787` scope)*
+- [2026-12-23 Rung 6b — Shortcut-Free `35M` Waymark Audit (`wm6b`), `klab.backends` Plugins, `klab fabric` CLI & Zero-FLOP Crystallization](results/2026-12-23-rung6b-wm35m-and-fabric.md) *(latest — [`model-lab#921`](https://github.com/supernovae/model-lab/pull/921): `35.01M`-active `wm6b` pretrained on `1.003B` zero-ID tokens @ `523.2k tok/s` (`val_loss=1.9927`), 3 paired seeds trained on the rebuilt shortcut-free `48K` `v3` corpus (`0.8896 ± 0.0972` joint / `+34.3 pts` over `prompt_blind_ir_only`, `s41=0.9479`, `s43=0.9434`); on the exact 5-condition frozen-candidate audit over locked `dm6a` pools (`1,080` trials), `wm6b` 4-bit joint beats `K=4 first_valid` on **all 4 splits** (`v3 heldout 0.892`, `v3 final 0.792`, `ep heldout 0.806`, `ep final 0.630`; `+14` net rescues closing `25–60%` of the oracle gap) and wakes up fail-closed `GATE_EXHAUSTED` from `0` fires to **`80.0%` wrong-execution blocking precision (`24/30`, `15/15 = 100.0%` on `ep final`)**; ships `klab.backends`, `klab fabric`, and `klab.ir.crystallize`)*
+- [2026-12-23 Pre-6b Hardening, 5-Condition Frozen-Candidate Waymark Audit & Qualification Controls](results/2026-12-23-pre6b-hardening-and-waymark-audit.md)
 - [2026-12-23 Rung 6a — Dual-Depth Engram Backbone Swap (`108.6M` Active, Zero PKM), `1.0B`-Token Scaling Proof & Engram Packing Law](results/2026-12-23-rung6a-backbone-scaling-and-engram-packing.md) *(3 paired seeds `41, 42, 43` on 4× B70, exact unchanged Rung 5b `v3` corpus & tokenizer, `2,160` total outputs, **`0/2,160` leaks/lexicon violations**: dropping inert `28.8M` PKM -> `d=768, 16L` + asymmetric `[2, 10]` Engram (`131K` 2-gram / `524K` 3-gram, `memory_dim=32`) ran **+42.7% faster (`211.3k tok/s`)**, cut 1B lexical loss to `1.81997`, cut `v3` val loss **`-48.0%`** (`0.01285 -> 0.00668`), jumped `v3 heldout` to **`1.000` parse / `0.882` exec** (`+9.0 pts` `K=1`), jumped `v3 final` **`+12.5 pts` exec** (`0.649 -> 0.774`, `s41 = 0.875`, `1.000` egress), and jumped live air-gapped multi-turn episodes **`+25–29 pts`** (`0.787` `heldout` / `0.602` `final` at `K=4` `wm5b`, `clarify_bind 1.000` `heldout` / `0.889` `final`, 3-turn `propose_revise_commit_chain` **`+50.0 pts`** `0.278 -> 0.778` `heldout` & **`+38.9 pts`** `0.139 -> 0.528` `final`); includes per-site Engram ablation & micro/macro packing law)*
 - [2026-12-23 Rung 5b — 3-Seed Multi-Backend Qualification, Live Multi-Turn Interactive Episodes & One-Shot `v3 final` Unsealing](results/2026-12-23-rung5b-multiturn-qualification.md)
 - [2026-12-22 Rung 5 — Multi-Backend Step-Function Fabric, Gated `PROPOSE_WRITE`, and Backbone Expansion Diagnostic](results/2026-12-22-rung5-step-fabric-pilot.md)
@@ -124,6 +125,10 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 | `darkmatter-rung6a-110m-ssa-warmstart.yaml` | Rung 6a `108.58M`-active dual-Engram specialization on the unchanged Rung 5b `v3` corpus (`3-seed val_loss=0.00668` `-48.0%`, `v3 heldout` `1.000` parse / `0.882` exec, `v3 final` `0.774` exec `+12.5 pts`, multi-turn episodes `0.787` `heldout` / `0.602` `final` at `K=4`, `0/2,160` leaks) |
 | `xpu-b70-rung6a-lexical-4gpu.overlay.yaml` | 4× Intel Arc Pro B70 `zero2` + `bf16_sr` + FlexAttention overlay for `1,002.70M`-token `seq_len: 1024` pretraining (`7,650` steps, 1,200-step WSD cooldown, `211.3k tok/s`) |
 | `xpu-b70-rung6a-warmstart.overlay.yaml` | Single-B70 `bf16_sr` + FlexAttention overlay for 4,500-step gentle warm-start (`cosine 1.0e-4 -> 1.0e-5`, `memory_table_lr_multiplier=1.5`) |
+| `waymark-rung6b-35m-lexical-base.yaml` | Rung 6b `35.01M`-active (`55.99M` total, `d=512, 12L`, single early asymmetric Engram at block `2`, zero PKM) Waymark zero-identity lexical base (`1,002.70M` tokens, `val_loss=1.9927`, `523.2k tok/s` on 4× B70) |
+| `waymark-rung6b-35m.yaml` | Rung 6b `35.01M`-active 3-seed shortcut-free 4-bit Waymark gate (`0.8896 ± 0.0972` joint / `+34.3 pts` over `prompt_blind_ir_only`; beats `K=4 first_valid` on all 4 frozen splits with `+14` net rescues and `24/30 = 80.0%` `GATE_EXHAUSTED` precision) |
+| `xpu-b70-rung6b-wm35m-lexical-4gpu.overlay.yaml` | 4× Intel Arc Pro B70 `zero2` + `bf16_sr` + FlexAttention overlay for `35M` Waymark `1.003B`-token pretraining (`7,650` steps, `523.2k tok/s`) |
+| `xpu-b70-rung6b-wm35m-sft.overlay.yaml` | Single-B70 `bf16_sr` + FlexAttention overlay for 4,500-step 4-bit Waymark SFT (`cosine 6.0e-5 -> 6.0e-6`, `seq_len=512`) |
 
 ## Commands
 
@@ -165,4 +170,14 @@ klab config compose darkmatter-seed-15m-ssa.yaml xpu-b70.overlay.yaml \
   --output ../../work/darkmatter-zero/dm0-ssa-xpu.yaml
 klab config compose darkmatter-seed-15m-sexpr.yaml xpu-b70.overlay.yaml \
   --output ../../work/darkmatter-zero/dm0-sexpr-xpu.yaml
+
+# 6. Interactive Step-Function Fabric CLI, plugins & zero-FLOP macros (model-lab#921)
+klab fabric backends
+klab fabric plan --ir 'r0 = LOOKUP(table=thermal_nodes, key_col=node_id, key_val="N1000", fields=[ limit_c ])
+r1 = CALC(ADD, r0.limit_c, 5)
+PROPOSE_WRITE(table=thermal_nodes, key_col=node_id, key_val="N1000", field=limit_c, value=r1)' \
+  --db ../../work/darkmatter-zero/demo.sqlite --schema-domain thermal_telemetry \
+  --session ../../work/darkmatter-zero/session.json
+klab fabric apply --session ../../work/darkmatter-zero/session.json --plan-hash <PLAN_HASH>
+klab fabric macro list --store ../../work/darkmatter-zero/macros.json
 ```
