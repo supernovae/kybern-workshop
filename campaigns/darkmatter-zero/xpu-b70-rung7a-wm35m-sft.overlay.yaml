@@ -1,0 +1,56 @@
+# Intel Arc Pro B70 XPU overlay for Rung 7a ~35M-active de-biased Waymark 4-Bit SFT
+# over the de-biased v3 corpus (~154K train triples).
+# 5,000 steps x 32 isolated triples = 160,000 triple updates (~1.04 epochs)
+# with gentler cosine 2.5e-5 -> 2.5e-6, warmup 250, wd 0.10, memory_table_lr_multiplier=0.5,
+# and memory_table_weight_decay=0.01 (stabilizing single-token SFT against s42-style spikes).
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 512
+  micro_batch_size: 32
+  gradient_accumulation: 1
+  max_steps: 5000
+  max_tokens: 81920000
+  grad_clip_norm: 1.0
+  deterministic: false
+  decision_brier_weight: 0.25
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.000025
+  floor: 2.5e-06
+  warmup_steps: 250
+  weight_decay: 0.10
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 0.5
+  memory_table_weight_decay: 0.01
+evaluation:
+  every_steps: 250
+  max_batches: 32
+checkpoint:
+  every_steps: 500
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  every_steps: 50
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false

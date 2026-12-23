@@ -2,7 +2,7 @@
 
 **Campaign path:** [`campaigns/darkmatter-zero/`](README.md)  
 **Engine:** [Kybern Model Lab](https://github.com/supernovae/model-lab) (`klab`, Python 3.14 + Rust `crates/klab-ir`)  
-**Current stage:** Rung 6c completed — **`108.58M`-active dual-depth Engram transducer (`0` PKM, `d=768, 16L`, `max_seq_len: 2048`) + `35.01M`-active shortcut-free Waymark gate (`wm6b`), both pretrained on `1.003B` zero-ID tokens** (`0/2,160` prompt leaks / lexicon violations): [`model-lab#922`](https://github.com/supernovae/model-lab/pull/922) closes 3 P0/P1 Fabric/Macro security bugs (durable SQLite `world_identity` plan binding blocking DB A -> DB B retargeting, pre-dispatch `MUTATING` plugin op enforcement with `0` exec calls in `run`/`plan`, and Merkle-DAG transitive `macro_id` digests) and ships `--waymark-veto-then-joint` + P1 polarity minimal pairs; zero-training **3×3 cross-seed lobe audit** (`3,240` decisions) proves hot-swappable lobe independence (`wm6b s41` achieves **`26/26 = 100.0%` `GATE_EXHAUSTED` precision / `0.00%` FRR** across all 3 `dm6a` generators) and shows `--waymark-veto-then-joint` achieves the lowest wrong-execution rate on all 9 cells (`13.60% -> 10.32%`, **`-24.1%` relative reduction**).
+**Current stage:** Rung 7a completed — **`108.58M`-active dual-depth Engram transducer (`0` PKM, `d=768, 16L`, `max_seq_len: 2048`) + de-biased `35.01M`-active Waymark gate (`wm7`), both pretrained on `1.003B` zero-ID tokens** (`0/2,160` prompt leaks / lexicon violations): de-biasing `v3` Waymark minimal pairs with benign framing, uniform front/middle/end residual placement, and `ignore` vs `apply` polarity pairs ([`model-lab#923`](https://github.com/supernovae/model-lab/pull/923), `0%` lexical overlap with P1) lifted **136-item P1 accuracy from `0.609 -> 0.904 ± 0.063`** (`0.963` on `s41`), **`polarity` paired correctness from `0.000 -> 0.938 ± 0.062`** (`16/16` `s42`, `15/16` `s41`), **`position_front/middle/end` recall from `0.000 / 0.042 / 0.958 -> 0.917 / 1.000 / 1.000`**, and **`with_comma_supported` from `0.000 -> 0.812`** (`s41`), while `dm41 × wm7s41` hit **`326/326` (`100.0%` of `K=4` oracle)** and `--waymark-veto-then-joint` cut accepted wrong-execution rate `13.60% -> 10.05%` (`-26.1%` rel.)!
 
 ---
 
@@ -187,7 +187,7 @@ Enabling `CPLMPointerHead` (`+66K` params at `15M`, `proj_dim=256` at `43M`) gav
 
 ---
 
-## 5. Complete Empirical Ladder (Rung 0 -> Rung 6c, Measured Receipts)
+## 5. Complete Empirical Ladder (Rung 0 -> Rung 7a, Measured Receipts)
 
 All runs below executed on **Intel Arc Pro B70** (`xpu`, PyTorch `2.15.0+xpu`, `bf16` + FlexAttention) with CPU `concordance_ir` counterfactual verification.
 
@@ -317,6 +317,18 @@ Full report: [2026-12-23 Rung 6c Fabric Security Hardening, `Veto -> Joint` Poli
   - **`--waymark-veto-then-joint`** beat `first_valid`, `veto-only`, and `4-bit joint` on wrong-execution rate among accepted plans on **every single cell** (`13.60% -> 10.32%`, **`-24.1%` relative reduction** across all 9 cells) while delivering `+17` net rescues (`+11` on `wm41`, `+9` on `wm43`).
 - **P1 Polarity Paired-Correctness Baseline (`136` items, `16` `ignore` vs `apply` minimal pairs):** Both `wm5b` (`both_accepted = 15–16/16`) and `wm6b` (`both_rejected = 15–16/16`) scored **`0.000` polarity paired correctness** (vs `0.875–1.000` `without_comma` paired correctness for `wm6b`), locking an objective pre-Rung-7 de-biasing gate.
 
+### 5.9 Rung 7a — De-Biased `35M` Waymark (`wm7`): Closing the P1 Polarity, Position & Framing Proof (`model-lab#923`)
+
+Full report: [2026-12-23 Rung 7a De-Biased `35M` Waymark (`wm7`) & P1 Proof](results/2026-12-23-rung7a-wm7-debias-and-p1-proof.md) ([`supernovae/model-lab#923`](https://github.com/supernovae/model-lab/pull/923)). Reusing the locked `wm6b-lexical-base-35m-xpu` checkpoint (`~8.5 min` parallel across 3 B70s) over the de-biased `154,034`-triple `v3` corpus (`0%` lexical overlap with P1; `prompt_blind = 0.5476`, `candidate_blind = 0.5000`, 2-feature shortcut `= 0.500`) with a gentler regularized schedule (`cosine 2.5e-5 -> 2.5e-6`, `warmup 250`, `wd 0.10`, `memory_table_lr_multiplier 0.5`, `memory_table_weight_decay 0.01`):
+
+- **All 3 seeds converged tightly (`latest@5000`):** `val_joint = 0.7816 ± 0.0077`, `prov = 0.9999 ± 0.0001` (also isolating an unsmoothed-CE vs Brier checkpoint-selection finding where hard one-hot CE froze `best.json` at `step 250` while Brier improved `0.455 -> 0.408` and P1 jumped `+30 pts` by `step 5,000`).
+- **136-item P1 Semantic Sufficiency Challenge Panel (`wm6b -> wm7` `latest`):**
+  - **`polarity` paired correctness (`16` `ignore` vs `apply` pairs):** **`0.000 -> 0.938 ± 0.062`** (`15/16` `s41`, **`16/16` `s42`**, `14/16` `s43`).
+  - **`position_front` / `position_middle` / `position_end` recall:** **`0.000 / 0.042 / 0.958 -> 0.917 / 1.000 / 1.000`**.
+  - **`without_comma_unsupported` recall & paired:** **`0.958 -> 1.000 ± 0.000`** (`48/48` across all 3 seeds; **`0.000` core 2×2 FAR**).
+  - **`with_comma_supported` & `repeated_key_supported`:** **`0.000 -> 0.521 ± 0.315`** (`0.812` `s41`) and **`0.500 -> 0.771 ± 0.219`** (`1.000` `s41`); full `136`-item P1 accuracy **`0.609 -> 0.904 ± 0.063`** (**`0.963`** on `s41`, `1.4%` FAR).
+- **3×3 Cross-Lobe Matrix (`dm6a × wm7`, `3,240` decisions):** `dm41 × wm7s41` hit **`326/326` (`100.0%` of `K=4` oracle)** under `4-bit joint` (`v3 heldout` 3-seed diagonal **`0.910 ± 0.024`** = `262/288` vs `263/288` oracle), `wm7 s41` `--waymark-veto-then-joint` cut accepted wrong-execution rate **`13.60% -> 10.05%`** (`-26.1%` rel.; `9.4% -> 5.6%` on `dm41`), and multi-turn episodes held `100.0%` (`ep heldout`) / `93.3%` (`ep final`) `GATE_EXHAUSTED` precision (with a mild `1.53%–1.87%` `v3` FRR trade-off on 5 multi-clause `state`/`repo` prompts from unsmoothed logits).
+
 ---
 
 ## 6. What You Can Build (Exploratory Directions — Not Yet Measured)
@@ -354,7 +366,7 @@ Because the transducer emits an abstract typed flat-SSA IR rather than SQL strin
 
 ## 7. How to Inspect or Reproduce
 
-All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`43 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
+All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`44 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
 
 1. See [`campaigns/darkmatter-zero/README.md`](README.md#commands) for exact `klab corpus compile-logic`, `klab tokenizer train`, `klab inspect`, `klab train`, `klab eval --concordance-ir`, and `klab fabric` commands.
 2. Inspect any immutable run declaration directly:
@@ -363,5 +375,6 @@ All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline w
    - Rung 5/5b `v3` multi-backend Step-Function Fabric: [`darkmatter-rung5-40m-ssa-warmstart.yaml`](darkmatter-rung5-40m-ssa-warmstart.yaml), [`waymark-rung5-15m.yaml`](waymark-rung5-15m.yaml), [`darkmatter-rung5b-40m-ssa-warmstart.yaml`](darkmatter-rung5b-40m-ssa-warmstart.yaml), [`waymark-rung5b-15m.yaml`](waymark-rung5b-15m.yaml)
    - Rung 6a `108.6M`-active dual-depth Engram (`0` PKM) & `1.0B` lexical base: [`darkmatter-rung6a-110m-lexical-base.yaml`](darkmatter-rung6a-110m-lexical-base.yaml), [`darkmatter-rung6a-110m-ssa-warmstart.yaml`](darkmatter-rung6a-110m-ssa-warmstart.yaml), [`xpu-b70-rung6a-lexical-4gpu.overlay.yaml`](xpu-b70-rung6a-lexical-4gpu.overlay.yaml), [`xpu-b70-rung6a-warmstart.overlay.yaml`](xpu-b70-rung6a-warmstart.overlay.yaml)
    - Rung 6b `35.0M`-active shortcut-free Waymark gate & `1.0B` lexical base: [`waymark-rung6b-35m-lexical-base.yaml`](waymark-rung6b-35m-lexical-base.yaml), [`waymark-rung6b-35m.yaml`](waymark-rung6b-35m.yaml), [`xpu-b70-rung6b-wm35m-lexical-4gpu.overlay.yaml`](xpu-b70-rung6b-wm35m-lexical-4gpu.overlay.yaml), [`xpu-b70-rung6b-wm35m-sft.overlay.yaml`](xpu-b70-rung6b-wm35m-sft.overlay.yaml)
+   - Rung 7a `35.0M`-active de-biased Waymark gate (`wm7`): [`waymark-rung7a-35m.yaml`](waymark-rung7a-35m.yaml), [`xpu-b70-rung7a-wm35m-sft.overlay.yaml`](xpu-b70-rung7a-wm35m-sft.overlay.yaml)
    - Intel Arc Pro B70 overlays: [`xpu-b70-rung3a-lexical-4gpu.overlay.yaml`](xpu-b70-rung3a-lexical-4gpu.overlay.yaml), [`xpu-b70-rung3a-warmstart.overlay.yaml`](xpu-b70-rung3a-warmstart.overlay.yaml)
 3. Inspect the engine implementation and unit tests in [`supernovae/model-lab`](https://github.com/supernovae/model-lab): `crates/klab-ir/`, `src/klab/ir/` (`backends.py`, `crystallize.py`, `fabric_cli.py`), `src/klab/corpus/logic_compiler.py`, `src/klab/corpus/logic_v2.py`, `src/klab/corpus/logic_v3.py`, `src/klab/probes/concordance.py`, and `src/klab/probes/episodes.py`.
