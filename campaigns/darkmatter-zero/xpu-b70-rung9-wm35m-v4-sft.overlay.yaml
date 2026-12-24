@@ -1,0 +1,58 @@
+# Intel Arc Pro B70 XPU overlay for Rung 9 ~35.0M-active universal v4 Waymark 4-Bit SFT
+# over the de-biased 48K-skeleton v4 corpus (~205.6K train triples).
+# seq_len: 768 guarantees 0 truncations (max v4 Waymark record = 539 tokens).
+# 6,500 steps x 32 isolated triples = 208,000 triple updates (~1.01 epochs)
+# with cosine 2.5e-5 -> 2.5e-6, warmup 350, wd 0.10, decision_brier_weight=0.25,
+# decision_label_smoothing=0.03, memory_table_lr_multiplier=0.5, and memory_table_weight_decay=0.01.
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 768
+  micro_batch_size: 32
+  gradient_accumulation: 1
+  max_steps: 6500
+  max_tokens: 159744000
+  grad_clip_norm: 1.0
+  deterministic: false
+  decision_brier_weight: 0.25
+  decision_label_smoothing: 0.03
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.000025
+  floor: 2.5e-06
+  warmup_steps: 350
+  weight_decay: 0.10
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 0.5
+  memory_table_weight_decay: 0.01
+evaluation:
+  every_steps: 250
+  max_batches: 32
+checkpoint:
+  every_steps: 500
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  every_steps: 50
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
