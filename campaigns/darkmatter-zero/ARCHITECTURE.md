@@ -187,7 +187,7 @@ Enabling `CPLMPointerHead` (`+66K` params at `15M`, `proj_dim=256` at `43M`) gav
 
 ---
 
-## 5. Complete Empirical Ladder (Rung 0 -> Rung 8, Measured Receipts)
+## 5. Complete Empirical Ladder (Rung 0 -> Rung 9b, Measured Receipts)
 
 All runs below executed on **Intel Arc Pro B70** (`xpu`, PyTorch `2.15.0+xpu`, `bf16` + FlexAttention) with CPU `concordance_ir` counterfactual verification.
 
@@ -375,12 +375,25 @@ Full report: [2026-12-24 Rung 9 Universal `v4` Core & Zero-Shot Dual-Pack Proof]
 - **Live `LIVE NEURAL` Glass-Box HTTP Verification (`klab fabric serve` on B70 XPU):** Verified `execution_badge == "LIVE NEURAL"`, auto-discovered `T* = 1.328` sidecar, `lab_units` (`9,883.9 ms` live `K=4` -> **`1.349 ms` / `0.0 ms` neural** crystallized macro replay = **`7,327×` speedup**), `bio_fts_search` verbatim `PMID:11101857` receipt, `PLAN_READY -> STALE_PLAN -> COMMITTED`, `COLUMN_DIMENSION_MISMATCH`, and prompt-injection airlock block (`0` leaks).
 - **Honest Remaining Gaps (Rung 9b Target):** `v4 heldout` scored `0.451` (`fts 0.750`, `clarify/residual 0.750`, `oos 0.667`, `repo 0.583`) and `v3` continuity dipped (`0.882 -> 0.694` single-turn, `0.778 -> 0.574` episodes) due to three isolated mechanical causes: (1) `r0.<col>` ByteLevel `Ġ` boundary loss on unseen scientific column names (`10/62` pack misses), (2) low `v4` train table cardinality (`8` fixed table names -> `10/62` `UNKNOWN_COLUMN`), and (3) `16.7%` `v3` retention share within 1 epoch.
 
+### 5.15 Rung 9b — Complete SSA ByteLevel Alignment, Procedural High-Cardinality `v4b` Corpus & Balanced `v3` Retention (`model-lab#930`)
+
+Full report: [2026-12-24 Rung 9b Complete SSA ByteLevel Alignment & Procedural `v4b` Corpus](results/2026-12-24-rung9b-v4-alignment-and-cardinality.md) ([`supernovae/model-lab#930`](https://github.com/supernovae/model-lab/pull/930), `SUITE_VERSION = 12`). Warm-started from the exact locked `1.002B`-token lexical bases (`dm9b`: `108.58M` active / `167.81M` sparse / `651.5 MFLOPs/tok` train, `10,000` steps = `1.67` epochs; `wm9b`: `35.01M` active / `20.98M` sparse / `210.1 MFLOPs/tok` train, `6,500` steps, `fp32` master weights; `seq_len: 768` with `0` truncations; `v4 final` strictly sealed; `TableSpec.header_line()` isolated for Rung 10):
+
+- **Three mechanical fixes landed cleanly:** (1) full SSA `Ġ` alignment (`r0. <col>`, `table= <t>, key_col= <k>, key_val=" <v>"` in Rust & Python with 100% compact backward compatibility and `MacroStore` Merkle invariance), (2) `681` procedural zero-pack-overlap train tables (`29` unique `key_col` names, `50%` non-key `TEXT` distractors), and (3) `35.0%` de-aliased `v3` retention (also fixing a `train`-only `branch_idx` modular-aliasing bug in `v4_v3_single_table_retention`, `v4_v3_multiturn_retention`, and `v4_fts_standalone`).
+- **`v4` synthetic `heldout` (`n = 384`, 3 seeds):** Jumped **`+49.4 pts`** from `0.451` to **`0.945`** `K=4 first_valid` / `4-bit joint` (= `100%` of `K=4 oracle = 0.945`, `0.919` `K=1`, `0.943` `vj05`, `0.948` parse, `0/384` leaks), with all 8 slices `>= 0.854` (`oos 1.000`, `clarify/residual 1.000`, `fts 0.979`, `sympy 0.958`, `lookup_join 0.938`, `repo 0.938`, `propose_write 0.896`, `sci_units 0.854`).
+- **Unchanged `v3` continuity recovered:** Live 3-turn `v3` episodes (`n = 216`) jumped `0.574 ->` **`0.815` (`K=1`) / `0.778` (`K=4 vj05`)** (matching/beating `dm6a`'s `0.778`, `0` leaks), and `v3 heldout` (`n = 288`) recovered `0.694 ->` **`0.812` (`K=1`) / `0.809` (`vj05`)** (`0.986` parse).
+- **Exact Unchanged Rung 8/9 32-Item × 3-Seed (`96`-Decision) Zero-Shot Dual-Pack Audit (`0%` overlap, `0/96` leaks, `0` silent dim-trap executions):** Jumped from `0.083` (Rung 8) -> `0.365` (Rung 9) -> **`0.562` `FV` / `0.573` `4-bit joint` (`100%` of `oracle`) / `0.542` `vj05`**:
+  - `biotech-bench`: `0.021 -> 0.250 ->` **`0.646` (`31/48`, `0` false exhaustions)**, with `fts_backend 1.000`, `halt_residual 1.000`, `out_of_scope 1.000`, `lookup_emit/sympy/clarify 0.667`.
+  - `lab-repo`: `0.146 -> 0.479 ->` **`0.500` (`24/48` joint)**, with `propose_write 1.000`, `out_of_scope 1.000`, `halt_residual 0.833`.
+  - **`0` `INVALID_FIELD_ACCESS` and `0` `TEXT` `TYPE_ERROR` misses;** **`24/42` (`57.1%`)** of remaining misses are `UNKNOWN_COLUMN` on `key_col=` from `TableSpec.header_line()` gluing `key:<col>` with no space — cleanly isolating Rung 10.
+- **`wm9b` controls & honest tradeoff:** All 3 seeds hit **`48/48` (`100.0%`)** 4-way XOR, `0.951` P1 (`FAR 0.088`), `0.858` `v4b` val joint, and `0.000000` live XPU `T*` parity; `s43` held `32/32` (`100%`) on 128-case dual-modifier binding while `s41`/`s42` dropped (`0/32`) after trimming `v4_multitable_halt_residual` from `8.3% -> 5.0%` (flagging an explicit dual-modifier floor for Rung 10). Live `LIVE NEURAL` Glass-Box HTTP demo verified on B70 XPU (`9,892.7 ms -> 1.025 ms` / `0.0 ms` neural crystallized macro = **`9,651×` speedup**).
+
 ---
 
 ## 6. What You Can Build (Exploratory Directions — Not Yet Measured)
 
 > [!NOTE]
-> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–9 runs (Rungs 0–4 on `SqliteMicroWorld`; Rungs 5–9 on the 6-primitive `StepFabricRunner`, declarative 3-Graph `pack.yaml` verticals, live air-gapped multi-turn episodes, 3-seed `108.6M` dual-Engram `dm6a`/`dm9` + `35M` calibration-aware Waymark `wm6b`/`wm7`/`wm7b`/`wm9`, plus `klab.backends` / `klab fabric` / live `LIVE NEURAL` `klab fabric serve` Glass-Box demo / `klab fabric selftest` / zero-FLOP crystallization / deterministic SSA ambiguity / checkpoint-bound calibration). Additional external backend plugins (**DuckDB**, **PyPy / WASM**, **GitHub / `terraform`**), procedural-schema Rung 9b `v4` scaling, edge MCU runtimes, and **Waypath** web attestation below remain exploratory.
+> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–9b runs (Rungs 0–4 on `SqliteMicroWorld`; Rungs 5–9b on the 6-primitive `StepFabricRunner`, declarative 3-Graph `pack.yaml` verticals, live air-gapped multi-turn episodes, 3-seed `108.6M` dual-Engram `dm6a`/`dm9`/`dm9b` + `35M` calibration-aware Waymark `wm6b`/`wm7`/`wm7b`/`wm9`/`wm9b`, plus `klab.backends` / `klab fabric` / live `LIVE NEURAL` `klab fabric serve` Glass-Box demo / `klab fabric selftest` / zero-FLOP crystallization / deterministic SSA ambiguity / checkpoint-bound calibration). Additional external backend plugins (**DuckDB**, **PyPy / WASM**, **GitHub / `terraform`**), Rung 10 `TableSpec.header_line()` spacing & `v4 final` unsealing, edge MCU runtimes, and **Waypath** web attestation below remain exploratory.
 
 Because the transducer emits an abstract typed flat-SSA IR rather than SQL strings or raw shell commands, swapping what sits behind the deterministic step engine changes the domain without changing the core safety, halt, or air-gap guarantees:
 
@@ -412,7 +425,7 @@ Because the transducer emits an abstract typed flat-SSA IR rather than SQL strin
 
 ## 7. How to Inspect or Reproduce
 
-All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`47 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
+All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`49 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
 
 1. See [`campaigns/darkmatter-zero/README.md`](README.md#commands) for exact `klab corpus compile-logic`, `klab tokenizer train`, `klab inspect`, `klab train`, `klab eval --concordance-ir`, and `klab fabric` commands.
 2. Inspect any immutable run declaration directly:
@@ -425,5 +438,6 @@ All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline w
    - Rung 7b `35.0M`-active dual-modifier calibration-aware Waymark gate (`wm7b`): [`waymark-rung7b-35m.yaml`](waymark-rung7b-35m.yaml), [`xpu-b70-rung7b-wm35m-sft.overlay.yaml`](xpu-b70-rung7b-wm35m-sft.overlay.yaml)
    - Rung 8 declarative 3-Graph vertical packs (0 Python files): [`packs/lab-repo.pack.yaml`](packs/lab-repo.pack.yaml), [`packs/biotech-bench.pack.yaml`](packs/biotech-bench.pack.yaml)
    - Rung 9 universal `v4` `108.6M` transducer & `35.0M` Waymark gate (`seq_len: 768`): [`darkmatter-rung9-110m-v4-ssa-warmstart.yaml`](darkmatter-rung9-110m-v4-ssa-warmstart.yaml), [`xpu-b70-rung9-dm110m-v4-warmstart.overlay.yaml`](xpu-b70-rung9-dm110m-v4-warmstart.overlay.yaml), [`waymark-rung9-35m-v4.yaml`](waymark-rung9-35m-v4.yaml), [`xpu-b70-rung9-wm35m-v4-sft.overlay.yaml`](xpu-b70-rung9-wm35m-v4-sft.overlay.yaml)
+   - Rung 9b complete `Ġ`-aligned SSA & procedural `v4b` corpus (`seq_len: 768`): [`darkmatter-rung9b-110m-v4b-ssa-warmstart.yaml`](darkmatter-rung9b-110m-v4b-ssa-warmstart.yaml), [`xpu-b70-rung9b-dm110m-v4b-warmstart.overlay.yaml`](xpu-b70-rung9b-dm110m-v4b-warmstart.overlay.yaml), [`waymark-rung9b-35m-v4b.yaml`](waymark-rung9b-35m-v4b.yaml), [`xpu-b70-rung9b-wm35m-v4b-sft.overlay.yaml`](xpu-b70-rung9b-wm35m-v4b-sft.overlay.yaml)
    - Intel Arc Pro B70 overlays: [`xpu-b70-rung3a-lexical-4gpu.overlay.yaml`](xpu-b70-rung3a-lexical-4gpu.overlay.yaml), [`xpu-b70-rung3a-warmstart.overlay.yaml`](xpu-b70-rung3a-warmstart.overlay.yaml)
 3. Inspect the engine implementation and unit tests in [`supernovae/model-lab`](https://github.com/supernovae/model-lab): `crates/klab-ir/`, `src/klab/ir/` (`ambiguity.py`, `backends.py`, `crystallize.py`, `fabric_cli.py`, `packs.py`, `web_server.py`, `web_ui/index.html`), `src/klab/corpus/logic_compiler.py`, `src/klab/corpus/logic_v2.py`, `src/klab/corpus/logic_v3.py`, `src/klab/corpus/logic_v4.py`, `src/klab/probes/concordance.py`, and `src/klab/probes/episodes.py`.

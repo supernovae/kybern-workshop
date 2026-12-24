@@ -1,0 +1,60 @@
+# Intel Arc Pro B70 XPU overlay for DarkMatter Rung 9b ~108.6M Active Dual-Depth Engram
+# Gentle Warm-Start on the 48K-skeleton v4b corpus (complete G-aligned SSA, 681 procedural
+# train tables, 35.0% v3 retention + 10% zero-ID lexical replay, 96,000 train rows).
+# seq_len: 768 guarantees 0 truncations (max v4b SSA record = 559 tokens).
+# 10,000 steps x 16 x 768 = 122.88M padded tokens (~1.67 epochs over 96K train records)
+# with cosine 1.0e-4 -> 1.0e-5, warmup 200, and memory_table_lr_multiplier=1.5.
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 768
+  micro_batch_size: 16
+  gradient_accumulation: 1
+  max_steps: 10000
+  max_tokens: 122880000
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.00010
+  floor: 1.0e-05
+  warmup_steps: 200
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.5
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 250
+  max_batches: 16
+  grmc:
+    enabled: true
+    probe_interval: 500
+    seq_len: 128
+    batch_size: 4
+    seed: 1337
+checkpoint:
+  every_steps: 500
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
