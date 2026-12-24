@@ -2,7 +2,7 @@
 
 **Campaign path:** [`campaigns/darkmatter-zero/`](README.md)  
 **Engine:** [Kybern Model Lab](https://github.com/supernovae/model-lab) (`klab`, Python 3.14 + Rust `crates/klab-ir`)  
-**Current stage:** Rung 7a completed — **`108.58M`-active dual-depth Engram transducer (`0` PKM, `d=768, 16L`, `max_seq_len: 2048`) + de-biased `35.01M`-active Waymark gate (`wm7`), both pretrained on `1.003B` zero-ID tokens** (`0/2,160` prompt leaks / lexicon violations): de-biasing `v3` Waymark minimal pairs with benign framing, uniform front/middle/end residual placement, and `ignore` vs `apply` polarity pairs ([`model-lab#923`](https://github.com/supernovae/model-lab/pull/923), `0%` lexical overlap with P1) lifted **136-item P1 accuracy from `0.609 -> 0.904 ± 0.063`** (`0.963` on `s41`), **`polarity` paired correctness from `0.000 -> 0.938 ± 0.062`** (`16/16` `s42`, `15/16` `s41`), **`position_front/middle/end` recall from `0.000 / 0.042 / 0.958 -> 0.917 / 1.000 / 1.000`**, and **`with_comma_supported` from `0.000 -> 0.812`** (`s41`), while `dm41 × wm7s41` hit **`326/326` (`100.0%` of `K=4` oracle)** and `--waymark-veto-then-joint` cut accepted wrong-execution rate `13.60% -> 10.05%` (`-26.1%` rel.)!
+**Current stage:** Rung 7b completed — **`108.58M`-active dual-depth Engram transducer (`0` PKM, `d=768, 16L`, `max_seq_len: 2048`) + calibration-aware `35.01M`-active Waymark gate (`wm7b`), both pretrained on `1.003B` zero-ID tokens** (`0/2,160` prompt leaks / lexicon violations): adding split-disjoint 50/50 dual-modifier binding pairs and `training.decision_label_smoothing: 0.03` ([`model-lab#926`](https://github.com/supernovae/model-lab/pull/926)) cured Rung 7a's step-250 CE rebound (`best.json` `step 250 -> 1,250–2,000`, `T*` `4.23 -> 1.22`, val Brier `-22.4%`), shattered the `0/32` ceiling on the uncheatable **128-case Dual-Modifier Per-Span Binding Audit** (`0/32` -> `22/32` & `19/32` at `best`, and **`32/32` (`100.0%`) on both `s41` and `s42` at `latest@5500`**, with `s42` simultaneously clearing **`32/32` binding, `16/16` 4-way XOR, and `1.000` P1 polarity at `1.4%` FAR**), and preserved `4-bit joint` reranking (`2,762/3,240`, `+32` over `first_valid`) while transparently documenting the remaining `1.98%` vs `0.11%` multi-clause FRR tradeoff against `wm6b`.
 
 ---
 
@@ -187,7 +187,7 @@ Enabling `CPLMPointerHead` (`+66K` params at `15M`, `proj_dim=256` at `43M`) gav
 
 ---
 
-## 5. Complete Empirical Ladder (Rung 0 -> Rung 7a, Measured Receipts)
+## 5. Complete Empirical Ladder (Rung 0 -> Rung 7b, Measured Receipts)
 
 All runs below executed on **Intel Arc Pro B70** (`xpu`, PyTorch `2.15.0+xpu`, `bf16` + FlexAttention) with CPU `concordance_ir` counterfactual verification.
 
@@ -346,12 +346,20 @@ Full report: [2026-12-23 Rung 7a.6 Exact Numeric Identity, Production Calibratio
 - **Checkpoint-bound production calibration (`WaymarkCalibration`):** Wired `--waymark-calibration <PATH>` + automatic adjacent sidecar discovery into `klab fabric run`/`plan`, failing loudly on `checkpoint_sha256` mismatch and verified to `max_abs_diff = 6.63e-08 – 8.22e-08` against exact `float64` logit scaling on all 3 locked `wm7` checkpoints.
 - **Honest negative/diagnostic finding on 128-case Dual-Modifier Syntactic Binding (`32` groups crossing `{apply M1 & ignore M2, ignore M1 & apply M2} × {HALT_RESIDUAL(M1), HALT_RESIDUAL(M2)}`):** Both `wm6b` (`0.500`, `0/32`) and `wm7` (`0.505` raw / `0.526 ± 0.019` calibrated `T*`, **`0/32` complete groups**, weak `+6–13 pt` directional signal on `s41/s42`) failed to clear per-span attachment binding because Rung 7a training contained only single-modifier polarity prompts—confirming `wm7` learned global prompt-polarity × candidate-type composition (`14/16` in Rung 7a.5) and locking the exact next dual-modifier target for Waymark training.
 
+### 5.12 Rung 7b — Dual-Modifier Per-Span Binding (`wm7b`), Calibration-Aware SFT & Full 3×3 Cross-Lobe Audit (`model-lab#926`)
+
+Full report: [2026-12-23 Rung 7b Dual-Modifier Per-Span Binding (`wm7b`), Calibration-Aware SFT & 3×3 Pareto](results/2026-12-23-rung7b-wm7b-binding-and-pareto.md) ([`supernovae/model-lab#926`](https://github.com/supernovae/model-lab/pull/926)). Reuses the locked `dm6a` 3-seed pools and locked `wm6b-lexical-base-35m-xpu` base (`10m 29s` parallel SFT on 3× B70) over the 50/50 balanced Rung 7b `v3` corpus (`175,005` train / `19,389` val triples; `0%` overlap with 128-binding & 64-XOR; `prompt_blind = 0.5537`, `candidate_blind = 0.5243`):
+
+- **`training.decision_label_smoothing: 0.03` cured the Rung 7a CE rebound & logit blowup:** `best.json` moved from `step=250` (`wm7`) to **`step=1,250–2,000`** across all 3 seeds, fitted validation **`T*` dropped `3.4×` (`4.230 -> 1.223`: `1.247 / 1.231 / 1.191`)**, raw validation NLL fell `-75.0%` (`2.937 -> 0.734`), and calibrated Brier fell `-22.4%` (`0.363 -> 0.282`); all 3 seeds emitted auto-discovered checkpoint-bound `WaymarkCalibration` sidecars.
+- **128-case Dual-Modifier Per-Span Syntactic Binding (`0/32` -> `32/32`):** Jumped from `0/32` (`wm6b` & `wm7`) to **`0.815 ± 0.135` (`[22/32, 19/32, 0/32]`) at `best.json`** and **`0.833 ± 0.236` (`[32/32, 32/32, 0/32]`) at `latest@5500`** — with **`wm7b s42` (`latest@5500`) simultaneously clearing `32/32` (`100%`) dual-modifier binding, `16/16` (`100%`) 4-way crossed polarity XOR, and `1.000` P1 polarity paired correctness (`1.4%` FAR / `98.6%` silent-omission recall)**, while `s43` showed genuine seed-level basin variance (`0/32` binding despite `14/16` XOR).
+- **Honest 3×3 Cross-Lobe Tradeoff (`3,240` decisions):** `wm7b` matched `wm6b` on `4-bit joint` (`2,759` `best` / `2,762` `latest` vs `2,730` `first_valid`), but under strict `veto-then-joint` did **not** yet Pareto-dominate `wm6b` on in-distribution multi-clause traffic (`wm7b best T* t=0.05`: `2,704/3,240`, `51.8%` prec, `1.98%` FRR vs `wm6b t=0.10`: `2,760/3,240`, `95.4%` prec, `0.11%` FRR) because Branch 4's unmatched `(dual_modifier, base_prog, False)` negative tilted executable `sufficiency_ok` priors downward on `ep:residual_drop_execute:t2` and `sympy`/`state` multi-clause prompts—confirming why checkpoint-bound `WaymarkCalibration` sidecars expose explicit risk-tier operating points in production.
+
 ---
 
 ## 6. What You Can Build (Exploratory Directions — Not Yet Measured)
 
 > [!NOTE]
-> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–7a.6 runs (Rungs 0–4 on `SqliteMicroWorld`; Rungs 5–7a.6 on the 5-backend `StepFabricRunner`, live air-gapped multi-turn episodes, 3-seed `108.6M` dual-Engram + `35M` de-biased Waymark, plus the `klab.backends` / `klab fabric` / zero-FLOP crystallization / deterministic SSA ambiguity / checkpoint-bound calibration platform layer). Additional external backend plugins (**DuckDB**, **PyPy / WASM**, **GitHub / `terraform`**), edge MCU runtimes, and **Waypath** web attestation below remain exploratory.
+> **Evidence boundary:** Everything in Sections 1–5 reflects measured Rung 0–7b runs (Rungs 0–4 on `SqliteMicroWorld`; Rungs 5–7b on the 5-backend `StepFabricRunner`, live air-gapped multi-turn episodes, 3-seed `108.6M` dual-Engram + `35M` calibration-aware Waymark `wm6b`/`wm7`/`wm7b`, plus the `klab.backends` / `klab fabric` / zero-FLOP crystallization / deterministic SSA ambiguity / checkpoint-bound calibration platform layer). Additional external backend plugins (**DuckDB**, **PyPy / WASM**, **GitHub / `terraform`**), edge MCU runtimes, and **Waypath** web attestation below remain exploratory.
 
 Because the transducer emits an abstract typed flat-SSA IR rather than SQL strings or raw shell commands, swapping what sits behind the deterministic step engine changes the domain without changing the core safety, halt, or air-gap guarantees:
 
@@ -383,7 +391,7 @@ Because the transducer emits an abstract typed flat-SSA IR rather than SQL strin
 
 ## 7. How to Inspect or Reproduce
 
-All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`44 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
+All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline with `klab config validate campaigns/darkmatter-zero` (`45 valid, 0 invalid`). To reproduce from scratch on CPU or Intel Arc Pro B70 XPU:
 
 1. See [`campaigns/darkmatter-zero/README.md`](README.md#commands) for exact `klab corpus compile-logic`, `klab tokenizer train`, `klab inspect`, `klab train`, `klab eval --concordance-ir`, and `klab fabric` commands.
 2. Inspect any immutable run declaration directly:
@@ -393,5 +401,6 @@ All declarations in [`campaigns/darkmatter-zero/`](README.md) validate offline w
    - Rung 6a `108.6M`-active dual-depth Engram (`0` PKM) & `1.0B` lexical base: [`darkmatter-rung6a-110m-lexical-base.yaml`](darkmatter-rung6a-110m-lexical-base.yaml), [`darkmatter-rung6a-110m-ssa-warmstart.yaml`](darkmatter-rung6a-110m-ssa-warmstart.yaml), [`xpu-b70-rung6a-lexical-4gpu.overlay.yaml`](xpu-b70-rung6a-lexical-4gpu.overlay.yaml), [`xpu-b70-rung6a-warmstart.overlay.yaml`](xpu-b70-rung6a-warmstart.overlay.yaml)
    - Rung 6b `35.0M`-active shortcut-free Waymark gate & `1.0B` lexical base: [`waymark-rung6b-35m-lexical-base.yaml`](waymark-rung6b-35m-lexical-base.yaml), [`waymark-rung6b-35m.yaml`](waymark-rung6b-35m.yaml), [`xpu-b70-rung6b-wm35m-lexical-4gpu.overlay.yaml`](xpu-b70-rung6b-wm35m-lexical-4gpu.overlay.yaml), [`xpu-b70-rung6b-wm35m-sft.overlay.yaml`](xpu-b70-rung6b-wm35m-sft.overlay.yaml)
    - Rung 7a `35.0M`-active de-biased Waymark gate (`wm7`): [`waymark-rung7a-35m.yaml`](waymark-rung7a-35m.yaml), [`xpu-b70-rung7a-wm35m-sft.overlay.yaml`](xpu-b70-rung7a-wm35m-sft.overlay.yaml)
+   - Rung 7b `35.0M`-active dual-modifier calibration-aware Waymark gate (`wm7b`): [`waymark-rung7b-35m.yaml`](waymark-rung7b-35m.yaml), [`xpu-b70-rung7b-wm35m-sft.overlay.yaml`](xpu-b70-rung7b-wm35m-sft.overlay.yaml)
    - Intel Arc Pro B70 overlays: [`xpu-b70-rung3a-lexical-4gpu.overlay.yaml`](xpu-b70-rung3a-lexical-4gpu.overlay.yaml), [`xpu-b70-rung3a-warmstart.overlay.yaml`](xpu-b70-rung3a-warmstart.overlay.yaml)
 3. Inspect the engine implementation and unit tests in [`supernovae/model-lab`](https://github.com/supernovae/model-lab): `crates/klab-ir/`, `src/klab/ir/` (`ambiguity.py`, `backends.py`, `crystallize.py`, `fabric_cli.py`), `src/klab/corpus/logic_compiler.py`, `src/klab/corpus/logic_v2.py`, `src/klab/corpus/logic_v3.py`, `src/klab/probes/concordance.py`, and `src/klab/probes/episodes.py`.
