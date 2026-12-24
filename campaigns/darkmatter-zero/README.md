@@ -1,11 +1,12 @@
 # DarkMatter — Zero-Identity Symbolic Compiler & Waymark Gate
 
-> **Start here:** Read the full **[Architecture & Empirical Review (`ARCHITECTURE.md`)](ARCHITECTURE.md)** for the end-to-end system design, why this differs from RAG and ReAct chat agents, and the complete Rung 0–7b receipts.
+> **Start here:** Read the full **[Architecture & Empirical Review (`ARCHITECTURE.md`)](ARCHITECTURE.md)** for the end-to-end system design, why this differs from RAG and ReAct chat agents, and the complete Rung 0–8 receipts.
 
 This campaign holds the immutable YAML declarations, commands, and pilot records for **DarkMatter**—a persona-free natural-language symbolic transducer (`43.23M -> 108.58M` active, dual-depth Engram, zero PKM) paired with a deterministic Rust compiler boundary (`crates/klab-ir`), pluggable `klab.backends` / `klab fabric` multi-backend `StepFabricRunner`, zero-FLOP SSA macro crystallization (`klab.ir.crystallize`), and a separate `35.01M`-active shortcut-free **Waymark** discriminative gate.
 
 **Records & Iteration Ladder:**
-- [2026-12-23 Rung 7b — Dual-Modifier Per-Span Binding (`wm7b`), Calibration-Aware SFT & Full 3×3 Cross-Lobe Audit](results/2026-12-23-rung7b-wm7b-binding-and-pareto.md) *(latest — [`model-lab#926`](https://github.com/supernovae/model-lab/pull/926): 3 paired `35M` `wm7b` seeds on locked `wm6b` base with `decision_label_smoothing: 0.03` & 50/50 split-disjoint dual-modifier pairs; cured step-250 CE rebound (`best.json` `step 1,250–2,000`, `T*` `4.23 -> 1.22`, val Brier `-22.4%`), shattered `0/32` on 128-case dual-modifier binding (`22/32` & `19/32` at `best`, **`32/32` on `s41` & `s42` at `latest@5500`**; `s42` simultaneously `32/32` binding + `16/16` 4-way XOR + `1.000` P1 polarity at `1.4%` FAR), matched `4-bit joint` (`2,762/3,240`), and documented the `1.98%` vs `0.11%` multi-clause veto FRR tradeoff against `wm6b`)*
+- [2026-12-24 Rung 8 — Generic Declarative Knowledge Packs (`pack.yaml` + `fts`), Zero-Shot Dual-Vertical 3-Graph Partition Audit & 4-Pane Glass-Box Web Demo](results/2026-12-24-rung8-declarative-packs-and-glassbox.md) *(latest — [`model-lab#928`](https://github.com/supernovae/model-lab/pull/928): zero domain Python in `backends.py`; added exact float64 molarity/concentration units, generic `FtsBackend`, sandboxed `repo_root` (`PATH_ESCAPE_DENIED`), declarative `pack.yaml` loader, 4-pane Glass-Box `klab fabric serve`, and `klab fabric selftest` (`7/7`); zero-shot 3-Graph audit (`96` decisions on frozen `dm6a` + calibrated `wm7b` `T*` over `lab-repo` & `biotech-bench`) proved **`100.0%` fail-closed `GATE_EXHAUSTED` precision (`65/65`, `0/96` leaks)** while cleanly partitioning `74/88` (`84.1%`) Graph 3 multi-table/`fts`/molarity gaps vs `14/88` (`15.9%`) Graph 1/2 guards)*
+- [2026-12-23 Rung 7b — Dual-Modifier Per-Span Binding (`wm7b`), Calibration-Aware SFT & Full 3×3 Cross-Lobe Audit](results/2026-12-23-rung7b-wm7b-binding-and-pareto.md)
 - [2026-12-23 Rung 7a.6 — Exact Numeric Identity Audit, Production `WaymarkCalibration` Wiring & 128-Case Dual-Modifier Binding Check (Zero Training)](results/2026-12-23-rung7a6-precision-calibration-and-binding.md)
 - [2026-12-23 Rung 7a.5 — Parameterized Plugin Target Binding, 64-Case 4-Way Crossed Polarity Proof, `wm7` Calibration Pareto & Deterministic SSA Ambiguity Engine (Zero Training)](results/2026-12-23-rung7a5-crossed-polarity-calibration-and-ambiguity.md)
 - [2026-12-23 Rung 7a — De-Biased `35M` Waymark (`wm7`): Closing the P1 Polarity, Position & Framing Proof](results/2026-12-23-rung7a-wm7-debias-and-p1-proof.md)
@@ -138,6 +139,8 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 | `xpu-b70-rung7a-wm35m-sft.overlay.yaml` | Single-B70 `bf16_sr` + FlexAttention overlay for 5,000-step gentler regularized Waymark SFT (`cosine 2.5e-5 -> 2.5e-6`, `warmup 250`, `wd 0.10`, `memory_table_lr_multiplier 0.5`, `memory_table_weight_decay 0.01`) |
 | `waymark-rung7b-35m.yaml` | Rung 7b `35.01M`-active 3-seed dual-modifier calibration-aware Waymark gate (`decision_label_smoothing: 0.03`, `best@1250–2000`, `T*=1.19–1.25`, `128`-binding `22/32` & `19/32` `best` / **`32/32` on `s41` & `s42` `latest`**, `s42` `16/16` 4-way XOR) |
 | `xpu-b70-rung7b-wm35m-sft.overlay.yaml` | Single-B70 `bf16_sr` + FlexAttention overlay for 5,500-step calibration-aware Waymark SFT (`cosine 2.5e-5 -> 2.5e-6`, `warmup 350`, `decision_brier_weight 0.25`, `decision_label_smoothing 0.03`) |
+| `packs/lab-repo.pack.yaml` | Rung 8 pure-declarative 3-Graph Knowledge Pack: verified Rung 0–7b SQLite ledger (`rung_ledger`), writable `campaign_notes` sandbox, and strictly contained `repo_root` on `kybern-workshop` |
+| `packs/biotech-bench.pack.yaml` | Rung 8 pure-declarative 3-Graph Knowledge Pack: ChEMBL-compatible assay table (`nM`/`Da`), writable `private_assays` sandbox, and generic FTS5 `pmc_abstracts` index returning verbatim `PMID` receipts |
 
 ## Commands
 
@@ -189,4 +192,9 @@ PROPOSE_WRITE(table=thermal_nodes, key_col=node_id, key_val="N1000", field=limit
   --session ../../work/darkmatter-zero/session.json
 klab fabric apply --session ../../work/darkmatter-zero/session.json --plan-hash <PLAN_HASH>
 klab fabric macro list --store ../../work/darkmatter-zero/macros.json
+
+# 7. Declarative 3-Graph Knowledge Packs, 4-Pane Glass-Box Web Demo & Selftest (model-lab#928)
+klab fabric pack validate packs/lab-repo.pack.yaml packs/biotech-bench.pack.yaml
+klab fabric selftest --pack packs/lab-repo.pack.yaml --pack packs/biotech-bench.pack.yaml
+klab fabric serve --pack packs/lab-repo.pack.yaml --pack packs/biotech-bench.pack.yaml --demo-replay
 ```

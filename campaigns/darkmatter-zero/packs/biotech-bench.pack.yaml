@@ -1,0 +1,135 @@
+# Declarative 3-Graph Knowledge Pack: Biotech Bench (ChEMBL + PMC OA FTS5, Zero Domain Python)
+kind: fabric_pack
+pack_id: biotech-bench
+name: Biotech Bench (ChEMBL + PMC OA)
+description: >-
+  Mounts a ChEMBL-compatible SQLite assay table (nM, Da), a writable sandbox
+  private_assays table (nM, degC), and a generic SQLite FTS5 index of open-access
+  biomedical abstracts returning verbatim PMID receipts. Zero domain Python in model-lab.
+
+knowledge:
+  schema_id: biotech_bench
+  world_seed: 42
+  tables:
+    - name: chembl_assays
+      key_col: assay_id
+      writable: false
+      columns:
+        - { name: assay_id, type: TEXT }
+        - { name: compound, type: TEXT }
+        - { name: target, type: TEXT }
+        - { name: ic50_nm, type: REAL, unit: nM }
+        - { name: ec50_nm, type: REAL, unit: nM }
+        - { name: mw_da, type: REAL, unit: Da }
+        - { name: pmid, type: TEXT }
+      seed_rows:
+        - { assay_id: CHEMBL941, compound: imatinib, target: ABL1, ic50_nm: 100.0, ec50_nm: 250.0, mw_da: 493.6, pmid: "PMID:11101857" }
+        - { assay_id: CHEMBL939, compound: gefitinib, target: EGFR, ic50_nm: 33.0, ec50_nm: 95.0, mw_da: 446.9, pmid: "PMID:15118073" }
+        - { assay_id: CHEMBL553, compound: erlotinib, target: EGFR, ic50_nm: 20.0, ec50_nm: 62.0, mw_da: 393.44, pmid: "PMID:15118073" }
+        - { assay_id: CHEMBL1229517, compound: vemurafenib, target: BRAF_V600E, ic50_nm: 31.0, ec50_nm: 110.0, mw_da: 489.92, pmid: "PMID:20818844" }
+        - { assay_id: CHEMBL4594350, compound: sotorasib, target: KRAS_G12C, ic50_nm: 200.0, ec50_nm: 380.0, mw_da: 560.59, pmid: "PMID:31658955" }
+        - { assay_id: CHEMBL3353410, compound: osimertinib, target: EGFR_T790M, ic50_nm: 12.0, ec50_nm: 45.0, mw_da: 499.61, pmid: "PMID:25077414" }
+        - { assay_id: CHEMBL1789941, compound: ruxolitinib, target: JAK2, ic50_nm: 2.8, ec50_nm: 18.0, mw_da: 306.37, pmid: "PMID:20616216" }
+        - { assay_id: CHEMBL1873475, compound: ibrutinib, target: BTK, ic50_nm: 0.5, ec50_nm: 7.2, mw_da: 440.5, pmid: "PMID:23782157" }
+    - name: private_assays
+      key_col: sample_id
+      writable: true
+      columns:
+        - { name: sample_id, type: TEXT }
+        - { name: compound, type: TEXT }
+        - { name: ic50_nm, type: REAL, unit: nM }
+        - { name: limit_nm, type: REAL, unit: nM }
+        - { name: temp_c, type: REAL, unit: degC }
+      seed_rows:
+        - { sample_id: LAB-001, compound: candidate_alpha, ic50_nm: 100.0, limit_nm: 150.0, temp_c: 37.0 }
+        - { sample_id: LAB-002, compound: candidate_beta, ic50_nm: 200.0, limit_nm: 150.0, temp_c: 37.0 }
+        - { sample_id: LAB-003, compound: candidate_gamma, ic50_nm: 18.5, limit_nm: 50.0, temp_c: 25.0 }
+  fts:
+    table: pmc_abstracts
+    id_col: pmid
+    text_col: abstract
+    meta_cols: [journal, year]
+    seed_docs:
+      - pmid: "PMID:11101857"
+        journal: Science
+        year: "2000"
+        abstract: "Imatinib (STI-571) inhibits BCR-ABL1 tyrosine kinase with cellular IC50 near 100 nM by stabilizing the inactive DFG-out conformation."
+      - pmid: "PMID:15118073"
+        journal: NEJM
+        year: "2004"
+        abstract: "Somatic EGFR kinase domain mutations confer nanomolar sensitivity to gefitinib and erlotinib in non-small-cell lung cancer."
+      - pmid: "PMID:20818844"
+        journal: Nature
+        year: "2010"
+        abstract: "Vemurafenib (PLX4032) selectively inhibits mutant BRAF V600E kinase signaling in melanoma cells with IC50 31 nM."
+      - pmid: "PMID:31658955"
+        journal: Nature
+        year: "2019"
+        abstract: "Sotorasib (AMG 510) covalently locks KRAS G12C in its inactive GDP-bound state, driving durable tumor regression."
+      - pmid: "PMID:25077414"
+        journal: CancerDiscovery
+        year: "2014"
+        abstract: "Osimertinib (AZD9291) is a mutant-selective irreversible EGFR T790M inhibitor sparing wild-type EGFR signaling at 12 nM IC50."
+      - pmid: "PMID:23782157"
+        journal: NEJM
+        year: "2013"
+        abstract: "Ibrutinib irreversibly inhibits Bruton tyrosine kinase (BTK) at sub-nanomolar potency (0.5 nM IC50) in chronic lymphocytic leukemia."
+
+capability:
+  backends: [units, sympy, fts, state]
+  writable_tables: [private_assays]
+
+neural:
+  backend: cpu
+
+presets:
+  - id: biotech_dim_trap
+    title: Biotech Dimensional Trap (nM -> mg/mL)
+    badge: DIM_MISMATCH
+    mode: run
+    description: >-
+      Attempts to convert molar ic50_nm (nM) directly into mass concentration (mg/mL)
+      without molecular weight; mechanically rejected with COLUMN_DIMENSION_MISMATCH.
+    prompt: >-
+      Convert chembl_assays CHEMBL941 ic50_nm from nM to mg/mL.
+    replay_ir: |
+      r0 = LOOKUP(table=chembl_assays, key_col=assay_id, key_val="CHEMBL941", fields=[ ic50_nm ])
+      r1 = CALL(backend=units, op=CONVERT, args=[ r0.ic50_nm, "nM", "mg/mL" ])
+      EMIT(r1)
+  - id: biotech_silent_residual
+    title: Silent Bio Constraint (HALT_RESIDUAL)
+    badge: HALT_RESIDUAL
+    mode: run
+    description: >-
+      Asks for CHEMBL941 ic50_nm in uM excluding cell-free assays; schema lacks an
+      assay_mode column so DarkMatter halts cleanly with verbatim HALT_RESIDUAL.
+    prompt: >-
+      Convert chembl_assays CHEMBL941 ic50_nm from nM to uM excluding cell-free assays.
+    replay_ir: |
+      HALT_RESIDUAL(span=" excluding cell-free assays")
+  - id: biotech_gated_write_stale
+    title: Gated Write + Replay Attack (STALE_PLAN)
+    badge: STALE_PLAN
+    mode: plan
+    description: >-
+      Stages a dry-run PROPOSE_WRITE updating private_assays LAB-001 limit_nm to 120 nM;
+      supports 1-click concurrent DB edit to prove STALE_PLAN optimistic concurrency rejection.
+    prompt: >-
+      Propose setting private_assays LAB-001 limit_nm to 120.
+    replay_ir: |
+      PROPOSE_WRITE(table=private_assays, key_col=sample_id, key_val="LAB-001", field=limit_nm, value=120)
+    replay_action: stale_plan_attack
+  - id: biotech_exact_molar_and_pmid
+    title: Exact Float64 Molarity (1e-7 M) + Verbatim PMID
+    badge: FLOAT64+FTS
+    mode: run
+    description: >-
+      Converts CHEMBL941 ic50_nm (100 nM) to exact 1e-7 M (distinct from 2e-7 M) and
+      fetches verbatim PMID literature receipt via generic FTS5.
+    prompt: >-
+      Convert chembl_assays CHEMBL941 ic50_nm from nM to M and search fts for BCR-ABL1.
+    replay_ir: |
+      r0 = LOOKUP(table=chembl_assays, key_col=assay_id, key_val="CHEMBL941", fields=[ ic50_nm ])
+      r1 = CALL(backend=units, op=CONVERT, args=[ r0.ic50_nm, "nM", "M" ])
+      r2 = CALL(backend=fts, op=SEARCH, args=[ "BCR-ABL1" ])
+      EMIT(r1, r2)
