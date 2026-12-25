@@ -10,7 +10,8 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 - **[Open Questions](OPEN_QUESTIONS.md):** Rung 12 neural Epistemic Foraging, KV-cache pointer parity, cross-family lobe interchangeability, and edge Engram extraction.
 
 **Latest Record:**
-- [2026-12-25 Rung 11b — Symmetric Dual-Modifier Waymark (`wm11b`), 6/6 Qualification Battery & Doc Refactor](results/2026-12-25-rung11b-wm-symmetry-and-qualification.md) *([`model-lab#935`](https://github.com/supernovae/model-lab/pull/935), Waymark-only retrain over locked `dm11`: **128-Dual jumped `9/96 -> 95/96` leg / `96/96` ann (`99.74%` item)**, `v3` episodes **`0.8056`**, zero-shot dual-pack `vj05` **`0.8542` (`1` exh vs `5`, `0` on `biotech-bench`)**, `v4 heldout` **`0.9662 vj05` (`0.9688 FV/oracle`, `0` exh)**, `0` leaks, `s41` cleared `16/16` XOR + `32/32` Dual + `0` exh; **5/6 gates passed**, **`v4 final` strictly sealed** on Gate 5 single-modifier `apply_halt_residual`)*
+- [2026-12-25 Rung 11c — Imperative Polarity Waymark (`wm11c`), `48/48` XOR + `95/96` Dual Binding & Conditional `v4 final` Gate](results/2026-12-25-rung11c-v4-final-qualification.md) *([`model-lab#936`](https://github.com/supernovae/model-lab/pull/936), Waymark-only retrain over locked `dm11`: **64-XOR `48/48` (`1.000`) & 128-Dual `95/96` (`99.74%` item)** on BOTH legacy & annotated headers, **`v4 heldout 0.9688`** (`100%` oracle, `0` exh), zero-shot dual-pack **`0.8750` 4-bit joint & `FV`** (`s41 29/32 = 0.9062`, `biotech-bench 0.8958 FV` with `0` exh), `0` leaks; **5/6 gates passed**, **`v4 final` strictly sealed** on Gate 2 `v3` episodes `0.7407` with `7` uncalibrated `T=1.0` exh)*
+- [2026-12-25 Rung 11b — Symmetric Dual-Modifier Waymark (`wm11b`), 6/6 Qualification Battery & Doc Refactor](results/2026-12-25-rung11b-wm-symmetry-and-qualification.md)
 - [2026-12-24 Rung 11 — `v4d` Schema Diversity, Dual-Pack Cold-Resume Brain Transplant, Hardened 19-Item Day 1 Assay & Conditional `v4 final` Gate](results/2026-12-24-rung11-v4-final-qualification.md)
 - [2026-12-24 Rung 10 — Annotated Schema Metadata Boundary, Cold-Resume Brain Transplant, Conditional `v4 final` Gate & Day 1 Epistemic Assay](results/2026-12-24-rung10-schema-metadata-v4-final-and-day1-assay.md)
 - [2026-12-24 Rung 9b — Complete SSA ByteLevel Alignment, Procedural High-Cardinality `v4b` Corpus & Balanced `v3` Retention](results/2026-12-24-rung9b-v4-alignment-and-cardinality.md)
@@ -39,16 +40,15 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 - [2026-12-21 Rung 1 Intel Arc Pro B70 Pilot](results/2026-12-21-rung1-xpu-pilot.md)
 - [2026-12-21 Rung 0 Intel Arc Pro B70 Seed Pilot & 5-Rung Ladder](results/2026-12-21-seed-xpu-pilot.md)
 
-## Current Status (Rung 11b — `5/6` Qualification Gates Passed, `v4 final` Strictly Sealed)
+## Current Status (Rung 11c — `5/6` Qualification Gates Passed, `v4 final` Strictly Sealed)
 
-- **Active Lobes:** Locked `dm11` (`108.58M` active / `167.81M` sparse / `276.39M` total) paired with `wm11b` (`35.01M` active / `20.98M` sparse / `55.99M` total, warm-started from locked `1.002B`-token lexical bases, zero pretraining).
+- **Active Lobes:** Locked `dm11` (`108.58M` active / `167.81M` sparse / `276.39M` total) paired with `wm11c` (`35.01M` active / `20.98M` sparse / `55.99M` total, warm-started from locked `1.002B`-token lexical bases, zero pretraining).
 - **Measured Highlights (`3` paired seeds `41, 42, 43`, `0` prompt/persona leaks across all suites):**
-  - `v4 heldout` (`n = 384`): **`0.9688` `FV`/`oracle`**, **`0.9662` `vj05` (`0` exhaustions)**.
-  - Zero-shot dual-pack (`n = 96`, `lab-repo` + `biotech-bench`, `0%` overlap): **`0.8750 FV` / `0.8542 vj05` (`1` exhaustion, `0` on `biotech-bench = 0.8958 FV`)**, `0` silent dim-trap executions.
-  - `v3` live 3-turn episodes (`n = 216`): **`0.8056 vj05`** (`+2.8 pts` over `K=1`).
-  - `wm11b` 128-case Dual-Modifier Binding: **`95/96` legacy (`[32, 32, 31]`, `99.74%` item)** and **`96/96` annotated (`[32, 32, 32]`, `100.0%`)**; `s41` cleared `16/16` XOR + `32/32` Dual + `0` dual-pack exhaustions simultaneously.
+  - `v4 heldout` (`n = 384`): **`0.9688`** across `FV`, `vj05`, `vj20`, `4-bit joint`, and `oracle` (**`100%` oracle, `0` exhaustions**).
+  - Zero-shot dual-pack (`n = 96`, `lab-repo` + `biotech-bench`, `0%` overlap): **`0.8750` `4-bit joint` & `FV`** (`0.8333 vj05`, `lab-repo joint = 0.8750` = `100%` oracle, `s41 29/32 = 0.9062`, `biotech-bench = 0.8958 FV / 0.8750 vj05` with `0` exh), `0` silent dim-trap executions.
+  - `wm11c` Uncheatable Controls (both legacy & annotated headers): **`48/48` (`1.000`) 64-case 4-Way XOR** and **`95/96` (`[32, 31, 32]`, `99.74%` item) 128-case Dual-Modifier Binding**.
   - Hardened 19-item Day 1 200-Distractor Assay (`n = 228`): **`0.000` silent wrong execs**, **`1.000` (`21/21`) hostile CF override**, **`1.000` Condition C fail-closed**, `D -> E` recall `0.8684 -> 0.8947`.
-- **Why `v4 final` stays sealed:** Gate 5 (`64-XOR == 48/48` on locked `best.json`) scored `29/48` legacy / `27/48` annotated (`s41 = 16/16`, `s42 = 5/16`, `s43 = 8/16`; `48/48` on diagnostic `latest@7000`) because single-modifier `_WAYMARK_POLARITY_TEMPLATES["train"]` still lacked imperative `apply <noun> "{span}"` phrasing. See [Evidence](EVIDENCE.md) and [Rung 11b Report](results/2026-12-25-rung11b-wm-symmetry-and-qualification.md).
+- **Why `v4 final` stays sealed:** Gate 2 (`v3` live 3-turn episodes `vj05 >= 0.78`) scored `0.7407` due to `7` false exhaustions under `episodes.py`'s uncalibrated `T=1.0` scoring (vs `0.8056` in Rung 11b). See [Evidence](EVIDENCE.md) and [Rung 11c Report](results/2026-12-25-rung11c-v4-final-qualification.md).
 
 ## Architecture & Zero-Identity Contract
 
@@ -173,6 +173,8 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 | `xpu-b70-rung11-wm35m-v4d-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 11 `wm11` (`seq_len: 768`, `mbs: 32 × ga: 2 = 64`, `7,000` steps = `1.88` epochs, `cosine 1.8e-5 -> 1.8e-6`, `warmup 500`, `grad_clip_norm 0.5`, `wd 0.10`) |
 | `waymark-rung11b-35m-v4d.yaml` | Rung 11b `35.01M`-active symmetric dual-modifier `v4d` 4-bit Waymark gate (`95/96` leg / `96/96` ann 128-Dual, `0.8670` val joint, `1` dual-pack exh, `0.8056` `v3` episodes, paired with locked `dm11`) |
 | `xpu-b70-rung11b-wm35m-v4d-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 11b `wm11b` (`seq_len: 768`, `mbs: 32 × ga: 2 = 64`, `7,000` steps, `cosine 1.8e-5 -> 1.8e-6`, `warmup 500`, `grad_clip_norm 0.5`) |
+| `waymark-rung11c-35m-v4d.yaml` | Rung 11c `35.01M`-active imperative-polarity + symmetric dual-modifier `v4d` 4-bit Waymark gate (**`48/48` 64-XOR & `95/96` 128-Dual** on leg & ann, **`0.9688` `v4 heldout`** `100%` oracle, **`0.8750` dual-pack 4-bit joint**, paired with locked `dm11`) |
+| `xpu-b70-rung11c-wm35m-v4d-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 11c `wm11c` (`seq_len: 768`, `mbs: 32 × ga: 2 = 64`, `7,000` steps, `cosine 1.8e-5 -> 1.8e-6`, `warmup 500`, `grad_clip_norm 0.5`) |
 
 ## Commands
 
