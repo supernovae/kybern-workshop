@@ -1,0 +1,109 @@
+# DarkMatter Rung 14 ~108.6M Active Dual-Depth Engram SSA — Additive Crossed Relational v4f Core
+# Warm-starts from the locked dm6a-lexical-base-110m-xpu (1.002B persona-filtered zero-ID tokens,
+# max_seq_len: 2048) using the unchanged 4,096-vocab ByteLevel tokenizer and trains on the
+# 55.2K-skeleton v4f corpus: 100% of Rung 11 explicit multi-table + 35.0% de-aliased v3 retention
+# restored in full (zero carve-out) PLUS +15% strictly additive train-only crossed relational &
+# idiom-to-unit curriculum (</==/> headroom/overshoot with same-unit distractor, rate-vs-capacity
+# (cap-cur)/rate vs HALT_CLARIFY, 1-hop [A]*[V]->[W] & [W]*[s]->[J], concise/explicit thermal
+# [degK]<->[degC]), plus 10% zero-ID lexical replay at seq_len: 768 (0 truncations, 0% overlap
+# with v4 val/final, S1..S5, Gate 0, lab-repo, biotech-bench, and ops-deploy).
+schema_version: 2
+name: darkmatter-rung14-110m-v4f-ssa-warmstart
+seed: 42
+model:
+  vocab_size: 4096
+  hidden_dim: 768
+  num_layers: 16
+  num_heads: 12
+  num_kv_heads: 4
+  ffn_dim: 2048
+  max_seq_len: 2048
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  subspace_bus:
+    enabled: true
+    memory_fraction: 0.25
+  pointer_head:
+    enabled: true
+    proj_dim: 256
+    max_window: 2048
+    max_copy_prob: 0.85
+  ffn: dense
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_indices: [2, 10]
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 32
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 131101
+  memory_table_sizes: [131101, 131111, 131113, 131129, 524309, 524341, 524347, 524351, 131143, 131149, 131171, 131203, 524369, 524387, 524389, 524413]
+  memory_independent_init: true
+attention:
+  kind: dense
+  implementation: sdpa
+  rope_base: 10000.0
+tokenizer:
+  path: ../../work/darkmatter-zero-rung14/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: zero_transducer_v1
+  chat_packing: isolated
+  train_path: ../../work/darkmatter-zero-rung14/corpus-v4f/corpus_ssa.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung14/corpus-v4f/corpus_ssa.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung14/prepared/ssa-v4f
+  train_max_documents: 160000
+  validation_max_documents: 16000
+  train_max_tokens: 110000000
+  validation_max_tokens: 12000000
+  license: Apache-2.0
+training:
+  seq_len: 768
+  micro_batch_size: 4
+  gradient_accumulation: 2
+  max_steps: 20
+  max_tokens: 122880
+  grad_clip_norm: 1.0
+  deterministic: false
+  parent_checkpoint: ../../work/darkmatter-zero-rung6a/runs/dm6a-lexical-base-110m-xpu/checkpoints/latest.json
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.00010
+  floor: 1.0e-05
+  warmup_steps: 5
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.5
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 10
+  max_batches: 4
+  grmc:
+    enabled: true
+    probe_interval: 10
+    seq_len: 128
+    batch_size: 2
+    seed: 1337
+checkpoint:
+  every_steps: 20
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  root_dir: ../../work/darkmatter-zero-rung14/runs
+  every_steps: 5
+  paper_ledger:
+    enabled: true
+    experiment_id: darkmatter-zero-rung14
+    ledger_root: ../../work/darkmatter-zero-rung14/ledger
+    write_parquet: false
+    ablation_tier: rung14_110m_v4f_ssa_warmstart
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32

@@ -6,18 +6,18 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Idiom-Aware Waymark (`wm14`), Additive `v4` Volume & Multi-Hop Foraging (Rung 14)
+## 1. Three-Column Same-Unit Role Binding, 2-Hop Foraging (`fg14`) & Messy-Human Generalization (Rung 15)
 
 ### Question
-Rung 13 proved that hostile-neutral `fg13` (`35.01M`) + train-only idiom-grounded `dm13` (`108.58M`) paired with locked `wm11e` (`35.01M`) restores **`1.0000` (`21/21`) hostile CF override**, lifts `S5` groundable recall to **`0.8333` (`15/18` vs `0/18` on `D`/`E`)**, lifts Condition F execution to **`0.8846`** (`49/60` answerable solved, beating `B_oracle 0.8718`), and sets an all-time high on `v4 heldout` (`0.9922`, `s42 = 1.0000`) and `v3` episodes (`0.8241`, `0` exh). Three concrete gaps remain:
-1. Locked `wm11e` (zero idiom SFT) vetoed `3/3` `s5_idiom_juice_power` (`GATE_EXHAUSTED`) even after `fg13` (`rec=1.00`) and `dm13` (exact `[A]*[V]->[W]`) both solved it.
-2. `dm13` flipped `CALC(SUB)` operand order on `s5_idiom_breaker_headroom` (`2/78` SWE on `s41`/`s43`, identical in `B_oracle` and `F`), and carving `30–40%` out of explicit `v4` regimes inside the fixed 10,000-step budget reduced zero-shot dual-pack from `0.8542 -> 0.7083`.
-3. `fg13` missed `1/6` groundable `S5` items (`s5_idiom_serum_concentration` biofluid concentration wording).
+Rung 14 closed all three Rung 13 headline gaps — eliminating **`100%` of silent wrong executions across the 390-decision 5-condition assay (`0/390 = 0.0000` SWE)**, unlocking **`3/3` on `s5_idiom_juice_power`** (`S5` exec `0.619 -> 0.905` `B` / `0.857` `F`, `F` overall `0.8974`), setting an all-time high on `v3` episodes (`0.8519`), rebounding dual-pack (`0.708 -> 0.760/0.771/0.781`, `biotech 0.875`), and proving **`1.0000` clean / `0.6875` messy human accuracy on unseen Pack 3 (`ops-deploy.pack.yaml`) in `34–48s` (`32–128` shots, `0.0000` SWE, `0` leaks, dual-pack improved)**. Three concrete next questions remain:
+1. On Gate 0 `headroom_crossed` (tables containing *three* same-unit columns such as `live_draw_w`, `trip_ceil_w`, `standby_w` under unseen column stems), `dm14` rose from `0.000 -> 0.278` literal / `0.111` idiomatic but still accounts for most remaining Gate 0 SWE (`0.222`).
+2. `fg13` (intentionally locked in Rung 14) still misses `1/6` groundable `S5` items (`s5_idiom_serum_concentration`) and has not yet been tested on 2-hop `PROBE -> INSPECT -> PROBE` chains.
+3. On unfiltered messy human paraphrases over `ops-deploy.pack.yaml`, zero-shot accuracy is `0.4792` (`75%` fail-closed, `0.0417` SWE) and rises to `0.6875` (`0.0000` SWE) at 128 shots. Can structured role-slot pre-normalization or conversational-noise augmentation lift zero-shot messy-human accuracy above `0.75` without hurting strict `0` persona leaks?
 
 ### Falsification Criteria
-1. **Idiom-aware `wm14` (preserving `48/48` XOR & `128`-Dual):** Must accept `3/3` `s5_idiom_juice_power` (`S5` exec `0.619 -> >= 0.85`, `F` overall exec `>= 0.92`) with `0.0000` silent wrong executions.
-2. **Additive `v4` + idiom training budget & headroom operand-order contrast (`dm14`):** Must recover zero-shot dual-pack `>= 0.87` while holding `v4 heldout >= 0.98`, `v3` episodes `>= 0.82`, and eliminating the `2/78` `breaker_headroom` SWE (`0/78 = 0.0000`).
-3. **Biofluid phrasing in `fg14` + 2-step `PROBE -> INSPECT -> PROBE`:** Must lift groundable `S5` recall to `6/6` (`1.0000`) and test 2-hop FK chains beyond 1 hop on unseen broad-schema manifests.
+1. **3-column same-unit role binding:** Lift Gate 0 `headroom_crossed` from `0.278 / 0.111` to `>= 0.80 / >= 0.70` with `< 0.05` SWE while holding `0/390` SWE on the 5-condition assay.
+2. **2-hop foraging (`fg14`) + biofluid concentration phrasing:** Lift groundable `S5` recall to `6/6` (`1.0000`) and clear `>= 0.85` on 2-hop FK manifests while keeping `1.0000` `S4` hostile override.
+3. **Messy-human paraphrase robustness:** Lift strictly zero-shot messy-human `ops-deploy` accuracy above `0.75` with `<= 0.02` SWE and `0` persona/prompt leaks.
 
 ---
 

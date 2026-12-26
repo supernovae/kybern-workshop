@@ -1,0 +1,62 @@
+# Intel Arc Pro B70 XPU overlay for DarkMatter Rung 14 ~108.6M Active Dual-Depth Engram
+# Additive +15% step budget (11,500 steps) matching the +15% additive v4f crossed relational
+# and idiom-to-unit curriculum (zero carve-out from explicit multi-table or v3 retention regimes;
+# 10% zero-ID lexical replay, seq_len: 768, 0 truncations).
+# 11,500 steps x 16 x 768 = 141.31M padded tokens (~1.64 epochs over ~112K train records)
+# with cosine 1.0e-4 -> 1.0e-5, warmup 230, and memory_table_lr_multiplier=1.5.
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 768
+  micro_batch_size: 16
+  gradient_accumulation: 1
+  max_steps: 11500
+  max_tokens: 141312000
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.00010
+  floor: 1.0e-05
+  warmup_steps: 230
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.5
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 250
+  max_batches: 16
+  grmc:
+    enabled: true
+    probe_interval: 500
+    seq_len: 128
+    batch_size: 4
+    seed: 1337
+checkpoint:
+  every_steps: 500
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  every_steps: 50
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
