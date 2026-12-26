@@ -6,18 +6,17 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Neural-Steered Epistemic Foraging Over 200+ Distractors (Rung 12)
+## 1. Idiom-Aware Lobe 2 Lowering & Multi-Hop Neural Foraging (Rung 13)
 
 ### Question
-In Rungs 0–11b, the active `<|schema|>` header fits in `<= 768` tokens (2–4 tables + 4–6 backend capability lines). When a workspace exposes `200+` tables, large OpenAPI specs, or multi-repo file trees, a single prompt can no longer list every schema upfront. Can the `108.6M` transducer learn to emit first-class read-only foraging ops (`PROBE` to shortlist candidate schemas/tools, `INSPECT` to expand column types, foreign keys, and `[ro|rw]` flags) before lowering the final execution DAG—while keeping `0.000` silent wrong executions under hostile counterfactuals?
-
-### Current Day 1 Baseline
-The hardened 19-item 200-distractor & hostile-counterfactual assay (`src/klab/probes/epistemic_assay.py`) already separates deterministic lexical/unit `PROBE` (Condition D) from `PROBE + 1-hop FK INSPECT` (Condition E) on 1-hop foreign-key joins (`S3`) and establishes `0.000` silent wrong execution and `1.000` hostile counterfactual override (`opaque_ids`, `inverted_metadata`, `revoked_backend`) before any foraging training.
+Rung 12 proved that a dedicated `35.01M` upstream Forager Lobe (`fg12`) paired with `ForagingRunner` (`PROBE -> INSPECT` + 1-hop FK dimensional unification) jumps groundable zero-overlap idiom recall (`S5_idiom_zero_overlap`) over `200+` distractors from `0.0000` (`0/18`, Conditions D/E) to `0.6667` (`12/18`, Condition F) while halting `20/78` queries upstream (`0` Lobe 2/3 FLOPs, `-19.0%` total neural latency). Two concrete gaps remain:
+1. Locked Lobe 2 (`dm11`, zero idiom SFT) solved only `2/18` groundable `S5` items even under `B_oracle` (`100%` target recall) and caused the sole `1/78` (`0.0128`) silent wrong execution (`s41` `s5_idiom_breaker_headroom`).
+2. `fg12` inferred `dims=[ kDa ]` from hostile deceptive column names (`read_cache.mass_tag` bound to `[nM]`) on `2/21` `S4` items (halting safely via `HALT_BUDGET_EXHAUSTED`, `0` wrong writes) and conflated `mg/mL` / `kDa` with `nM` on `2/6` `S5` bio items.
 
 ### Falsification Criteria
-1. **Must beat deterministic lexical `PROBE` (Condition D) on multi-hop discovery (`S3`)** without relying on hardcoded domain heuristics or leaking target names into training.
-2. **Must preserve `0.000` silent wrong execution** on random distractor worlds (Condition C) and `1.000` hostile counterfactual override (`S4`), including revoked backends and inverted `[ro]`/`[rw]` tables.
-3. **Must generalize to unseen OpenAPI / broad-schema manifests** with `0%` overlap against training manifests, bounded step budget (e.g., `<= 2` foraging hops before either executing or halting cleanly).
+1. **Explicit-column `dims=[]` rule + bio-dimension separation in `fg`:** Must lift Condition F `S4` hostile CF override back to `1.0000` (`21/21`) and `S5` groundable recall to `>= 0.90` while keeping `0%` prompt/target overlap and `0` silent wrong executions.
+2. **Idiom-aware Lobe 2 lowering (disjoint from `S5`):** Must lift Condition F `S5` groundable execution from `0.429` toward `>= 0.80` with `0.0000` silent wrong executions and zero regression on `v4` (`>= 0.95`) or zero-shot dual-packs (`>= 0.85`).
+3. **Iterative 2-step `PROBE -> INSPECT -> PROBE` refinement:** Test whether a second bounded neural probe step resolves multi-hop foreign-key chains beyond 1 hop on unseen OpenAPI / broad-schema manifests.
 
 ---
 

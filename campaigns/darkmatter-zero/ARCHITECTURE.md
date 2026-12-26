@@ -14,7 +14,7 @@ Every deployment separates static domain knowledge, executable capabilities, and
 | --- | --- | --- | --- |
 | **Graph 1: Knowledge Graph** | Live tables, typed column units (`Quantity<Dimension, Unit>`), read/write flags (`[ro]` / `[rw]`), FTS5 text indexes, and sandboxed file roots | SQLite / FTS5 / local files declared in `pack.yaml` | Data updates, new tables or documents arrive |
 | **Graph 2: Capability Graph** | Active finite primitives (`sqlite`, `fts`, `repo`, `units`, `sympy`, `state`), external `klab.backends` plugins, writable table policy, and `MacroStore` | `StepFabricRunner` + `BackendRegistry` + `pack.yaml` | Tools are added, revoked, or permissioned |
-| **Graph 3: Neural Graph** | Language-to-SSA lowering (`[INGRESS]`), trace-to-prose rendering (`[EGRESS]`), and discriminative candidate verification (`Waymark`) | Locked checkpoints (`dm` transducer + calibrated `wm` gate) | Models are upgraded, swapped, or recalibrated |
+| **Graph 3: Neural Graph** | Upstream epistemic foraging (`PROBE`), language-to-SSA lowering (`[INGRESS]`), trace-to-prose rendering (`[EGRESS]`), and discriminative candidate verification (`Waymark`) | Locked checkpoints (`fg` forager + `dm` transducer + calibrated `wm` gate) | Models are upgraded, swapped, or recalibrated |
 
 Adding a new domain requires a declarative `pack.yaml` and data files, with zero domain-specific Python in `model-lab/src/klab/ir/backends.py`.
 
@@ -24,16 +24,18 @@ Adding a new domain requires a declarative `pack.yaml` and data files, with zero
 
 ```mermaid
 flowchart LR
-    IN["User Prompt + Live Schema / Capability Header"] --> ING["[INGRESS] Transducer<br/>108.58M active / 276.39M total"]
-    ING --> IR["Serialized Flat-SSA IR"]
-    IR --> RUST["Rust klab-ir Static Checker<br/>Syntax + Bounded Literal Check (&lt;0.1 ms)"]
+    IN["User Prompt + 200+ Table Catalog"] --> FG["Lobe 1: Forager (fg)<br/>35.01M active · PROBE(...)"]
+    FG --> FR["ForagingRunner (Read-Only)<br/>INSPECT + 1-Hop FK Dim Unification"]
+    FR -->|Missing Capability / Budget| HALT1["Early Exit (0 Lobe 2/3 FLOPs)<br/>PROVEN_ABSENT / HALT_BUDGET_EXHAUSTED"]
+    FR -->|Grounded Mini-Schema| ING["Lobe 2: [INGRESS] Transducer (dm)<br/>108.58M active · Flat-SSA IR"]
+    ING --> RUST["Rust klab-ir Static Checker<br/>Syntax + Bounded Literal Check (&lt;0.1 ms)"]
     RUST -->|Invalid| RETRY["Hard Reject / Resample<br/>(zero regex repair)"]
-    RUST -->|Valid AST| WM["Waymark Discriminative Gate<br/>35.01M active · Calibrated T*"]
+    RUST -->|Valid AST| WM["Lobe 3: Waymark Gate (wm)<br/>35.01M active · Calibrated T*"]
     WM -->|All K Vetoed| EXH["Fail-Closed Halt<br/>GATE_EXHAUSTED (0 exec)"]
     WM -->|Accept| EXEC["StepFabricRunner<br/>6 Primitives + klab.backends + MacroStore"]
     EXEC --> TRACE["Content-Hashed VerifiedTrace /<br/>PlanDiff / CommittedReceipt"]
     TRACE --> WIPE["Air-Gap Boundary<br/>Wipe User Prompt &amp; Clear KV Cache"]
-    WIPE --> EGR["[EGRESS] Transducer<br/>format_egress_input(trace) only<br/>(canonical diff for write approvals)"]
+    WIPE --> EGR["Lobe 2: [EGRESS] Transducer<br/>format_egress_input(trace) only"]
     EGR --> OUT["Declarative Output<br/>+ Zero-Identity Lexicon Filter"]
 ```
 
@@ -53,16 +55,24 @@ The output lexicon filter removes simulated machine ego (first- and second-perso
 
 ---
 
-## 3. Model Lobes & Compute Layout
+## 3. Three-Lobe Composition & Compute Layout
 
-Both lobes share a `4,096`-token ByteLevel BPE vocabulary with zero ChatML tokens and communicate strictly over serialized text—zero shared hidden states or generator logprobs cross the lobe boundary.
+All three lobes share a `4,096`-token ByteLevel BPE vocabulary with zero ChatML tokens and communicate strictly over serialized text—zero shared hidden states or generator logprobs cross lobe boundaries.
 
 | Lobe | Architecture | Active Params | Sparse Lookup Params | Total Params | Active FLOPs / tok (Fwd / Train) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| **Transducer (`dm`)** | `d=768, 16L` dense GQA (`max_seq_len: 2048`), `SubspaceBus`, asymmetric dual-depth `[2, 10]` Engram (`131K` 2-gram / `524K` 3-gram × `32` dim), `CPLMPointerHead` (`proj_dim=256`, `max_window=2048`), zero PKM | `108.58M` | `167.81M` | `276.39M` | `217.16M` / `651.47M` |
-| **Waymark Gate (`wm`)** | `d=512, 12L` dense GQA (`max_seq_len: 1024`), single early asymmetric Engram at block `2` (`32K`–`131K` tables × `32` dim), zero PKM, `waymark_gate_v1` 16-state joint head (`A..P`) | `35.01M` | `20.98M` | `55.99M` | `70.03M` / `210.08M` |
+| **Lobe 1: Forager (`fg`)** | `d=512, 12L` dense GQA (`max_seq_len: 1024`), single early block-2 Engram (`32K`–`131K` × `32` dim), zero PKM; emits `PROBE(...)` queries | `35.01M` | `20.98M` | `55.99M` | `70.03M` / `210.08M` |
+| **Lobe 2: Transducer (`dm`)** | `d=768, 16L` dense GQA (`max_seq_len: 2048`), `SubspaceBus`, dual-depth `[2, 10]` Engram (`131K`/`524K` × `32` dim), `CPLMPointerHead` (`max_window=2048`), zero PKM | `108.58M` | `167.81M` | `276.39M` | `217.16M` / `651.47M` |
+| **Lobe 3: Waymark Gate (`wm`)** | `d=512, 12L` dense GQA (`max_seq_len: 1024`), single early block-2 Engram (`32K`–`131K` × `32` dim), zero PKM, `waymark_gate_v1` 16-state joint head (`A..P`) | `35.01M` | `20.98M` | `55.99M` | `70.03M` / `210.08M` |
 
-Both lobes warm-start from matched-shape lexical bases pretrained on `1.002B` persona-filtered zero-identity tokens (Wikipedia, math, technical documentation, and Python code). Because the interface between lobes is plain serialized IR, any transducer seed or variant pairs directly with any compatible Waymark checkpoint.
+All three lobes warm-start from matched-shape lexical bases pretrained on `1.002B` persona-filtered zero-identity tokens (Wikipedia, math, technical documentation, and Python code). Because the boundary between lobes is plain serialized text (`PROBE(...)` -> `<|schema|>` -> flat-SSA IR), any lobe checkpoint swaps independently.
+
+### Upstream Epistemic Foraging (`src/klab/ir/foraging.py`)
+
+When a workspace exposes `200+` tables, `Lobe 1 (fg)` runs strictly upstream of executable SSA (`crates/klab-ir` and `StepFabricRunner` remain untouched). `fg` lowers the user prompt into a bounded read-only `PROBE(terms=[...], dims=[...], access=ro|rw|any, backends=[...])` query (`ForagingSyntaxReject` on malformed syntax). `ForagingRunner` checks declared capability headers, executes 1-hop foreign-key `INSPECT` expansion with physical-dimension unification (`[A] + [V] -> [W]`, `[W] + [s] -> [J]`), and emits one of three outcomes:
+1. **`GROUNDED`:** passes the pruned mini-schema (`<= 3` tables) into `Lobe 2 (dm)` and `Lobe 3 (wm)`.
+2. **`PROVEN_ABSENT`:** halts immediately (`0` Lobe 2/3 FLOPs) when the active capability registry lacks a required backend or writable target.
+3. **`HALT_BUDGET_EXHAUSTED`:** halts immediately (`0` Lobe 2/3 FLOPs) when the bounded probe/inspect budget cannot ground required typed dimensions across the catalog.
 
 ---
 
@@ -164,4 +174,4 @@ Before `[EGRESS]` runs, the raw user prompt is discarded and the KV cache is wip
 - `klab fabric run|plan|apply|explain|macro` — execute, stage dry-run mutations, apply by `--plan-hash`, inspect flattened macros
 - `klab fabric serve --pack ...` — launch the zero-dependency 4-pane Glass-Box web UI (`LIVE NEURAL` or `--demo-replay`) showing live SSA compilation, Rust + Waymark airlock scores, `PLAN_READY` / `STALE_PLAN` approval flow, the `[EGRESS]` air-gap barrier, and 0-FLOP macro crystallization
 
-See [Evidence](EVIDENCE.md) for current measured numbers, [Experiments](EXPERIMENTS.md) for the Rung 0–11b iteration record, and [Open Questions](OPEN_QUESTIONS.md) for active research frontiers.
+See [Evidence](EVIDENCE.md) for current measured numbers, [Experiments](EXPERIMENTS.md) for the Rung 0–12 iteration record, and [Open Questions](OPEN_QUESTIONS.md) for active research frontiers.
