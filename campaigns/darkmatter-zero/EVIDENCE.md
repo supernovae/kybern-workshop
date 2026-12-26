@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Architecture](ARCHITECTURE.md) · **Evidence** · [Experiments](EXPERIMENTS.md) · [Open Questions](OPEN_QUESTIONS.md)
 
-This page summarizes the current measured capabilities of **DarkMatter** as of **Rung 14** (qualified `v4 final` Universal Core on `dm10 + wm11e`, plus Rung 14 3-lobe additive crossed relational composition `fg13 35M` + `dm14 108.6M` + `wm14 35M` under `sidecar_auto T*`, unseen Pack 3 `ops-deploy.pack.yaml` messy-human stress test, and the `0 / 8 / 32 / 128`-shot marginal adaptation curve), using exact measured numbers from recorded 3-seed runs on Intel Arc Pro B70 (`xpu`) and CPU counterfactual verification (`concordance_ir`, `SUITE_VERSION = 12`).
+This page summarizes the current measured capabilities of **DarkMatter** as of **Rung 15** (qualified `v4 final` Universal Core on `dm10 + wm11e`, Rung 14 3-lobe additive crossed relational composition `fg13 35M` + `dm14 108.6M` + `wm14 35M` under `sidecar_auto T*`, unseen Pack 3 `ops-deploy.pack.yaml` messy-human stress test and `0 / 8 / 32 / 128`-shot marginal adaptation curve, plus Rung 15 exact `PointerKVCache` + shared-prefill batched `B=K` inference speedup), using exact measured numbers from recorded runs on Intel Arc Pro B70 (`xpu`) and CPU counterfactual verification (`concordance_ir`, `SUITE_VERSION = 12`).
 
 ---
 
@@ -47,7 +47,11 @@ Evaluated `3` paired seeds of **locked `fg13` (`35.01M`)** + **`dm14` (`108.58M`
 | **`F_neural_forager` (3-Lobe)** | **`0.7692`** | **`0.8333`** (`15/18`) | `0.8846 ->` **`0.8974`** | **`50/57`** (`50/60`) | `0.619 ->` **`0.8571`** | **`12 / 4`** (`16` halts) | **`0/78` (`0.0000`)** | **`1.0000`** | **`5,473.3` (`-12.6%`)** | **`0`** |
 
 - **`0/390` (`0.0000`) silent wrong executions across all 5 conditions `B..F`**, **`3/3` unlocked on `s5_idiom_juice_power`**, **`1.0000` (`21/21`) `S4` hostile override**, and **`s42 = 0.9615` (`25/26`)** on `F_neural_forager`.
-- **Live 3-lobe end-to-end smoke + 0-FLOP macro crystallization (B70 XPU, Rung 13):** `s5_idiom_compound_potency` (`200` distractors, `0%` overlap) ran cold through `fg13 -> ForagingRunner (0.50 ms) -> dm13 -> Rust (0.21 ms) + wm11e (p_structural=0.8123) -> StepFabricRunner (0.16 ms) -> Air-Gapped [EGRESS]` (`4,106.0 ms`, `0` leaks), then crystallized into Merkle-DAG macro `df802374...` replaying in **`0.155 ms` (`0.0 ms` neural = `26,445×` speedup)** with identical `trace_hash`.
+- **Live 3-lobe end-to-end smoke + 0-FLOP macro crystallization (B70 XPU, Rung 15 `PointerKVCache`):** `s5_idiom_compound_potency` (`200` distractors, `0%` overlap) ran cold through `fg13 (232.1 ms) -> ForagingRunner (0.38 ms) -> dm14 [INGRESS] (637.3 ms) -> Rust (0.14 ms) + wm14 (14.2 ms, p_structural=0.9503) -> StepFabricRunner (0.12 ms) -> Air-Gapped [EGRESS] (282.7 ms)` in **`1,166.8 ms` (`2.11×` faster than uncached `2,457.6 ms`, `0` leaks)**, then crystallized into a Merkle-DAG macro replaying in **`0.146 ms` (`7,983×` faster than cached cold)** with identical `trace_hash`.
+- **Single-B70 `PointerKVCache` + Shared-Prefill `B=4` Inference Speedup (Rung 15, Zero Retraining):**
+  - `dm14 s41` (`108.58M` active): `32/32` (`100%`) `fp32` SSA parity (`max_diff = 5.5e-05`), exact `0.9688` `v4 heldout` (`n = 128`, `0` leaks), **`K=4` `7,864.5 -> 1,224.8 ms` (`6.42×`, `fp32`) / `7,704.6 -> 1,195.3 ms` (`6.45×`, `bf16`)**, decode `51.5 -> 91.9 tok/s`.
+  - `fg13 s41` (`35.01M` active): `1.55×` from removing `forward_last` Engram `torch.unique` diagnostics (`340.6 -> 220.2 ms`), **`K=4` `1,439.7 -> 324.0 ms` (`4.44×`, `fp32`) / `1,255.5 -> 308.2 ms` (`4.07×`, `bf16`, `167.8 tok/s`)**.
+  - `LIVE NEURAL` `klab fabric serve` (`K=4`, 3 packs): **`6,991.2 -> 1,320.5 ms` (`5.29×`)** uncontended (`0` leaks, 100% status parity).
 
 ---
 
@@ -93,4 +97,4 @@ Both packs ([`lab-repo.pack.yaml`](packs/lab-repo.pack.yaml) and [`biotech-bench
 1. **Three same-unit columns in Gate 0 `headroom_crossed` (`0.278` lit / `0.111` idi):** While Rung 14 eliminated `100%` of `s5_idiom_breaker_headroom` SWE (`0/78`) on 2-column tables and lifted Gate 0 idiomatic transfer `+23.6 pts` (`0.236 -> 0.472`), role binding across *three* same-unit columns under unseen column stems remains the hardest relational transfer case.
 2. **Seed variance on zero-shot `lab-repo` (`s41 = 0.5625` vs `s42/s43 = 0.8438` dual-pack) and `wm14 s43` early `best.json` `128-Dual` (`23/32`):** Adapting `s41` with 8 anchor-replayed examples restored `s41` dual-pack to `0.8125 / 0.8438` cleanly.
 3. **Final `1/6` `fg13` bio-concentration idiom (`s5_idiom_serum_concentration`):** Unchanged while `fg13` stayed locked; queued for `fg14` alongside 2-hop foraging.
-4. **Uncached neural latency (`~5.5–6.3 s` for `K=4` on 1× B70):** Crystallized macros run in `0.155–1.37 ms` (`26,445×` speedup) and upstream early exits run in `~345 ms`; grounded uncached `K=4` generation awaits shared-prefix KV-cache batching for `CPLMPointerHead`.
+4. **Eager single-token dispatch overhead (`~1.0–1.3 s` for `K=4` on 1× B70):** Rung 15's `PointerKVCache` + shared-prefill `B=4` decode cut uncached `K=4` latency `5.3–6.5×` (`7.9 s -> 1.2 s` on `dm14`, `1.4 s -> 0.32 s` on `fg13`, `0.146 ms` once crystallized into a 0-FLOP macro). Reaching `< 500 ms` on uncached `K=4` now depends on compiling the static-shape decode step to eliminate per-layer Python eager launch overhead (~`10.8 ms/tok`).

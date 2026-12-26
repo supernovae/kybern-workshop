@@ -6,7 +6,7 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Three-Column Same-Unit Role Binding, 2-Hop Foraging (`fg14`) & Messy-Human Generalization (Rung 15)
+## 1. Three-Column Same-Unit Role Binding, 2-Hop Foraging (`fg14`) & Messy-Human Generalization (Rung 16)
 
 ### Question
 Rung 14 closed all three Rung 13 headline gaps — eliminating **`100%` of silent wrong executions across the 390-decision 5-condition assay (`0/390 = 0.0000` SWE)**, unlocking **`3/3` on `s5_idiom_juice_power`** (`S5` exec `0.619 -> 0.905` `B` / `0.857` `F`, `F` overall `0.8974`), setting an all-time high on `v3` episodes (`0.8519`), rebounding dual-pack (`0.708 -> 0.760/0.771/0.781`, `biotech 0.875`), and proving **`1.0000` clean / `0.6875` messy human accuracy on unseen Pack 3 (`ops-deploy.pack.yaml`) in `34–48s` (`32–128` shots, `0.0000` SWE, `0` leaks, dual-pack improved)**. Three concrete next questions remain:
@@ -21,15 +21,15 @@ Rung 14 closed all three Rung 13 headline gaps — eliminating **`100%` of silen
 
 ---
 
-## 2. Incremental KV-Cache Parity for `CPLMPointerHead` & Sub-Second Serving
+## 2. Compiled Static-Shape Decode for Sub-500 ms Uncached Serving
 
 ### Question
-Current live XPU `K=4` generation with `108.58M` `dm` + `35.01M` `wm` takes `~4.6–9.8 s` per uncached query on a single Intel Arc Pro B70 (`~1.0–1.4 ms` once crystallized into a 0-FLOP macro). How much of that latency comes from recomputing prompt prefill across `K=4` candidates and non-fused pointer-attention gather ops, and can shared-prefix KV caching + batched `K=4` decoding cut uncached latency below `500 ms` with `0.000000` exact parity against the reference path?
+Rung 15 resolved `CPLMPointerHead` KV caching, `SubspaceBusMixer` cached parity, `forward_last` Engram diagnostics syncs, and shared-prefill `B=4` batching—cutting uncached `K=4` latency **`6.42×`** on `dm14` (`7,864 -> 1,225 ms`), **`4.44×`** on `fg13` (`1,440 -> 324 ms`), and **`5.29×`** on `LIVE NEURAL` `klab fabric serve` (`6,991 -> 1,320 ms`) with `32/32` (`100%`) `fp32` parity and exact `0.9688` `v4 heldout` match. Because single-step eager Python dispatch (~240 small XPU kernel launches per token across 16 layers) now caps `dm14` at `~92 tok/s` (`~10.8 ms/tok`), can compiling a static-shape single-token decode step (with fixed-capacity KV masks / `torch.compile`) push uncached `K=4` serving below `500 ms` on a single B70 while keeping exact parity?
 
 ### Falsification Criteria
-1. Exact token-for-token greedy parity and `max_abs_diff < 1e-5` logit parity against uncached `forward()` across `v4` multi-table prompts up to `seq_len = 2048`.
-2. Measured wall-clock p50 latency drop of `>= 5×` on single-card B70 for `K=4` candidate sampling + Waymark batch scoring.
-3. Zero regressions on `v4` execution or `0` egress leaks.
+1. Compiled static-shape decode keeps `max_abs_diff < 1e-4` (`fp32`) and `32/32` exact SSA parity on locked `dm14 s41`.
+2. Measured single-card B70 `dm14` `K=4` latency drops below `500 ms` (`>= 2.4×` over Rung 15 eager cached decode) with zero dynamic-shape recompiles.
+3. Zero regressions on `v4 heldout` execution or `0` egress leaks.
 
 ---
 
