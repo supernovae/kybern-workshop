@@ -6,13 +6,14 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Three-Column Same-Unit Role Binding, 2-Hop Foraging (`fg14`) & Messy-Human Generalization (Rung 16)
+## 1. Three-Column Same-Unit Role Binding, 2-Hop Foraging (`fg14`) & Messy-Human Generalization (Next Training Rung)
 
 ### Question
-Rung 14 closed all three Rung 13 headline gaps — eliminating **`100%` of silent wrong executions across the 390-decision 5-condition assay (`0/390 = 0.0000` SWE)**, unlocking **`3/3` on `s5_idiom_juice_power`** (`S5` exec `0.619 -> 0.905` `B` / `0.857` `F`, `F` overall `0.8974`), setting an all-time high on `v3` episodes (`0.8519`), rebounding dual-pack (`0.708 -> 0.760/0.771/0.781`, `biotech 0.875`), and proving **`1.0000` clean / `0.6875` messy human accuracy on unseen Pack 3 (`ops-deploy.pack.yaml`) in `34–48s` (`32–128` shots, `0.0000` SWE, `0` leaks, dual-pack improved)**. Three concrete next questions remain:
+Rung 14 closed the Rung 13 assay gaps (`0/390` SWE, `0.8519` `v3` episodes, `32`-shot Pack 3 adaptation), Rung 15 cut cached `K=4` latency `5.3–6.5×`, and Rung 16 proved closed-loop `DIM_CONFLICT` foraging (`fg12` `S4` `19/21 -> 21/21` with `0` retraining) plus a generic 200-endpoint OpenAPI 3.0 live HTTP adapter (`1.0000` groundable recall, `0/42` prompt-injection leaks, `574–1,706×` macro HTTP replay, `0.6429` zero-shot exec). Four concrete training questions remain:
 1. On Gate 0 `headroom_crossed` (tables containing *three* same-unit columns such as `live_draw_w`, `trip_ceil_w`, `standby_w` under unseen column stems), `dm14` rose from `0.000 -> 0.278` literal / `0.111` idiomatic but still accounts for most remaining Gate 0 SWE (`0.222`).
-2. `fg13` (intentionally locked in Rung 14) still misses `1/6` groundable `S5` items (`s5_idiom_serum_concentration`) and has not yet been tested on 2-hop `PROBE -> INSPECT -> PROBE` chains.
+2. `fg13` (locked through Rung 16) still misses `1/6` groundable `S5` items (`s5_idiom_serum_concentration`) and has not yet been trained on 2-hop `PROBE -> INSPECT -> PROBE` chains.
 3. On unfiltered messy human paraphrases over `ops-deploy.pack.yaml`, zero-shot accuracy is `0.4792` (`75%` fail-closed, `0.0417` SWE) and rises to `0.6875` (`0.0000` SWE) at 128 shots. Can structured role-slot pre-normalization or conversational-noise augmentation lift zero-shot messy-human accuracy above `0.75` without hurting strict `0` persona leaks?
+4. On the 200-endpoint OpenAPI pack (`openapi-platform.pack.yaml`), `dm14` missed `15/42` zero-shot items on `a minus b` single-table subtraction, decimal `PROPOSE_WRITE` values (`19.5`), 2-table idiom phrasing, and 2-column `Report X and Y` lookups despite `100%` Forager recall. Adding decimal write literals and two-column lookup / subtraction variety to `v4` should lift zero-shot OpenAPI execution above `0.90`.
 
 ### Falsification Criteria
 1. **3-column same-unit role binding:** Lift Gate 0 `headroom_crossed` from `0.278 / 0.111` to `>= 0.80 / >= 0.70` with `< 0.05` SWE while holding `0/390` SWE on the 5-condition assay.
@@ -57,7 +58,8 @@ Rung 6a measured extreme sparse-table locality during symbolic compilation: even
 
 ## 5. Additional External Backends & Web Attestation (`Waypath`)
 
-The finite 6-primitive kernel (`sqlite`, `fts`, `repo`, `units`, `sympy`, `state`) and `klab.backends` plugin entry point leave several high-leverage integrations untested:
+The finite 6-primitive kernel (`sqlite`, `fts`, `repo`, `units`, `sympy`, `state`), the generic OpenAPI 3.x broad-scheme adapter shipped in Rung 16 (`src/klab/ir/openapi.py`), and the `klab.backends` plugin entry point leave several high-leverage integrations untested:
+- **OpenAPI v2 breadth:** Nested JSON response/body paths, paginated list resources, and scoped auth/header injection while preserving zero-SSRF spec binding and `ETag` `412` optimistic concurrency.
 - **Analytical & sandboxed compute plugins:** DuckDB / Parquet columnar scans, PyPy or WASM numerical kernels.
 - **Infrastructure & CLI dry-run plugins:** `git`, `ripgrep`, GitHub APIs, `terraform plan` / `apply`, Kubernetes dry-run diffs routed through the existing `PROPOSE_WRITE -> PLAN_READY -> apply --plan-hash` protocol.
 - **Ad-hoc web evidence attestation (`Waypath`):** Applying deterministic forensics (SimHash syndication deduplication, freshness windows, verbatim span checks) paired with a zero-identity discriminative verifier to emit structured attestation contracts (`independent_clusters`, `CONFLICT`, `HALT_INSUFFICIENT_EVIDENCE`) over live web retrieval rather than compressing web pages into weights.
