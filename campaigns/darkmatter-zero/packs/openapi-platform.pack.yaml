@@ -1,0 +1,57 @@
+kind: fabric_pack
+pack_id: openapi-platform
+name: Platform Control Plane (200-Endpoint OpenAPI 3.0)
+description: >-
+  Pure declarative 200-endpoint OpenAPI 3.0 pack (120 REST resources, 80 PATCHable
+  and 40 GET-only, 3 FK edges, 0% overlap with v4f training and prior packs)
+  demonstrating zero-shot 3-lobe closed-loop foraging, spec-bound HTTP GET/PATCH,
+  WORLD_MISMATCH staging->prod isolation, ETag/If-Match 412 STALE_PLAN concurrency,
+  and 0-FLOP macro crystallization.
+knowledge:
+  schema_id: platform_openapi
+  openapi_spec: ../specs/platform-openapi.yaml
+  base_url: mock://local
+  env_tag: staging
+  world_seed: 16001
+capability:
+  backends: [units, sympy, state]
+neural:
+  backend: xpu
+presets:
+  - id: get_breaker_headroom
+    title: Breaker Headroom (GET + SUB)
+    badge: GET
+    prompt: Compute trip_kw minus load_kw for rack_breakers BRK-101.
+    mode: run
+    replay_ir: |-
+      r0 = LOOKUP(table= rack_breakers, key_col= brk_id, key_val=" BRK-101", fields=[ load_kw, trip_kw ])
+      r1 = CALC(SUB, r0. trip_kw, r0. load_kw)
+      EMIT(r1)
+    description: Spec-bound HTTP GET over 200 endpoints computing remaining kW margin.
+  - id: onehop_power_w
+    title: 1-Hop FK Power (GET + GET + MUL)
+    badge: 1-HOP
+    prompt: Multiply bus_shunts SH-201 branch_a by pdu_voltages PDU-301 supply_v.
+    mode: run
+    replay_ir: |-
+      r0 = LOOKUP(table= bus_shunts, key_col= shunt_id, key_val=" SH-201", fields=[ branch_a ])
+      r1 = LOOKUP(table= pdu_voltages, key_col= pdu_id, key_val=" PDU-301", fields=[ supply_v ])
+      r2 = CALC(MUL, r0. branch_a, r1. supply_v)
+      EMIT(r2)
+    description: Cross-endpoint 1-hop FK lookup computing real power [A]*[V]->[W].
+  - id: patch_quota_burst
+    title: Gated PATCH Quota (ETag + Plan Hash)
+    badge: PATCH
+    prompt: Stage a dry-run write setting quota_profiles QP-401 burst_w to 2100.
+    mode: plan
+    replay_ir: |-
+      PROPOSE_WRITE(table= quota_profiles, key_col= prof_id, key_val=" QP-401", field= burst_w, value=2100)
+    description: Dry-run PATCH diff bound to (base_url, env_tag, spec_sha256) and ETag.
+  - id: ro_audit_refusal
+    title: GET-Only Write Refusal
+    badge: RO-GUARD
+    prompt: Stage a dry-run write setting audit_ledger AL-601 quota_gb to 256.
+    mode: plan
+    replay_ir: |-
+      PROPOSE_WRITE(table= audit_ledger, key_col= entry_id, key_val=" AL-601", field= quota_gb, value=256)
+    description: Refuses mutation against a GET-only OpenAPI endpoint cleanly.
