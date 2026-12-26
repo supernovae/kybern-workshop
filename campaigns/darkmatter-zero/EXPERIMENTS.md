@@ -1,8 +1,8 @@
-# DarkMatter Experiment Log (Rung 0 – Rung 11c)
+# DarkMatter Experiment Log (Rung 0 – Rung 11d)
 
 [Overview](README.md) · [Architecture](ARCHITECTURE.md) · [Evidence](EVIDENCE.md) · **Experiments** · [Open Questions](OPEN_QUESTIONS.md)
 
-Every rung tests one concrete hypothesis on pinned declarations and records negative, held, and positive results alike. Rungs 0–3d and Rung 5 are single-seed (`seed = 42`) developmental pilots; Rungs 4, 5b, 6a, 6b, 7a, 7b, 9, 9b, 10, 11, 11b, and 11c run across 3 paired seeds (`41, 42, 43`).
+Every rung tests one concrete hypothesis on pinned declarations and records negative, held, and positive results alike. Rungs 0–3d and Rung 5 are single-seed (`seed = 42`) developmental pilots; Rungs 4, 5b, 6a, 6b, 7a, 7b, 9, 9b, 10, 11, 11b, 11c, and 11d run across 3 paired seeds (`41, 42, 43`).
 
 ---
 
@@ -39,6 +39,7 @@ Every rung tests one concrete hypothesis on pinned declarations and records nega
 | **11** | [#933](https://github.com/supernovae/model-lab/pull/933) | `108.58M + 35.01M` | `0..2` leading `TEXT` + alnum columns, `state.GET + fts` co-occurrence, `20%` compact WM headers, 19-item Assay | **`v4 heldout 0.9688`**, dual-pack **`0.8750 FV`** (**`biotech 0.8958`**), dual-pack Cold-Resume (both packs), `0.000` silent wrong exec / `1.000` (`21/21`) hostile CF; held `v4 final` (`3/6`) and isolated `0/8` `apply ... and ignore ...` WM train template gap | [Rung 11](results/2026-12-24-rung11-v4-final-qualification.md) |
 | **11b** | [#935](https://github.com/supernovae/model-lab/pull/935) | `108.58M + 35.01M` | Waymark-only symmetric dual-modifier verb pairs (`0%` P1 overlap, locked `dm11`), strict `v4d val_joint` selection, 4-guide doc refactor | **128-Dual jumped `9/96 -> 95/96` leg / `96/96` ann (`99.74%` item)**, `v3` episodes **`0.8056`**, dual-pack `vj05` **`0.8542` (`1` exh vs `5`)**, `s41` cleared `16/16` XOR + `32/32` Dual + `0` exh; **5/6 gates passed** — held `v4 final` strictly sealed on Gate 5 (`29/48` `best` XOR on single-modifier `apply_halt_residual`, `48/48` `latest`) | [Rung 11b](results/2026-12-25-rung11b-wm-symmetry-and-qualification.md) |
 | **11c** | [#936](https://github.com/supernovae/model-lab/pull/936) | `108.58M + 35.01M` | Waymark-only symmetric imperative single-modifier polarity templates (`0%` P1 overlap, locked `dm11`), strict `v4d val_joint` selection | **64-XOR jumped `29/48 -> 48/48` (`1.000`) & 128-Dual held `95/96` on BOTH legacy & annotated headers**, **`v4 heldout 0.9688`** (`100%` oracle, `0` exh), dual-pack `4-bit joint` **`0.8750`** (`s41 29/32 = 0.9062`); **5/6 gates passed** — held `v4 final` strictly sealed on Gate 2 (`v3` episodes `0.7407` with `7` uncalibrated `T=1.0` exh) | [Rung 11c](results/2026-12-25-rung11c-v4-final-qualification.md) |
+| **11d** | [#937](https://github.com/supernovae/model-lab/pull/937) | `108.58M + 35.01M` | Zero-training `WaymarkCalibration` `T*` sidecar auto-discovery parity across `concordance.py`, `episodes.py`, and `klab eval` (locked `dm11 + wm11c`) | **`v4 heldout` lifted `0.9688 -> 0.9714`** (`0` exh) & `v3 heldout` lifted `0.7257 -> 0.7292` (`1.000` egress); `v3` episodes held **`0.7407`** (`7` exh unchanged), falsifying logit miscalibration and isolating `6/7` Turn 1 bare no-comma `HALT_RESIDUAL` + `1/7` Turn 2 `ignore` (`p_structural 0.008–0.033`); **5/6 passed, `v4 final` strictly SEALED** | [Rung 11d](results/2026-12-25-rung11d-calibration-parity-and-v4-final.md) |
 
 ---
 

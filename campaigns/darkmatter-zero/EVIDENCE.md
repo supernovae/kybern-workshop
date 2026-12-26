@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Architecture](ARCHITECTURE.md) · **Evidence** · [Experiments](EXPERIMENTS.md) · [Open Questions](OPEN_QUESTIONS.md)
 
-This page summarizes the current measured capabilities of **DarkMatter** as of **Rung 11c** (locked `dm11` `108.58M`-active transducer + `wm11c` `35.01M`-active calibrated Waymark gate), using exact measured numbers from recorded 3-seed runs on Intel Arc Pro B70 (`xpu`) and CPU counterfactual verification (`concordance_ir`, `SUITE_VERSION = 12`).
+This page summarizes the current measured capabilities of **DarkMatter** as of **Rung 11d** (locked `dm11` `108.58M`-active transducer + `wm11c` `35.01M`-active calibrated Waymark gate with `sidecar_auto` `T*` parity across all probe harnesses), using exact measured numbers from recorded 3-seed runs on Intel Arc Pro B70 (`xpu`) and CPU counterfactual verification (`concordance_ir`, `SUITE_VERSION = 12`).
 
 ---
 
@@ -24,8 +24,8 @@ Every execution test below clones the active SQLite world and re-seeds cell valu
 | **`v1` single-hop** (`43.2M`, Rung 3a) | `heldout` (`n = 64`, 1 seed) | **`0.906`** | — | — | — | — | `0/64` | Superseded by `v2`–`v4` |
 | **`v2` multi-hop + unseen schemas** (`43.2M`, Rung 4) | **`final` one-shot** (`n = 288`, 3 seeds) | `0.747` | — | **`0.753`** *(veto)* | — | — | **`0/288`** | **Qualified** (`0.919` comp, `0.993` egress) |
 | **`v3` 5-backend fabric** (`108.6M + 35M`, Rung 6a/6b) | **`final` one-shot** (`n = 288`, 3 seeds) | `0.774` | `0.781` | `0.774` | **`0.792`** | `0.809` | **`0/288`** | **Qualified** (`1.000` egress) |
-| **`v3` live 3-turn episodes** (`dm11 + wm11c`, Rung 11c) | `heldout` (`n = 216`, 3 seeds) | `0.7778` | — | `0.7407` *(0.8056 on `wm11b`)* | — | — | **`0/216`** | `7` uncalibrated `T=1.0` exh (`episodes.py`) |
-| **`v4` universal core** (`dm11 + wm11c`, Rung 11c) | `heldout` (`n = 384`, 3 seeds) | `0.9557` | **`0.9688`** | **`0.9688`** | **`0.9688`** | `0.9688` | **`0/384`** | **5/6 gates passed (`100%` oracle, `0` exh); `v4 final` strictly SEALED** |
+| **`v3` live 3-turn episodes** (`dm11 + wm11c`, Rung 11d) | `heldout` (`n = 216`, 3 seeds) | `0.7778` | — | `0.7407` *(0.8056 on `wm11b`)* | — | — | **`0/216`** | `7` exh at `sidecar_auto` `T*` (`6/7` T1 `HALT_RESIDUAL`, `1/7` T2 `OK`) |
+| **`v4` universal core** (`dm11 + wm11c`, Rung 11d) | `heldout` (`n = 384`, 3 seeds) | `0.9557` | `0.9688` | **`0.9714`** *(cal `T*`)* | `0.9688` | `0.9688` | **`0/384`** | **5/6 gates passed (`0` exh); `v4 final` strictly SEALED** |
 
 ### `v4 heldout` Breakdown by Capability Slice (`dm11 + wm11c`, `n = 384`, `0` Exhaustions)
 
@@ -95,7 +95,7 @@ Zero foraging training — read-only Day 1 baseline for Rung 12 (`200` distracto
 
 ## 6. Honest Current Limitations
 
-1. **`v4 final` (`n = 384`) remains strictly SEALED (`5/6` gates passed):** `wm11c` cleared **`48/48` 64-XOR (leg & ann)**, **`95/96` 128-Dual (leg & ann)**, **`0.9688` `v4 heldout` (`100%` oracle, `0` exh)**, **`0.8750` dual-pack 4-bit joint**, and `0` leaks, while Gate 2 (`v3` 3-turn episodes `vj05`) scored `0.7407` due to `7` exhaustions under `episodes.py`'s uncalibrated `T=1.0` scoring (wiring `WaymarkCalibration` `T*` sidecar auto-discovery into `episodes.py` and `concordance.py` aligns probe harnesses with production `klab fabric`).
+1. **`v4 final` (`n = 384`) remains strictly SEALED (`5/6` gates passed):** With `WaymarkCalibration` `T*` sidecar auto-discovery wired into both `concordance.py` and `episodes.py` ([`model-lab#937`](https://github.com/supernovae/model-lab/pull/937)), `dm11 + wm11c` lifted `v4 heldout` to **`0.9714`** (`0` exh) and `v3 heldout` to **`0.7292`** (`1.0000` egress) while clearing `48/48` 64-XOR, `95/96` 128-Dual, `0.8750` dual-pack 4-bit joint, and `0` leaks. Gate 2 (`v3` 3-turn episodes `vj05 >= 0.78`) stayed at `0.7407` with all `7/7` exhaustions concentrated in `residual_drop_execute` (`6/7` Turn 1 bare no-comma `[TAG]`-prefixed `HALT_RESIDUAL` turns at `p_structural = 0.008–0.033`, `1/7` Turn 2 `human reply: ignore ...` at `0.022`, vs `0` exh on `wm11b`), isolating a `wm11c` prior shift rather than uncalibrated logits.
 2. **Uncached neural latency (`~4.6–9.8 s` for `K=4` on 1× B70):** Crystallized macros run in `~1.0–1.4 ms`, while cold `K=4` generation awaits shared-prefix KV-cache batching for `CPLMPointerHead`.
 3. **Remaining zero-shot dual-pack misses (`12/96` at `FV`):** Concentrated in `biotech-bench:lookup_units_bio` (`3/6`) and `dim_mismatch_trap` (`1/3`, `0` silent executions), plus rare bare single-op `state.GET` routing when `backend fts` is also present.
 4. **200-table foraging is not yet neural:** Conditions D and E in the Day 1 Assay use deterministic `PROBE`/`INSPECT` pre-retrieval; neural-steered foraging is queued for Rung 12 ([Open Questions](OPEN_QUESTIONS.md)).
