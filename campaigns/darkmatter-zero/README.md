@@ -2,15 +2,16 @@
 
 **Overview** · [Architecture](ARCHITECTURE.md) · [Evidence](EVIDENCE.md) · [Experiments](EXPERIMENTS.md) · [Open Questions](OPEN_QUESTIONS.md)
 
-This campaign holds the immutable YAML declarations, commands, and pilot records for **DarkMatter**—a persona-free natural-language symbolic transducer (`108.58M` active, dual-depth Engram, zero PKM) paired with a deterministic Rust compiler boundary (`crates/klab-ir`), pluggable `klab.backends` / `klab fabric` multi-backend `StepFabricRunner`, zero-FLOP SSA macro crystallization (`klab.ir.crystallize`), and a separate `35.01M`-active calibrated **Waymark** discriminative gate.
+This campaign holds the immutable YAML declarations, commands, and pilot records for **DarkMatter**—a persona-free 3-lobe natural-language symbolic compiler composed strictly over serialized interfaces: a `35.01M`-active upstream **Forager** (`fg12`, `PROBE -> INSPECT`), a `108.58M`-active dual-depth Engram **Transducer** (`dm10` / `dm11`, zero PKM) behind a deterministic Rust compiler boundary (`crates/klab-ir`) and pluggable `klab.backends` / `klab fabric` multi-backend `StepFabricRunner` + zero-FLOP SSA macro crystallization (`klab.ir.crystallize`), and a separate `35.01M`-active calibrated **Waymark** discriminative gate (`wm11e`).
 
-- **[Architecture](ARCHITECTURE.md):** 3-Graph separation (`pack.yaml`), flat-SSA + ByteLevel `Ġ` ABI, Rust + Waymark two-layer airlock, gated mutations, zero-FLOP crystallization, and Cold-Resume.
-- **[Evidence](EVIDENCE.md):** Current measured capabilities, Active / Sparse / Active-FLOPs accounting, `v1`–`v4` + zero-shot dual-pack + Waymark binding + Cold-Resume + Day 1 Assay receipts, and honest limitations.
-- **[Experiments](EXPERIMENTS.md):** Full Rung 0–11e iteration ladder with negative and held results kept intact.
-- **[Open Questions](OPEN_QUESTIONS.md):** Rung 12 neural Epistemic Foraging, KV-cache pointer parity, cross-family lobe interchangeability, and edge Engram extraction.
+- **[Architecture](ARCHITECTURE.md):** 3-Graph separation (`pack.yaml`), 3-lobe composition + upstream Epistemic Foraging, flat-SSA + ByteLevel `Ġ` ABI, Rust + Waymark two-layer airlock, gated mutations, zero-FLOP crystallization, and Cold-Resume.
+- **[Evidence](EVIDENCE.md):** Current measured capabilities, Active / Sparse / Active-FLOPs accounting across all 3 lobes, qualified `v1`–`v4 final` + zero-shot dual-pack + Waymark binding + Cold-Resume + 3-lobe 200-distractor foraging receipts, and honest limitations.
+- **[Experiments](EXPERIMENTS.md):** Full Rung 0–12 iteration ladder with negative and held results kept intact.
+- **[Open Questions](OPEN_QUESTIONS.md):** Rung 13 idiom-aware Lobe 2 lowering, KV-cache pointer parity, cross-family lobe interchangeability, and edge Engram extraction.
 
 **Latest Record:**
-- [2026-12-25 Rung 11e — `[TAG]` Bare-Residual & Follow-Up Drop Waymark (`wm11e`) & Conditional `v4 final` Gate](results/2026-12-25-rung11e-v4-final-qualification.md) *([`model-lab#938`](https://github.com/supernovae/model-lab/pull/938), Waymark-only retrain over locked `dm11` with `sidecar_auto T*`: cut `v3` episode exhaustions **`-85.7%` (`7 -> 1`, pass `0.7407 -> 0.7778 = 84/108`)**, lifted `v3 heldout` to **`0.7639`** (`exh 12 -> 4`) and zero-shot dual-pack `vj05` to **`0.8542`** (`exh 4 -> 2`, **`0.8750` 4-bit joint**), held **`v4 heldout 0.9688`** (`100%` oracle, `0` exh), and cleared **`48/48` 64-XOR** & **`[29, 32, 32]`/`[28, 32, 32]` 128-Dual** on leg & ann with `0` leaks; **5/6 gates passed (`0.7778` is 1 ep below `0.78` at locked `dm11`'s `K=1` ceiling), `v4 final` remains strictly sealed**)*
+- [2026-12-26 Rung 12 — One-Shot `v4 final` Qualification (`dm10 + wm11e`), Bounded Upstream Epistemic Foraging & 3-Lobe Composition (`fg12` 35M)](results/2026-12-26-rung12-epistemic-foraging-and-3lobe-composition.md) *([`model-lab#939`](https://github.com/supernovae/model-lab/pull/939), `3` paired seeds: **Gate 0 cleared 6/6 pre-registered gates (`dm10 + wm11e`, `v4 heldout 0.9219`, `v3` episodes `0.8241` with `0` exh, dual-pack `0.8125 / 0.8333`) and qualified one-shot `v4 final` (`n = 384`) at `0.9557` (`+3.38 pts` vs heldout), `1.0000` `abstain_f1` & egress, `0` exh/leaks**; **Gates 1–3 trained `35.01M` `fg12` (`1.0000` val syntax, `0.9617` exact, `0` lex violations) and composed all 3 lobes over `200` distractors + `S5` zero-overlap idioms (`n = 390`), jumping `S5` groundable recall `0.0000 -> 0.6667` (`12/18` vs `0/18` on `D/E`), halting `20/78` upstream with `0` Lobe 2/3 FLOPs (`12/12` `PROVEN_ABSENT`, `8` `HALT_BUDGET_EXHAUSTED`, `-19.0%` neural latency), and `0/390` leaks**)*
+- [2026-12-25 Rung 11e — `[TAG]` Bare-Residual & Follow-Up Drop Waymark (`wm11e`) & Conditional `v4 final` Gate](results/2026-12-25-rung11e-v4-final-qualification.md)
 - [2026-12-25 Rung 11d — Probe Calibration Parity (`T*`), Calibrated 3-Seed Audit & Conditional `v4 final` Gate (Zero Training)](results/2026-12-25-rung11d-calibration-parity-and-v4-final.md)
 - [2026-12-25 Rung 11c — Imperative Polarity Waymark (`wm11c`), `48/48` XOR + `95/96` Dual Binding & Conditional `v4 final` Gate](results/2026-12-25-rung11c-v4-final-qualification.md)
 - [2026-12-25 Rung 11b — Symmetric Dual-Modifier Waymark (`wm11b`), 6/6 Qualification Battery & Doc Refactor](results/2026-12-25-rung11b-wm-symmetry-and-qualification.md)
@@ -42,16 +43,17 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 - [2026-12-21 Rung 1 Intel Arc Pro B70 Pilot](results/2026-12-21-rung1-xpu-pilot.md)
 - [2026-12-21 Rung 0 Intel Arc Pro B70 Seed Pilot & 5-Rung Ladder](results/2026-12-21-seed-xpu-pilot.md)
 
-## Current Status (Rung 11e — `5/6` Qualification Gates Passed, `v4 final` Strictly Sealed)
+## Current Status (Rung 12 — Universal `v4 final` Qualified + 3-Lobe Epistemic Foraging Live)
 
-- **Active Lobes:** Locked `dm11` (`108.58M` active / `167.81M` sparse / `276.39M` total) paired with `wm11e` (`35.01M` active / `20.98M` sparse / `55.99M` total, warm-started from locked `1.002B`-token lexical bases, zero pretraining) with auto-discovered `WaymarkCalibration` `T*` sidecars across both production `klab fabric` and offline probe harnesses ([`model-lab#938`](https://github.com/supernovae/model-lab/pull/938)).
+- **Three Composed Lobes (`178.60M` active / `209.76M` sparse / `388.37M` total, serialized boundaries only):**
+  - Lobe 1: `fg12` (`35.01M` active, upstream `PROBE(...)` Forager)
+  - Lobe 2: `dm10` (qualified `v4 final`) / `dm11` (`108.58M` active, dual-Engram flat-SSA Transducer)
+  - Lobe 3: `wm11e` (`35.01M` active, calibrated `sidecar_auto T*` Waymark gate)
 - **Measured Highlights (`3` paired seeds `41, 42, 43`, `0` prompt/persona leaks across all suites):**
-  - `v4 heldout` (`n = 384`, `sidecar_auto T*`): **`0.9688`** across `FV`, `vj05`, `vj20`, `4-bit joint`, and `oracle` (**`100%` oracle, `0` exhaustions**).
-  - `v3` continuity (`sidecar_auto T*`): `v3 heldout` lifted **`+3.47 pts` (`0.7292 -> 0.7639`, `exh 12 -> 4`, `1.000` egress)**; `v3` live 3-turn episodes lifted **`+3.71 pts` (`0.7407 -> 0.7778 = 84/108`, `exh 7 -> 1`, `0` on `s41`/`s42`)**.
-  - Zero-shot dual-pack (`n = 96`, `lab-repo` + `biotech-bench`, `0%` overlap): **`0.8542 vj05` (`+2.09 pts`, `exh 4 -> 2`, `0` on `biotech-bench`)** & **`0.8750` `4-bit joint` & `FV`** (`s41 29/32 = 0.9062` & `s42 28/32 = 0.8750` = `100%` oracle, `biotech-bench = 0.8958 FV / 0.8750 vj05`), `0` silent dim-trap executions.
-  - `wm11e` Uncheatable Controls (both legacy & annotated headers): **`48/48` (`1.000`) 64-case 4-Way XOR** and **`93/96` (`[29, 32, 32]`, `99.22%` item) / `92/96` (`[28, 32, 32]`) 128-case Dual-Modifier Binding**.
-  - Hardened 19-item Day 1 200-Distractor Assay (`n = 228`): **`0.000` silent wrong execs**, **`1.000` (`21/21`) hostile CF override**, **`1.000` Condition C fail-closed**, `D -> E` recall `0.8684 -> 0.8947`.
-- **Why `v4 final` stays sealed:** `wm11e` cut episode exhaustions `7 -> 1` (`0` on `s41`/`s42`), lifting Gate 2 to `0.7778` (`84/108`, 1 episode shy of `0.78`), which now matches locked `dm11`'s own `K=1` ceiling (`0.7778`). Refusing to move goalposts keeps `v4 final` strictly sealed. See [Evidence](EVIDENCE.md) and [Rung 11e Report](results/2026-12-25-rung11e-v4-final-qualification.md).
+  - **One-shot `v4 final` (`n = 384`, `dm10 + wm11e`, `6/6` gates cleared):** **`0.9427` `K=1` (`+2.60 pts` vs heldout)**, **`0.9557` (`367/384`, `+3.38 pts` vs heldout)** across `FV / vj05 / vj20 / 4-bit joint / oracle`, **`1.0000` `abstain_f1`**, **`1.0000` zero-identity egress**, **`0` exhaustions**, **`0` leaks**; `v3` 3-turn episodes = **`0.8241`** (`0` exh).
+  - **Zero-shot dual-pack (`n = 96`, `lab-repo` + `biotech-bench`, `0%` overlap):** **`0.8542 vj05` / `0.8750 4-bit joint`** (`dm11 + wm11e`) and **`0.8125 vj05` / `0.8333 4-bit joint`** (`dm10 + wm11e`), `0` silent dim-trap executions.
+  - **`wm11e` Uncheatable Controls (legacy & annotated):** **`48/48` (`1.000`) 64-XOR** and **`93/96` (`[29, 32, 32]`) / `92/96` (`[28, 32, 32]`) 128-Dual**.
+  - **3-Lobe 200-Distractor & Zero-Overlap Idiom Assay (`fg12 + dm11 + wm11e`, `n = 390`):** Groundable `S5` recall jumped **`0.0000 -> 0.6667` (`12/18` vs `0/18` on `D/E`)**, overall recall **`0.7308 > E 0.6923 > D 0.6731`**, **`20/78` upstream early exits** (`12/12` `PROVEN_ABSENT`, `8` `HALT_BUDGET_EXHAUSTED`, `0` Lobe 2/3 FLOPs, **`-19.0%` total neural latency**), **`0/390` leaks**. See [Evidence](EVIDENCE.md) and [Rung 12 Report](results/2026-12-26-rung12-epistemic-foraging-and-3lobe-composition.md).
 
 ## Architecture & Zero-Identity Contract
 
@@ -178,8 +180,10 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 | `xpu-b70-rung11b-wm35m-v4d-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 11b `wm11b` (`seq_len: 768`, `mbs: 32 × ga: 2 = 64`, `7,000` steps, `cosine 1.8e-5 -> 1.8e-6`, `warmup 500`, `grad_clip_norm 0.5`) |
 | `waymark-rung11c-35m-v4d.yaml` | Rung 11c `35.01M`-active imperative-polarity + symmetric dual-modifier `v4d` 4-bit Waymark gate (**`48/48` 64-XOR & `95/96` 128-Dual** on leg & ann, **`0.9688` `v4 heldout`** `100%` oracle, **`0.8750` dual-pack 4-bit joint**, paired with locked `dm11`) |
 | `xpu-b70-rung11c-wm35m-v4d-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 11c `wm11c` (`seq_len: 768`, `mbs: 32 × ga: 2 = 64`, `7,000` steps, `cosine 1.8e-5 -> 1.8e-6`, `warmup 500`, `grad_clip_norm 0.5`) |
-| `waymark-rung11e-35m-v4d.yaml` | Rung 11e `35.01M`-active `[TAG]` bare-residual + follow-up drop `v4d` 4-bit Waymark gate (**`48/48` 64-XOR & `[29, 32, 32]`/`[28, 32, 32]` 128-Dual**, `v3` ep exh `7 -> 1` / `0.7778`, `v3 heldout 0.7639`, dual-pack **`0.8542 vj05 / 0.8750 joint`**, **`0.9688` `v4 heldout`**, paired with locked `dm11`) |
+| `waymark-rung11e-35m-v4d.yaml` | Rung 11e `35.01M`-active `[TAG]` bare-residual + follow-up drop `v4d` 4-bit Waymark gate (**`48/48` 64-XOR & `[29, 32, 32]`/`[28, 32, 32]` 128-Dual**, `v3` ep exh `7 -> 1` / `0.7778`, `v3 heldout 0.7639`, dual-pack **`0.8542 vj05 / 0.8750 joint`**, **`0.9688` `v4 heldout`**, paired with locked `dm11`; qualified one-shot `v4 final` at **`0.9557`** paired with `dm10`) |
 | `xpu-b70-rung11e-wm35m-v4d-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 11e `wm11e` (`seq_len: 768`, `mbs: 32 × ga: 2 = 64`, `7,000` steps, `cosine 1.8e-5 -> 1.8e-6`, `warmup 500`, `grad_clip_norm 0.5`) |
+| `forager-rung12-35m.yaml` | Rung 12 `35.01M`-active (`55.99M` total) upstream Epistemic Forager Lobe (`fg12`, `d=512, 12L`, block-2 Engram, zero PKM; `1.0000` val syntax, `0.9617` exact, `0` lex violations; `S5` groundable recall `0.0000 -> 0.6667`, `20/78` upstream early exits) |
+| `xpu-b70-rung12-fg35m-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 12 `fg12` (`seq_len: 512`, `0` truncations, `mbs: 32 × ga: 2 = 64`, `2,000` steps, `cosine 6.0e-5 -> 6.0e-6`, `warmup 200`, `grad_clip_norm 0.5`) |
 
 ## Commands
 
