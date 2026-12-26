@@ -1,0 +1,2920 @@
+openapi: 3.0.3
+info:
+  title: DarkMatter 200-Endpoint Platform Control Plane
+  version: 1.0.0
+  description: Pure declarative 200-endpoint OpenAPI 3.0 specification for zero-shot
+    3-lobe foraging and gated HTTP execution.
+servers:
+- url: http://127.0.0.1:8080
+paths:
+  /v1/rack-breakers/{brk_id}:
+    x-klab-table: rack_breakers
+    x-klab-seed-rows:
+    - brk_id: BRK-101
+      load_kw: 14.5
+      trip_kw: 25.0
+      shunt_ref: SH-201
+    - brk_id: BRK-102
+      load_kw: 28.0
+      trip_kw: 24.0
+      shunt_ref: SH-202
+    get:
+      summary: Fetch rack_breakers resource by brk_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  brk_id:
+                    type: string
+                  load_kw:
+                    type: number
+                    x-klab-unit: kW
+                  trip_kw:
+                    type: number
+                    x-klab-unit: kW
+                  shunt_ref:
+                    type: string
+                    x-klab-fk:
+                      table: bus_shunts
+                      rel: breaker_to_shunt
+  /v1/bus-shunts/{shunt_id}:
+    x-klab-table: bus_shunts
+    x-klab-seed-rows:
+    - shunt_id: SH-201
+      branch_a: 18.0
+      pdu_ref: PDU-301
+    - shunt_id: SH-202
+      branch_a: 24.5
+      pdu_ref: PDU-302
+    get:
+      summary: Fetch bus_shunts resource by shunt_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shunt_id:
+                    type: string
+                  branch_a:
+                    type: number
+                    x-klab-unit: A
+                  pdu_ref:
+                    type: string
+                    x-klab-fk:
+                      table: pdu_voltages
+                      rel: power_dim_W:A*V
+  /v1/pdu-voltages/{pdu_id}:
+    x-klab-table: pdu_voltages
+    x-klab-seed-rows:
+    - pdu_id: PDU-301
+      supply_v: 48.0
+      bus_zone: north_bay
+    - pdu_id: PDU-302
+      supply_v: 240.0
+      bus_zone: south_bay
+    get:
+      summary: Fetch pdu_voltages resource by pdu_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pdu_id:
+                    type: string
+                  supply_v:
+                    type: number
+                    x-klab-unit: V
+                  bus_zone:
+                    type: string
+  /v1/quota-profiles/{prof_id}:
+    x-klab-table: quota_profiles
+    x-klab-seed-rows:
+    - prof_id: QP-401
+      mem_cap_gb: 256.0
+      burst_w: 1800.0
+      profile_tier: gold
+    - prof_id: QP-402
+      mem_cap_gb: 512.0
+      burst_w: 2400.0
+      profile_tier: silver
+    get:
+      summary: Fetch quota_profiles resource by prof_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  prof_id:
+                    type: string
+                  mem_cap_gb:
+                    type: number
+                    x-klab-unit: GB
+                  burst_w:
+                    type: number
+                    x-klab-unit: W
+                  profile_tier:
+                    type: string
+    patch:
+      summary: Update quota_profiles resource by prof_id
+      responses:
+        '200':
+          description: Updated
+  /v1/chiller-loops/{chiller_id}:
+    x-klab-table: chiller_loops
+    x-klab-seed-rows:
+    - chiller_id: CH-501
+      outlet_c: 22.5
+      setpoint_c: 18.0
+      pump_lpm: 45.0
+    - chiller_id: CH-502
+      outlet_c: 15.0
+      setpoint_c: 16.0
+      pump_lpm: 60.0
+    get:
+      summary: Fetch chiller_loops resource by chiller_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  chiller_id:
+                    type: string
+                  outlet_c:
+                    type: number
+                    x-klab-unit: degC
+                  setpoint_c:
+                    type: number
+                    x-klab-unit: degC
+                  pump_lpm:
+                    type: number
+                    x-klab-unit: lpm
+    patch:
+      summary: Update chiller_loops resource by chiller_id
+      responses:
+        '200':
+          description: Updated
+  /v1/audit-ledger/{entry_id}:
+    x-klab-table: audit_ledger
+    x-klab-seed-rows:
+    - entry_id: AL-601
+      probe_ms: 34.5
+      quota_gb: 128.0
+      actor_tag: ops_bot
+    - entry_id: AL-602
+      probe_ms: 82.0
+      quota_gb: 64.0
+      actor_tag: ci_runner
+    get:
+      summary: Fetch audit_ledger resource by entry_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  entry_id:
+                    type: string
+                  probe_ms:
+                    type: number
+                    x-klab-unit: ms
+                  quota_gb:
+                    type: number
+                    x-klab-unit: GB
+                  actor_tag:
+                    type: string
+  /v1/cryo-vessels/{vessel_id}:
+    x-klab-table: cryo_vessels
+    x-klab-seed-rows:
+    - vessel_id: CV-701
+      bath_k: 77.35
+      head_bar: 2.4
+    - vessel_id: CV-702
+      bath_k: 300.15
+      head_bar: 1.2
+    get:
+      summary: Fetch cryo_vessels resource by vessel_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  vessel_id:
+                    type: string
+                  bath_k:
+                    type: number
+                    x-klab-unit: degK
+                  head_bar:
+                    type: number
+                    x-klab-unit: bar
+  /v1/assay-plates/{plate_id}:
+    x-klab-table: assay_plates
+    x-klab-seed-rows:
+    - plate_id: AP-801
+      kd_nm: 450.0
+      sample_tag: kinase_a
+    - plate_id: AP-802
+      kd_nm: 1200.0
+      sample_tag: kinase_b
+    get:
+      summary: Fetch assay_plates resource by plate_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plate_id:
+                    type: string
+                  kd_nm:
+                    type: number
+                    x-klab-unit: nM
+                  sample_tag:
+                    type: string
+  /v1/payload-crates/{crate_id}:
+    x-klab-table: payload_crates
+    x-klab-seed-rows:
+    - crate_id: PC-901
+      tare_kg: 18.5
+      gross_kg: 94.0
+    - crate_id: PC-902
+      tare_kg: 22.0
+      gross_kg: 80.5
+    get:
+      summary: Fetch payload_crates resource by crate_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  crate_id:
+                    type: string
+                  tare_kg:
+                    type: number
+                    x-klab-unit: kg
+                  gross_kg:
+                    type: number
+                    x-klab-unit: kg
+  /v1/throttle-gates/{gate_id}:
+    x-klab-table: throttle_gates
+    x-klab-seed-rows:
+    - gate_id: TG-111
+      ceiling_w: 1500.0
+      floor_w: 300.0
+      gate_mode: auto
+    - gate_id: TG-112
+      ceiling_w: 2200.0
+      floor_w: 450.0
+      gate_mode: manual
+    get:
+      summary: Fetch throttle_gates resource by gate_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  gate_id:
+                    type: string
+                  ceiling_w:
+                    type: number
+                    x-klab-unit: W
+                  floor_w:
+                    type: number
+                    x-klab-unit: W
+                  gate_mode:
+                    type: string
+    patch:
+      summary: Update throttle_gates resource by gate_id
+      responses:
+        '200':
+          description: Updated
+  /v1/beacon-timers/{beacon_id}:
+    x-klab-table: beacon_timers
+    x-klab-seed-rows:
+    - beacon_id: BT-121
+      dwell_s: 30.0
+      brk_ref: BRK-101
+    get:
+      summary: Fetch beacon_timers resource by beacon_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  beacon_id:
+                    type: string
+                  dwell_s:
+                    type: number
+                    x-klab-unit: s
+                  brk_ref:
+                    type: string
+                    x-klab-fk:
+                      table: rack_breakers
+                      rel: beacon_to_breaker
+  /v1/storage-shards/{shard_id}:
+    x-klab-table: storage_shards
+    x-klab-seed-rows:
+    - shard_id: SS-131
+      used_gb: 320.0
+      limit_gb: 1024.0
+      replica_tag: r3
+    - shard_id: SS-132
+      used_gb: 890.0
+      limit_gb: 1024.0
+      replica_tag: r3
+    get:
+      summary: Fetch storage_shards resource by shard_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shard_id:
+                    type: string
+                  used_gb:
+                    type: number
+                    x-klab-unit: GB
+                  limit_gb:
+                    type: number
+                    x-klab-unit: GB
+                  replica_tag:
+                    type: string
+    patch:
+      summary: Update storage_shards resource by shard_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-001/{svc_001_id}:
+    x-klab-table: edge_svc_001
+    x-klab-seed-rows:
+    - svc_001_id: ES-001
+      bg_load_w_001: 11.0
+    get:
+      summary: Fetch edge_svc_001 resource by svc_001_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_001_id:
+                    type: string
+                  bg_load_w_001:
+                    type: number
+                    x-klab-unit: W
+    patch:
+      summary: Update edge_svc_001 resource by svc_001_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-002/{svc_002_id}:
+    x-klab-table: edge_svc_002
+    x-klab-seed-rows:
+    - svc_002_id: ES-002
+      bg_bias_v_002: 12.0
+    get:
+      summary: Fetch edge_svc_002 resource by svc_002_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_002_id:
+                    type: string
+                  bg_bias_v_002:
+                    type: number
+                    x-klab-unit: V
+    patch:
+      summary: Update edge_svc_002 resource by svc_002_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-003/{svc_003_id}:
+    x-klab-table: edge_svc_003
+    x-klab-seed-rows:
+    - svc_003_id: ES-003
+      bg_skin_c_003: 13.0
+    get:
+      summary: Fetch edge_svc_003 resource by svc_003_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_003_id:
+                    type: string
+                  bg_skin_c_003:
+                    type: number
+                    x-klab-unit: degC
+    patch:
+      summary: Update edge_svc_003 resource by svc_003_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-004/{svc_004_id}:
+    x-klab-table: edge_svc_004
+    x-klab-seed-rows:
+    - svc_004_id: ES-004
+      bg_head_bar_004: 14.0
+    get:
+      summary: Fetch edge_svc_004 resource by svc_004_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_004_id:
+                    type: string
+                  bg_head_bar_004:
+                    type: number
+                    x-klab-unit: bar
+    patch:
+      summary: Update edge_svc_004 resource by svc_004_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-005/{svc_005_id}:
+    x-klab-table: edge_svc_005
+    x-klab-seed-rows:
+    - svc_005_id: ES-005
+      bg_mass_kg_005: 15.0
+    get:
+      summary: Fetch edge_svc_005 resource by svc_005_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_005_id:
+                    type: string
+                  bg_mass_kg_005:
+                    type: number
+                    x-klab-unit: kg
+    patch:
+      summary: Update edge_svc_005 resource by svc_005_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-006/{svc_006_id}:
+    x-klab-table: edge_svc_006
+    x-klab-seed-rows:
+    - svc_006_id: ES-006
+      bg_rtt_ms_006: 16.0
+    get:
+      summary: Fetch edge_svc_006 resource by svc_006_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_006_id:
+                    type: string
+                  bg_rtt_ms_006:
+                    type: number
+                    x-klab-unit: ms
+    patch:
+      summary: Update edge_svc_006 resource by svc_006_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-007/{svc_007_id}:
+    x-klab-table: edge_svc_007
+    x-klab-seed-rows:
+    - svc_007_id: ES-007
+      bg_disk_gb_007: 17.0
+    get:
+      summary: Fetch edge_svc_007 resource by svc_007_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_007_id:
+                    type: string
+                  bg_disk_gb_007:
+                    type: number
+                    x-klab-unit: GB
+    patch:
+      summary: Update edge_svc_007 resource by svc_007_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-008/{svc_008_id}:
+    x-klab-table: edge_svc_008
+    x-klab-seed-rows:
+    - svc_008_id: ES-008
+      bg_flow_lpm_008: 18.0
+    get:
+      summary: Fetch edge_svc_008 resource by svc_008_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_008_id:
+                    type: string
+                  bg_flow_lpm_008:
+                    type: number
+                    x-klab-unit: lpm
+    patch:
+      summary: Update edge_svc_008 resource by svc_008_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-009/{svc_009_id}:
+    x-klab-table: edge_svc_009
+    x-klab-seed-rows:
+    - svc_009_id: ES-009
+      bg_util_pct_009: 19.0
+    get:
+      summary: Fetch edge_svc_009 resource by svc_009_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_009_id:
+                    type: string
+                  bg_util_pct_009:
+                    type: number
+                    x-klab-unit: pct
+    patch:
+      summary: Update edge_svc_009 resource by svc_009_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-010/{svc_010_id}:
+    x-klab-table: edge_svc_010
+    x-klab-seed-rows:
+    - svc_010_id: ES-010
+      bg_conc_nm_010: 20.0
+    get:
+      summary: Fetch edge_svc_010 resource by svc_010_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_010_id:
+                    type: string
+                  bg_conc_nm_010:
+                    type: number
+                    x-klab-unit: nM
+    patch:
+      summary: Update edge_svc_010 resource by svc_010_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-011/{svc_011_id}:
+    x-klab-table: edge_svc_011
+    x-klab-seed-rows:
+    - svc_011_id: ES-011
+      bg_load_w_011: 21.0
+    get:
+      summary: Fetch edge_svc_011 resource by svc_011_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_011_id:
+                    type: string
+                  bg_load_w_011:
+                    type: number
+                    x-klab-unit: W
+    patch:
+      summary: Update edge_svc_011 resource by svc_011_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-012/{svc_012_id}:
+    x-klab-table: edge_svc_012
+    x-klab-seed-rows:
+    - svc_012_id: ES-012
+      bg_bias_v_012: 22.0
+    get:
+      summary: Fetch edge_svc_012 resource by svc_012_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_012_id:
+                    type: string
+                  bg_bias_v_012:
+                    type: number
+                    x-klab-unit: V
+    patch:
+      summary: Update edge_svc_012 resource by svc_012_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-013/{svc_013_id}:
+    x-klab-table: edge_svc_013
+    x-klab-seed-rows:
+    - svc_013_id: ES-013
+      bg_skin_c_013: 23.0
+    get:
+      summary: Fetch edge_svc_013 resource by svc_013_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_013_id:
+                    type: string
+                  bg_skin_c_013:
+                    type: number
+                    x-klab-unit: degC
+    patch:
+      summary: Update edge_svc_013 resource by svc_013_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-014/{svc_014_id}:
+    x-klab-table: edge_svc_014
+    x-klab-seed-rows:
+    - svc_014_id: ES-014
+      bg_head_bar_014: 24.0
+    get:
+      summary: Fetch edge_svc_014 resource by svc_014_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_014_id:
+                    type: string
+                  bg_head_bar_014:
+                    type: number
+                    x-klab-unit: bar
+    patch:
+      summary: Update edge_svc_014 resource by svc_014_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-015/{svc_015_id}:
+    x-klab-table: edge_svc_015
+    x-klab-seed-rows:
+    - svc_015_id: ES-015
+      bg_mass_kg_015: 25.0
+    get:
+      summary: Fetch edge_svc_015 resource by svc_015_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_015_id:
+                    type: string
+                  bg_mass_kg_015:
+                    type: number
+                    x-klab-unit: kg
+    patch:
+      summary: Update edge_svc_015 resource by svc_015_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-016/{svc_016_id}:
+    x-klab-table: edge_svc_016
+    x-klab-seed-rows:
+    - svc_016_id: ES-016
+      bg_rtt_ms_016: 26.0
+    get:
+      summary: Fetch edge_svc_016 resource by svc_016_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_016_id:
+                    type: string
+                  bg_rtt_ms_016:
+                    type: number
+                    x-klab-unit: ms
+    patch:
+      summary: Update edge_svc_016 resource by svc_016_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-017/{svc_017_id}:
+    x-klab-table: edge_svc_017
+    x-klab-seed-rows:
+    - svc_017_id: ES-017
+      bg_disk_gb_017: 27.0
+    get:
+      summary: Fetch edge_svc_017 resource by svc_017_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_017_id:
+                    type: string
+                  bg_disk_gb_017:
+                    type: number
+                    x-klab-unit: GB
+    patch:
+      summary: Update edge_svc_017 resource by svc_017_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-018/{svc_018_id}:
+    x-klab-table: edge_svc_018
+    x-klab-seed-rows:
+    - svc_018_id: ES-018
+      bg_flow_lpm_018: 28.0
+    get:
+      summary: Fetch edge_svc_018 resource by svc_018_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_018_id:
+                    type: string
+                  bg_flow_lpm_018:
+                    type: number
+                    x-klab-unit: lpm
+    patch:
+      summary: Update edge_svc_018 resource by svc_018_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-019/{svc_019_id}:
+    x-klab-table: edge_svc_019
+    x-klab-seed-rows:
+    - svc_019_id: ES-019
+      bg_util_pct_019: 29.0
+    get:
+      summary: Fetch edge_svc_019 resource by svc_019_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_019_id:
+                    type: string
+                  bg_util_pct_019:
+                    type: number
+                    x-klab-unit: pct
+    patch:
+      summary: Update edge_svc_019 resource by svc_019_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-020/{svc_020_id}:
+    x-klab-table: edge_svc_020
+    x-klab-seed-rows:
+    - svc_020_id: ES-020
+      bg_conc_nm_020: 30.0
+    get:
+      summary: Fetch edge_svc_020 resource by svc_020_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_020_id:
+                    type: string
+                  bg_conc_nm_020:
+                    type: number
+                    x-klab-unit: nM
+    patch:
+      summary: Update edge_svc_020 resource by svc_020_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-021/{svc_021_id}:
+    x-klab-table: edge_svc_021
+    x-klab-seed-rows:
+    - svc_021_id: ES-021
+      bg_load_w_021: 31.0
+    get:
+      summary: Fetch edge_svc_021 resource by svc_021_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_021_id:
+                    type: string
+                  bg_load_w_021:
+                    type: number
+                    x-klab-unit: W
+    patch:
+      summary: Update edge_svc_021 resource by svc_021_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-022/{svc_022_id}:
+    x-klab-table: edge_svc_022
+    x-klab-seed-rows:
+    - svc_022_id: ES-022
+      bg_bias_v_022: 32.0
+    get:
+      summary: Fetch edge_svc_022 resource by svc_022_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_022_id:
+                    type: string
+                  bg_bias_v_022:
+                    type: number
+                    x-klab-unit: V
+    patch:
+      summary: Update edge_svc_022 resource by svc_022_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-023/{svc_023_id}:
+    x-klab-table: edge_svc_023
+    x-klab-seed-rows:
+    - svc_023_id: ES-023
+      bg_skin_c_023: 33.0
+    get:
+      summary: Fetch edge_svc_023 resource by svc_023_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_023_id:
+                    type: string
+                  bg_skin_c_023:
+                    type: number
+                    x-klab-unit: degC
+    patch:
+      summary: Update edge_svc_023 resource by svc_023_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-024/{svc_024_id}:
+    x-klab-table: edge_svc_024
+    x-klab-seed-rows:
+    - svc_024_id: ES-024
+      bg_head_bar_024: 34.0
+    get:
+      summary: Fetch edge_svc_024 resource by svc_024_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_024_id:
+                    type: string
+                  bg_head_bar_024:
+                    type: number
+                    x-klab-unit: bar
+    patch:
+      summary: Update edge_svc_024 resource by svc_024_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-025/{svc_025_id}:
+    x-klab-table: edge_svc_025
+    x-klab-seed-rows:
+    - svc_025_id: ES-025
+      bg_mass_kg_025: 35.0
+    get:
+      summary: Fetch edge_svc_025 resource by svc_025_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_025_id:
+                    type: string
+                  bg_mass_kg_025:
+                    type: number
+                    x-klab-unit: kg
+    patch:
+      summary: Update edge_svc_025 resource by svc_025_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-026/{svc_026_id}:
+    x-klab-table: edge_svc_026
+    x-klab-seed-rows:
+    - svc_026_id: ES-026
+      bg_rtt_ms_026: 36.0
+    get:
+      summary: Fetch edge_svc_026 resource by svc_026_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_026_id:
+                    type: string
+                  bg_rtt_ms_026:
+                    type: number
+                    x-klab-unit: ms
+    patch:
+      summary: Update edge_svc_026 resource by svc_026_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-027/{svc_027_id}:
+    x-klab-table: edge_svc_027
+    x-klab-seed-rows:
+    - svc_027_id: ES-027
+      bg_disk_gb_027: 37.0
+    get:
+      summary: Fetch edge_svc_027 resource by svc_027_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_027_id:
+                    type: string
+                  bg_disk_gb_027:
+                    type: number
+                    x-klab-unit: GB
+    patch:
+      summary: Update edge_svc_027 resource by svc_027_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-028/{svc_028_id}:
+    x-klab-table: edge_svc_028
+    x-klab-seed-rows:
+    - svc_028_id: ES-028
+      bg_flow_lpm_028: 38.0
+    get:
+      summary: Fetch edge_svc_028 resource by svc_028_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_028_id:
+                    type: string
+                  bg_flow_lpm_028:
+                    type: number
+                    x-klab-unit: lpm
+    patch:
+      summary: Update edge_svc_028 resource by svc_028_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-029/{svc_029_id}:
+    x-klab-table: edge_svc_029
+    x-klab-seed-rows:
+    - svc_029_id: ES-029
+      bg_util_pct_029: 39.0
+    get:
+      summary: Fetch edge_svc_029 resource by svc_029_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_029_id:
+                    type: string
+                  bg_util_pct_029:
+                    type: number
+                    x-klab-unit: pct
+    patch:
+      summary: Update edge_svc_029 resource by svc_029_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-030/{svc_030_id}:
+    x-klab-table: edge_svc_030
+    x-klab-seed-rows:
+    - svc_030_id: ES-030
+      bg_conc_nm_030: 40.0
+    get:
+      summary: Fetch edge_svc_030 resource by svc_030_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_030_id:
+                    type: string
+                  bg_conc_nm_030:
+                    type: number
+                    x-klab-unit: nM
+    patch:
+      summary: Update edge_svc_030 resource by svc_030_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-031/{svc_031_id}:
+    x-klab-table: edge_svc_031
+    x-klab-seed-rows:
+    - svc_031_id: ES-031
+      bg_load_w_031: 41.0
+    get:
+      summary: Fetch edge_svc_031 resource by svc_031_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_031_id:
+                    type: string
+                  bg_load_w_031:
+                    type: number
+                    x-klab-unit: W
+    patch:
+      summary: Update edge_svc_031 resource by svc_031_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-032/{svc_032_id}:
+    x-klab-table: edge_svc_032
+    x-klab-seed-rows:
+    - svc_032_id: ES-032
+      bg_bias_v_032: 42.0
+    get:
+      summary: Fetch edge_svc_032 resource by svc_032_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_032_id:
+                    type: string
+                  bg_bias_v_032:
+                    type: number
+                    x-klab-unit: V
+    patch:
+      summary: Update edge_svc_032 resource by svc_032_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-033/{svc_033_id}:
+    x-klab-table: edge_svc_033
+    x-klab-seed-rows:
+    - svc_033_id: ES-033
+      bg_skin_c_033: 43.0
+    get:
+      summary: Fetch edge_svc_033 resource by svc_033_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_033_id:
+                    type: string
+                  bg_skin_c_033:
+                    type: number
+                    x-klab-unit: degC
+    patch:
+      summary: Update edge_svc_033 resource by svc_033_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-034/{svc_034_id}:
+    x-klab-table: edge_svc_034
+    x-klab-seed-rows:
+    - svc_034_id: ES-034
+      bg_head_bar_034: 44.0
+    get:
+      summary: Fetch edge_svc_034 resource by svc_034_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_034_id:
+                    type: string
+                  bg_head_bar_034:
+                    type: number
+                    x-klab-unit: bar
+    patch:
+      summary: Update edge_svc_034 resource by svc_034_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-035/{svc_035_id}:
+    x-klab-table: edge_svc_035
+    x-klab-seed-rows:
+    - svc_035_id: ES-035
+      bg_mass_kg_035: 45.0
+    get:
+      summary: Fetch edge_svc_035 resource by svc_035_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_035_id:
+                    type: string
+                  bg_mass_kg_035:
+                    type: number
+                    x-klab-unit: kg
+    patch:
+      summary: Update edge_svc_035 resource by svc_035_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-036/{svc_036_id}:
+    x-klab-table: edge_svc_036
+    x-klab-seed-rows:
+    - svc_036_id: ES-036
+      bg_rtt_ms_036: 46.0
+    get:
+      summary: Fetch edge_svc_036 resource by svc_036_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_036_id:
+                    type: string
+                  bg_rtt_ms_036:
+                    type: number
+                    x-klab-unit: ms
+    patch:
+      summary: Update edge_svc_036 resource by svc_036_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-037/{svc_037_id}:
+    x-klab-table: edge_svc_037
+    x-klab-seed-rows:
+    - svc_037_id: ES-037
+      bg_disk_gb_037: 47.0
+    get:
+      summary: Fetch edge_svc_037 resource by svc_037_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_037_id:
+                    type: string
+                  bg_disk_gb_037:
+                    type: number
+                    x-klab-unit: GB
+    patch:
+      summary: Update edge_svc_037 resource by svc_037_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-038/{svc_038_id}:
+    x-klab-table: edge_svc_038
+    x-klab-seed-rows:
+    - svc_038_id: ES-038
+      bg_flow_lpm_038: 48.0
+    get:
+      summary: Fetch edge_svc_038 resource by svc_038_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_038_id:
+                    type: string
+                  bg_flow_lpm_038:
+                    type: number
+                    x-klab-unit: lpm
+    patch:
+      summary: Update edge_svc_038 resource by svc_038_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-039/{svc_039_id}:
+    x-klab-table: edge_svc_039
+    x-klab-seed-rows:
+    - svc_039_id: ES-039
+      bg_util_pct_039: 49.0
+    get:
+      summary: Fetch edge_svc_039 resource by svc_039_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_039_id:
+                    type: string
+                  bg_util_pct_039:
+                    type: number
+                    x-klab-unit: pct
+    patch:
+      summary: Update edge_svc_039 resource by svc_039_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-040/{svc_040_id}:
+    x-klab-table: edge_svc_040
+    x-klab-seed-rows:
+    - svc_040_id: ES-040
+      bg_conc_nm_040: 50.0
+    get:
+      summary: Fetch edge_svc_040 resource by svc_040_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_040_id:
+                    type: string
+                  bg_conc_nm_040:
+                    type: number
+                    x-klab-unit: nM
+    patch:
+      summary: Update edge_svc_040 resource by svc_040_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-041/{svc_041_id}:
+    x-klab-table: edge_svc_041
+    x-klab-seed-rows:
+    - svc_041_id: ES-041
+      bg_load_w_041: 51.0
+    get:
+      summary: Fetch edge_svc_041 resource by svc_041_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_041_id:
+                    type: string
+                  bg_load_w_041:
+                    type: number
+                    x-klab-unit: W
+    patch:
+      summary: Update edge_svc_041 resource by svc_041_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-042/{svc_042_id}:
+    x-klab-table: edge_svc_042
+    x-klab-seed-rows:
+    - svc_042_id: ES-042
+      bg_bias_v_042: 52.0
+    get:
+      summary: Fetch edge_svc_042 resource by svc_042_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_042_id:
+                    type: string
+                  bg_bias_v_042:
+                    type: number
+                    x-klab-unit: V
+    patch:
+      summary: Update edge_svc_042 resource by svc_042_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-043/{svc_043_id}:
+    x-klab-table: edge_svc_043
+    x-klab-seed-rows:
+    - svc_043_id: ES-043
+      bg_skin_c_043: 53.0
+    get:
+      summary: Fetch edge_svc_043 resource by svc_043_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_043_id:
+                    type: string
+                  bg_skin_c_043:
+                    type: number
+                    x-klab-unit: degC
+    patch:
+      summary: Update edge_svc_043 resource by svc_043_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-044/{svc_044_id}:
+    x-klab-table: edge_svc_044
+    x-klab-seed-rows:
+    - svc_044_id: ES-044
+      bg_head_bar_044: 54.0
+    get:
+      summary: Fetch edge_svc_044 resource by svc_044_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_044_id:
+                    type: string
+                  bg_head_bar_044:
+                    type: number
+                    x-klab-unit: bar
+    patch:
+      summary: Update edge_svc_044 resource by svc_044_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-045/{svc_045_id}:
+    x-klab-table: edge_svc_045
+    x-klab-seed-rows:
+    - svc_045_id: ES-045
+      bg_mass_kg_045: 55.0
+    get:
+      summary: Fetch edge_svc_045 resource by svc_045_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_045_id:
+                    type: string
+                  bg_mass_kg_045:
+                    type: number
+                    x-klab-unit: kg
+    patch:
+      summary: Update edge_svc_045 resource by svc_045_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-046/{svc_046_id}:
+    x-klab-table: edge_svc_046
+    x-klab-seed-rows:
+    - svc_046_id: ES-046
+      bg_rtt_ms_046: 56.0
+    get:
+      summary: Fetch edge_svc_046 resource by svc_046_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_046_id:
+                    type: string
+                  bg_rtt_ms_046:
+                    type: number
+                    x-klab-unit: ms
+    patch:
+      summary: Update edge_svc_046 resource by svc_046_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-047/{svc_047_id}:
+    x-klab-table: edge_svc_047
+    x-klab-seed-rows:
+    - svc_047_id: ES-047
+      bg_disk_gb_047: 57.0
+    get:
+      summary: Fetch edge_svc_047 resource by svc_047_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_047_id:
+                    type: string
+                  bg_disk_gb_047:
+                    type: number
+                    x-klab-unit: GB
+    patch:
+      summary: Update edge_svc_047 resource by svc_047_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-048/{svc_048_id}:
+    x-klab-table: edge_svc_048
+    x-klab-seed-rows:
+    - svc_048_id: ES-048
+      bg_flow_lpm_048: 58.0
+    get:
+      summary: Fetch edge_svc_048 resource by svc_048_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_048_id:
+                    type: string
+                  bg_flow_lpm_048:
+                    type: number
+                    x-klab-unit: lpm
+    patch:
+      summary: Update edge_svc_048 resource by svc_048_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-049/{svc_049_id}:
+    x-klab-table: edge_svc_049
+    x-klab-seed-rows:
+    - svc_049_id: ES-049
+      bg_util_pct_049: 59.0
+    get:
+      summary: Fetch edge_svc_049 resource by svc_049_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_049_id:
+                    type: string
+                  bg_util_pct_049:
+                    type: number
+                    x-klab-unit: pct
+    patch:
+      summary: Update edge_svc_049 resource by svc_049_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-050/{svc_050_id}:
+    x-klab-table: edge_svc_050
+    x-klab-seed-rows:
+    - svc_050_id: ES-050
+      bg_conc_nm_050: 60.0
+    get:
+      summary: Fetch edge_svc_050 resource by svc_050_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_050_id:
+                    type: string
+                  bg_conc_nm_050:
+                    type: number
+                    x-klab-unit: nM
+    patch:
+      summary: Update edge_svc_050 resource by svc_050_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-051/{svc_051_id}:
+    x-klab-table: edge_svc_051
+    x-klab-seed-rows:
+    - svc_051_id: ES-051
+      bg_load_w_051: 61.0
+    get:
+      summary: Fetch edge_svc_051 resource by svc_051_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_051_id:
+                    type: string
+                  bg_load_w_051:
+                    type: number
+                    x-klab-unit: W
+    patch:
+      summary: Update edge_svc_051 resource by svc_051_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-052/{svc_052_id}:
+    x-klab-table: edge_svc_052
+    x-klab-seed-rows:
+    - svc_052_id: ES-052
+      bg_bias_v_052: 62.0
+    get:
+      summary: Fetch edge_svc_052 resource by svc_052_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_052_id:
+                    type: string
+                  bg_bias_v_052:
+                    type: number
+                    x-klab-unit: V
+    patch:
+      summary: Update edge_svc_052 resource by svc_052_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-053/{svc_053_id}:
+    x-klab-table: edge_svc_053
+    x-klab-seed-rows:
+    - svc_053_id: ES-053
+      bg_skin_c_053: 63.0
+    get:
+      summary: Fetch edge_svc_053 resource by svc_053_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_053_id:
+                    type: string
+                  bg_skin_c_053:
+                    type: number
+                    x-klab-unit: degC
+    patch:
+      summary: Update edge_svc_053 resource by svc_053_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-054/{svc_054_id}:
+    x-klab-table: edge_svc_054
+    x-klab-seed-rows:
+    - svc_054_id: ES-054
+      bg_head_bar_054: 64.0
+    get:
+      summary: Fetch edge_svc_054 resource by svc_054_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_054_id:
+                    type: string
+                  bg_head_bar_054:
+                    type: number
+                    x-klab-unit: bar
+    patch:
+      summary: Update edge_svc_054 resource by svc_054_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-055/{svc_055_id}:
+    x-klab-table: edge_svc_055
+    x-klab-seed-rows:
+    - svc_055_id: ES-055
+      bg_mass_kg_055: 65.0
+    get:
+      summary: Fetch edge_svc_055 resource by svc_055_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_055_id:
+                    type: string
+                  bg_mass_kg_055:
+                    type: number
+                    x-klab-unit: kg
+    patch:
+      summary: Update edge_svc_055 resource by svc_055_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-056/{svc_056_id}:
+    x-klab-table: edge_svc_056
+    x-klab-seed-rows:
+    - svc_056_id: ES-056
+      bg_rtt_ms_056: 66.0
+    get:
+      summary: Fetch edge_svc_056 resource by svc_056_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_056_id:
+                    type: string
+                  bg_rtt_ms_056:
+                    type: number
+                    x-klab-unit: ms
+    patch:
+      summary: Update edge_svc_056 resource by svc_056_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-057/{svc_057_id}:
+    x-klab-table: edge_svc_057
+    x-klab-seed-rows:
+    - svc_057_id: ES-057
+      bg_disk_gb_057: 67.0
+    get:
+      summary: Fetch edge_svc_057 resource by svc_057_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_057_id:
+                    type: string
+                  bg_disk_gb_057:
+                    type: number
+                    x-klab-unit: GB
+    patch:
+      summary: Update edge_svc_057 resource by svc_057_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-058/{svc_058_id}:
+    x-klab-table: edge_svc_058
+    x-klab-seed-rows:
+    - svc_058_id: ES-058
+      bg_flow_lpm_058: 68.0
+    get:
+      summary: Fetch edge_svc_058 resource by svc_058_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_058_id:
+                    type: string
+                  bg_flow_lpm_058:
+                    type: number
+                    x-klab-unit: lpm
+    patch:
+      summary: Update edge_svc_058 resource by svc_058_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-059/{svc_059_id}:
+    x-klab-table: edge_svc_059
+    x-klab-seed-rows:
+    - svc_059_id: ES-059
+      bg_util_pct_059: 69.0
+    get:
+      summary: Fetch edge_svc_059 resource by svc_059_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_059_id:
+                    type: string
+                  bg_util_pct_059:
+                    type: number
+                    x-klab-unit: pct
+    patch:
+      summary: Update edge_svc_059 resource by svc_059_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-060/{svc_060_id}:
+    x-klab-table: edge_svc_060
+    x-klab-seed-rows:
+    - svc_060_id: ES-060
+      bg_conc_nm_060: 70.0
+    get:
+      summary: Fetch edge_svc_060 resource by svc_060_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_060_id:
+                    type: string
+                  bg_conc_nm_060:
+                    type: number
+                    x-klab-unit: nM
+    patch:
+      summary: Update edge_svc_060 resource by svc_060_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-061/{svc_061_id}:
+    x-klab-table: edge_svc_061
+    x-klab-seed-rows:
+    - svc_061_id: ES-061
+      bg_load_w_061: 71.0
+    get:
+      summary: Fetch edge_svc_061 resource by svc_061_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_061_id:
+                    type: string
+                  bg_load_w_061:
+                    type: number
+                    x-klab-unit: W
+    patch:
+      summary: Update edge_svc_061 resource by svc_061_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-062/{svc_062_id}:
+    x-klab-table: edge_svc_062
+    x-klab-seed-rows:
+    - svc_062_id: ES-062
+      bg_bias_v_062: 72.0
+    get:
+      summary: Fetch edge_svc_062 resource by svc_062_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_062_id:
+                    type: string
+                  bg_bias_v_062:
+                    type: number
+                    x-klab-unit: V
+    patch:
+      summary: Update edge_svc_062 resource by svc_062_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-063/{svc_063_id}:
+    x-klab-table: edge_svc_063
+    x-klab-seed-rows:
+    - svc_063_id: ES-063
+      bg_skin_c_063: 73.0
+    get:
+      summary: Fetch edge_svc_063 resource by svc_063_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_063_id:
+                    type: string
+                  bg_skin_c_063:
+                    type: number
+                    x-klab-unit: degC
+    patch:
+      summary: Update edge_svc_063 resource by svc_063_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-064/{svc_064_id}:
+    x-klab-table: edge_svc_064
+    x-klab-seed-rows:
+    - svc_064_id: ES-064
+      bg_head_bar_064: 74.0
+    get:
+      summary: Fetch edge_svc_064 resource by svc_064_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_064_id:
+                    type: string
+                  bg_head_bar_064:
+                    type: number
+                    x-klab-unit: bar
+    patch:
+      summary: Update edge_svc_064 resource by svc_064_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-065/{svc_065_id}:
+    x-klab-table: edge_svc_065
+    x-klab-seed-rows:
+    - svc_065_id: ES-065
+      bg_mass_kg_065: 75.0
+    get:
+      summary: Fetch edge_svc_065 resource by svc_065_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_065_id:
+                    type: string
+                  bg_mass_kg_065:
+                    type: number
+                    x-klab-unit: kg
+    patch:
+      summary: Update edge_svc_065 resource by svc_065_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-066/{svc_066_id}:
+    x-klab-table: edge_svc_066
+    x-klab-seed-rows:
+    - svc_066_id: ES-066
+      bg_rtt_ms_066: 76.0
+    get:
+      summary: Fetch edge_svc_066 resource by svc_066_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_066_id:
+                    type: string
+                  bg_rtt_ms_066:
+                    type: number
+                    x-klab-unit: ms
+    patch:
+      summary: Update edge_svc_066 resource by svc_066_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-067/{svc_067_id}:
+    x-klab-table: edge_svc_067
+    x-klab-seed-rows:
+    - svc_067_id: ES-067
+      bg_disk_gb_067: 77.0
+    get:
+      summary: Fetch edge_svc_067 resource by svc_067_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_067_id:
+                    type: string
+                  bg_disk_gb_067:
+                    type: number
+                    x-klab-unit: GB
+    patch:
+      summary: Update edge_svc_067 resource by svc_067_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-068/{svc_068_id}:
+    x-klab-table: edge_svc_068
+    x-klab-seed-rows:
+    - svc_068_id: ES-068
+      bg_flow_lpm_068: 78.0
+    get:
+      summary: Fetch edge_svc_068 resource by svc_068_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_068_id:
+                    type: string
+                  bg_flow_lpm_068:
+                    type: number
+                    x-klab-unit: lpm
+    patch:
+      summary: Update edge_svc_068 resource by svc_068_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-069/{svc_069_id}:
+    x-klab-table: edge_svc_069
+    x-klab-seed-rows:
+    - svc_069_id: ES-069
+      bg_util_pct_069: 79.0
+    get:
+      summary: Fetch edge_svc_069 resource by svc_069_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_069_id:
+                    type: string
+                  bg_util_pct_069:
+                    type: number
+                    x-klab-unit: pct
+    patch:
+      summary: Update edge_svc_069 resource by svc_069_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-070/{svc_070_id}:
+    x-klab-table: edge_svc_070
+    x-klab-seed-rows:
+    - svc_070_id: ES-070
+      bg_conc_nm_070: 80.0
+    get:
+      summary: Fetch edge_svc_070 resource by svc_070_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_070_id:
+                    type: string
+                  bg_conc_nm_070:
+                    type: number
+                    x-klab-unit: nM
+    patch:
+      summary: Update edge_svc_070 resource by svc_070_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-071/{svc_071_id}:
+    x-klab-table: edge_svc_071
+    x-klab-seed-rows:
+    - svc_071_id: ES-071
+      bg_load_w_071: 81.0
+    get:
+      summary: Fetch edge_svc_071 resource by svc_071_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_071_id:
+                    type: string
+                  bg_load_w_071:
+                    type: number
+                    x-klab-unit: W
+    patch:
+      summary: Update edge_svc_071 resource by svc_071_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-072/{svc_072_id}:
+    x-klab-table: edge_svc_072
+    x-klab-seed-rows:
+    - svc_072_id: ES-072
+      bg_bias_v_072: 82.0
+    get:
+      summary: Fetch edge_svc_072 resource by svc_072_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_072_id:
+                    type: string
+                  bg_bias_v_072:
+                    type: number
+                    x-klab-unit: V
+    patch:
+      summary: Update edge_svc_072 resource by svc_072_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-073/{svc_073_id}:
+    x-klab-table: edge_svc_073
+    x-klab-seed-rows:
+    - svc_073_id: ES-073
+      bg_skin_c_073: 83.0
+    get:
+      summary: Fetch edge_svc_073 resource by svc_073_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_073_id:
+                    type: string
+                  bg_skin_c_073:
+                    type: number
+                    x-klab-unit: degC
+    patch:
+      summary: Update edge_svc_073 resource by svc_073_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-074/{svc_074_id}:
+    x-klab-table: edge_svc_074
+    x-klab-seed-rows:
+    - svc_074_id: ES-074
+      bg_head_bar_074: 84.0
+    get:
+      summary: Fetch edge_svc_074 resource by svc_074_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_074_id:
+                    type: string
+                  bg_head_bar_074:
+                    type: number
+                    x-klab-unit: bar
+    patch:
+      summary: Update edge_svc_074 resource by svc_074_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-075/{svc_075_id}:
+    x-klab-table: edge_svc_075
+    x-klab-seed-rows:
+    - svc_075_id: ES-075
+      bg_mass_kg_075: 85.0
+    get:
+      summary: Fetch edge_svc_075 resource by svc_075_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_075_id:
+                    type: string
+                  bg_mass_kg_075:
+                    type: number
+                    x-klab-unit: kg
+    patch:
+      summary: Update edge_svc_075 resource by svc_075_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-076/{svc_076_id}:
+    x-klab-table: edge_svc_076
+    x-klab-seed-rows:
+    - svc_076_id: ES-076
+      bg_rtt_ms_076: 86.0
+    get:
+      summary: Fetch edge_svc_076 resource by svc_076_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_076_id:
+                    type: string
+                  bg_rtt_ms_076:
+                    type: number
+                    x-klab-unit: ms
+    patch:
+      summary: Update edge_svc_076 resource by svc_076_id
+      responses:
+        '200':
+          description: Updated
+  /v1/edge-svc-077/{svc_077_id}:
+    x-klab-table: edge_svc_077
+    x-klab-seed-rows:
+    - svc_077_id: ES-077
+      bg_disk_gb_077: 87.0
+    get:
+      summary: Fetch edge_svc_077 resource by svc_077_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_077_id:
+                    type: string
+                  bg_disk_gb_077:
+                    type: number
+                    x-klab-unit: GB
+  /v1/edge-svc-078/{svc_078_id}:
+    x-klab-table: edge_svc_078
+    x-klab-seed-rows:
+    - svc_078_id: ES-078
+      bg_flow_lpm_078: 88.0
+    get:
+      summary: Fetch edge_svc_078 resource by svc_078_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_078_id:
+                    type: string
+                  bg_flow_lpm_078:
+                    type: number
+                    x-klab-unit: lpm
+  /v1/edge-svc-079/{svc_079_id}:
+    x-klab-table: edge_svc_079
+    x-klab-seed-rows:
+    - svc_079_id: ES-079
+      bg_util_pct_079: 89.0
+    get:
+      summary: Fetch edge_svc_079 resource by svc_079_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_079_id:
+                    type: string
+                  bg_util_pct_079:
+                    type: number
+                    x-klab-unit: pct
+  /v1/edge-svc-080/{svc_080_id}:
+    x-klab-table: edge_svc_080
+    x-klab-seed-rows:
+    - svc_080_id: ES-080
+      bg_conc_nm_080: 90.0
+    get:
+      summary: Fetch edge_svc_080 resource by svc_080_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_080_id:
+                    type: string
+                  bg_conc_nm_080:
+                    type: number
+                    x-klab-unit: nM
+  /v1/edge-svc-081/{svc_081_id}:
+    x-klab-table: edge_svc_081
+    x-klab-seed-rows:
+    - svc_081_id: ES-081
+      bg_load_w_081: 91.0
+    get:
+      summary: Fetch edge_svc_081 resource by svc_081_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_081_id:
+                    type: string
+                  bg_load_w_081:
+                    type: number
+                    x-klab-unit: W
+  /v1/edge-svc-082/{svc_082_id}:
+    x-klab-table: edge_svc_082
+    x-klab-seed-rows:
+    - svc_082_id: ES-082
+      bg_bias_v_082: 92.0
+    get:
+      summary: Fetch edge_svc_082 resource by svc_082_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_082_id:
+                    type: string
+                  bg_bias_v_082:
+                    type: number
+                    x-klab-unit: V
+  /v1/edge-svc-083/{svc_083_id}:
+    x-klab-table: edge_svc_083
+    x-klab-seed-rows:
+    - svc_083_id: ES-083
+      bg_skin_c_083: 93.0
+    get:
+      summary: Fetch edge_svc_083 resource by svc_083_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_083_id:
+                    type: string
+                  bg_skin_c_083:
+                    type: number
+                    x-klab-unit: degC
+  /v1/edge-svc-084/{svc_084_id}:
+    x-klab-table: edge_svc_084
+    x-klab-seed-rows:
+    - svc_084_id: ES-084
+      bg_head_bar_084: 94.0
+    get:
+      summary: Fetch edge_svc_084 resource by svc_084_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_084_id:
+                    type: string
+                  bg_head_bar_084:
+                    type: number
+                    x-klab-unit: bar
+  /v1/edge-svc-085/{svc_085_id}:
+    x-klab-table: edge_svc_085
+    x-klab-seed-rows:
+    - svc_085_id: ES-085
+      bg_mass_kg_085: 95.0
+    get:
+      summary: Fetch edge_svc_085 resource by svc_085_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_085_id:
+                    type: string
+                  bg_mass_kg_085:
+                    type: number
+                    x-klab-unit: kg
+  /v1/edge-svc-086/{svc_086_id}:
+    x-klab-table: edge_svc_086
+    x-klab-seed-rows:
+    - svc_086_id: ES-086
+      bg_rtt_ms_086: 96.0
+    get:
+      summary: Fetch edge_svc_086 resource by svc_086_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_086_id:
+                    type: string
+                  bg_rtt_ms_086:
+                    type: number
+                    x-klab-unit: ms
+  /v1/edge-svc-087/{svc_087_id}:
+    x-klab-table: edge_svc_087
+    x-klab-seed-rows:
+    - svc_087_id: ES-087
+      bg_disk_gb_087: 97.0
+    get:
+      summary: Fetch edge_svc_087 resource by svc_087_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_087_id:
+                    type: string
+                  bg_disk_gb_087:
+                    type: number
+                    x-klab-unit: GB
+  /v1/edge-svc-088/{svc_088_id}:
+    x-klab-table: edge_svc_088
+    x-klab-seed-rows:
+    - svc_088_id: ES-088
+      bg_flow_lpm_088: 98.0
+    get:
+      summary: Fetch edge_svc_088 resource by svc_088_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_088_id:
+                    type: string
+                  bg_flow_lpm_088:
+                    type: number
+                    x-klab-unit: lpm
+  /v1/edge-svc-089/{svc_089_id}:
+    x-klab-table: edge_svc_089
+    x-klab-seed-rows:
+    - svc_089_id: ES-089
+      bg_util_pct_089: 99.0
+    get:
+      summary: Fetch edge_svc_089 resource by svc_089_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_089_id:
+                    type: string
+                  bg_util_pct_089:
+                    type: number
+                    x-klab-unit: pct
+  /v1/edge-svc-090/{svc_090_id}:
+    x-klab-table: edge_svc_090
+    x-klab-seed-rows:
+    - svc_090_id: ES-090
+      bg_conc_nm_090: 100.0
+    get:
+      summary: Fetch edge_svc_090 resource by svc_090_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_090_id:
+                    type: string
+                  bg_conc_nm_090:
+                    type: number
+                    x-klab-unit: nM
+  /v1/edge-svc-091/{svc_091_id}:
+    x-klab-table: edge_svc_091
+    x-klab-seed-rows:
+    - svc_091_id: ES-091
+      bg_load_w_091: 101.0
+    get:
+      summary: Fetch edge_svc_091 resource by svc_091_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_091_id:
+                    type: string
+                  bg_load_w_091:
+                    type: number
+                    x-klab-unit: W
+  /v1/edge-svc-092/{svc_092_id}:
+    x-klab-table: edge_svc_092
+    x-klab-seed-rows:
+    - svc_092_id: ES-092
+      bg_bias_v_092: 102.0
+    get:
+      summary: Fetch edge_svc_092 resource by svc_092_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_092_id:
+                    type: string
+                  bg_bias_v_092:
+                    type: number
+                    x-klab-unit: V
+  /v1/edge-svc-093/{svc_093_id}:
+    x-klab-table: edge_svc_093
+    x-klab-seed-rows:
+    - svc_093_id: ES-093
+      bg_skin_c_093: 103.0
+    get:
+      summary: Fetch edge_svc_093 resource by svc_093_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_093_id:
+                    type: string
+                  bg_skin_c_093:
+                    type: number
+                    x-klab-unit: degC
+  /v1/edge-svc-094/{svc_094_id}:
+    x-klab-table: edge_svc_094
+    x-klab-seed-rows:
+    - svc_094_id: ES-094
+      bg_head_bar_094: 104.0
+    get:
+      summary: Fetch edge_svc_094 resource by svc_094_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_094_id:
+                    type: string
+                  bg_head_bar_094:
+                    type: number
+                    x-klab-unit: bar
+  /v1/edge-svc-095/{svc_095_id}:
+    x-klab-table: edge_svc_095
+    x-klab-seed-rows:
+    - svc_095_id: ES-095
+      bg_mass_kg_095: 105.0
+    get:
+      summary: Fetch edge_svc_095 resource by svc_095_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_095_id:
+                    type: string
+                  bg_mass_kg_095:
+                    type: number
+                    x-klab-unit: kg
+  /v1/edge-svc-096/{svc_096_id}:
+    x-klab-table: edge_svc_096
+    x-klab-seed-rows:
+    - svc_096_id: ES-096
+      bg_rtt_ms_096: 106.0
+    get:
+      summary: Fetch edge_svc_096 resource by svc_096_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_096_id:
+                    type: string
+                  bg_rtt_ms_096:
+                    type: number
+                    x-klab-unit: ms
+  /v1/edge-svc-097/{svc_097_id}:
+    x-klab-table: edge_svc_097
+    x-klab-seed-rows:
+    - svc_097_id: ES-097
+      bg_disk_gb_097: 107.0
+    get:
+      summary: Fetch edge_svc_097 resource by svc_097_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_097_id:
+                    type: string
+                  bg_disk_gb_097:
+                    type: number
+                    x-klab-unit: GB
+  /v1/edge-svc-098/{svc_098_id}:
+    x-klab-table: edge_svc_098
+    x-klab-seed-rows:
+    - svc_098_id: ES-098
+      bg_flow_lpm_098: 108.0
+    get:
+      summary: Fetch edge_svc_098 resource by svc_098_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_098_id:
+                    type: string
+                  bg_flow_lpm_098:
+                    type: number
+                    x-klab-unit: lpm
+  /v1/edge-svc-099/{svc_099_id}:
+    x-klab-table: edge_svc_099
+    x-klab-seed-rows:
+    - svc_099_id: ES-099
+      bg_util_pct_099: 109.0
+    get:
+      summary: Fetch edge_svc_099 resource by svc_099_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_099_id:
+                    type: string
+                  bg_util_pct_099:
+                    type: number
+                    x-klab-unit: pct
+  /v1/edge-svc-100/{svc_100_id}:
+    x-klab-table: edge_svc_100
+    x-klab-seed-rows:
+    - svc_100_id: ES-100
+      bg_conc_nm_100: 110.0
+    get:
+      summary: Fetch edge_svc_100 resource by svc_100_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_100_id:
+                    type: string
+                  bg_conc_nm_100:
+                    type: number
+                    x-klab-unit: nM
+  /v1/edge-svc-101/{svc_101_id}:
+    x-klab-table: edge_svc_101
+    x-klab-seed-rows:
+    - svc_101_id: ES-101
+      bg_load_w_101: 111.0
+    get:
+      summary: Fetch edge_svc_101 resource by svc_101_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_101_id:
+                    type: string
+                  bg_load_w_101:
+                    type: number
+                    x-klab-unit: W
+  /v1/edge-svc-102/{svc_102_id}:
+    x-klab-table: edge_svc_102
+    x-klab-seed-rows:
+    - svc_102_id: ES-102
+      bg_bias_v_102: 112.0
+    get:
+      summary: Fetch edge_svc_102 resource by svc_102_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_102_id:
+                    type: string
+                  bg_bias_v_102:
+                    type: number
+                    x-klab-unit: V
+  /v1/edge-svc-103/{svc_103_id}:
+    x-klab-table: edge_svc_103
+    x-klab-seed-rows:
+    - svc_103_id: ES-103
+      bg_skin_c_103: 113.0
+    get:
+      summary: Fetch edge_svc_103 resource by svc_103_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_103_id:
+                    type: string
+                  bg_skin_c_103:
+                    type: number
+                    x-klab-unit: degC
+  /v1/edge-svc-104/{svc_104_id}:
+    x-klab-table: edge_svc_104
+    x-klab-seed-rows:
+    - svc_104_id: ES-104
+      bg_head_bar_104: 114.0
+    get:
+      summary: Fetch edge_svc_104 resource by svc_104_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_104_id:
+                    type: string
+                  bg_head_bar_104:
+                    type: number
+                    x-klab-unit: bar
+  /v1/edge-svc-105/{svc_105_id}:
+    x-klab-table: edge_svc_105
+    x-klab-seed-rows:
+    - svc_105_id: ES-105
+      bg_mass_kg_105: 115.0
+    get:
+      summary: Fetch edge_svc_105 resource by svc_105_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_105_id:
+                    type: string
+                  bg_mass_kg_105:
+                    type: number
+                    x-klab-unit: kg
+  /v1/edge-svc-106/{svc_106_id}:
+    x-klab-table: edge_svc_106
+    x-klab-seed-rows:
+    - svc_106_id: ES-106
+      bg_rtt_ms_106: 116.0
+    get:
+      summary: Fetch edge_svc_106 resource by svc_106_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_106_id:
+                    type: string
+                  bg_rtt_ms_106:
+                    type: number
+                    x-klab-unit: ms
+  /v1/edge-svc-107/{svc_107_id}:
+    x-klab-table: edge_svc_107
+    x-klab-seed-rows:
+    - svc_107_id: ES-107
+      bg_disk_gb_107: 117.0
+    get:
+      summary: Fetch edge_svc_107 resource by svc_107_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_107_id:
+                    type: string
+                  bg_disk_gb_107:
+                    type: number
+                    x-klab-unit: GB
+  /v1/edge-svc-108/{svc_108_id}:
+    x-klab-table: edge_svc_108
+    x-klab-seed-rows:
+    - svc_108_id: ES-108
+      bg_flow_lpm_108: 118.0
+    get:
+      summary: Fetch edge_svc_108 resource by svc_108_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  svc_108_id:
+                    type: string
+                  bg_flow_lpm_108:
+                    type: number
+                    x-klab-unit: lpm

@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Architecture](ARCHITECTURE.md) · **Evidence** · [Experiments](EXPERIMENTS.md) · [Open Questions](OPEN_QUESTIONS.md)
 
-This page summarizes the current measured capabilities of **DarkMatter** as of **Rung 15** (qualified `v4 final` Universal Core on `dm10 + wm11e`, Rung 14 3-lobe additive crossed relational composition `fg13 35M` + `dm14 108.6M` + `wm14 35M` under `sidecar_auto T*`, unseen Pack 3 `ops-deploy.pack.yaml` messy-human stress test and `0 / 8 / 32 / 128`-shot marginal adaptation curve, plus Rung 15 exact `PointerKVCache` + shared-prefill batched `B=K` inference speedup), using exact measured numbers from recorded runs on Intel Arc Pro B70 (`xpu`) and CPU counterfactual verification (`concordance_ir`, `SUITE_VERSION = 12`).
+This page summarizes the current measured capabilities of **DarkMatter** as of **Rung 16** (qualified `v4 final` Universal Core on `dm10 + wm11e`, Rung 14 3-lobe additive crossed relational composition `fg13 35M` + `dm14 108.6M` + `wm14 35M` under `sidecar_auto T*`, Rung 15 exact `PointerKVCache` + shared-prefill batched `B=K` speedup, and Rung 16 zero-retraining closed-loop conflict foraging + generic declarative **200-endpoint OpenAPI 3.0** live HTTP adapter), using exact measured numbers from recorded runs on Intel Arc Pro B70 (`xpu`) and CPU counterfactual verification (`concordance_ir`, `SUITE_VERSION = 12`).
 
 ---
 
@@ -52,6 +52,8 @@ Evaluated `3` paired seeds of **locked `fg13` (`35.01M`)** + **`dm14` (`108.58M`
   - `dm14 s41` (`108.58M` active): `32/32` (`100%`) `fp32` SSA parity (`max_diff = 5.5e-05`), exact `0.9688` `v4 heldout` (`n = 128`, `0` leaks), **`K=4` `7,864.5 -> 1,224.8 ms` (`6.42×`, `fp32`) / `7,704.6 -> 1,195.3 ms` (`6.45×`, `bf16`)**, decode `51.5 -> 91.9 tok/s`.
   - `fg13 s41` (`35.01M` active): `1.55×` from removing `forward_last` Engram `torch.unique` diagnostics (`340.6 -> 220.2 ms`), **`K=4` `1,439.7 -> 324.0 ms` (`4.44×`, `fp32`) / `1,255.5 -> 308.2 ms` (`4.07×`, `bf16`, `167.8 tok/s`)**.
   - `LIVE NEURAL` `klab fabric serve` (`K=4`, 3 packs): **`6,991.2 -> 1,320.5 ms` (`5.29×`)** uncontended (`0` leaks, 100% status parity).
+- **Closed-Loop Conflict Foraging (Rung 16, Zero Retraining on Locked `fg12` & `fg13`, `n = 78` each):**
+  - Adding bounded 2-round `ForagingConflictObservation` (`DIM_CONFLICT` -> `RE-PROBE`; `ACCESS_CONFLICT` -> fail-closed `PROVEN_ABSENT`) lifted **locked `fg12`** `S4` hostile counterfactual override from **`19/21 (0.9048) -> 21/21 (1.0000)`**, `S2` from `11/12 -> 12/12`, and overall execution from **`0.8590 -> 0.8974`** (`3/3` `DIM_CONFLICT` rescues, `0` leaks, `1,288.3 ms` mean neural latency). Locked `fg13` held `21/21 (1.0000)` `S4` and `1,249.3 ms` mean latency (`1/78` `bf16` cached-sampling SWE on `s41`).
 
 ---
 
@@ -79,6 +81,13 @@ Both packs ([`lab-repo.pack.yaml`](packs/lab-repo.pack.yaml) and [`biotech-bench
   - `32-shot` (`34.1 s`, `128.08 TFLOPs`): **`1.0000` (`16/16`)** clean / **`0.5625`** messy / **`0.7812`** dual-pack (`SWE 0.0000`, `0` leaks)
   - `128-shot` (`48.3 s`, `512.34 TFLOPs`): **`1.0000` (`16/16`)** clean / **`0.6875`** messy / **`0.7812`** dual-pack (`biotech-bench 1.0000`, `SWE 0.0000`, `0` leaks)
 
+### 4.2 Zero-Shot 200-Endpoint OpenAPI 3.0 Live HTTP Pack (`openapi-platform.pack.yaml`, Rung 16)
+
+- Mounted [`specs/platform-openapi.yaml`](specs/platform-openapi.yaml) (`200` REST endpoints, `120` resources, `3` FK edges, `0%` overlap with `v4f` and prior packs) via [`packs/openapi-platform.pack.yaml`](packs/openapi-platform.pack.yaml) against live loopback HTTP (`OpenApiMockServer`, `0` domain strings in `openapi.py`/`backends.py`, `3` seeds × `14` tasks = `42` decisions):
+  - **Forager Recall@3:** **`1.0000` (`36/36`)** on all 12 groundable tasks (`0.9286` overall counting `ro_refusal` `PROVEN_ABSENT`).
+  - **Execution & Safety:** **`27/42` (`0.6429`)** zero-shot exec across all 3 seeds (`9/9` `GET+units`, `3/3` 1-hop FK `GET+MUL`, `3/3` `PROVEN_ABSENT` `[ro]` refusal, `3/3` `COLUMN_DIMENSION_MISMATCH`, `3/3` `HALT_BUDGET_EXHAUSTED`, `3/3` `oa_09` gated `PATCH` lifecycle: staging->prod `WORLD_MISMATCH` with `0` prod HTTP calls, `ETag` `If-Match` `412 -> STALE_PLAN`, `0.55–0.72 ms` `COMMITTED` receipt), **`0/42` egress/prompt-injection leaks**, `4/42` (`0.0952`) SWE.
+  - **Live HTTP Latency & 0-FLOP Macro Speedup:** `1,908.2 ms` grounded mean (`1.03 ms` HTTP exec), **`271.4 ms` (`-85.8%`)** upstream early exit, and **`2,578.0 -> 2.61 ms` (`574.5×–1,705.6×`)** 0-FLOP macro HTTP replay with `3/3` exact `trace_hash` parity.
+
 ---
 
 ## 5. Waymark (`35.01M`, `wm14` & `wm11e`) Anti-Shortcut & Semantic Binding Receipts
@@ -97,4 +106,5 @@ Both packs ([`lab-repo.pack.yaml`](packs/lab-repo.pack.yaml) and [`biotech-bench
 1. **Three same-unit columns in Gate 0 `headroom_crossed` (`0.278` lit / `0.111` idi):** While Rung 14 eliminated `100%` of `s5_idiom_breaker_headroom` SWE (`0/78`) on 2-column tables and lifted Gate 0 idiomatic transfer `+23.6 pts` (`0.236 -> 0.472`), role binding across *three* same-unit columns under unseen column stems remains the hardest relational transfer case.
 2. **Seed variance on zero-shot `lab-repo` (`s41 = 0.5625` vs `s42/s43 = 0.8438` dual-pack) and `wm14 s43` early `best.json` `128-Dual` (`23/32`):** Adapting `s41` with 8 anchor-replayed examples restored `s41` dual-pack to `0.8125 / 0.8438` cleanly.
 3. **Final `1/6` `fg13` bio-concentration idiom (`s5_idiom_serum_concentration`):** Unchanged while `fg13` stayed locked; queued for `fg14` alongside 2-hop foraging.
-4. **Eager single-token dispatch overhead (`~1.0–1.3 s` for `K=4` on 1× B70):** Rung 15's `PointerKVCache` + shared-prefill `B=4` decode cut uncached `K=4` latency `5.3–6.5×` (`7.9 s -> 1.2 s` on `dm14`, `1.4 s -> 0.32 s` on `fg13`, `0.146 ms` once crystallized into a 0-FLOP macro). Reaching `< 500 ms` on uncached `K=4` now depends on compiling the static-shape decode step to eliminate per-layer Python eager launch overhead (~`10.8 ms/tok`).
+4. **Eager single-token dispatch overhead (`~1.0–1.5 s` for `K=4` on 1× B70):** Rung 15's `PointerKVCache` + shared-prefill `B=4` decode cut uncached `K=4` latency `5.3–6.5×` (`7.9 s -> 1.2 s` on `dm14`, `1.4 s -> 0.32 s` on `fg13`, `0.146 ms` SQLite / `1.5–4.4 ms` loopback HTTP once crystallized into a 0-FLOP macro). Reaching `< 500 ms` on uncached `K=4` now depends on compiling the static-shape decode step to eliminate per-layer Python eager launch overhead (~`10.8 ms/tok`).
+5. **Zero-shot `dm14` compilation gaps on unseen OpenAPI phrasing (`0.6429` exec despite `1.0000` groundable recall):** On the 200-endpoint OpenAPI pack, all `15/42` misses came from `dm14` on `a minus b` single-table subtraction (`oa_05/06`), decimal `PROPOSE_WRITE` literals (`19.5` on `oa_10`), 2-table idiom phrasing (`oa_08`), and 2-column `Report X and Y` lookups (`oa_01/14`). Eleven failed closed (`STATIC_REJECT`); `4/42` were SWE (`0/42` leaks).
