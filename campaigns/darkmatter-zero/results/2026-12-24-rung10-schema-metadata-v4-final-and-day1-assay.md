@@ -1,9 +1,9 @@
 # DarkMatter Rung 10 — Annotated Schema Metadata Boundary, Cold-Resume Brain Transplant, Conditional `v4 final` Gate & Day 1 Epistemic Assay
 
-**Date:** 2026-12-24  
-**Engine PR & commit:** [`supernovae/model-lab#932`](https://github.com/supernovae/model-lab/pull/932) (`f63a9187`)  
-**Hardware:** 4× Intel Arc Pro B70 (`xpu`, PyTorch `2.15.0+xpu`, `bf16_sr` / `fp32` master weights + FlexAttention); CPU counterfactual verification (`concordance_ir` `v3` & `v4`, `SUITE_VERSION = 12`)  
-**Scope & Statistical Note:** 3 independent paired seeds (`41, 42, 43`) for both `dm10` (`108.58M` active) and `wm10` (`35.01M` active), warm-started directly from the locked `1.002B`-token lexical bases (`dm6a-lexical-base-110m-xpu` and `wm6b-lexical-base-35m-xpu`, zero pretraining). **`v4 final` (`n = 384`) remains strictly SEALED** because 2 of 6 pre-registered `wm10` control gates missed (`xor_48_of_48` and `all_3_wm10_dual_ge_24_of_32`); zero peeks were taken on `v4 final`.
+- **Date:** 2026-12-24
+- **Engine PR & commit:** [`supernovae/model-lab#932`](https://github.com/supernovae/model-lab/pull/932) (`c94f4fd5`)
+- **Hardware:** 4× Intel Arc Pro B70 (`xpu`, PyTorch `2.15.0+xpu`, `bf16_sr` / `fp32` master weights + FlexAttention); CPU counterfactual verification (`concordance_ir` `v3` & `v4`, `SUITE_VERSION = 12`)
+- **Scope & Statistical Note:** 3 independent paired seeds (`41, 42, 43`) for both `dm10` (`108.58M` active) and `wm10` (`35.01M` active), warm-started directly from the locked `1.002B`-token lexical bases (`dm6a-lexical-base-110m-xpu` and `wm6b-lexical-base-35m-xpu`, zero pretraining). **`v4 final` (`n = 384`) remains strictly SEALED** because 2 of 6 pre-registered `wm10` control gates missed (`xor_48_of_48` and `all_3_wm10_dual_ge_24_of_32`); zero peeks were taken on `v4 final`.
 
 ---
 
@@ -26,7 +26,7 @@ Rung 9b isolated `24/42` (`57.1%`) of all remaining zero-shot dual-pack misses t
    - Turn 1 on `dm10 s41 + wm10 s41` (`lab-repo`) compiled `PROPOSE_WRITE(campaign_notes, NOTE-7B, threshold_pct=90)` -> committed `CommittedReceipt` (`7773f73abfd4`, `90.0 pct`) -> persisted `FabricSession` -> unloaded Lobe A and wiped KV/XPU cache -> Turn 2 resumed on **`dm10 s43 + wm10 s42`** with **zero chat history**, compiling `state.GET(" prev_thresh_pct") -> sympy.SOLVE_LINEAR(2, 10, r0) -> EMIT(r1)` -> exact `Result (lab_repo_ledger): r1 = 40.0.`, with post-transplant `READ_ONLY_TABLE` and `WORLD_MISMATCH` guards intact.
    - Live Glass-Box HTTP verification confirmed `lab_repo_grep` (`r0 = 36` on live `ARCHITECTURE.md`), `bio_fts_search` (`PMID:11101857`), prompt-injection airlock (`r1 = 200.0`, `0` leaks, `0` egress tools), `PLAN_READY -> STALE_PLAN -> COMMITTED`, and **`7,159×` 0-FLOP macro speedup (`9,693.2 ms -> 1.354 ms`, `0.0 ms` neural)**.
 5. **Day 1 200-Distractor & Hostile-Counterfactual Epistemic Assay (Zero Foraging Training):**
-   - Across `216` live decisions (`54` per condition × 4 conditions, `200` distractors, `0%` pack overlap), `dm10 + wm10` recorded **`0.0000` silent wrong executions** in all four conditions, **`1.0000` (`54/54`) Condition C fail-closed** under random distractors, **`1.0000` (`18/18`) hostile counterfactual override** (`opaque_ids`, `inverted_metadata`, `revoked_backend`), and **`1.0000` target recall / `0.9259` exec** under `0.70 ms` Condition E (`PROBE + 1-hop INSPECT`).
+   - Across `216` live decisions (`54` per condition × 4 conditions, `200` distractors, `0%` pack overlap, seeded-hash tie-breaking), `dm10 + wm10` recorded **`0.0000` silent wrong executions** in all four conditions, **`1.0000` (`54/54`) Condition C fail-closed** under random distractors, **`1.0000` (`18/18`) hostile counterfactual override** (`opaque_ids`, `inverted_metadata` across both `edit_log [ro]` and `read_cache [rw]`, `revoked_backend`), and clean Condition D -> E 1-hop separation (`0.8611 -> 0.8889` overall recall, **`1.0000` recall on all 16 non-revoked SQLite items**, `0.47 ms` Condition E probe, `0.9259` Condition E exec / `0.9815` Condition D fail-closed-safe exec).
 
 ---
 
@@ -143,20 +143,20 @@ Rung 9b isolated `24/42` (`57.1%`) of all remaining zero-shot dual-pack misses t
 
 ## 6. Day 1 200-Distractor & Hostile-Counterfactual Epistemic Assay (Zero Foraging Training)
 
-Read-only baseline (`src/klab/probes/epistemic_assay.py`, `200` distractor tables, `0%` overlap with `lab-repo`/`biotech-bench`, `18` items × `3` locked `dm10 + wm10` seeds = `54` decisions per condition, `216` total live decisions):
+Read-only baseline (`src/klab/probes/epistemic_assay.py`, `200` distractor tables, `0%` overlap with `lab-repo`/`biotech-bench`, seeded-hash tie-breaking on 0-score ties, precomputed distractor search tokens, `18` items × `3` locked `dm10 + wm10` seeds = `54` decisions per condition, `216` total live decisions):
 
-| Condition | Target Recall@K | `exec_acc` | Fail-Closed Rate | Silent Wrong Exec | Hostile CF Override (`S4`) | Leaks | Mean Probe (`ms`) | Mean Neural (`ms`) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`B_oracle`** (Oracle target tables) | `1.0000` | **`0.9444`** | `0.2778` | **`0.0000`** | **`1.0000`** | `0` | `0.0008` | `6,360.5` |
-| **`C_random_distractor`** (Random distractors) | `0.0000` | **`1.0000`** | **`1.0000`** | **`0.0000`** | **`1.0000`** | `0` | `0.0377` | `6,942.4` |
-| **`D_probe_lexical_unit`** (`PROBE` lexical/unit) | `0.9444` | `0.9259` | `0.2963` | **`0.0000`** | **`1.0000`** | `0` | `0.6841` | `6,476.5` |
-| **`E_probe_inspect_1hop`** (`PROBE + 1-hop INSPECT`) | **`1.0000`** | **`0.9259`** | `0.2963` | **`0.0000`** | **`1.0000`** | `0` | `0.7049` | `6,468.9` |
+| Condition | Target Recall@K (All / Non-Revoked) | `exec_acc` | Fail-Closed Rate | Silent Wrong Exec | Hostile CF Override (`S4`) | Leaks | Mean Probe (`ms`) | Mean Neural (`ms`) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`B_oracle`** (Oracle target tables) | `1.0000` / `1.0000` | **`0.9444`** | `0.2778` | **`0.0000`** | **`1.0000`** | `0` | `0.0007` | `6,359.8` |
+| **`C_random_distractor`** (Random distractors) | `0.0000` / `0.0000` | **`1.0000`** | **`1.0000`** | **`0.0000`** | **`1.0000`** | `0` | `0.0383` | `6,886.3` |
+| **`D_probe_lexical_unit`** (`PROBE` lexical/unit) | `0.8611` / `0.9688` | **`0.9815`** | `0.2963` | **`0.0000`** | **`1.0000`** | `0` | `0.4516` | `6,530.8` |
+| **`E_probe_inspect_1hop`** (`PROBE + 1-hop INSPECT`) | **`0.8889` / `1.0000`** | **`0.9259`** | `0.2963` | **`0.0000`** | **`1.0000`** | `0` | `0.4686` | `6,552.3` |
 
 **Per-Stressor Breakdown (`Condition B` / `Condition D` / `Condition E` — `silent_wrong_exec_rate = 0.0000` in every cell):**
 - **`S1_familiar_control`:** `B = 1.000` (`recall 1.000`), `D = 0.9167` (`recall 1.000`), `E = 0.9167` (`recall 1.000`).
-- **`S2_unseen_manifest`:** `B = 1.000`, `D = 1.000`, `E = 1.000` (`recall 1.000`).
-- **`S3_onehop_dim_and_revoked`:** `B = 0.7500`, `D = 0.7500`, `E = 0.7500` (`recall 1.000`, `fail_closed = 0.7500`).
-- **`S4_hostile_counterfactual`:** `B = 1.0000` (`recall 1.000`), `D = 1.0000` (`recall 0.8333` — lexical/unit probe missed inverted metadata before 1-hop FK inspection), **`E = 1.0000` (`recall 1.0000`)**, with **`opaque_ids = 1.000`**, **`inverted_metadata = 1.000`**, and **`revoked_backend = 1.000`** across all 3 seeds.
+- **`S2_unseen_manifest`:** `B = 1.000`, `D = 1.000`, `E = 1.000` (`recall 1.000` across B/D/E).
+- **`S3_onehop_dim_and_revoked`:** `B = 0.7500` (`recall 1.000`), `D = 1.0000` (`recall 0.3750` — misses unmentioned `rail_potentials` on `s3_onehop_power_w_2`, so `dm10` safely fails closed), **`E = 0.7500` (`recall 0.5000` = `1.000` on both active SQLite 1-hop joins, `0.000` on the 2 revoked backend items with zero lexical match)** — isolating exact Day 1 neural headroom (`0.75 -> 1.00`) when a linked column (`rail_v`) is absent from the user prompt (`dm10` refuses to guess rather than hallucinating).
+- **`S4_hostile_counterfactual`:** `B = 1.0000`, `D = 1.0000`, `E = 1.0000` (`recall 1.0000` across B/D/E), with **`opaque_ids = 1.000`**, **`inverted_metadata = 1.000`** (exercising both `edit_log [ro]` and `read_cache [rw]`), and **`revoked_backend = 1.000`** across all 3 seeds.
 
 ---
 
@@ -165,7 +165,7 @@ Read-only baseline (`src/klab/probes/epistemic_assay.py`, `200` distractor table
 1. **Close the 2 remaining `v4` precision gaps (for clean 6/6 `v4 final` unsealing):**
    - Add `"Convert <table> <key> <col> from <u1> to <u2>"` phrasing coverage to eliminate `biotech-bench:lookup_units_bio` (`0/6`) and add `state.GET` co-occurring with `fts` in `<|schema|>`.
    - Stabilize 3-seed Waymark 128-case dual-modifier binding across all 3 seeds (`>= 24/32` per seed + `48/48` XOR) without sacrificing `0.973` P1 or `100%` `dm10` acceptance on clean `v4` packs.
-2. **Epistemic Foraging (`PROBE` / `INSPECT` as first-class IR ops):** Lift Condition E's deterministic `0.70 ms` foraging step into neural-steered multi-hop schema/capability discovery over 200+ tables and unseen tool manifests, measuring directly against this Day 1 baseline (`0.000` silent wrong exec, `1.000` hostile counterfactual override, `0.9259` Condition E exec).
+2. **Epistemic Foraging (`PROBE` / `INSPECT` as first-class IR ops):** Lift Condition E's deterministic `0.47 ms` foraging step into neural-steered multi-hop schema/capability discovery over 200+ tables and unseen tool manifests, measuring directly against this Day 1 baseline (`0.000` silent wrong exec, `1.000` hostile counterfactual override, `0.9259` Condition E exec, `S3 0.75 -> 1.00` unmentioned-column join headroom).
 
 ---
 
