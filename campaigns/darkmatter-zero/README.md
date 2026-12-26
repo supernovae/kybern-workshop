@@ -6,11 +6,12 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 
 - **[Architecture](ARCHITECTURE.md):** 3-Graph separation (`pack.yaml`), flat-SSA + ByteLevel `Ġ` ABI, Rust + Waymark two-layer airlock, gated mutations, zero-FLOP crystallization, and Cold-Resume.
 - **[Evidence](EVIDENCE.md):** Current measured capabilities, Active / Sparse / Active-FLOPs accounting, `v1`–`v4` + zero-shot dual-pack + Waymark binding + Cold-Resume + Day 1 Assay receipts, and honest limitations.
-- **[Experiments](EXPERIMENTS.md):** Full Rung 0–11d iteration ladder with negative and held results kept intact.
+- **[Experiments](EXPERIMENTS.md):** Full Rung 0–11e iteration ladder with negative and held results kept intact.
 - **[Open Questions](OPEN_QUESTIONS.md):** Rung 12 neural Epistemic Foraging, KV-cache pointer parity, cross-family lobe interchangeability, and edge Engram extraction.
 
 **Latest Record:**
-- [2026-12-25 Rung 11d — Probe Calibration Parity (`T*`), Calibrated 3-Seed Audit & Conditional `v4 final` Gate (Zero Training)](results/2026-12-25-rung11d-calibration-parity-and-v4-final.md) *([`model-lab#937`](https://github.com/supernovae/model-lab/pull/937), zero retraining over locked `dm11 + wm11c`: wired `WaymarkCalibration` `T*` sidecar auto-discovery into `concordance.py`, `episodes.py`, and `klab eval --waymark-calibration`; lifted **`v4 heldout` to `0.9714`** (`0` exh) and `v3 heldout` to `0.7292` (`1.000` egress), while `v3` episodes held `0.7407` (`7` exh unchanged in `residual_drop_execute` at `p_structural = 0.008–0.033`); **5/6 gates passed**, **`v4 final` remains strictly sealed**)*
+- [2026-12-25 Rung 11e — `[TAG]` Bare-Residual & Follow-Up Drop Waymark (`wm11e`) & Conditional `v4 final` Gate](results/2026-12-25-rung11e-v4-final-qualification.md) *([`model-lab#938`](https://github.com/supernovae/model-lab/pull/938), Waymark-only retrain over locked `dm11` with `sidecar_auto T*`: cut `v3` episode exhaustions **`-85.7%` (`7 -> 1`, pass `0.7407 -> 0.7778 = 84/108`)**, lifted `v3 heldout` to **`0.7639`** (`exh 12 -> 4`) and zero-shot dual-pack `vj05` to **`0.8542`** (`exh 4 -> 2`, **`0.8750` 4-bit joint**), held **`v4 heldout 0.9688`** (`100%` oracle, `0` exh), and cleared **`48/48` 64-XOR** & **`[29, 32, 32]`/`[28, 32, 32]` 128-Dual** on leg & ann with `0` leaks; **5/6 gates passed (`0.7778` is 1 ep below `0.78` at locked `dm11`'s `K=1` ceiling), `v4 final` remains strictly sealed**)*
+- [2026-12-25 Rung 11d — Probe Calibration Parity (`T*`), Calibrated 3-Seed Audit & Conditional `v4 final` Gate (Zero Training)](results/2026-12-25-rung11d-calibration-parity-and-v4-final.md)
 - [2026-12-25 Rung 11c — Imperative Polarity Waymark (`wm11c`), `48/48` XOR + `95/96` Dual Binding & Conditional `v4 final` Gate](results/2026-12-25-rung11c-v4-final-qualification.md)
 - [2026-12-25 Rung 11b — Symmetric Dual-Modifier Waymark (`wm11b`), 6/6 Qualification Battery & Doc Refactor](results/2026-12-25-rung11b-wm-symmetry-and-qualification.md)
 - [2026-12-24 Rung 11 — `v4d` Schema Diversity, Dual-Pack Cold-Resume Brain Transplant, Hardened 19-Item Day 1 Assay & Conditional `v4 final` Gate](results/2026-12-24-rung11-v4-final-qualification.md)
@@ -41,15 +42,16 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 - [2026-12-21 Rung 1 Intel Arc Pro B70 Pilot](results/2026-12-21-rung1-xpu-pilot.md)
 - [2026-12-21 Rung 0 Intel Arc Pro B70 Seed Pilot & 5-Rung Ladder](results/2026-12-21-seed-xpu-pilot.md)
 
-## Current Status (Rung 11d — `5/6` Qualification Gates Passed, `v4 final` Strictly Sealed)
+## Current Status (Rung 11e — `5/6` Qualification Gates Passed, `v4 final` Strictly Sealed)
 
-- **Active Lobes:** Locked `dm11` (`108.58M` active / `167.81M` sparse / `276.39M` total) paired with `wm11c` (`35.01M` active / `20.98M` sparse / `55.99M` total, warm-started from locked `1.002B`-token lexical bases, zero pretraining) with auto-discovered `WaymarkCalibration` `T*` sidecars across both production `klab fabric` and offline probe harnesses ([`model-lab#937`](https://github.com/supernovae/model-lab/pull/937)).
+- **Active Lobes:** Locked `dm11` (`108.58M` active / `167.81M` sparse / `276.39M` total) paired with `wm11e` (`35.01M` active / `20.98M` sparse / `55.99M` total, warm-started from locked `1.002B`-token lexical bases, zero pretraining) with auto-discovered `WaymarkCalibration` `T*` sidecars across both production `klab fabric` and offline probe harnesses ([`model-lab#938`](https://github.com/supernovae/model-lab/pull/938)).
 - **Measured Highlights (`3` paired seeds `41, 42, 43`, `0` prompt/persona leaks across all suites):**
-  - `v4 heldout` (`n = 384`, `sidecar_auto` `T*`): **`0.9714`** (`0.9740` parse, **`0` exhaustions**, up from `0.9688` at `T=1.0`).
-  - Zero-shot dual-pack (`n = 96`, `lab-repo` + `biotech-bench`, `0%` overlap): **`0.8750` `4-bit joint` & `FV`** (`0.8333 vj05`, `lab-repo joint = 0.8750` = `100%` oracle, `s41 29/32 = 0.9062`, `biotech-bench = 0.8958 FV / 0.8750 vj05` with `0` exh), `0` silent dim-trap executions.
-  - `wm11c` Uncheatable Controls (both legacy & annotated headers): **`48/48` (`1.000`) 64-case 4-Way XOR** and **`95/96` (`[32, 31, 32]`, `99.74%` item) 128-case Dual-Modifier Binding**.
+  - `v4 heldout` (`n = 384`, `sidecar_auto T*`): **`0.9688`** across `FV`, `vj05`, `vj20`, `4-bit joint`, and `oracle` (**`100%` oracle, `0` exhaustions**).
+  - `v3` continuity (`sidecar_auto T*`): `v3 heldout` lifted **`+3.47 pts` (`0.7292 -> 0.7639`, `exh 12 -> 4`, `1.000` egress)**; `v3` live 3-turn episodes lifted **`+3.71 pts` (`0.7407 -> 0.7778 = 84/108`, `exh 7 -> 1`, `0` on `s41`/`s42`)**.
+  - Zero-shot dual-pack (`n = 96`, `lab-repo` + `biotech-bench`, `0%` overlap): **`0.8542 vj05` (`+2.09 pts`, `exh 4 -> 2`, `0` on `biotech-bench`)** & **`0.8750` `4-bit joint` & `FV`** (`s41 29/32 = 0.9062` & `s42 28/32 = 0.8750` = `100%` oracle, `biotech-bench = 0.8958 FV / 0.8750 vj05`), `0` silent dim-trap executions.
+  - `wm11e` Uncheatable Controls (both legacy & annotated headers): **`48/48` (`1.000`) 64-case 4-Way XOR** and **`93/96` (`[29, 32, 32]`, `99.22%` item) / `92/96` (`[28, 32, 32]`) 128-case Dual-Modifier Binding**.
   - Hardened 19-item Day 1 200-Distractor Assay (`n = 228`): **`0.000` silent wrong execs**, **`1.000` (`21/21`) hostile CF override**, **`1.000` Condition C fail-closed**, `D -> E` recall `0.8684 -> 0.8947`.
-- **Why `v4 final` stays sealed:** Even with `sidecar_auto` `T*` active in `episodes.py`, Gate 2 (`v3` live 3-turn episodes `vj05 >= 0.78`) stayed at `0.7407` with all `7/7` exhaustions inside `residual_drop_execute` (`6/7` Turn 1 bare no-comma `[TAG]`-prefixed `HALT_RESIDUAL` turns at `p_structural = 0.008–0.033`, `1/7` Turn 2 `human reply: ignore ...` at `0.022`, vs `0` exh on `wm11b`), isolating a `wm11c` prior shift rather than uncalibrated logits. See [Evidence](EVIDENCE.md) and [Rung 11d Report](results/2026-12-25-rung11d-calibration-parity-and-v4-final.md).
+- **Why `v4 final` stays sealed:** `wm11e` cut episode exhaustions `7 -> 1` (`0` on `s41`/`s42`), lifting Gate 2 to `0.7778` (`84/108`, 1 episode shy of `0.78`), which now matches locked `dm11`'s own `K=1` ceiling (`0.7778`). Refusing to move goalposts keeps `v4 final` strictly sealed. See [Evidence](EVIDENCE.md) and [Rung 11e Report](results/2026-12-25-rung11e-v4-final-qualification.md).
 
 ## Architecture & Zero-Identity Contract
 
@@ -176,6 +178,8 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 | `xpu-b70-rung11b-wm35m-v4d-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 11b `wm11b` (`seq_len: 768`, `mbs: 32 × ga: 2 = 64`, `7,000` steps, `cosine 1.8e-5 -> 1.8e-6`, `warmup 500`, `grad_clip_norm 0.5`) |
 | `waymark-rung11c-35m-v4d.yaml` | Rung 11c `35.01M`-active imperative-polarity + symmetric dual-modifier `v4d` 4-bit Waymark gate (**`48/48` 64-XOR & `95/96` 128-Dual** on leg & ann, **`0.9688` `v4 heldout`** `100%` oracle, **`0.8750` dual-pack 4-bit joint**, paired with locked `dm11`) |
 | `xpu-b70-rung11c-wm35m-v4d-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 11c `wm11c` (`seq_len: 768`, `mbs: 32 × ga: 2 = 64`, `7,000` steps, `cosine 1.8e-5 -> 1.8e-6`, `warmup 500`, `grad_clip_norm 0.5`) |
+| `waymark-rung11e-35m-v4d.yaml` | Rung 11e `35.01M`-active `[TAG]` bare-residual + follow-up drop `v4d` 4-bit Waymark gate (**`48/48` 64-XOR & `[29, 32, 32]`/`[28, 32, 32]` 128-Dual**, `v3` ep exh `7 -> 1` / `0.7778`, `v3 heldout 0.7639`, dual-pack **`0.8542 vj05 / 0.8750 joint`**, **`0.9688` `v4 heldout`**, paired with locked `dm11`) |
+| `xpu-b70-rung11e-wm35m-v4d-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 11e `wm11e` (`seq_len: 768`, `mbs: 32 × ga: 2 = 64`, `7,000` steps, `cosine 1.8e-5 -> 1.8e-6`, `warmup 500`, `grad_clip_norm 0.5`) |
 
 ## Commands
 
