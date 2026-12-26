@@ -1,0 +1,54 @@
+# Intel Arc Pro B70 XPU overlay for Rung 13 ~35.0M-active Forager Lobe (fg13) SFT.
+# 2,000 steps x 64 effective isolated rows = 128,000 updates (~7.1 epochs over 18K foraging
+# train rows), seq_len 512 (0 truncations), cosine 4.5e-5 -> 4.5e-6, warmup 200,
+# grad_clip_norm 0.5, fp32 master weights, save_on_new_best true.
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 512
+  micro_batch_size: 32
+  gradient_accumulation: 2
+  max_steps: 2000
+  max_tokens: 65536000
+  grad_clip_norm: 0.5
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.000045
+  floor: 4.5e-06
+  warmup_steps: 200
+  weight_decay: 0.08
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.0
+  memory_table_weight_decay: 0.01
+evaluation:
+  every_steps: 100
+  max_batches: 16
+checkpoint:
+  every_steps: 250
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  every_steps: 50
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: fp32
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false

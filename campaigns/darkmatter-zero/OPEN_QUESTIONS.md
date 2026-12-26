@@ -6,17 +6,18 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Idiom-Aware Lobe 2 Lowering & Multi-Hop Neural Foraging (Rung 13)
+## 1. Idiom-Aware Waymark (`wm14`), Additive `v4` Volume & Multi-Hop Foraging (Rung 14)
 
 ### Question
-Rung 12 proved that a dedicated `35.01M` upstream Forager Lobe (`fg12`) paired with `ForagingRunner` (`PROBE -> INSPECT` + 1-hop FK dimensional unification) jumps groundable zero-overlap idiom recall (`S5_idiom_zero_overlap`) over `200+` distractors from `0.0000` (`0/18`, Conditions D/E) to `0.6667` (`12/18`, Condition F) while halting `20/78` queries upstream (`0` Lobe 2/3 FLOPs, `-19.0%` total neural latency). Two concrete gaps remain:
-1. Locked Lobe 2 (`dm11`, zero idiom SFT) solved only `2/18` groundable `S5` items even under `B_oracle` (`100%` target recall) and caused the sole `1/78` (`0.0128`) silent wrong execution (`s41` `s5_idiom_breaker_headroom`).
-2. `fg12` inferred `dims=[ kDa ]` from hostile deceptive column names (`read_cache.mass_tag` bound to `[nM]`) on `2/21` `S4` items (halting safely via `HALT_BUDGET_EXHAUSTED`, `0` wrong writes) and conflated `mg/mL` / `kDa` with `nM` on `2/6` `S5` bio items.
+Rung 13 proved that hostile-neutral `fg13` (`35.01M`) + train-only idiom-grounded `dm13` (`108.58M`) paired with locked `wm11e` (`35.01M`) restores **`1.0000` (`21/21`) hostile CF override**, lifts `S5` groundable recall to **`0.8333` (`15/18` vs `0/18` on `D`/`E`)**, lifts Condition F execution to **`0.8846`** (`49/60` answerable solved, beating `B_oracle 0.8718`), and sets an all-time high on `v4 heldout` (`0.9922`, `s42 = 1.0000`) and `v3` episodes (`0.8241`, `0` exh). Three concrete gaps remain:
+1. Locked `wm11e` (zero idiom SFT) vetoed `3/3` `s5_idiom_juice_power` (`GATE_EXHAUSTED`) even after `fg13` (`rec=1.00`) and `dm13` (exact `[A]*[V]->[W]`) both solved it.
+2. `dm13` flipped `CALC(SUB)` operand order on `s5_idiom_breaker_headroom` (`2/78` SWE on `s41`/`s43`, identical in `B_oracle` and `F`), and carving `30–40%` out of explicit `v4` regimes inside the fixed 10,000-step budget reduced zero-shot dual-pack from `0.8542 -> 0.7083`.
+3. `fg13` missed `1/6` groundable `S5` items (`s5_idiom_serum_concentration` biofluid concentration wording).
 
 ### Falsification Criteria
-1. **Explicit-column `dims=[]` rule + bio-dimension separation in `fg`:** Must lift Condition F `S4` hostile CF override back to `1.0000` (`21/21`) and `S5` groundable recall to `>= 0.90` while keeping `0%` prompt/target overlap and `0` silent wrong executions.
-2. **Idiom-aware Lobe 2 lowering (disjoint from `S5`):** Must lift Condition F `S5` groundable execution from `0.429` toward `>= 0.80` with `0.0000` silent wrong executions and zero regression on `v4` (`>= 0.95`) or zero-shot dual-packs (`>= 0.85`).
-3. **Iterative 2-step `PROBE -> INSPECT -> PROBE` refinement:** Test whether a second bounded neural probe step resolves multi-hop foreign-key chains beyond 1 hop on unseen OpenAPI / broad-schema manifests.
+1. **Idiom-aware `wm14` (preserving `48/48` XOR & `128`-Dual):** Must accept `3/3` `s5_idiom_juice_power` (`S5` exec `0.619 -> >= 0.85`, `F` overall exec `>= 0.92`) with `0.0000` silent wrong executions.
+2. **Additive `v4` + idiom training budget & headroom operand-order contrast (`dm14`):** Must recover zero-shot dual-pack `>= 0.87` while holding `v4 heldout >= 0.98`, `v3` episodes `>= 0.82`, and eliminating the `2/78` `breaker_headroom` SWE (`0/78 = 0.0000`).
+3. **Biofluid phrasing in `fg14` + 2-step `PROBE -> INSPECT -> PROBE`:** Must lift groundable `S5` recall to `6/6` (`1.0000`) and test 2-hop FK chains beyond 1 hop on unseen broad-schema manifests.
 
 ---
 
