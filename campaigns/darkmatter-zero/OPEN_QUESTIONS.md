@@ -6,19 +6,18 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Three-Column Same-Unit Role Binding, 2-Hop Foraging (`fg14`) & Messy-Human Generalization (Next Training Rung)
+## 1. Controlled `4,096` vs `16,384` BPE Tokenizer Bake-Off, 3-Column Role Binding & 2-Hop Foraging (Rung 18)
 
 ### Question
-Rung 14 closed the Rung 13 assay gaps (`0/390` SWE, `0.8519` `v3` episodes, `32`-shot Pack 3 adaptation), Rung 15 cut cached `K=4` latency `5.3–6.5×`, and Rung 16 proved closed-loop `DIM_CONFLICT` foraging (`fg12` `S4` `19/21 -> 21/21` with `0` retraining) plus a generic 200-endpoint OpenAPI 3.0 live HTTP adapter (`1.0000` groundable recall, `0/42` prompt-injection leaks, `574–1,706×` macro HTTP replay, `0.6429` zero-shot exec). Four concrete training questions remain:
-1. On Gate 0 `headroom_crossed` (tables containing *three* same-unit columns such as `live_draw_w`, `trip_ceil_w`, `standby_w` under unseen column stems), `dm14` rose from `0.000 -> 0.278` literal / `0.111` idiomatic but still accounts for most remaining Gate 0 SWE (`0.222`).
-2. `fg13` (locked through Rung 16) still misses `1/6` groundable `S5` items (`s5_idiom_serum_concentration`) and has not yet been trained on 2-hop `PROBE -> INSPECT -> PROBE` chains.
-3. On unfiltered messy human paraphrases over `ops-deploy.pack.yaml`, zero-shot accuracy is `0.4792` (`75%` fail-closed, `0.0417` SWE) and rises to `0.6875` (`0.0000` SWE) at 128 shots. Can structured role-slot pre-normalization or conversational-noise augmentation lift zero-shot messy-human accuracy above `0.75` without hurting strict `0` persona leaks?
-4. On the 200-endpoint OpenAPI pack (`openapi-platform.pack.yaml`), `dm14` missed `15/42` zero-shot items on `a minus b` single-table subtraction, decimal `PROPOSE_WRITE` values (`19.5`), 2-table idiom phrasing, and 2-column `Report X and Y` lookups despite `100%` Forager recall. Adding decimal write literals and two-column lookup / subtraction variety to `v4` should lift zero-shot OpenAPI execution above `0.90`.
+Rung 17 scaled the persona-filtered K-12 lexical base `5×` (`1.0B -> 4.99B` tokens) while holding `4,096` BPE, the `108.58M`-active dual-Engram architecture, unchanged `v4f` SFT, locked `fg13`, and locked `wm14` fixed. That isolated two clear next frontiers before extending the preserved un-decayed `4.80B` WSD trunk to `10B`:
+1. **`4,096` vs `16,384` BPE vocabulary bottleneck on zero-shot messy human language:** While `4.99B` pretraining lifted zero-shot 200-endpoint OpenAPI `+14.3 pts` (`0.643 -> 0.786`), zero-shot `ops-deploy` clean `+12.5 pts` (`0.667 -> 0.792`), 3-lobe `F` `+7.7 pts` (`0.897 -> 0.974`), and 128-shot messy accuracy `+18.75 pts` (`0.688 -> 0.875`), **zero-shot** unfiltered messy paraphrases moved only `+2.1 pts` (`0.438 -> 0.458`). Does increasing ByteLevel BPE vocabulary `4×` (`4,096 -> 16,384`, preserving exact `Ġ` alignment for `CPLMPointerHead`) unlock zero-shot messy-human accuracy and reduce subword fragmentation on unseen API/domain identifiers at matched compute?
+2. **Three-column same-unit role binding (`headroom_crossed`):** Pure pretraining scale left Gate 0 `headroom_crossed` at `0.000 / 0.000` (`0.78 / 0.89` SWE), proving that distinguishing three same-unit columns (`live_draw_w`, `trip_ceil_w`, `standby_w`) under unseen column stems requires explicit 3-column same-unit SFT contrast (`v4g`), alongside `a minus b` single-table subtraction (`get_calc` `2/6` on OpenAPI) and 2-table idiom phrasing (`onehop_fk_idiom` `0/3`).
+3. **2-hop foraging (`fg14`):** Locked `fg13` still halts `1/6` groundable `S5` items on `s43` (`s5_idiom_serum_concentration`) and has not yet been trained on 2-hop `PROBE -> INSPECT -> PROBE` chains.
 
 ### Falsification Criteria
-1. **3-column same-unit role binding:** Lift Gate 0 `headroom_crossed` from `0.278 / 0.111` to `>= 0.80 / >= 0.70` with `< 0.05` SWE while holding `0/390` SWE on the 5-condition assay.
-2. **2-hop foraging (`fg14`) + biofluid concentration phrasing:** Lift groundable `S5` recall to `6/6` (`1.0000`) and clear `>= 0.85` on 2-hop FK manifests while keeping `1.0000` `S4` hostile override.
-3. **Messy-human paraphrase robustness:** Lift strictly zero-shot messy-human `ops-deploy` accuracy above `0.75` with `<= 0.02` SWE and `0` persona/prompt leaks.
+1. **Tokenizer bake-off (`4,096` vs `16,384` BPE on matched K-12 corpus/compute):** `16,384` BPE improves strictly zero-shot messy-human `ops-deploy` accuracy by `>= +10 pts` (toward `>= 0.60+`) and reduces token-per-identifier fragmentation without regressing `CPLMPointerHead` unseen-key copy or `0` persona leaks.
+2. **3-column same-unit role binding (`v4g`):** Lift Gate 0 `headroom_crossed` from `0.000 / 0.000` to `>= 0.80 / >= 0.70` with `< 0.05` SWE and lift zero-shot 200-endpoint OpenAPI execution from `0.7857` to `>= 0.90` while keeping `0` leaks.
+3. **2-hop foraging (`fg14`):** Hold `1.0000` (`21/21`) `S4` hostile override, `>= 0.97` 3-lobe `F` exec, and clear `>= 0.85` on 2-hop FK manifests.
 
 ---
 

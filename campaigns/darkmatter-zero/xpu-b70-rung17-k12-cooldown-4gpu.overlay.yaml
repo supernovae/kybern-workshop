@@ -1,0 +1,62 @@
+# 4x Intel Arc Pro B70 XPU overlay for Rung 17 branched WSD cooldowns
+# (1,500 decay steps = 196,608,000 tokens via --promote <milestone_ckpt> --wsd-decay-tokens 196608000).
+# Decays LR smoothly via 1 - sqrt(t / T_decay) from 4.5e-4 -> 4.5e-5 with zero warmup prefix.
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 1024
+  micro_batch_size: 16
+  gradient_accumulation: 8
+  max_steps: 1500
+  max_tokens: 196608000
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: wsd
+  peak: 0.00045
+  floor: 0.000045
+  warmup_steps: 0
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 5.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 250
+  max_batches: 16
+  grmc:
+    enabled: true
+    probe_interval: 500
+    seq_len: 128
+    batch_size: 4
+    seed: 1337
+checkpoint:
+  every_steps: 500
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  every_steps: 50
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  secondary_device_indices: [1, 2, 3]
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  parallel:
+    mode: zero2
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
