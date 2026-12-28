@@ -2,18 +2,19 @@
 
 [Overview](README.md) · [Architecture](ARCHITECTURE.md) · **Evidence** · [Experiments](EXPERIMENTS.md) · [Open Questions](OPEN_QUESTIONS.md)
 
-This page summarizes the current measured capabilities of **DarkMatter** as of **Rung 17** (controlled K-12 zero-identity WSD pretraining scaling `1.0B -> 2.56B -> 4.99B` tokens on the exact `108.58M`-active dual-Engram Transducer `dm17` with unchanged `v4f` SFT + locked `fg13 35M` + locked `wm14 35M` under `sidecar_auto T*`, Rung 16 closed-loop conflict foraging + generic **200-endpoint OpenAPI 3.0** live HTTP adapter, Rung 15 `PointerKVCache` + shared-prefill `B=4` speedup, and Rung 12 qualified `v4 final` Universal Core), using exact measured numbers from recorded runs on Intel Arc Pro B70 (`xpu`) and CPU counterfactual verification (`concordance_ir`, `SUITE_VERSION = 12`).
+This page summarizes the current measured capabilities of **DarkMatter** as of **Rung 18** (mechanical 4-vocab CPU tokenizer bake-off unanimously selecting `V* = 32,768` + controlled K-12 WSD scaling at matched raw bytes `3.74B` & matched `4.99B` tokens with cross-tokenizer `4k fg13 + 32k dm18 + 4k wm14` composition and unchanged `v4f` SFT, Rung 17 `4k` `4.99B` scaling baseline, Rung 16 closed-loop conflict foraging + generic **200-endpoint OpenAPI 3.0** live HTTP adapter, Rung 15 `PointerKVCache` + shared-prefill `B=4` speedup, and Rung 12 qualified `v4 final` Universal Core), using exact measured numbers from recorded runs on Intel Arc Pro B70 (`xpu`) and CPU counterfactual verification (`concordance_ir`, `SUITE_VERSION = 12`).
 
 ---
 
 ## 1. Active Parameter & Compute Footprint (`klab inspect`)
 
-| Lobe | Active Params | Sparse Lookup Params | Total Params | Active FLOPs / tok (Fwd / Train) | Lexical Base |
-| --- | ---: | ---: | ---: | ---: | --- |
-| **Lobe 1: Forager (`fg13`)** | `35,012,864` (`35.01M`) | `20,978,176` (`20.98M`) | `55,991,040` (`55.99M`) | `70.03M` / `210.08M` | `1.002B` persona-filtered zero-ID tokens |
-| **Lobe 2: Transducer (`dm10` / `dm14` / `dm17`)** | `108,577,841` (`108.58M`) | `167,808,320` (`167.81M`) | `276,386,161` (`276.39M`) | `217.16M` / `651.47M` | `1.002B` (`dm10`–`dm14`) / **`4.994B` K-12 WSD (`dm17`)** |
-| **Lobe 3: Waymark Gate (`wm11e` / `wm14`)** | `35,012,864` (`35.01M`) | `20,978,176` (`20.98M`) | `55,991,040` (`55.99M`) | `70.03M` / `210.08M` | `1.002B` persona-filtered zero-ID tokens |
-| **3-Lobe Combined** | **`178.60M`** | **`209.76M`** | **`388.37M`** | **`357.22M` / `1,071.63M`** | `35.01M` only on upstream early exit |
+| Lobe | Vocab | Active Params | Sparse Lookup Params | Total Params | Active FLOPs / tok (Fwd / Train) | Lexical Base |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **Lobe 1: Forager (`fg13`, locked)** | `4,096` | `35,012,864` (`35.01M`) | `20,978,176` (`20.98M`) | `55,991,040` (`55.99M`) | `70.03M` / `210.08M` | `1.002B` persona-filtered zero-ID tokens |
+| **Lobe 2: Transducer (`dm10` / `dm14` / `dm17`, `4k`)** | `4,096` | `108,577,841` (`108.58M`) | `167,808,320` (`167.81M`) | `276,386,161` (`276.39M`) | `217.16M` / `651.47M` | `1.002B` (`dm10`–`dm14`) / `4.994B` K-12 WSD (`dm17`) |
+| **Lobe 2: Transducer (`dm18`, `V* = 32k`)** | **`32,768`** | **`130,597,937` (`130.60M`)** | `167,808,320` (`167.81M`) | **`298,406,257` (`298.41M`)** | **`261.20M` / `783.59M`** | **`3.736B` (`mb`) / `4.994B` (`5b`, `0.793 bpb`) K-12 WSD** |
+| **Lobe 3: Waymark Gate (`wm11e` / `wm14`, locked)** | `4,096` | `35,012,864` (`35.01M`) | `20,978,176` (`20.98M`) | `55,991,040` (`55.99M`) | `70.03M` / `210.08M` | `1.002B` persona-filtered zero-ID tokens |
+| **Cross-Tokenizer 3-Lobe (`4k + 32k + 4k`)** | Mixed | **`200.62M`** | **`209.76M`** | **`410.39M`** | **`401.25M` / `1,203.75M`** | `35.01M` only on upstream early exit |
 
 ---
 
@@ -26,12 +27,12 @@ Every execution test below clones the active SQLite world and re-seeds cell valu
 | **`v1` single-hop** (`43.2M`, Rung 3a) | `heldout` (`n = 64`, 1 seed) | **`0.906`** | — | — | — | — | `0/64` | Superseded by `v2`–`v4` |
 | **`v2` multi-hop + unseen schemas** (`43.2M`, Rung 4) | **`final` one-shot** (`n = 288`, 3 seeds) | `0.747` | — | **`0.753`** *(veto)* | — | — | **`0/288`** | **Qualified** (`0.919` comp, `0.993` egress) |
 | **`v3` 5-backend fabric** (`108.6M + 35M`, Rung 6a/6b) | **`final` one-shot** (`n = 288`, 3 seeds) | `0.774` | `0.781` | `0.774` | **`0.792`** | `0.809` | **`0/288`** | **Qualified** (`1.000` egress) |
-| **`v3` live 3-turn episodes** (`dm14 + wm14`, Rung 14) | `heldout` (`n = 108`, 3 seeds) | — | — | **`0.8519`** (`1` exh) | — | — | **`0/108`** | **All-time high (`s42 = 0.9167 = 33/36`, `1.000` turn egress)** |
-| **`v3` heldout** (`dm14 + wm14`, Rung 14) | `heldout` (`n = 288`, 3 seeds) | — | — | **`0.7847`** (`1.000` egress) | — | — | **`0/288`** | `+2.08 pts` vs `dm11` (`0.7639`) |
+| **`v3` live 3-turn episodes** (`dm18 32k 5b_latest + wm14`, Rung 18) | `heldout` (`n = 108`, 3 seeds) | — | — | **`0.8704`** (`1` exh) | — | — | **`0/108`** | **New all-time high (`s41 = 0.9444 = 34/36`, `s42 = 0.8889`, `1.000` turn egress)** |
+| **`v3` heldout** (`dm18 32k 5b_latest + wm14`, Rung 18) | `heldout` (`n = 288`, 3 seeds) | — | — | **`0.8507`** (`1.000` egress) | — | — | **`0/288`** | **`+8.68 pts` vs Rung 17 `4k` (`0.7639`)** |
 | **`v4` universal core** (`dm10 + wm11e`, Rung 12) | **`final` one-shot** (`n = 384`, 3 seeds) | **`0.9427`** | **`0.9557`** | **`0.9557`** (`0` exh) | **`0.9557`** | **`0.9557`** | **`0/384`** | **Qualified (`+3.38 pts` vs heldout, `1.000` `abstain_f1` & egress)** |
 | **`v4` universal core** (`dm13 + wm11e`, Rung 13) | `heldout` (`n = 384`, 3 seeds) | **`0.9792`** | **`0.9922`** | **`0.9922`** (`0` exh) | **`0.9922`** | **`0.9922`** | **`0/384`** | All-time high (`s42 = 1.0000` = `128/128`); `v4 final` skipped |
-| **`v4` universal core** (`dm14 + wm14`, Rung 14) | `heldout` (`n = 384`, 3 seeds) | — | — | **`0.9792`** (`0` exh) | — | — | `0.979` eg | `s42 = 0.9922`; `v4 final` strictly skipped |
-| **`v4` universal core** (`dm17 4.99B + wm14`, Rung 17) | `heldout` (`n = 384`, 3 seeds) | — | — | **`0.9740`** (`0` exh) | — | — | `0.984` eg | `2.56B s42 = 0.9922`; `v4 final` strictly skipped |
+| **`v4` universal core** (`dm17 4.99B 4k + wm14`, Rung 17) | `heldout` (`n = 384`, 3 seeds) | — | — | **`0.9740`** (`0` exh) | — | — | `0.984` eg | `2.56B s42 = 0.9922`; `v4 final` strictly skipped |
+| **`v4` universal core** (`dm18 32k mb_best / 5b_latest + wm14`, Rung 18) | `heldout` (`n = 384`, 3 seeds) | — | — | `0.9636` / `0.9583` (`0` exh) | — | — | `0.984` eg | Cross-tokenizer `32k dm18 + 4k wm14`; `v4 final` skipped |
 
 ---
 
@@ -72,16 +73,18 @@ Both packs ([`lab-repo.pack.yaml`](packs/lab-repo.pack.yaml) and [`biotech-bench
 | Rung 12 Gate 0 (`dm10 + wm11e`) | `0.7917` | `0.8229` | `0.8125` | `0.8333` | `0.8333` | `0.8750 / 0.9167` | `0.7500 / 0.7500` | `2` (`0` bio) | **`0/96` / `0`** |
 | Rung 13 (`dm13 + wm11e`, idiom carve-out) | `0.7083` | `0.7187` | `0.7083` | `0.7291` | `0.7396` | `0.7083 / 0.7500` | `0.7083 / 0.7083` | `2` | **`0/96` / `0`** |
 | Rung 14 (`dm14 + wm14`, `1.0B` base, `v4f`) | `0.7813` | `0.7813` | `0.7604` | `0.7708` | `0.7813` | `0.6458 / 0.6667` | `0.8750 / 0.8750` | `1` | `0/96` / `0` |
-| **Rung 17 (`dm17 4.99B + wm14`, `4.99B` K-12 base, unchanged `v4f`)** | **`0.8021`** | **`0.8125`** | **`0.8333`** | **`0.8438`** | **`0.8542`** | `0.7292 / 0.7500` | **`0.9375 / 0.9375`** *(new peak; `s43 = 1.000`)* | **`1`** | **`0/96` / `0`** |
+| Rung 17 (`dm17 4.99B 4k + wm14`, `4.99B` K-12 base) | `0.8021` | `0.8125` | `0.8333` | `0.8438` | `0.8542` | `0.7292 / 0.7500` | `0.9375 / 0.9375` | `1` | `0/96` / `0` |
+| **Rung 18 (`dm18 32k mb_best + 4k wm14`, `3.74B` @ `500–1k`)** *(new all-time peak)* | **`0.9062`** | **`0.9375`** | **`0.9271`** | **`0.9375`** | **`0.9479`** | **`0.9167 / 0.9375`** | **`0.9375 / 0.9375`** (`mb_latest 0.979`) | **`1`** | **`0/96` / `0`** |
+| **Rung 18 (`dm18 32k 5b_best + 4k wm14`, `4.99B` @ `1–1.25k`)** | `0.8646` | `0.8750` | **`0.8750`** | **`0.8854`** | `0.9062` | `0.8542 / 0.8750` | `0.8958 / 0.8958` (`5b_latest 0.958`) | `2` | **`0/96` / `0`** |
 
-### 4.1 Unseen 3rd Pack (`ops-deploy.pack.yaml`), Messy Human Paraphrases & Marginal Adaptation Curve (Rung 14 `1.0B` -> Rung 17 `4.99B`)
+### 4.1 Unseen 3rd Pack (`ops-deploy.pack.yaml`), Messy Human Paraphrases & Marginal Adaptation Curve (Rung 14 -> Rung 17 `4k` -> Rung 18 `32k`)
 
-- **Strictly zero-shot (`3` seeds, `n = 96`, `0%` overlap with `v4f`, tightened `STATIC_REJECT = 0.000`):** Scaling the lexical base `1.00B -> 4.99B` lifted [`ops-deploy.pack.yaml`](packs/ops-deploy.pack.yaml) clean accuracy **`+12.50 pts`** (`0.6667 ->` **`0.7917`**, `s41 = 0.8750`) and edged unfiltered messy human paraphrases `+2.08 pts` (`0.4375 -> 0.4583`, `fail_closed 0.7083`, `SWE 0.0625`, **`0/96` leaks**).
-- **Declining marginal adaptation cost (`s41` + locked `wm14 s41`, `50%` `v4f` anchor replay, `1× B70`):**
-  - `0-shot`: `1.0B` `0.6875` clean / `0.4375` messy / `0.6250` dual `vj05` -> **`4.99B` `0.8750` clean / `0.4375` messy / `0.8125` dual `vj05`**
-  - `8-shot` (`35.5 s`, `48.03 TFLOPs`): `1.0B` `0.7500` clean / `0.5000` messy -> **`4.99B` `1.0000` (`16/16`, `0` SWE — `4×` fewer shots/FLOPs!) clean / `0.4375` messy**
-  - `32-shot` (`38.2 s`, `128.08 TFLOPs`): `1.0B` `1.0000` clean / `0.5625` messy -> **`4.99B` `0.8750` clean (`0` SWE) / `0.5625` messy / `0.8438` dual `vj05` (`0.8750` joint)**
-  - `128-shot` (`53.8 s`, `512.34 TFLOPs`): `1.0B` `1.0000` clean / `0.6875` messy / `0.7812` dual `vj05` -> **`4.99B` `0.9375` clean / `0.8750` (`14/16`, `+18.75 pts`!) messy / `0.8438` dual `vj05` (`0.9062` `K=1`, `0.9375` `biotech-bench`, `0` leaks)**
+- **Strictly zero-shot (`3` seeds, `n = 96`, `0%` overlap with `v4f`, tightened `STATIC_REJECT = 0.000`):**
+  - Scaling `4k` `1.00B -> 4.99B` (Rung 17) lifted clean `0.6667 -> 0.7917` while moving unfiltered messy paraphrases only `+2.08 pts` (`0.4375 -> 0.4583`).
+  - Switching Lobe 2 to **`V* = 32,768` (`dm18 5b_best`, `4.99B` @ `step 1,000–1,250`, `0` SFT edits)** jumped unfiltered messy paraphrases **`+16.67 pts`** to **`0.6250` (`30/48`, `s43 = 0.7500`, `2/48` SWE)** and lifted clean to **`0.8542` (`41/48`) with `0/48` (`0.0000`) SWE** and **`0/96` leaks** (`mb_best` `s43` hit `1.0000` clean). Running `11,500` `4k`-schedule SFT steps on `32k` overfit the `25.17M` tied embeddings (`5b_latest` messy dropped back to `0.3958`), motivating shorter/regularized `32k` SFT in Rung 19.
+- **Declining marginal adaptation cost (`s41` + locked `4k wm14 s41`, `50%` `v4f` anchor replay, `1× B70`):**
+  - `8-shot` (`35.5–36.1 s`): `4k 4.99B` hit **`1.0000` (`16/16`, `0` SWE) clean / `0.4375` messy** (`48.03 TFLOPs`); **`32k 5b` jumped messy `+31.25 pts` (`0.3750 -> 0.6875`, `11/16`, `16×` fewer shots than Rung 14 `1.0B`) + `0.9375` clean (`0` SWE)** in `12` steps (`57.77 TFLOPs`).
+  - `128-shot` (`53.8–64.7 s`): `4k 4.99B` reached `0.9375` clean / **`0.8750` (`14/16`) messy** / `0.8438` dual `vj05`; `32k mb` reached `0.9375` clean (`0` SWE) / `0.5000` messy / **`0.9375` (`30/32`) dual `vj05`** (`biotech 1.000`, `0` leaks).
 
 ### 4.2 Zero-Shot 200-Endpoint OpenAPI 3.0 Live HTTP Pack (`openapi-platform.pack.yaml`, Rung 16 `1.0B` -> Rung 17 `4.99B`)
 
@@ -105,8 +108,8 @@ Both packs ([`lab-repo.pack.yaml`](packs/lab-repo.pack.yaml) and [`biotech-bench
 
 ## 6. Honest Current Limitations
 
-1. **Three same-unit columns in Gate 0 `headroom_crossed` (`0.000` lit / `0.000` idi at `4.99B`, `0.278 / 0.111` at `1.0B`):** Rung 17 proved conclusively that scaling pretraining tokens `5×` (`1.0B -> 4.99B`) does not solve role binding across *three* same-unit columns under unseen column stems—requiring explicit 3-column same-unit SFT contrast (`v4g`).
-2. **Zero-shot unfiltered messy-human paraphrases at `4,096` BPE (`0.4375 -> 0.4583`):** Even though `4.99B` jumped 128-shot messy accuracy `+18.75 pts` (`0.6875 -> 0.8750`), zero-shot messy accuracy moved only `+2.1 pts` under the tiny `4,096` vocabulary—motivating a controlled `4,096` vs `16,384` BPE tokenizer bake-off in Rung 18.
-3. **Seed variance on `v3` episodes (`dm17 4.99B` `s41 = 0.5556` vs `s42 = 0.9167` / `s43 = 0.8611`) and `2.56B` single-seed scope (`s42` only):** `dm17 4.99B` `s42` and `s43` matched/exceeded Rung 14 (`0.8519`), while `s41` pulled the 3-seed mean to `0.7778` (`1.000` turn egress, `0` leaks).
-4. **Eager single-token dispatch overhead (`~1.0–1.5 s` for `K=4` on 1× B70):** Rung 15's `PointerKVCache` + shared-prefill `B=4` decode cut uncached `K=4` latency `5.3–6.5×` (`7.9 s -> 1.2 s` on `dm`, `1.4 s -> 0.32 s` on `fg13`, `0.146 ms` SQLite / `1.48–2.20 ms` loopback HTTP once crystallized into a 0-FLOP macro). Reaching `< 500 ms` on uncached `K=4` depends on compiling the static-shape decode step.
-5. **Remaining `9/42` zero-shot OpenAPI misses (`0.7857` exec despite `1.0000` groundable recall):** While `4.99B` solved `6/6` `gated_patch` (including decimal `19.5`) zero-shot, `get_calc` (`2/6`) and `onehop_fk_idiom` (`0/3`) account for `7/9` remaining misses (`4/42` SWE, `0/42` leaks).
+1. **Unifying `32k` early zero-shot generalization (`best@1k`) with late symbolic depth (`latest@11.5k`):** Under `V* = 32,768`, running Rung 14's `11,500`-step `4k` SFT schedule over-specializes the `25.17M` tied embeddings after steps `1,000–1,250`, splitting peak zero-shot natural-language performance (`5b_best`: `0.6250` messy, `0.8542` clean `0` SWE; `mb_best`: `0.9375` dual-pack) from peak multi-turn/foraging depth (`5b_latest`: `0.8704` `v3` episodes, `0.8507` `v3 heldout`, `0.9103` `F` `0` SWE). Rung 19 targets one unified checkpoint via shorter/gentler `32k` SFT + K-12 lexical replay.
+2. **Three same-unit columns in Gate 0 `headroom_crossed` (`0.333 / 0.000` on `32k 5b_latest`, `0.278 / 0.111` on `32k 5b_best`, `0.000 / 0.000` on `4k 4.99B`):** Both pretraining scale (`5×`) and vocabulary scale (`8×`) confirm that distinguishing three same-unit columns under unseen column stems requires explicit 3-column same-unit SFT contrast (`v4g`).
+3. **Eager single-token dispatch & `32k` `lm_head` overhead (`~1.0–1.5 s` for `K=4` on 1× B70):** Rung 15's `PointerKVCache` + shared-prefill `B=4` decode cut uncached `K=4` latency `5.3–6.5×` (`7.9 s -> 1.2 s` on `dm`, `0.146 ms` SQLite / `1.44–2.20 ms` loopback HTTP once crystallized). Under `32k`, the `8×` wider `lm_head` + pointer scatter roughly offset the `~20%` shorter SSA decode (`1,370 ms` `F` vs `1,391 ms` at `4k`). Reaching `< 500 ms` uncached depends on compiling the static-shape decode step.
+4. **Remaining zero-shot OpenAPI misses (`0.7857` `4k` / `0.7619` `32k 5b_best`, `0.9286` peak on `32k mb_s42`):** `get_calc` (`2/6` `4k`, `4/6` `32k 5b_best`) and `onehop_fk_idiom` (`0/3`) account for most remaining OpenAPI misses despite `1.0000` groundable recall and `0` leaks.
+5. **Lab `--resume` recovery-report bug on non-finite retries (`dm18-v32k-5b-v4f-s43-r2`):** `s43-r2` hit a transient `bf16` non-finite gradient at `step 7,087` (`best@1250` & `latest@6750` preserved), and `klab train --resume` raised `TypeError: Object of type RecoveryResult is not JSON serializable` (`trainer.py:1016`), queued for a Lab fix in Rung 19.
