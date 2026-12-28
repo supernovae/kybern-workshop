@@ -12,11 +12,11 @@ Every deployment separates static domain knowledge, executable capabilities, and
 
 | Graph | Owns | Lives In | Changes When |
 | --- | --- | --- | --- |
-| **Graph 1: Knowledge Graph** | Live tables, typed column units (`Quantity<Dimension, Unit>`), read/write flags (`[ro]` / `[rw]`), FTS5 text indexes, and sandboxed file roots | SQLite / FTS5 / local files declared in `pack.yaml` | Data updates, new tables or documents arrive |
-| **Graph 2: Capability Graph** | Active finite primitives (`sqlite`, `fts`, `repo`, `units`, `sympy`, `state`), external `klab.backends` plugins, writable table policy, and `MacroStore` | `StepFabricRunner` + `BackendRegistry` + `pack.yaml` | Tools are added, revoked, or permissioned |
+| **Graph 1: Knowledge Graph** | Live tables, typed column units (`Quantity<Dimension, Unit>`), read/write flags (`[ro]` / `[rw]`), FK `link` topology, FTS5 indexes, OpenAPI 3.x specs, and sandboxed file roots | SQLite / FTS5 / OpenAPI / local files declared in `pack.yaml` | Data updates, new tables, APIs, or documents arrive |
+| **Graph 2: Capability Graph** | Active finite primitives (`sqlite`, `fts`, `repo`, `units`, `sympy`, `state`), generic OpenAPI 3.x HTTP adapter, external `klab.backends` plugins, writable table policy, and `MacroStore` | `StepFabricRunner` + `BackendRegistry` + `pack.yaml` | Tools are added, revoked, or permissioned |
 | **Graph 3: Neural Graph** | Upstream epistemic foraging (`PROBE`), language-to-SSA lowering (`[INGRESS]`), trace-to-prose rendering (`[EGRESS]`), and discriminative candidate verification (`Waymark`) | Locked checkpoints (`fg` forager + `dm` transducer + calibrated `wm` gate) | Models are upgraded, swapped, or recalibrated |
 
-Adding a new domain requires a declarative `pack.yaml` and data files, with zero domain-specific Python in `model-lab/src/klab/ir/backends.py`.
+Adding a new domain requires a declarative `pack.yaml` (and optional OpenAPI 3.x spec) plus data files, with zero domain-specific Python in `model-lab/src/klab/ir/backends.py` or `openapi.py`.
 
 ---
 
@@ -24,15 +24,15 @@ Adding a new domain requires a declarative `pack.yaml` and data files, with zero
 
 ```mermaid
 flowchart LR
-    IN["User Prompt + 200+ Table Catalog"] --> FG["Lobe 1: Forager (fg)<br/>35.01M active · PROBE(...)"]
-    FG --> FR["ForagingRunner (Read-Only)<br/>INSPECT + 1-Hop FK Dim Unification"]
+    IN["User Prompt + 200+ Table/API Catalog"] --> FG["Lobe 1: Forager (fg)<br/>49.69M active (32k) · PROBE(...)"]
+    FG --> FR["ForagingRunner (Read-Only, Closed-Loop)<br/>INSPECT + Bounded 2-Hop FK + RE-PROBE"]
     FR -->|Missing Capability / Budget| HALT1["Early Exit (0 Lobe 2/3 FLOPs)<br/>PROVEN_ABSENT / HALT_BUDGET_EXHAUSTED"]
-    FR -->|Grounded Mini-Schema| ING["Lobe 2: [INGRESS] Transducer (dm)<br/>108.58M active · Flat-SSA IR"]
+    FR -->|Grounded Mini-Schema + Optional FK Links| ING["Lobe 2: [INGRESS] Transducer (dm)<br/>130.60M active (32k) · Flat-SSA IR"]
     ING --> RUST["Rust klab-ir Static Checker<br/>Syntax + Bounded Literal Check (&lt;0.1 ms)"]
     RUST -->|Invalid| RETRY["Hard Reject / Resample<br/>(zero regex repair)"]
-    RUST -->|Valid AST| WM["Lobe 3: Waymark Gate (wm)<br/>35.01M active · Calibrated T*"]
+    RUST -->|Valid AST| WM["Lobe 3: Waymark Gate (wm)<br/>49.69M active (32k) · Calibrated T*"]
     WM -->|All K Vetoed| EXH["Fail-Closed Halt<br/>GATE_EXHAUSTED (0 exec)"]
-    WM -->|Accept| EXEC["StepFabricRunner<br/>6 Primitives + klab.backends + MacroStore"]
+    WM -->|Accept| EXEC["StepFabricRunner<br/>6 Primitives + OpenAPI + klab.backends + MacroStore"]
     EXEC --> TRACE["Content-Hashed VerifiedTrace /<br/>PlanDiff / CommittedReceipt"]
     TRACE --> WIPE["Air-Gap Boundary<br/>Wipe User Prompt &amp; Clear KV Cache"]
     WIPE --> EGR["Lobe 2: [EGRESS] Transducer<br/>format_egress_input(trace) only"]
@@ -46,7 +46,7 @@ flowchart LR
 | **Control flow** | Held inside a growing chat transcript; the model chooses loops, retries, and stops. | Owned by `StepFabricRunner`, which controls sampling, retries, halts, and commits. |
 | **Fact grounding** | Retrieved text chunks enter the prompt and get re-synthesized by attention. | Compiled flat-SSA ops run directly on deterministic backends and emit a content-hashed `VerifiedTrace`. |
 | **Uncertainty handling** | Uncalibrated prose hedging or silent guessing on missing inputs. | Exhaustive sum-type halt ops (`HALT_CLARIFY`, `HALT_RESIDUAL`, `OUT_OF_SCOPE`) and runner-owned `GATE_EXHAUSTED`. |
-| **Prompt-injection boundary** | Untrusted inputs, retrieved records, and tool specs share one context window. | Database rows stay out of `[INGRESS]`; before `[EGRESS]` runs, the raw prompt is dropped and the KV cache is cleared (`format_egress_input(trace)`). `[EGRESS]` has zero tool surface. |
+| **Prompt-injection boundary** | Untrusted inputs, retrieved records, and tool specs share one context window. | Database/HTTP rows stay out of `[INGRESS]`; before `[EGRESS]` runs, the raw prompt is dropped and the KV cache is cleared (`format_egress_input(trace)`). `[EGRESS]` has zero tool surface. |
 | **Verification** | Generator self-critique or soft regex extraction over malformed tool JSON. | Hard Rust parser and literal checker (`<0.1 ms`), dimensional `Quantity<Dimension, Unit>` checks, and a separate calibrated `Waymark` gate reading only serialized IR. |
 
 ### Persona-Free Contract
@@ -55,24 +55,23 @@ The output lexicon filter removes simulated machine ego (first- and second-perso
 
 ---
 
-## 3. Three-Lobe Composition & Compute Layout
+## 3. Three-Lobe Composition, Unified `32k` Core & `4k` Edge Tier
 
-All three lobes share a `4,096`-token ByteLevel BPE vocabulary with zero ChatML tokens and communicate strictly over serialized text—zero shared hidden states or generator logprobs cross lobe boundaries.
+The standard production stack unifies all three lobes on the **`32,768`-token ByteLevel BPE** vocabulary (`tokenizer-rung18-32k.yaml`, zero ChatML tokens) warm-started from persona-filtered K-12 zero-identity bases (`4.430B` tokens for Lobe 1/3, `4.994B` tokens for Lobe 2). Because lobes communicate strictly over serialized UTF-8 text (`PROBE(...)` -> `<|schema|>` -> flat-SSA IR) with zero shared hidden states or logprobs, **`4,096`-vocab Tiny-Worlds / edge checkpoints** (`35.01M` / `108.58M` / `35.01M` active, `1.002B`-token bases) remain directly interchangeable across lobe boundaries when memory or footprint budgets favor smaller tied embeddings.
 
-| Lobe | Architecture | Active Params | Sparse Lookup Params | Total Params | Active FLOPs / tok (Fwd / Train) |
-| --- | --- | ---: | ---: | ---: | ---: |
-| **Lobe 1: Forager (`fg`)** | `d=512, 12L` dense GQA (`max_seq_len: 1024`), single early block-2 Engram (`32K`–`131K` × `32` dim), zero PKM; emits `PROBE(...)` queries | `35.01M` | `20.98M` | `55.99M` | `70.03M` / `210.08M` |
-| **Lobe 2: Transducer (`dm`)** | `d=768, 16L` dense GQA (`max_seq_len: 2048`), `SubspaceBus`, dual-depth `[2, 10]` Engram (`131K`/`524K` × `32` dim), `CPLMPointerHead` (`max_window=2048`), zero PKM | `108.58M` | `167.81M` | `276.39M` | `217.16M` / `651.47M` |
-| **Lobe 3: Waymark Gate (`wm`)** | `d=512, 12L` dense GQA (`max_seq_len: 1024`), single early block-2 Engram (`32K`–`131K` × `32` dim), zero PKM, `waymark_gate_v1` 16-state joint head (`A..P`) | `35.01M` | `20.98M` | `55.99M` | `70.03M` / `210.08M` |
+| Lobe | Architecture | Unified `32k` Active / Sparse / Total | `32k` Active FLOPs / tok (Fwd / Train) | `4k` Edge Tier Active / Total |
+| --- | --- | ---: | ---: | ---: |
+| **Lobe 1: Forager (`fg`)** | `d=512, 12L` dense GQA (`max_seq_len: 1024`), block-2 Engram (`32K`–`131K` × `32`), zero PKM; emits `PROBE(...)` queries | `49.69M` / `20.98M` / `70.67M` | `99.39M` / `298.16M` | `35.01M` / `55.99M` |
+| **Lobe 2: Transducer (`dm`)** | `d=768, 16L` dense GQA (`max_seq_len: 2048`), `SubspaceBus`, dual-depth `[2, 10]` Engram (`131K`/`524K` × `32`), `CPLMPointerHead` (`max_window=2048`, incremental `PointerKVCache`), zero PKM | `130.60M` / `167.81M` / `298.41M` | `261.20M` / `783.59M` | `108.58M` / `276.39M` |
+| **Lobe 3: Waymark Gate (`wm`)** | `d=512, 12L` dense GQA (`max_seq_len: 1024`), block-2 Engram (`32K`–`131K` × `32`), zero PKM, `waymark_gate_v1` 16-state joint head (`A..P`) | `49.69M` / `20.98M` / `70.67M` | `99.39M` / `298.16M` | `35.01M` / `55.99M` |
+| **Combined 3-Lobe System** | Serialized UTF-8 boundaries (`Lobe 1` early exits spend `0` Lobe 2/3 FLOPs) | **`229.98M` / `209.76M` / `439.75M`** | **`459.97M` / `1,379.90M`** | `178.60M` / `388.37M` |
 
-All three lobes warm-start from matched-shape lexical bases pretrained on `1.002B` persona-filtered zero-identity tokens (Wikipedia, math, technical documentation, and Python code). Because the boundary between lobes is plain serialized text (`PROBE(...)` -> `<|schema|>` -> flat-SSA IR), any lobe checkpoint swaps independently.
+### Closed-Loop Bounded 2-Hop Epistemic Foraging (`src/klab/ir/foraging.py`)
 
-### Upstream Epistemic Foraging (`src/klab/ir/foraging.py`)
-
-When a workspace exposes `200+` tables, `Lobe 1 (fg)` runs strictly upstream of executable SSA (`crates/klab-ir` and `StepFabricRunner` remain untouched). `fg` lowers the user prompt into a bounded read-only `PROBE(terms=[...], dims=[...], access=ro|rw|any, backends=[...])` query (`ForagingSyntaxReject` on malformed syntax). `ForagingRunner` checks declared capability headers, executes 1-hop foreign-key `INSPECT` expansion with physical-dimension unification (`[A] + [V] -> [W]`, `[W] + [s] -> [J]`), and emits one of three outcomes:
-1. **`GROUNDED`:** passes the pruned mini-schema (`<= 3` tables) into `Lobe 2 (dm)` and `Lobe 3 (wm)`.
+When a workspace exposes `200+` tables or OpenAPI endpoints, `Lobe 1 (fg)` runs strictly upstream of executable SSA (`crates/klab-ir` and `StepFabricRunner` stay untouched). `fg` emits a bounded read-only `PROBE(terms=[...], dims=[...], access=ro|rw|any, backends=[...])` query (`ForagingSyntaxReject` on malformed syntax). `ForagingRunner` validates declared capabilities, runs bounded 1-to-2-hop FK `INSPECT` expansion with dimensional unification (`[A] + [V] -> [W]`, `[W] + [s] -> [J]`) and semantic branch scoring, surfaces live `DIM_CONFLICT` / `ACCESS_CONFLICT` observations for closed-loop `RE-PROBE`, and emits one of three outcomes:
+1. **`GROUNDED`:** passes the pruned mini-schema (`<= 3` tables, plus optional discovered `link <a> -> <b> (<rel>)` edges) into `Lobe 2 (dm)` and `Lobe 3 (wm)`.
 2. **`PROVEN_ABSENT`:** halts immediately (`0` Lobe 2/3 FLOPs) when the active capability registry lacks a required backend or writable target.
-3. **`HALT_BUDGET_EXHAUSTED`:** halts immediately (`0` Lobe 2/3 FLOPs) when the bounded probe/inspect budget cannot ground required typed dimensions across the catalog.
+3. **`HALT_BUDGET_EXHAUSTED`:** halts immediately (`0` Lobe 2/3 FLOPs) when bounded probe/inspect rounds cannot ground required typed dimensions across the catalog.
 
 ---
 
@@ -89,14 +88,15 @@ When a workspace exposes `200+` tables, `Lobe 1 (fg)` runs strictly upstream of 
 7. `OUT_OF_SCOPE("<SOCIAL_OR_OPINION|EXTERNAL_ACTION|UNSUPPORTED_DOMAIN>")`
 8. `EMIT(<reg_or_field>)`
 
-### Live Schema & Capability Header Format
+### Live Schema, Optional FK `link` & Capability Header Format
 
-`TableSpec.header_line()` and `BackendRegistry.capability_lines()` emit explicit metadata with leading spaces before every copyable identifier:
+`TableSpec.header_line()`, `BackendRegistry.capability_lines()`, and optional `format_fk_link_lines()` emit explicit metadata with leading spaces before copyable identifiers:
 
 ```text
 <|schema|>
 table chembl_assays [ro] ( assay_id:TEXT, compound_name:TEXT, ic50_nm:REAL[nM], mw_da:REAL[Da] )
 table private_assays [rw] ( assay_id:TEXT, compound_name:TEXT, limit_nm:REAL[nM] )
+link chembl_assays -> private_assays (compound_link)
 backend units(CONVERT)
 backend sympy(SOLVE_LINEAR, SIMPLIFY, POLY_EVAL)
 backend fts(SEARCH, GET_DOC, COUNT)
@@ -105,7 +105,7 @@ backend state(GET)
 
 ### ByteLevel `Ġ` Alignment Invariant
 
-Under ByteLevel BPE, an identifier preceded by a space (`" ic50_nm"`) tokenizes with a `Ġ` prefix that differs from the same identifier glued to punctuation (`"r0.ic50_nm"`, `"table=chembl_assays"`). Every copyable slot in the canonical SSA format (`table= <t>`, `key_col= <k>`, `key_val=" <v>"`, `field= <c>`, `fields=[ <c> ]`, `r0. <c>`, `missing=[ <sym> ]`, `span=" <verbatim>"`, and `table <t> [ro|rw] ( <k>:TEXT, ... )`) includes a clean leading space so `CPLMPointerHead` copies arbitrary unseen identifiers directly by token ID. Both Rust and Python parsers accept compact and spaced forms identically and produce identical ASTs and content hashes (`lint_ir_bytelevel_alignment` enforces alignment at corpus build time).
+Under ByteLevel BPE, an identifier preceded by a space (`" ic50_nm"`) tokenizes with a `Ġ` prefix that differs from the same identifier glued to punctuation (`"r0.ic50_nm"`, `"table=chembl_assays"`). Every copyable slot in the canonical SSA format (`table= <t>`, `key_col= <k>`, `key_val=" <v>"`, `field= <c>`, `fields=[ <c> ]`, `r0. <c>`, `missing=[ <sym> ]`, `span=" <verbatim>"`, and `table <t> [ro|rw] ( <k>:TEXT, ... )`) includes a clean leading space so `CPLMPointerHead` copies arbitrary unseen identifiers directly by token ID. Both Rust and Python parsers accept compact/spaced SSA forms and optional `link` lines identically (`lint_ir_bytelevel_alignment` enforces alignment at corpus build time).
 
 ---
 
@@ -116,7 +116,7 @@ Under ByteLevel BPE, an identifier preceded by a space (`" ic50_nm"`) tokenizes 
 Before any backend executes, `parse_ir` and `verify_static_provenance` enforce hard deterministic rules with zero fallback:
 - **Syntax:** Exhaustive grammar; any malformed token raises `SyntaxReject`.
 - **Bounded literal grounding:** Every numeric or non-span string literal must appear in `<|ingress|>` on ASCII identifier/word boundaries (blocking partial fragments like `"deg"` inside `"degC"`).
-- **Schema & capability checks:** Every table, key column, selected field, backend name, and op name must exist in the live `<|schema|>` header.
+- **Schema & capability checks:** Every table, key column, selected field, backend name, and op name must exist in the live `<|schema|>` header (`link` lines parse cleanly as read-only graph metadata).
 - **Halt invariants:** `HALT_CLARIFY` non-key symbols must appear in `<|ingress|>` and cannot name an existing non-key schema column. `HALT_RESIDUAL` spans must be exact verbatim substrings of `<|ingress|>`.
 
 ### Layer 2: Calibrated Waymark Discriminative Gate (`waymark_gate_v1`)
@@ -138,9 +138,9 @@ Optional `--detect-ambiguity` (`src/klab/ir/ambiguity.py`) runs exact IEEE-754 f
 
 ## 6. Deterministic Execution, Mutations, Crystallization & Cold-Resume
 
-### Finite 6-Primitive Kernel & External Plugins
+### Finite 6-Primitive Kernel, Generic OpenAPI 3.x & External Plugins
 
-`StepFabricRunner` ships six domain-agnostic primitives—`sqlite`, `fts` (SQLite FTS5 `SEARCH`/`GET_DOC`/`COUNT`), `repo` (sandboxed file inspection with canonical `PATH_ESCAPE_DENIED` containment), `units` (exact IEEE-754 float64 physics + molarity/concentration/dose conversions with mechanical `COLUMN_DIMENSION_MISMATCH`), `sympy` (exact symbolic algebra), and `state` (`StateBackend` session handle reads)—plus dynamic entry-point discovery via `klab.backends` for external plugins.
+`StepFabricRunner` ships six domain-agnostic primitives—`sqlite`, `fts` (SQLite FTS5 `SEARCH`/`GET_DOC`/`COUNT`), `repo` (sandboxed file inspection with canonical `PATH_ESCAPE_DENIED` containment), `units` (exact IEEE-754 float64 physics + molarity/concentration/dose conversions with mechanical `COLUMN_DIMENSION_MISMATCH`), `sympy` (exact symbolic algebra), and `state` (`StateBackend` session handle reads)—plus the generic declarative **OpenAPI 3.x adapter** (`src/klab/ir/openapi.py`, spec-bound HTTP reads and dry-run `PATCH`/`PUT` mutations with zero arbitrary URLs/SSRF) and dynamic entry-point discovery via `klab.backends` for external plugins.
 
 ### Exact Numeric Identity
 
@@ -148,9 +148,9 @@ Presentation rounding (`format_number()`, `.6f`) is restricted strictly to human
 
 ### Gated Mutation Lifecycle (`PROPOSE_WRITE -> PLAN_READY -> CommittedReceipt`)
 
-1. **Pre-dispatch effect enforcement:** `MUTATING` ops are refused during `klab fabric run` (`MUTATING_OP_REQUIRES_PLAN`, zero plugin calls) and routed strictly through dry-run `propose()` during `klab fabric plan`. Read-only tables reject writes with `READ_ONLY_TABLE`.
-2. **Target-identity binding:** `plan_hash` hashes the proposed diff, current target value, durable SQLite `world_identity` (resolved path, `(st_dev, st_ino)`, schema DDL), and canonicalized plugin `backend_params` + `target_identity()`. Retargeting `klab fabric apply --plan-hash <H>` to another database or environment fails closed with `WORLD_MISMATCH`.
-3. **Canonical approval diffs & post-commit receipts:** Write-approval UIs render `PLAN_READY` diffs deterministically via `render_canonical_egress(plan_trace)`. Approving `apply_plan(approved=True)` validates optimistic concurrency (`STALE_PLAN` if the row drifted), commits atomically, and reads back an immutable `CommittedReceipt` (`receipt_hash`, `committed_value`, preserved `ColumnSpec.unit`).
+1. **Pre-dispatch effect enforcement:** `MUTATING` ops are refused during `klab fabric run` (`MUTATING_OP_REQUIRES_PLAN`, zero plugin/HTTP calls) and routed strictly through dry-run `propose()` during `klab fabric plan`. Read-only tables and endpoints reject writes with `READ_ONLY_TABLE`.
+2. **Target-identity binding:** `plan_hash` hashes the proposed diff, current target value, durable SQLite `world_identity` (or OpenAPI `base_url` + `env_tag` + `spec_sha256`), and canonicalized plugin `backend_params` + `target_identity()`. Retargeting `klab fabric apply --plan-hash <H>` to another database or environment fails closed with `WORLD_MISMATCH`.
+3. **Canonical approval diffs & post-commit receipts:** Write-approval UIs render `PLAN_READY` diffs deterministically via `render_canonical_egress(plan_trace)`. Approving `apply_plan(approved=True)` validates optimistic concurrency (`STALE_PLAN` on SQLite row drift or HTTP `ETag`/`If-Match` `412`), commits atomically, and reads back an immutable `CommittedReceipt` (`receipt_hash`, `committed_value`, preserved `ColumnSpec.unit`).
 4. **Air-gapped multi-turn state:** Downstream turns read committed handles via `StateBackend.from_committed` (preserving physical units across turns so cross-turn dimensional mismatches fail mechanically). Uncommitted drafts are rejected (`UNCOMMITTED_PLAN_STATE`) unless explicitly enabled for pre-commit revision.
 
 ### Zero-FLOP Macro Crystallization (`klab.ir.crystallize`)
@@ -158,7 +158,7 @@ Presentation rounding (`format_number()`, `.6f`) is restricted strictly to human
 Verified flat-SSA programs can be pinned as parameterized macros in `MacroStore`:
 - Content-addressed with a **Merkle-DAG `macro_id`** incorporating sorted transitive child `(name, child_macro_id)` digests; pinned replay fails loudly with `MACRO_ID_MISMATCH` if any dependency drifts.
 - Acyclic DAG verification and automatic `MUTATING` effect bubbling preserve `APPROVAL_REQUIRED`, `STALE_PLAN`, and `WORLD_MISMATCH` on every replay.
-- Repeat execution bypasses both neural lobes completely (`0` neural FLOPs).
+- Repeat execution bypasses all neural lobes completely (`0` neural FLOPs).
 
 ### Air-Gapped `[EGRESS]` & OS-Primitive Cold-Resume
 
@@ -170,8 +170,8 @@ Before `[EGRESS]` runs, the raw user prompt is discarded and the KV cache is wip
 
 - `klab fabric backends` — inspect built-in primitives and installed `klab.backends` plugins
 - `klab fabric pack validate <pack.yaml>` — schema-validate a declarative 3-Graph pack
-- `klab fabric selftest --pack <pack.yaml>` — run deterministic 7-check security, precision, and pack self-test
+- `klab fabric selftest --pack <pack.yaml>` — run deterministic security, precision, and pack self-test
 - `klab fabric run|plan|apply|explain|macro` — execute, stage dry-run mutations, apply by `--plan-hash`, inspect flattened macros
 - `klab fabric serve --pack ...` — launch the zero-dependency 4-pane Glass-Box web UI (`LIVE NEURAL` or `--demo-replay`) showing live SSA compilation, Rust + Waymark airlock scores, `PLAN_READY` / `STALE_PLAN` approval flow, the `[EGRESS]` air-gap barrier, and 0-FLOP macro crystallization
 
-See [Evidence](EVIDENCE.md) for current measured numbers, [Experiments](EXPERIMENTS.md) for the Rung 0–12 iteration record, and [Open Questions](OPEN_QUESTIONS.md) for active research frontiers.
+See [Evidence](EVIDENCE.md) for current measured numbers, [Experiments](EXPERIMENTS.md) for the Rung 0–21 iteration record, and [Open Questions](OPEN_QUESTIONS.md) for active research frontiers.

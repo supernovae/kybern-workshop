@@ -6,16 +6,18 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. `10B` `32k` Trunk Continuation, Colloquial Messy Diversity & `S6` 2-Hop Tightening (Rung 21)
+## 1. Waypath Web Attestation (Rung 22), `10B` `32k` Continuation & Hardened `op_entailment_ok` / `link`-Aware SFT
 
 ### Question
-Rung 20 unified all three lobes onto `32,768` BPE (`49.69M fg20 + 130.60M dm20 + 49.69M wm20`), solving `"bloodstream richness"` zero-shot (`18/18` `S5` groundable recall), setting a first-ever `96/96` (`1.0000`) Waymark 128-Dual binding sweep alongside `48/48` XOR and `0.9877` P1 (`0.0046` FAR), setting all-time highs on Dual-Pack (`0.9479 / 0.9583`) and `v3` episodes (`0.8796`), holding `0/390` `S1..S5` SWE, and lifting `S6` 2-hop execution from `0/9 -> 6/9` (`s43 = 3/3`). Two sharp open questions remain for Rung 21:
-1. **`10B`-token continuation of the preserved `4.80B` `32k` WSD trunk + colloquial phrasing diversity:** Extending `dm18-k12-v32k-110m-wsd-trunk` (`step_00036600_gen_000014`, still improving at `0.793 bpb`) to `10B` tokens tests whether zero-shot unfiltered messy-human `ops-deploy` crosses `>= 0.70+` (from `0.4792–0.6250`) and zero-shot OpenAPI-200 crosses `>= 0.85+` (from `0.6905`, `s41 best = 0.8571`), while preserving `>= 0.95` Dual-Pack and `>= 0.97` `v4 heldout` in one checkpoint.
-2. **Eliminating `S6` seed variance (`6/9 -> 8–9/9`, `0/9` SWE) & lifting `headroom_crossed` idiomatic (`0.22–0.39 -> >= 0.75+`):** Increasing `v4_twohop_waypoint_nav` slightly (`4% -> 8%`) and enriching idiomatic 3-column same-unit headroom paraphrases tests whether all 3 seeds reach `0/9` `S6` SWE alongside `>= 0.96` `v4 heldout` on `latest.json`.
+Rung 20 unified all three lobes onto `32,768` BPE (`49.69M fg20 + 130.60M dm20 + 49.69M wm20`), and Rung 21 closed the pre-Waypath platform gates with zero training (`Gate -1`, architecture-aware `tokenizer-bakeoff`, reconciled `STATIC_REJECT != exec_ok` + 4-bucket attribution, Rust+Python FK `link` headers, hardened `S6b_competing_twohop`, and `4k/32k` Cross-Lobe + Waymark Adversarial Safety Audit). Three crisp empirical questions remain:
+1. **Waypath web attestation (Rung 22):** Can deterministic forensics (SimHash syndication deduplication, freshness windows, verbatim span checks) paired with a zero-identity discriminative verifier emit structured attestation contracts (`independent_clusters`, `CONFLICT`, `HALT_INSUFFICIENT_EVIDENCE`) over live web evidence without compressing web pages into weights?
+2. **`10B`-token continuation of the preserved `4.80B` `32k` WSD trunk + `link`-aware & `S6b`-style SFT:** Extending `dm18-k12-v32k-110m-wsd-trunk` (`step_00036600_gen_000014`, `0.793 bpb`) to `10B` tokens plus training with `link <a> -> <b> (<rel>)` schema headers and diverse competing-branch foraging phrasings tests whether zero-shot messy `ops-deploy` clears `>= 0.70+`, OpenAPI-200 clears `>= 0.85+`, `S6` clears `>= 8/9` (`0` SWE), and `S6b` recall clears `>= 0.90+`.
+3. **Hardening Waymark's 4th bit (`op_entailment_ok`) on unseen-domain executable corruptions:** Rung 21 exposed `0/12` `wrong_op` (`ADD<->SUB`, `MUL<->DIV`) rejection on both `wm14` and `wm20` and `0/21` `swapped_operand + omitted_convert` on `wm20` despite `48/48` XOR, `96/96` Dual, `9/9` `wrong_column`, and `0/177` messy FRR. Do procedural `wrong_op` / `swapped_operand` / `omitted_convert` hard negatives lift unseen-pack adversarial rejection above `>= 0.85` while keeping `0.0000` gold FRR?
 
 ### Falsification Criteria
-1. **`10B` `32k` continuation:** K-12 validation drops cleanly below `0.77 bpb`, zero-shot messy `ops-deploy` clears `>= 0.70`, and zero-shot OpenAPI-200 clears `>= 0.85` with `0` leaks.
-2. **`S6` & `headroom_crossed` tightening:** `S6_twohop_foraging` downstream execution reaches `>= 8/9` (`0/9` SWE) across all 3 seeds, `headroom_crossed` idiomatic clears `>= 0.75` while holding `>= 0.94` literal, and `dm21_latest` holds `>= 0.96` `v4 heldout` + `>= 0.94` Dual-Pack + `0/390` `S1..S5` SWE.
+1. **Waypath:** Zero-identity attestation verifier catches syndication duplicates, conflicting claims, and ungrounded spans with `0` persona leaks and deterministic replay parity.
+2. **`10B` `32k` + `link`-aware SFT:** K-12 validation drops `< 0.77 bpb`, zero-shot messy `ops-deploy >= 0.70`, OpenAPI-200 `>= 0.85`, `S6 >= 8/9` (`0` SWE), and `include_fk_links=True` improves (rather than dips) multi-table execution.
+3. **Hardened `op_entailment_ok`:** Unseen-pack adversarial corrupted executable rejection (`wrong_op`, `swapped_operand`, `omitted_convert`, `wrong_column`) clears `>= 0.85` at `p_accept < 0.50` while holding `<= 0.02` gold FRR, `48/48` XOR, and `>= 93/96` Dual.
 
 ---
 
