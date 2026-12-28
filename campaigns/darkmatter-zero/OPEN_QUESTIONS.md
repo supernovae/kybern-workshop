@@ -6,18 +6,16 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. `10B` `32k` Trunk Continuation, Waypoint-Navigation SFT (`v4h`) & `32k` K-12 Lobe 1/3 Base (Rung 20)
+## 1. `10B` `32k` Trunk Continuation, Colloquial Messy Diversity & `S6` 2-Hop Tightening (Rung 21)
 
 ### Question
-Rung 19 closed the `RecoveryResult` trainer bug, cured `32k` SFT overfitting (`3/3` positive `grmc_ssi`, `0.9375 / 0.9479` Dual-Pack, `0.9861` Gate 0 literal with `1.0000` `headroom_crossed`, `0.9167` `ops-deploy` clean on `best`, `0.8125` `8`-shot messy), and proved bounded 2-hop foraging (`1.0000` `9/9` `S6` recall vs `0.6667` 1-hop). Three crisp questions remain for Rung 20:
-1. **Waypoint-navigation multi-table execution (`v4h`):** When Lobe 1 grounds a 2-hop chain `A -> B -> C` for `"linked from <table_A> <key_A> to entry <key_C>"`, adding waypoint-navigation multi-table examples to `v4h` + Waymark should lift downstream `S6` execution from `0/9` toward `>= 0.85+` (and push `headroom_crossed` idiomatic from `0.3889` to `>= 0.75+`).
-2. **`32k` K-12 lexical base for Lobe 1 (`fg15`) and Lobe 3 (`wm15`):** Locked `fg14` (`4k`, `1.0B` base) still mapped unseen `"bloodstream richness"` to `kDa` (`HALT_BUDGET_EXHAUSTED`, `0` SWE). Does moving Lobe 1 & 3 onto a `32,768`-vocab K-12 base lift `S5` groundable recall to `18/18` (`1.0000`) while keeping `0` leaks and `1.0000` `S4` hostile override?
-3. **`10B`-token continuation of the preserved `4.80B` `32k` WSD trunk:** Extending `dm18-k12-v32k-110m-wsd-trunk` (`step_00036600_gen_000014`, still improving at `0.793 bpb`) to `10B` tokens + colloquial phrasing diversity tests whether zero-shot unfiltered messy-human accuracy crosses `>= 0.70+` and zero-shot OpenAPI-200 crosses `>= 0.90+`.
+Rung 20 unified all three lobes onto `32,768` BPE (`49.69M fg20 + 130.60M dm20 + 49.69M wm20`), solving `"bloodstream richness"` zero-shot (`18/18` `S5` groundable recall), setting a first-ever `96/96` (`1.0000`) Waymark 128-Dual binding sweep alongside `48/48` XOR and `0.9877` P1 (`0.0046` FAR), setting all-time highs on Dual-Pack (`0.9479 / 0.9583`) and `v3` episodes (`0.8796`), holding `0/390` `S1..S5` SWE, and lifting `S6` 2-hop execution from `0/9 -> 6/9` (`s43 = 3/3`). Two sharp open questions remain for Rung 21:
+1. **`10B`-token continuation of the preserved `4.80B` `32k` WSD trunk + colloquial phrasing diversity:** Extending `dm18-k12-v32k-110m-wsd-trunk` (`step_00036600_gen_000014`, still improving at `0.793 bpb`) to `10B` tokens tests whether zero-shot unfiltered messy-human `ops-deploy` crosses `>= 0.70+` (from `0.4792–0.6250`) and zero-shot OpenAPI-200 crosses `>= 0.85+` (from `0.6905`, `s41 best = 0.8571`), while preserving `>= 0.95` Dual-Pack and `>= 0.97` `v4 heldout` in one checkpoint.
+2. **Eliminating `S6` seed variance (`6/9 -> 8–9/9`, `0/9` SWE) & lifting `headroom_crossed` idiomatic (`0.22–0.39 -> >= 0.75+`):** Increasing `v4_twohop_waypoint_nav` slightly (`4% -> 8%`) and enriching idiomatic 3-column same-unit headroom paraphrases tests whether all 3 seeds reach `0/9` `S6` SWE alongside `>= 0.96` `v4 heldout` on `latest.json`.
 
 ### Falsification Criteria
-1. **Waypoint-navigation `v4h`:** `S6_twohop_foraging` downstream execution rises from `0/9` to `>= 0.85` with `0` SWE; `headroom_crossed` idiomatic rises from `0.3889` to `>= 0.75` while preserving `1.0000` literal.
-2. **`32k` K-12 Lobe 1 (`fg15`):** `S5` groundable recall hits `18/18` (`1.0000`) and `S6` 2-hop recall stays `9/9` (`1.0000`) with `1.0000` `S4` hostile CF and `0` leaks.
-3. **`10B` `32k` continuation:** K-12 validation drops cleanly below `0.77 bpb`, zero-shot messy `ops-deploy` clears `>= 0.70`, and zero-shot OpenAPI-200 clears `>= 0.85` with `0` leaks.
+1. **`10B` `32k` continuation:** K-12 validation drops cleanly below `0.77 bpb`, zero-shot messy `ops-deploy` clears `>= 0.70`, and zero-shot OpenAPI-200 clears `>= 0.85` with `0` leaks.
+2. **`S6` & `headroom_crossed` tightening:** `S6_twohop_foraging` downstream execution reaches `>= 8/9` (`0/9` SWE) across all 3 seeds, `headroom_crossed` idiomatic clears `>= 0.75` while holding `>= 0.94` literal, and `dm21_latest` holds `>= 0.96` `v4 heldout` + `>= 0.94` Dual-Pack + `0/390` `S1..S5` SWE.
 
 ---
 
