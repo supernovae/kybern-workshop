@@ -6,18 +6,18 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Regularized `32k` SFT Unification, 3-Column Role Binding (`v4g`), 2-Hop Foraging (`fg14`) & `10B` Continuation (Rung 19)
+## 1. `10B` `32k` Trunk Continuation, Waypoint-Navigation SFT (`v4h`) & `32k` K-12 Lobe 1/3 Base (Rung 20)
 
 ### Question
-Rung 18 settled the tokenizer question decisively: `V* = 32,768` won the mechanical 4-vocab bake-off unanimously (`1.371×` tighter, `-0.027 bpb` at matched bytes, `0.79317 bpb` at `4.99B`), lifted zero-shot unfiltered messy paraphrases `+16.7 pts` (`0.458 -> 0.6250`) at `5b_best`, set a new all-time zero-shot Dual-Pack peak (`0.9271 / 0.9375`) at `mb_best`, and set a new all-time `v3` 3-turn episode peak (`0.8704`) at `5b_latest`—all while composing cleanly with locked `4k fg13` and locked `4k wm14`. Three concrete questions remain for Rung 19:
-1. **Unifying `best@1k` and `latest@11.5k` in one `32k` checkpoint:** Can a shorter, gentler `32k` SFT schedule (`~3,500–4,500` steps, `peak: 5.0e-5`, `grad_clip_norm: 0.5`, plus `10–15%` K-12 zero-ID lexical replay or damped embedding LR) stop the `25.17M` tied embedding table from overfitting `v4f` syntax—preserving BOTH `>= 0.62+` zero-shot messy / `>= 0.92+` dual-pack AND `>= 0.88+` `v3` episodes / `>= 0.96+` 3-lobe `F` in one single checkpoint?
-2. **Three-column same-unit role binding (`v4g`):** Both `5×` pretraining scale and `8×` vocabulary scale left Gate 0 `headroom_crossed` at `0.000–0.333` literal / `0.000–0.111` idiomatic. Adding explicit 3-column same-unit SFT contrast (`v4g`), `a minus b` single-table subtraction (`get_calc`), and 2-table idiom phrasing (`onehop_fk_idiom`) tests whether structural SFT contrast closes the final Gate 0 and OpenAPI gaps.
-3. **2-hop foraging (`fg14`) & `10B` `32k` WSD trunk extension:** Locked `fg13` still halts `1/6` groundable `S5` items on `s43` and has not trained on 2-hop `PROBE -> INSPECT -> PROBE` chains. Once `v4g` + regularized `32k` SFT is validated, the preserved un-decayed `4.80B` `32k` WSD trunk (`step_00036600_gen_000014`) can extend cleanly to `10B` tokens. (Also fix `klab`'s `trainer.py:1016` `RecoveryResult` JSON serialization error on `--resume`.)
+Rung 19 closed the `RecoveryResult` trainer bug, cured `32k` SFT overfitting (`3/3` positive `grmc_ssi`, `0.9375 / 0.9479` Dual-Pack, `0.9861` Gate 0 literal with `1.0000` `headroom_crossed`, `0.9167` `ops-deploy` clean on `best`, `0.8125` `8`-shot messy), and proved bounded 2-hop foraging (`1.0000` `9/9` `S6` recall vs `0.6667` 1-hop). Three crisp questions remain for Rung 20:
+1. **Waypoint-navigation multi-table execution (`v4h`):** When Lobe 1 grounds a 2-hop chain `A -> B -> C` for `"linked from <table_A> <key_A> to entry <key_C>"`, adding waypoint-navigation multi-table examples to `v4h` + Waymark should lift downstream `S6` execution from `0/9` toward `>= 0.85+` (and push `headroom_crossed` idiomatic from `0.3889` to `>= 0.75+`).
+2. **`32k` K-12 lexical base for Lobe 1 (`fg15`) and Lobe 3 (`wm15`):** Locked `fg14` (`4k`, `1.0B` base) still mapped unseen `"bloodstream richness"` to `kDa` (`HALT_BUDGET_EXHAUSTED`, `0` SWE). Does moving Lobe 1 & 3 onto a `32,768`-vocab K-12 base lift `S5` groundable recall to `18/18` (`1.0000`) while keeping `0` leaks and `1.0000` `S4` hostile override?
+3. **`10B`-token continuation of the preserved `4.80B` `32k` WSD trunk:** Extending `dm18-k12-v32k-110m-wsd-trunk` (`step_00036600_gen_000014`, still improving at `0.793 bpb`) to `10B` tokens + colloquial phrasing diversity tests whether zero-shot unfiltered messy-human accuracy crosses `>= 0.70+` and zero-shot OpenAPI-200 crosses `>= 0.90+`.
 
 ### Falsification Criteria
-1. **Unified regularized `32k` SFT:** One checkpoint simultaneously clears `>= 0.60` zero-shot messy `ops-deploy`, `>= 0.90` zero-shot dual-pack, `>= 0.85` `v3` 3-turn episodes, and `>= 0.95` 3-lobe `F` (`0` leaks).
-2. **3-column same-unit role binding (`v4g`):** Lift Gate 0 `headroom_crossed` from `0.333 / 0.000` (`5b_latest`) to `>= 0.80 / >= 0.70` with `< 0.05` SWE and lift zero-shot 200-endpoint OpenAPI execution from `0.7619` (`32k`) / `0.7857` (`4k`) to `>= 0.90` while keeping `0` leaks.
-3. **2-hop foraging (`fg14`):** Hold `1.0000` (`21/21`) `S4` hostile override, `>= 0.97` 3-lobe `F` exec, and clear `>= 0.85` on 2-hop FK manifests.
+1. **Waypoint-navigation `v4h`:** `S6_twohop_foraging` downstream execution rises from `0/9` to `>= 0.85` with `0` SWE; `headroom_crossed` idiomatic rises from `0.3889` to `>= 0.75` while preserving `1.0000` literal.
+2. **`32k` K-12 Lobe 1 (`fg15`):** `S5` groundable recall hits `18/18` (`1.0000`) and `S6` 2-hop recall stays `9/9` (`1.0000`) with `1.0000` `S4` hostile CF and `0` leaks.
+3. **`10B` `32k` continuation:** K-12 validation drops cleanly below `0.77 bpb`, zero-shot messy `ops-deploy` clears `>= 0.70`, and zero-shot OpenAPI-200 clears `>= 0.85` with `0` leaks.
 
 ---
 
