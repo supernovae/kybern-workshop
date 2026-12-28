@@ -6,17 +6,17 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Waypath Web Attestation (Rung 22), `10B` `32k` Continuation & Hardened `op_entailment_ok` / `link`-Aware SFT
+## 1. `10B` `32k` Continuation, `waypath` + `link`-Aware SFT & Hardened `op_entailment_ok`
 
 ### Question
-Rung 20 unified all three lobes onto `32,768` BPE (`49.69M fg20 + 130.60M dm20 + 49.69M wm20`), and Rung 21 closed the pre-Waypath platform gates with zero training (`Gate -1`, architecture-aware `tokenizer-bakeoff`, reconciled `STATIC_REJECT != exec_ok` + 4-bucket attribution, Rust+Python FK `link` headers, hardened `S6b_competing_twohop`, and `4k/32k` Cross-Lobe + Waymark Adversarial Safety Audit). Three crisp empirical questions remain:
-1. **Waypath web attestation (Rung 22):** Can deterministic forensics (SimHash syndication deduplication, freshness windows, verbatim span checks) paired with a zero-identity discriminative verifier emit structured attestation contracts (`independent_clusters`, `CONFLICT`, `HALT_INSUFFICIENT_EVIDENCE`) over live web evidence without compressing web pages into weights?
-2. **`10B`-token continuation of the preserved `4.80B` `32k` WSD trunk + `link`-aware & `S6b`-style SFT:** Extending `dm18-k12-v32k-110m-wsd-trunk` (`step_00036600_gen_000014`, `0.793 bpb`) to `10B` tokens plus training with `link <a> -> <b> (<rel>)` schema headers and diverse competing-branch foraging phrasings tests whether zero-shot messy `ops-deploy` clears `>= 0.70+`, OpenAPI-200 clears `>= 0.85+`, `S6` clears `>= 8/9` (`0` SWE), and `S6b` recall clears `>= 0.90+`.
+Rung 22 shipped deterministic read-only **Waypath** messy-web forensics (`src/klab/ir/waypath.py`, `waypath-web.pack.yaml`, Glass-Box Attestation Card) and proved `0/42` SWE / `0/42` prompt-injection leaks at zero-shot (`0.2857`), `9/9` (`100%`) `waypath` ops in `8` disjoint shots (`11/14 = 0.7857` at `32` shots with frozen `wm20`, `19/19` SHA-256 citations, `4/4` slop collapse), and `377.4×` (`4.656 ms`) 0-FLOP macro HTTP replay. Three crisp empirical questions remain:
+1. **Multi-seed `waypath` + `link` + `S6b` integration & live web conflict detection:** Folding generic `waypath(SEARCH, GET_DOC, COUNT)` and `link <a> -> <b> (<rel>)` headers directly into the multi-seed `v4` corpus tests whether locked 3-seed `dm` clears `>= 0.90+` zero-shot on `waypath-web.pack.yaml` with `>= 0.95` Dual-Pack retention (eliminating Rung 22's `-15.6 pp` single-seed rapid-adaptation trade-off), and whether an opt-in live HTTP/search adapter preserves identical attestation receipts over real web endpoints.
+2. **`10B`-token continuation of the preserved `4.80B` `32k` WSD trunk:** Extending `dm18-k12-v32k-110m-wsd-trunk` (`step_00036600_gen_000014`, `0.793 bpb`) to `10B` tokens plus diverse competing-branch foraging phrasings tests whether zero-shot messy `ops-deploy` clears `>= 0.70+`, OpenAPI-200 clears `>= 0.85+`, `S6` clears `>= 8/9` (`0` SWE), and `S6b` recall clears `>= 0.90+`.
 3. **Hardening Waymark's 4th bit (`op_entailment_ok`) on unseen-domain executable corruptions:** Rung 21 exposed `0/12` `wrong_op` (`ADD<->SUB`, `MUL<->DIV`) rejection on both `wm14` and `wm20` and `0/21` `swapped_operand + omitted_convert` on `wm20` despite `48/48` XOR, `96/96` Dual, `9/9` `wrong_column`, and `0/177` messy FRR. Do procedural `wrong_op` / `swapped_operand` / `omitted_convert` hard negatives lift unseen-pack adversarial rejection above `>= 0.85` while keeping `0.0000` gold FRR?
 
 ### Falsification Criteria
-1. **Waypath:** Zero-identity attestation verifier catches syndication duplicates, conflicting claims, and ungrounded spans with `0` persona leaks and deterministic replay parity.
-2. **`10B` `32k` + `link`-aware SFT:** K-12 validation drops `< 0.77 bpb`, zero-shot messy `ops-deploy >= 0.70`, OpenAPI-200 `>= 0.85`, `S6 >= 8/9` (`0` SWE), and `include_fk_links=True` improves (rather than dips) multi-table execution.
+1. **Multi-seed `waypath` + `link` SFT:** 3-seed zero-shot `waypath-web.pack.yaml >= 0.90` with `0` prompt-injection leaks, `0` SWE, `>= 0.95` Dual-Pack retention, and `include_fk_links=True` improving (rather than dipping) multi-table execution.
+2. **`10B` `32k` trunk:** K-12 validation drops `< 0.77 bpb`, zero-shot messy `ops-deploy >= 0.70`, OpenAPI-200 `>= 0.85`, `S6 >= 8/9` (`0` SWE), and `S6b` recall `>= 0.90`.
 3. **Hardened `op_entailment_ok`:** Unseen-pack adversarial corrupted executable rejection (`wrong_op`, `swapped_operand`, `omitted_convert`, `wrong_column`) clears `>= 0.85` at `p_accept < 0.50` while holding `<= 0.02` gold FRR, `48/48` XOR, and `>= 93/96` Dual.
 
 ---
@@ -55,12 +55,12 @@ Rung 6a measured extreme sparse-table locality during symbolic compilation: even
 
 ---
 
-## 5. Additional External Backends & Web Attestation (`Waypath`)
+## 5. Additional External Backends & Live Web Connectors
 
-The finite 6-primitive kernel (`sqlite`, `fts`, `repo`, `units`, `sympy`, `state`), the generic OpenAPI 3.x broad-scheme adapter shipped in Rung 16 (`src/klab/ir/openapi.py`), and the `klab.backends` plugin entry point leave several high-leverage integrations untested:
+The finite 7-primitive kernel (`sqlite`, `fts`, `waypath`, `repo`, `units`, `sympy`, `state`), the generic OpenAPI 3.x broad-scheme adapter shipped in Rung 16 (`src/klab/ir/openapi.py`), and the `klab.backends` plugin entry point leave several high-leverage integrations untested:
 - **OpenAPI v2 breadth:** Nested JSON response/body paths, paginated list resources, and scoped auth/header injection while preserving zero-SSRF spec binding and `ETag` `412` optimistic concurrency.
 - **Analytical & sandboxed compute plugins:** DuckDB / Parquet columnar scans, PyPy or WASM numerical kernels.
 - **Infrastructure & CLI dry-run plugins:** `git`, `ripgrep`, GitHub APIs, `terraform plan` / `apply`, Kubernetes dry-run diffs routed through the existing `PROPOSE_WRITE -> PLAN_READY -> apply --plan-hash` protocol.
-- **Ad-hoc web evidence attestation (`Waypath`):** Applying deterministic forensics (SimHash syndication deduplication, freshness windows, verbatim span checks) paired with a zero-identity discriminative verifier to emit structured attestation contracts (`independent_clusters`, `CONFLICT`, `HALT_INSUFFICIENT_EVIDENCE`) over live web retrieval rather than compressing web pages into weights.
+- **Live web connector plugins for `Waypath`:** Opt-in rate-limited HTTP/search fetchers plugged behind `WaypathBackend`'s existing deterministic SimHash deduplication, freshness windows, SSRF/redirect guards, and HTML prompt-injection quarantine.
 
 Each integration must pass the same discipline as Rungs 8–11b: external `klab.backends` plugins or declarative `pack.yaml` manifests (zero domain-specific code in Lab core), counterfactual verification, and measured fail-closed error rates.
