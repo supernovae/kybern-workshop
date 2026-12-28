@@ -1,0 +1,21 @@
+# DarkMatter Rung 18 Winning Tokenizer (V* = 32,768, Xe2 256-aligned, pure ByteLevel BPE)
+# Selected mechanically in Gate 0 via klab's near_best_ratio = 0.98 rule across
+# VOCABS = (16384, 24576, 32768) on a 256 MiB seeded byte sample (seed=1801) of Rung 17's
+# 6.08B-token persona-filtered K-12 zero-identity corpus, preserving all waymark_gate_v1
+# and zero_transducer_v1 structural control tokens and pure ByteLevel pre-tokenizer invariants.
+schema_version: 1
+vocab_size: 32768
+min_frequency: 2
+max_documents: 253555
+output_dir: ../../work/darkmatter-zero-rung18/tokenizer
+chat_template: waymark_gate_v1
+dataset:
+  source: local_text
+  train_path: ../../work/darkmatter-zero-rung18/bakeoff/fit_256mib.jsonl
+  validation_path: ../../work/darkmatter-zero-rung18/k12-lexical-corpus/lexical_zero_id.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung18/prepared/tokenizer-cache-32k
+  train_max_documents: 253555
+  validation_max_documents: 2000
+  train_max_tokens: 268435456
+  validation_max_tokens: 4000000
+  license: Apache-2.0
