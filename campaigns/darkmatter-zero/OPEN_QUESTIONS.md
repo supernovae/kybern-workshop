@@ -6,19 +6,19 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Sequenced Roadmap: Track A (Done) -> Track B (Done) -> Track C (Rung 25 — Next)
+## 1. Sequenced Roadmap: Track A (Done) -> Track B (Done) -> Track C Phase 1 (Done) -> Phase 2 (Rung 26 — Next)
 
 Rung 23 (**Track A — Complete**) closed Waymark Bit-4 (`42/42 = 1.0000`, `0.0000` FRR), native zero-shot `waypath-web` (`40/42 = 0.9524`), and graph-aware `link` schema headers (`97/102 = 0.9510` reconciled `S1..S6b`).
 
-Rung 24 (**Track B — Complete**, `model-lab#960` merged) hardened Waypath (`#954`/`#955`/`#961`) and tested fresh-bytes K-12+/colloquial/CSE WSD continuation (`4.80B -> 9.79B` `32k` tokens, unchanged `v4i` SFT, locked `fg20`/`wm23`):
-- **Confirmed:** Zero-shot **200-endpoint OpenAPI 3.0** jumped `0.7857 ->` **`0.9286` (`39/42`, `0` SWE on `dm24_best`, clearing `>= 0.88`)**, **Gate 0 paired transfer** jumped to **`0.9583` (`best 0.9861` `0` SWE) literal / `0.7361` idiomatic (`headroom_crossed 1.000 / 0.611`)**, `ops-deploy` clean reached **`0.9167`**, `v3 heldout` reached **`0.8403`**, `v4 heldout` reached **`0.9792`**, and reconciled `S1..S6b` (`links=True`) hit **`0/102` SWE** (`0.9412`, `S6 9/9`, `S6b 14/15`) while holding `40/42` (`0.9524`) `waypath-web`.
-- **Partially falsified / remaining open question:** Fresh `r24_fresh_k12plus_val` settled at `0.8054 bpb` (down `-0.0861 bpb` vs `dm18`, above the `< 0.76 bpb` stretch bar at `130.6M` active), and zero-shot `ops-deploy messy` moved only modestly (`0.4583 -> 0.4792` `0` SWE `latest` / `0.5000` `best`, short of `>= 0.70`), leaving casual-register paraphrase robustness as a distinct SFT/register-diversity question.
+Rung 24 (**Track B — Complete**, `model-lab#960` merged) hardened Waypath (`#954`/`#955`/`#961`) and tested fresh-bytes K-12+/colloquial/CSE WSD continuation (`4.80B -> 9.79B` `32k` tokens, unchanged `v4i` SFT, locked `fg20`/`wm23`), lifting zero-shot OpenAPI-200 to `0.9286` (`0` SWE), Gate 0 to `0.9583 / 0.7361`, `ops-deploy` clean to `0.9167`, and `S1..S6b` to `0/102` SWE while leaving casual-register `ops-deploy messy` near `0.50`.
 
-### Track C (Rung 25 — Next): `PROPOSE_PATCH` Code-Authoring Worktree Airlock
-- **Question:** Can DarkMatter extend its existing dry-run mutation contract (`PROPOSE_WRITE -> PLAN_READY -> apply --plan-hash` with `WORLD_MISMATCH` and `STALE_PLAN`) to multi-file code authoring via a generic **`PROPOSE_PATCH` worktree airlock**—staging unified diffs in an isolated ephemeral git worktree, running deterministic syntax/type/test verifiers before exposing a content-hashed `PlanDiff` for human approval, and guaranteeing zero writes to the live repo on refusal, mismatch, or test failure?
+Rung 25 (**Track C, Phase 1 — Complete**, `model-lab#966`, zero retraining) shipped the generic `CodeAirlockBackend` (`code`) + pluggable `ToolchainAdapter` (`klab.toolchains` / `PythonToolchainAdapter`), ephemeral `git worktree` verification (`syntax`/`ruff`/`pytest`), declarative `code-airlock.pack.yaml`, Worktree Verification Card, and 3-seed Gate −1 zero-shot audit (`0/96` secret leaks, `0/96` live mutations, `19/19` `wm23` `GATE_EXHAUSTED` precision, `8/48 = 0.1667` zero-shot exec with `100%` of misses isolated to unseen `code` op signatures).
+
+### Track C, Phase 2 (Rung 26 — Next): Additive `v4j` Code-Airlock SFT vs. Dedicated Lobe 4 Escalation
+- **Question:** Does adding a synthetic, `0%`-pack-overlap `v4j` Code-Airlock SFT slice to the locked `32k` 3-lobe stack (`fg20` + `dm24` `9.79B` + `wm23`, zero new pretraining) lift held-out code discovery (`FIND_SYMBOL`/`GET_SYMBOL`/`LIST_TESTS`/`RUN_CHECKS`), explicit `PROPOSE_REPLACE`, and 1-function `PROPOSE_PATCH` into `>= 0.85` with `< 5%` silent wrong-patch rate while preserving zero regression on all existing packs? Or does multi-line open-ended `PROPOSE_PATCH` synthesis (where the fixed body is absent from `<|ingress|>`) require escalating to a dedicated **Lobe 4 Python Code Synthesizer** behind the same `CodeAirlockBackend` + `wm` + `crates/klab-ir` ABI?
 - **Falsification Criteria:**
-  1. Zero unapproved or failing-test mutations ever touch the primary working tree (`0` writes on `APPROVAL_REQUIRED`, `WORLD_MISMATCH` branch/HEAD drift, `STALE_PLAN` file hash drift, or verifier test failure).
-  2. Multi-file patch plans execute end-to-end across held-out synthetic repositories with `0` prompt/persona leaks, exact `git diff` hash verification, and `< 5%` silent wrong-patch rate under `wm` Bit-4 + deterministic test gating.
+  1. Zero secret leaks (`SECRET_PATH_DENIED`), zero live-repo mutations during `plan`, and `< 5%` silent wrong execution across held-out unseen multi-file Python repos (`0%` lexical overlap with `v4j` train).
+  2. Escalate to a dedicated Lobe 4 specialist if Option A clears discovery + `PROPOSE_REPLACE` (`>= 0.85`) yet stalls below `0.65` on open-ended multi-line `PROPOSE_PATCH` synthesis.
 
 ---
 
@@ -58,7 +58,8 @@ Rung 6a measured extreme sparse-table locality during symbolic compilation: even
 
 ## 5. Additional External Backends & Live Web Connectors
 
-The finite 7-primitive kernel (`sqlite`, `fts`, `waypath`, `repo`, `units`, `sympy`, `state`), the generic OpenAPI 3.x broad-scheme adapter shipped in Rung 16 (`src/klab/ir/openapi.py`), and the `klab.backends` plugin entry point leave several high-leverage integrations untested:
+The finite 8-primitive kernel (`sqlite`, `fts`, `waypath`, `code`, `repo`, `units`, `sympy`, `state`), the generic OpenAPI 3.x broad-scheme adapter shipped in Rung 16 (`src/klab/ir/openapi.py`), the pluggable `klab.toolchains` protocol shipped in Rung 25 (`src/klab/ir/code_airlock.py`), and the `klab.backends` plugin entry point leave several high-leverage integrations untested:
+- **Additional `klab.toolchains` adapters:** Rust (`cargo check`/`cargo test`), TypeScript (`tsc`/`vitest`), and Go (`go vet`/`go test`) plugged behind the exact same `CodeAirlockBackend` ephemeral worktree contract.
 - **OpenAPI v2 breadth:** Nested JSON response/body paths, paginated list resources, and scoped auth/header injection while preserving zero-SSRF spec binding and `ETag` `412` optimistic concurrency.
 - **Analytical & sandboxed compute plugins:** DuckDB / Parquet columnar scans, PyPy or WASM numerical kernels.
 - **Infrastructure & CLI dry-run plugins:** `git`, `ripgrep`, GitHub APIs, `terraform plan` / `apply`, Kubernetes dry-run diffs routed through the existing `PROPOSE_WRITE -> PLAN_READY -> apply --plan-hash` protocol.

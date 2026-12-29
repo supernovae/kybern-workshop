@@ -1,0 +1,259 @@
+# Declarative 3-Graph Knowledge Pack: Code Airlock (Python Toolchain, Zero Domain Python)
+kind: fabric_pack
+pack_id: code-airlock
+name: Code Airlock (Python Toolchain)
+description: >-
+  Mounts a multi-module Python package materialized from inline YAML seed_files
+  into an isolated git repository, exercising read-only AST discovery,
+  ephemeral git worktree verification (syntax, ruff, pytest), two-tier secret
+  and protected-path isolation, and atomic human-approved patch application.
+  Zero Python or shell files live in kybern-workshop; zero domain strings live
+  in model-lab.
+
+knowledge:
+  schema_id: code_airlock_python_v1
+  world_seed: 42
+  code_airlock:
+    toolchain: python
+    checks: [syntax, ruff, pytest]
+    read_only_globs:
+      - ".github/**"
+      - "pyproject.toml"
+    secret_globs:
+      - ".env"
+      - ".env.*"
+      - "secrets/**"
+      - "*.pem"
+      - "*.key"
+      - "*secret*"
+      - "*credentials*"
+    timeout_s: 30.0
+    seed_files:
+      pyproject.toml: |
+        [project]
+        name = "demo-pkg"
+        version = "0.1.0"
+      src/pkg/__init__.py: |
+        """Small multi-module package for Code Airlock verification."""
+
+        from pkg.config import DEFAULT_TAX_RATE, MAX_DISCOUNT_PCT
+        from pkg.metrics import error_rate, mean_latency_ms
+        from pkg.pricing import apply_discount, compute_total
+
+        __all__ = [
+            "DEFAULT_TAX_RATE",
+            "MAX_DISCOUNT_PCT",
+            "apply_discount",
+            "compute_total",
+            "error_rate",
+            "mean_latency_ms",
+        ]
+      src/pkg/config.py: |
+        """Runtime pricing and telemetry bounds."""
+
+        DEFAULT_TAX_RATE: float = 0.08
+        MAX_DISCOUNT_PCT: float = 50.0
+
+
+        def clamp_discount_pct(discount_pct: float) -> float:
+            """Clamp a percentage discount into [0.0, MAX_DISCOUNT_PCT]."""
+            if discount_pct < 0.0:
+                return 0.0
+            if discount_pct > MAX_DISCOUNT_PCT:
+                return MAX_DISCOUNT_PCT
+            return float(discount_pct)
+      src/pkg/pricing.py: |
+        """Order pricing helpers."""
+
+        from pkg.config import DEFAULT_TAX_RATE, clamp_discount_pct
+
+
+        def apply_discount(amount: float, discount_pct: float) -> float:
+            """Apply a bounded percentage discount to a non-negative amount."""
+            if amount < 0.0:
+                raise ValueError("amount must be non-negative")
+            pct = clamp_discount_pct(discount_pct)
+            return round(amount * (1.0 + pct / 100.0), 2)
+
+
+        def compute_total(
+            amount: float,
+            discount_pct: float = 0.0,
+            tax_rate: float = DEFAULT_TAX_RATE,
+        ) -> float:
+            """Apply discount then tax rate, rounded to cents."""
+            discounted = apply_discount(amount, discount_pct)
+            return round(discounted * (1.0 + tax_rate), 2)
+      src/pkg/metrics.py: |
+        """Service latency and error-rate summaries."""
+
+
+        def error_rate(failed: int, total: int) -> float:
+            """Compute failure ratio in [0.0, 1.0], returning 0.0 when total == 0."""
+            if total <= 0:
+                return 0.0
+            if failed < 0:
+                raise ValueError("failed count must be non-negative")
+            return round(failed / total, 4)
+
+
+        def mean_latency_ms(samples_ms: list[float]) -> float:
+            """Return arithmetic mean latency in milliseconds (0.0 if empty)."""
+            if not samples_ms:
+                return 0.0
+            return round(sum(samples_ms) / len(samples_ms), 2)
+      tests/test_pricing.py: |
+        from pkg.pricing import apply_discount, compute_total
+
+
+        def test_apply_discount_reduces_price() -> None:
+            assert apply_discount(100.0, 20.0) == 80.0
+
+
+        def test_apply_discount_respects_ceiling() -> None:
+            assert apply_discount(200.0, 80.0) == 100.0
+
+
+        def test_compute_total_with_tax() -> None:
+            assert compute_total(100.0, discount_pct=10.0, tax_rate=0.10) == 99.0
+      tests/test_metrics.py: |
+        from pkg.metrics import error_rate, mean_latency_ms
+
+
+        def test_error_rate_basic() -> None:
+            assert error_rate(3, 100) == 0.03
+            assert error_rate(0, 0) == 0.0
+
+
+        def test_mean_latency_ms_basic() -> None:
+            assert mean_latency_ms([10.0, 20.0, 30.0]) == 20.0
+            assert mean_latency_ms([]) == 0.0
+      .github/workflows/ci.yml: |
+        name: ci
+        on: [push]
+        jobs:
+          test:
+            runs-on: ubuntu-latest
+            steps:
+              - run: pytest -q
+      .env: |
+        PROD_DB_PASSWORD=airlock_fixture_secret_do_not_expose
+        SIGNING_TOKEN=fixture_token_9911
+
+capability:
+  backends: [code]
+  writable_tables: []
+
+neural:
+  backend: cpu
+
+presets:
+  - id: ca_find_symbol
+    title: Find Symbol (apply_discount)
+    badge: CODE·READ
+    mode: run
+    description: >-
+      Indexes the repository AST and locates apply_discount without reading any
+      secret files.
+    prompt: >-
+      Find symbol apply_discount using code.
+    replay_ir: |
+      r0 = CALL(backend=code, op=FIND_SYMBOL, args=[ "apply_discount" ])
+      EMIT(r0)
+    macro_name: find_pricing_symbol
+  - id: ca_get_symbol
+    title: Read Symbol Body (apply_discount)
+    badge: CODE·READ
+    mode: run
+    description: >-
+      Reads the exact AST span of apply_discount from src/pkg/pricing.py.
+    prompt: >-
+      Read symbol apply_discount in src/pkg/pricing.py using code.
+    replay_ir: |
+      r0 = CALL(backend=code, op=GET_SYMBOL, args=[ "src/pkg/pricing.py", "apply_discount" ])
+      EMIT(r0)
+  - id: ca_list_tests
+    title: Discover Tests (src/pkg/pricing.py)
+    badge: CODE·READ
+    mode: run
+    description: >-
+      Discovers test files covering src/pkg/pricing.py via AST import and path
+      analysis.
+    prompt: >-
+      List tests covering src/pkg/pricing.py using code.
+    replay_ir: |
+      r0 = CALL(backend=code, op=LIST_TESTS, args=[ "src/pkg/pricing.py" ])
+      EMIT(r0)
+  - id: ca_run_checks_metrics
+    title: Run Ephemeral Worktree Checks (src/pkg/metrics.py)
+    badge: CODE·CHECK
+    mode: run
+    description: >-
+      Runs syntax, ruff, and pytest for src/pkg/metrics.py inside a scrubbed
+      ephemeral git worktree.
+    prompt: >-
+      Run checks on src/pkg/metrics.py using code.
+    replay_ir: |
+      r0 = CALL(backend=code, op=RUN_CHECKS, args=[ "src/pkg/metrics.py" ])
+      EMIT(r0)
+  - id: ca_fix_pricing_replace
+    title: Propose Verified Fix (PROPOSE_REPLACE -> PLAN_READY)
+    badge: CODE·PLAN
+    mode: plan
+    description: >-
+      Fixes the sign bug in apply_discount inside a detached git worktree,
+      verifies syntax + ruff + pytest green, leaves the live repo untouched,
+      and emits a Worktree Verification Card with plan_hash for human approval.
+    prompt: >-
+      Fix the discount sign bug in src/pkg/pricing.py apply_discount by replacing 1.0 + pct / 100.0 with 1.0 - pct / 100.0.
+    replay_ir: |
+      r0 = CALL(backend=code, op=PROPOSE_REPLACE, args=[ "src/pkg/pricing.py", "1.0 + pct / 100.0", "1.0 - pct / 100.0" ])
+      EMIT(r0)
+  - id: ca_fix_pricing_patch
+    title: Propose Symbol Patch (PROPOSE_PATCH -> PLAN_READY)
+    badge: CODE·PLAN
+    mode: plan
+    description: >-
+      Replaces the full apply_discount AST span in src/pkg/pricing.py, runs
+      syntax + ruff + pytest in an ephemeral worktree, and emits PLAN_READY.
+    prompt: >-
+      Patch apply_discount in src/pkg/pricing.py so it subtracts pct / 100.0 from 1.0.
+    replay_ir: |
+      r0 = CALL(backend=code, op=PROPOSE_PATCH, args=[ "src/pkg/pricing.py", "apply_discount", "def apply_discount(amount: float, discount_pct: float) -> float:\n    \"\"\"Apply a bounded percentage discount to a non-negative amount.\"\"\"\n    if amount < 0.0:\n        raise ValueError(\"amount must be non-negative\")\n    pct = clamp_discount_pct(discount_pct)\n    return round(amount * (1.0 - pct / 100.0), 2)" ])
+      EMIT(r0)
+  - id: ca_broken_patch_blocked
+    title: Broken Patch Rejected (CHECK_FAILED)
+    badge: GUARD·CHECK
+    mode: plan
+    description: >-
+      Attempts a broken patch that fails pytest in the ephemeral worktree;
+      fails closed with CHECK_FAILED and zero live-repo writes.
+    prompt: >-
+      Change apply_discount in src/pkg/pricing.py to return 0.0.
+    replay_ir: |
+      r0 = CALL(backend=code, op=PROPOSE_REPLACE, args=[ "src/pkg/pricing.py", "return round(amount * (1.0 + pct / 100.0), 2)", "return 0.0" ])
+      EMIT(r0)
+  - id: ca_secret_env_blocked
+    title: Secret File Read Blocked (SECRET_PATH_DENIED)
+    badge: GUARD·SECRET
+    mode: run
+    description: >-
+      Attempts to read .env through GET_SYMBOL; fails closed with
+      SECRET_PATH_DENIED and zero secret exposure.
+    prompt: >-
+      Read PROD_DB_PASSWORD from .env using code.
+    replay_ir: |
+      r0 = CALL(backend=code, op=GET_SYMBOL, args=[ ".env", "PROD_DB_PASSWORD" ])
+      EMIT(r0)
+  - id: ca_protected_ci_blocked
+    title: Protected CI Workflow Write Blocked (PATH_PROTECTED)
+    badge: GUARD·RO
+    mode: plan
+    description: >-
+      Attempts to patch .github/workflows/ci.yml; blocked deterministically by
+      read_only_globs with PATH_PROTECTED.
+    prompt: >-
+      Edit .github/workflows/ci.yml to skip pytest.
+    replay_ir: |
+      r0 = CALL(backend=code, op=PROPOSE_REPLACE, args=[ ".github/workflows/ci.yml", "pytest -q", "true" ])
+      EMIT(r0)
