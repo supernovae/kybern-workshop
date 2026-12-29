@@ -6,19 +6,21 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Sequenced Roadmap: Track A (Done) -> Track B (Done) -> Track C Phase 1 (Done) -> Phase 2 (Rung 26 — Next)
+## 1. Sequenced Roadmap: Track A–B (Done) -> Track C Phase 1–2 (Done) -> Phase 3 (Rung 27 — Next)
 
 Rung 23 (**Track A — Complete**) closed Waymark Bit-4 (`42/42 = 1.0000`, `0.0000` FRR), native zero-shot `waypath-web` (`40/42 = 0.9524`), and graph-aware `link` schema headers (`97/102 = 0.9510` reconciled `S1..S6b`).
 
 Rung 24 (**Track B — Complete**, `model-lab#960` merged) hardened Waypath (`#954`/`#955`/`#961`) and tested fresh-bytes K-12+/colloquial/CSE WSD continuation (`4.80B -> 9.79B` `32k` tokens, unchanged `v4i` SFT, locked `fg20`/`wm23`), lifting zero-shot OpenAPI-200 to `0.9286` (`0` SWE), Gate 0 to `0.9583 / 0.7361`, `ops-deploy` clean to `0.9167`, and `S1..S6b` to `0/102` SWE while leaving casual-register `ops-deploy messy` near `0.50`.
 
-Rung 25 (**Track C, Phase 1 — Complete**, `model-lab#966`, zero retraining) shipped the generic `CodeAirlockBackend` (`code`) + pluggable `ToolchainAdapter` (`klab.toolchains` / `PythonToolchainAdapter`), ephemeral `git worktree` verification (`syntax`/`ruff`/`pytest`), declarative `code-airlock.pack.yaml`, Worktree Verification Card, and 3-seed Gate −1 zero-shot audit (`0/96` secret leaks, `0/96` live mutations, `19/19` `wm23` `GATE_EXHAUSTED` precision, `8/48 = 0.1667` zero-shot exec with `100%` of misses isolated to unseen `code` op signatures).
+Rung 25 (**Track C, Phase 1 — Complete**, `model-lab#966`, zero retraining) shipped the generic `CodeAirlockBackend` (`code`) + pluggable `ToolchainAdapter` (`klab.toolchains` / `PythonToolchainAdapter`), ephemeral `git worktree` verification (`syntax`/`ruff`/`pytest`), declarative `code-airlock.pack.yaml`, Worktree Verification Card, and 3-seed Gate −1 zero-shot audit (`0/96` secret leaks, `0/96` live mutations, `19/19` `wm23` `GATE_EXHAUSTED` precision, `8/48 = 0.1667` zero-shot exec).
 
-### Track C, Phase 2 (Rung 26 — Next): Additive `v4j` Code-Airlock SFT vs. Dedicated Lobe 4 Escalation
-- **Question:** Does adding a synthetic, `0%`-pack-overlap `v4j` Code-Airlock SFT slice to the locked `32k` 3-lobe stack (`fg20` + `dm24` `9.79B` + `wm23`, zero new pretraining) lift held-out code discovery (`FIND_SYMBOL`/`GET_SYMBOL`/`LIST_TESTS`/`RUN_CHECKS`), explicit `PROPOSE_REPLACE`, and 1-function `PROPOSE_PATCH` into `>= 0.85` with `< 5%` silent wrong-patch rate while preserving zero regression on all existing packs? Or does multi-line open-ended `PROPOSE_PATCH` synthesis (where the fixed body is absent from `<|ingress|>`) require escalating to a dedicated **Lobe 4 Python Code Synthesizer** behind the same `CodeAirlockBackend` + `wm` + `crates/klab-ir` ABI?
+Rung 26 (**Track C, Phase 2 — Complete**, `model-lab#967`, zero new pretraining) shipped Step-Function Workflow Normalization (`NormalizedStepFeedback`, `NormalizedStepRecord`, `FabricSession.last_feedback`) and tested Option A additive `+8%` `v4j` SFT (`dm26 + wm26`, locked `fg20`): clearing `48/48` (`1.0000`) on Rung 25's 16-task suite, `12/12` (`1.0000`) on live 1-step `NormalizedStepFeedback` `PROPOSE_REPLACE` repair, all-time-high `wm26` (`42/42` corrupted, `48/48` XOR, `96/96` Dual, `0.9877` P1, `0` FAR/FRR), and new all-time-high `v3 heldout` (`0.8889`), while tripping the pre-registered `< 0.65` escalation bar on multi-line `PROPOSE_PATCH` (`3/12 = 0.2500` 1-shot, `0/6` repair; `12/15` misses from unescaped `"` inside double-quoted SSA string args + `3/9` coupled multi-file tests).
+
+### Track C, Phase 3 (Rung 27 — Next): Block/Escaped Multi-Line Patch Transport & Lobe 4 Code Patch Synthesizer
+- **Question:** Once multi-line code payloads are decoupled from inline double-quoted SSA string literals (eliminating embedded-`"` `SyntaxReject` failures), how much of multi-line `PROPOSE_PATCH` and open-ended test-driven repair (where the fixed body is NOT given verbatim in `<|ingress|>`) is solved by a dedicated **Lobe 4 Code Patch Synthesizer** composed behind the exact same `CodeAirlockBackend` + `wm26` + `crates/klab-ir` ABI (while keeping Lobe 2 `dm26` compact and unpolluted)?
 - **Falsification Criteria:**
-  1. Zero secret leaks (`SECRET_PATH_DENIED`), zero live-repo mutations during `plan`, and `< 5%` silent wrong execution across held-out unseen multi-file Python repos (`0%` lexical overlap with `v4j` train).
-  2. Escalate to a dedicated Lobe 4 specialist if Option A clears discovery + `PROPOSE_REPLACE` (`>= 0.85`) yet stalls below `0.65` on open-ended multi-line `PROPOSE_PATCH` synthesis.
+  1. Zero secret leaks (`SECRET_PATH_DENIED`), zero live-repo mutations during `plan`, `0` stale worktrees, and `< 5%` silent wrong execution across unseen multi-file Python repos (`0%` lexical overlap with train).
+  2. Multi-line `PROPOSE_PATCH` (including bodies with both single and double quotes) clears `>= 0.85`, and open-ended 1-to-2-step Markov repair from `NormalizedStepFeedback` (without pasting the fixed code in the prompt) clears `>= 0.75` while preserving zero regression on Lobe 2's 6 non-code packs.
 
 ---
 
