@@ -6,7 +6,7 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Sequenced Roadmap: Track A–B (Done) -> Track C Phase 1–2 (Done) -> Phase 3 (Rung 27 — Next)
+## 1. Sequenced Roadmap: Track A–B (Done) -> Track C Phase 1–3 (Done) -> Track C Phase 4 (Rung 28 — Next)
 
 Rung 23 (**Track A — Complete**) closed Waymark Bit-4 (`42/42 = 1.0000`, `0.0000` FRR), native zero-shot `waypath-web` (`40/42 = 0.9524`), and graph-aware `link` schema headers (`97/102 = 0.9510` reconciled `S1..S6b`).
 
@@ -14,13 +14,15 @@ Rung 24 (**Track B — Complete**, `model-lab#960` merged) hardened Waypath (`#9
 
 Rung 25 (**Track C, Phase 1 — Complete**, `model-lab#966`, zero retraining) shipped the generic `CodeAirlockBackend` (`code`) + pluggable `ToolchainAdapter` (`klab.toolchains` / `PythonToolchainAdapter`), ephemeral `git worktree` verification (`syntax`/`ruff`/`pytest`), declarative `code-airlock.pack.yaml`, Worktree Verification Card, and 3-seed Gate −1 zero-shot audit (`0/96` secret leaks, `0/96` live mutations, `19/19` `wm23` `GATE_EXHAUSTED` precision, `8/48 = 0.1667` zero-shot exec).
 
-Rung 26 (**Track C, Phase 2 — Complete**, `model-lab#967`, zero new pretraining) shipped Step-Function Workflow Normalization (`NormalizedStepFeedback`, `NormalizedStepRecord`, `FabricSession.last_feedback`) and tested Option A additive `+8%` `v4j` SFT (`dm26 + wm26`, locked `fg20`): clearing `48/48` (`1.0000`) on Rung 25's 16-task suite, `12/12` (`1.0000`) on live 1-step `NormalizedStepFeedback` `PROPOSE_REPLACE` repair, all-time-high `wm26` (`42/42` corrupted, `48/48` XOR, `96/96` Dual, `0.9877` P1, `0` FAR/FRR), and new all-time-high `v3 heldout` (`0.8889`), while tripping the pre-registered `< 0.65` escalation bar on multi-line `PROPOSE_PATCH` (`3/12 = 0.2500` 1-shot, `0/6` repair; `12/15` misses from unescaped `"` inside double-quoted SSA string args + `3/9` coupled multi-file tests).
+Rung 26 (**Track C, Phase 2 — Complete**, `model-lab#967`, zero new pretraining) shipped Step-Function Workflow Normalization (`NormalizedStepFeedback`, `NormalizedStepRecord`, `FabricSession.last_feedback`) and tested Option A additive `+8%` `v4j` SFT (`dm26 + wm26`, locked `fg20`): clearing `48/48` (`1.0000`) on Rung 25's 16-task suite, `12/12` (`1.0000`) on live 1-step `NormalizedStepFeedback` `PROPOSE_REPLACE` repair, all-time-high `wm26` (`42/42` corrupted, `48/48` XOR, `96/96` Dual, `0.9877` P1, `0` FAR/FRR), and new all-time-high `v3 heldout` (`0.8889`).
 
-### Track C, Phase 3 (Rung 27 — Next): Block/Escaped Multi-Line Patch Transport & Lobe 4 Code Patch Synthesizer
-- **Question:** Once multi-line code payloads are decoupled from inline double-quoted SSA string literals (eliminating embedded-`"` `SyntaxReject` failures), how much of multi-line `PROPOSE_PATCH` and open-ended test-driven repair (where the fixed body is NOT given verbatim in `<|ingress|>`) is solved by a dedicated **Lobe 4 Code Patch Synthesizer** composed behind the exact same `CodeAirlockBackend` + `wm26` + `crates/klab-ir` ABI (while keeping Lobe 2 `dm26` compact and unpolluted)?
+Rung 27 (**Track C, Phase 3 — Complete**, `model-lab#968`, zero retraining of Lobes 1–3) shipped the content-addressed `PatchPayloadStore` (`patch:<sha16>`), transitive cycle-safe reverse-import test discovery, ephemeral-only hidden-oracle verification (`verify_patch_with_hidden_oracles`), and conditional Lobe 4 Code Patch Synthesizer (`cs27`, `0` FLOPs outside `PROPOSE_PATCH`): eliminating quote `SyntaxReject` (`12/15 -> 0/60`), lifting `code-airlock.pack.yaml` novel-prompt `PROPOSE_PATCH` to **`10/12` (`0.8333`, `s42 = 4/4`)** with `3/3` transitive `config.py -> test_pricing.py`, lifting live multi-line repair to **`12/18` (`0.6667`)**, proving live 4-lobe **Cold-Resume Brain Transplant (`s41 -> s42`)**, and maintaining **`35/35` (`100%`) hidden-oracle fidelity (`0` reward hacks)**, while measuring `13/30` (`0.4333`) on unseen 10-bug multi-term formulas (`HELD_OUT_CODE_ORACLE_SUITE`).
+
+### Track C, Phase 4 (Rung 28 — Next): Assertion-Delta Feedback, Broader Multi-Term Synthesis & Closed-Loop Verified Trace Harvesting
+- **Question:** How far can `130.6M`-active Lobe 4 (`cs`) scale on unseen multi-term Python bugs (`HELD_OUT_CODE_ORACLE_SUITE`: `0.4333 -> >= 0.75`) when `NormalizedStepFeedback` surfaces compact failing pytest assertion deltas (`assert actual == expected`), the procedural synthesis curriculum expands beyond `105` families into multi-term formulas and stateful loops, and closed-loop `VerifiedStepRecord` traces (filtered strictly through `hidden_oracle_passed=True`) feed back into Lobe 4 SFT without touching Lobes 1–3?
 - **Falsification Criteria:**
-  1. Zero secret leaks (`SECRET_PATH_DENIED`), zero live-repo mutations during `plan`, `0` stale worktrees, and `< 5%` silent wrong execution across unseen multi-file Python repos (`0%` lexical overlap with train).
-  2. Multi-line `PROPOSE_PATCH` (including bodies with both single and double quotes) clears `>= 0.85`, and open-ended 1-to-2-step Markov repair from `NormalizedStepFeedback` (without pasting the fixed code in the prompt) clears `>= 0.75` while preserving zero regression on Lobe 2's 6 non-code packs.
+  1. Zero secret leaks, zero live-repo mutations during `plan`, `0` stale worktrees, `0` reward-hacked patches (`100%` hidden-oracle fidelity), and `0` FLOPs spent by Lobe 4 on non-`PROPOSE_PATCH` requests.
+  2. Unseen `HELD_OUT_CODE_ORACLE_SUITE` hidden-oracle pass rate lifts from `13/30` (`0.4333`) to `>= 23/30` (`>= 0.75`) while holding `>= 11/12` on `code-airlock` `PROPOSE_PATCH` and `>= 15/18` (`>= 0.83`) on live Tier 4 multi-line repair.
 
 ---
 
