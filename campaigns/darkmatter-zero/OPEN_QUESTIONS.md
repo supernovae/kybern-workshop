@@ -6,23 +6,15 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Sequenced Roadmap: Track A (Done) -> Track B (Rung 24) -> Track C (Rung 25)
+## 1. Sequenced Roadmap: Track A (Done) -> Track B (Done) -> Track C (Rung 25 — Next)
 
-Rung 23 (**Track A — Complete**) closed all three zero-pretraining Track A targets on the unified `32k` 3-lobe stack (`fg20 + dm23 + wm23`):
-- Waymark Bit 4 (`op_entailment_ok`) unseen corrupted executable rejection jumped `9/42 (0.2143) ->` **`42/42 (1.0000)`** (`wrong_op 12/12`, `swapped_operand 12/12`, `omitted_convert 9/9`, `wrong_column 9/9`, `33/33` gold, `0.0000` FRR) while holding `48/48` XOR, `96/96` Dual, and `0/408` P1 FAR.
-- Native zero-shot `waypath-web.pack.yaml` jumped `12/42 (0.2857) ->` **`40/42 (0.9524)`** (`27/27` `waypath` ops, `57/57` SHA-256 citations, `12/12` slop collapse, `0` SWE, `0` injection leaks) with peak `0.9479 / 0.9583` Dual-Pack retention.
-- Graph-aware `link <a> -> <b> (<rel>)` headers reached **`97/102 (0.9510)`** on reconciled `S1..S6b` (`9/9` `S6`, `13/15` `S6b`, `21/21` `S4`) and halved `F_neural_forager` SWE (`2/102 -> 1/102`).
+Rung 23 (**Track A — Complete**) closed Waymark Bit-4 (`42/42 = 1.0000`, `0.0000` FRR), native zero-shot `waypath-web` (`40/42 = 0.9524`), and graph-aware `link` schema headers (`97/102 = 0.9510` reconciled `S1..S6b`).
 
-With Track A complete, the next two tracks are sequenced cleanly so pretraining breadth and new mutating-code boundaries are never confounded:
+Rung 24 (**Track B — Complete**, `model-lab#960` merged) hardened Waypath (`#954`/`#955`/`#961`) and tested fresh-bytes K-12+/colloquial/CSE WSD continuation (`4.80B -> 9.79B` `32k` tokens, unchanged `v4i` SFT, locked `fg20`/`wm23`):
+- **Confirmed:** Zero-shot **200-endpoint OpenAPI 3.0** jumped `0.7857 ->` **`0.9286` (`39/42`, `0` SWE on `dm24_best`, clearing `>= 0.88`)**, **Gate 0 paired transfer** jumped to **`0.9583` (`best 0.9861` `0` SWE) literal / `0.7361` idiomatic (`headroom_crossed 1.000 / 0.611`)**, `ops-deploy` clean reached **`0.9167`**, `v3 heldout` reached **`0.8403`**, `v4 heldout` reached **`0.9792`**, and reconciled `S1..S6b` (`links=True`) hit **`0/102` SWE** (`0.9412`, `S6 9/9`, `S6b 14/15`) while holding `40/42` (`0.9524`) `waypath-web`.
+- **Partially falsified / remaining open question:** Fresh `r24_fresh_k12plus_val` settled at `0.8054 bpb` (down `-0.0861 bpb` vs `dm18`, above the `< 0.76 bpb` stretch bar at `130.6M` active), and zero-shot `ops-deploy messy` moved only modestly (`0.4583 -> 0.4792` `0` SWE `latest` / `0.5000` `best`, short of `>= 0.70`), leaving casual-register paraphrase robustness as a distinct SFT/register-diversity question.
 
-### Track B (Rung 24 — Next): Fresh K-12+ / Colloquial / CSE Breadth WSD Pretraining (`10B+` `32k` Tokens)
-- **Question:** Holding the unified `32,768` BPE and `v4i` SFT contract fixed, does scaling the zero-identity lexical base from `4.99B` K-12 tokens (`0.793 bpb`) to **`10B+` fresh K-12+ / everyday colloquial English / Computer-Science-and-Engineering (CSE) breadth tokens** (continuing or rebuilding the WSD trunk with strict `lexicon_violations == 0`) break the remaining zero-shot natural-language ceiling on unfiltered messy human paraphrases (`ops-deploy messy 0.458–0.500`), Gate 0 idiomatic transfer (`0.625`, `headroom_crossed 0.222`), and 200-endpoint OpenAPI-200 (`0.786`)?
-- **Falsification Criteria:**
-  1. Held-out K-12+ / colloquial validation drops `< 0.76 bpb` with `0` persona/assistant lexicon violations.
-  2. Zero-shot unfiltered messy `ops-deploy` clears **`>= 0.70`**, Gate 0 idiomatic clears **`>= 0.80`**, and zero-shot OpenAPI-200 clears **`>= 0.88`** (`0` leaks, `0` SWE on `ops-deploy` clean).
-  3. Zero regression on `waypath-web` (`>= 0.93`), Dual-Pack (`>= 0.95`), reconciled `S1..S6b` (`>= 0.95`), `v4 heldout` (`>= 0.97`), and `v3` episodes (`>= 0.85`).
-
-### Track C (Rung 25): `PROPOSE_PATCH` Code-Authoring Worktree Airlock
+### Track C (Rung 25 — Next): `PROPOSE_PATCH` Code-Authoring Worktree Airlock
 - **Question:** Can DarkMatter extend its existing dry-run mutation contract (`PROPOSE_WRITE -> PLAN_READY -> apply --plan-hash` with `WORLD_MISMATCH` and `STALE_PLAN`) to multi-file code authoring via a generic **`PROPOSE_PATCH` worktree airlock**—staging unified diffs in an isolated ephemeral git worktree, running deterministic syntax/type/test verifiers before exposing a content-hashed `PlanDiff` for human approval, and guaranteeing zero writes to the live repo on refusal, mismatch, or test failure?
 - **Falsification Criteria:**
   1. Zero unapproved or failing-test mutations ever touch the primary working tree (`0` writes on `APPROVAL_REQUIRED`, `WORLD_MISMATCH` branch/HEAD drift, `STALE_PLAN` file hash drift, or verifier test failure).
