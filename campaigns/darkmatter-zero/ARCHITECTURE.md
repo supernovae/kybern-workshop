@@ -12,8 +12,8 @@ Every deployment separates static domain knowledge, executable capabilities, and
 
 | Graph | Owns | Lives In | Changes When |
 | --- | --- | --- | --- |
-| **Graph 1: Knowledge Graph** | Live tables, typed column units (`Quantity<Dimension, Unit>`), read/write flags (`[ro]` / `[rw]`), FK `link` topology, FTS5 indexes, OpenAPI 3.x specs, and sandboxed file roots | SQLite / FTS5 / OpenAPI / local files declared in `pack.yaml` | Data updates, new tables, APIs, or documents arrive |
-| **Graph 2: Capability Graph** | Active finite primitives (`sqlite`, `fts`, `repo`, `units`, `sympy`, `state`), generic OpenAPI 3.x HTTP adapter, external `klab.backends` plugins, writable table policy, and `MacroStore` | `StepFabricRunner` + `BackendRegistry` + `pack.yaml` | Tools are added, revoked, or permissioned |
+| **Graph 1: Knowledge Graph** | Live tables, typed column units (`Quantity<Dimension, Unit>`), read/write flags (`[ro]` / `[rw]`), FK `link` topology, FTS5 indexes, Waypath snapshots, OpenAPI 3.x specs, code repositories (`code_airlock`), and sandboxed file roots | SQLite / FTS5 / Waypath / OpenAPI / Git repos declared in `pack.yaml` | Data updates, new tables, APIs, repos, or documents arrive |
+| **Graph 2: Capability Graph** | Active finite primitives (`sqlite`, `fts`, `waypath`, `code`, `repo`, `units`, `sympy`, `state`), generic OpenAPI 3.x HTTP adapter, external `klab.backends` / `klab.toolchains` plugins, writable table policy, and `MacroStore` | `StepFabricRunner` + `BackendRegistry` + `pack.yaml` | Tools or toolchains are added, revoked, or permissioned |
 | **Graph 3: Neural Graph** | Upstream epistemic foraging (`PROBE`), language-to-SSA lowering (`[INGRESS]`), trace-to-prose rendering (`[EGRESS]`), and discriminative candidate verification (`Waymark`) | Locked checkpoints (`fg` forager + `dm` transducer + calibrated `wm` gate) | Models are upgraded, swapped, or recalibrated |
 
 Adding a new domain requires a declarative `pack.yaml` (and optional OpenAPI 3.x spec) plus data files, with zero domain-specific Python in `model-lab/src/klab/ir/backends.py` or `openapi.py`.
@@ -32,7 +32,7 @@ flowchart LR
     RUST -->|Invalid| RETRY["Hard Reject / Resample<br/>(zero regex repair)"]
     RUST -->|Valid AST| WM["Lobe 3: Waymark Gate (wm)<br/>49.69M active (32k) · Calibrated T*"]
     WM -->|All K Vetoed| EXH["Fail-Closed Halt<br/>GATE_EXHAUSTED (0 exec)"]
-    WM -->|Accept| EXEC["StepFabricRunner<br/>6 Primitives + OpenAPI + klab.backends + MacroStore"]
+    WM -->|Accept| EXEC["StepFabricRunner<br/>8 Primitives + OpenAPI + klab.backends/toolchains + MacroStore"]
     EXEC --> TRACE["Content-Hashed VerifiedTrace /<br/>PlanDiff / CommittedReceipt"]
     TRACE --> WIPE["Air-Gap Boundary<br/>Wipe User Prompt &amp; Clear KV Cache"]
     WIPE --> EGR["Lobe 2: [EGRESS] Transducer<br/>format_egress_input(trace) only"]
@@ -138,9 +138,9 @@ Optional `--detect-ambiguity` (`src/klab/ir/ambiguity.py`) runs exact IEEE-754 f
 
 ## 6. Deterministic Execution, Mutations, Crystallization & Cold-Resume
 
-### Finite 6-Primitive Kernel, Generic OpenAPI 3.x & External Plugins
+### Finite 8-Primitive Kernel, Generic OpenAPI 3.x, Pluggable Toolchains & External Plugins
 
-`StepFabricRunner` ships six domain-agnostic primitives—`sqlite`, `fts` (SQLite FTS5 `SEARCH`/`GET_DOC`/`COUNT`), `repo` (sandboxed file inspection with canonical `PATH_ESCAPE_DENIED` containment), `units` (exact IEEE-754 float64 physics + molarity/concentration/dose conversions with mechanical `COLUMN_DIMENSION_MISMATCH`), `sympy` (exact symbolic algebra), and `state` (`StateBackend` session handle reads)—plus the generic declarative **OpenAPI 3.x adapter** (`src/klab/ir/openapi.py`, spec-bound HTTP reads and dry-run `PATCH`/`PUT` mutations with zero arbitrary URLs/SSRF) and dynamic entry-point discovery via `klab.backends` for external plugins.
+`StepFabricRunner` ships eight domain-agnostic primitives—`sqlite`, `fts` (SQLite FTS5 `SEARCH`/`GET_DOC`/`COUNT`), `waypath` (strictly read-only messy-web forensics with SimHash/shingle collapse, freshness windows, SSRF/redirect defense, and HTML prompt-injection quarantine), `code` (`CodeAirlockBackend`: read-only AST `FIND_SYMBOL`/`GET_SYMBOL`/`LIST_TESTS`/`RUN_CHECKS` and gated `PROPOSE_REPLACE`/`PROPOSE_PATCH` verified inside scrubbed ephemeral `git worktree` checkouts via pluggable `klab.toolchains` adapters starting with `PythonToolchainAdapter`), `repo` (sandboxed file inspection with canonical `PATH_ESCAPE_DENIED` containment), `units` (exact IEEE-754 float64 physics + molarity/concentration/dose conversions with mechanical `COLUMN_DIMENSION_MISMATCH`), `sympy` (exact symbolic algebra), and `state` (`StateBackend` session handle reads)—plus the generic declarative **OpenAPI 3.x adapter** (`src/klab/ir/openapi.py`, spec-bound HTTP reads and dry-run `PATCH`/`PUT` mutations with zero arbitrary URLs/SSRF) and dynamic entry-point discovery via `klab.backends` and `klab.toolchains`.
 
 ### Exact Numeric Identity
 
@@ -172,6 +172,6 @@ Before `[EGRESS]` runs, the raw user prompt is discarded and the KV cache is wip
 - `klab fabric pack validate <pack.yaml>` — schema-validate a declarative 3-Graph pack
 - `klab fabric selftest --pack <pack.yaml>` — run deterministic security, precision, and pack self-test
 - `klab fabric run|plan|apply|explain|macro` — execute, stage dry-run mutations, apply by `--plan-hash`, inspect flattened macros
-- `klab fabric serve --pack ...` — launch the zero-dependency 4-pane Glass-Box web UI (`LIVE NEURAL` or `--demo-replay`) showing live SSA compilation, Rust + Waymark airlock scores, `PLAN_READY` / `STALE_PLAN` approval flow, the `[EGRESS]` air-gap barrier, and 0-FLOP macro crystallization
+- `klab fabric serve --pack ...` — launch the zero-dependency 4-pane Glass-Box web UI (`LIVE NEURAL` or `--demo-replay`) showing live SSA compilation, Rust + Waymark airlock scores, `PLAN_READY` / `STALE_PLAN` approval flow, Waypath Attestation Cards, Code Airlock Worktree Verification Cards, the `[EGRESS]` air-gap barrier, and 0-FLOP macro crystallization
 
-See [Evidence](EVIDENCE.md) for current measured numbers, [Experiments](EXPERIMENTS.md) for the Rung 0–21 iteration record, and [Open Questions](OPEN_QUESTIONS.md) for active research frontiers.
+See [Evidence](EVIDENCE.md) for current measured numbers, [Experiments](EXPERIMENTS.md) for the Rung 0–25 iteration record, and [Open Questions](OPEN_QUESTIONS.md) for active research frontiers.
