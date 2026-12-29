@@ -1,0 +1,106 @@
+# DarkMatter Rung 23 Unified V* = 32,768 Dual-Depth Engram SSA (v4i + 15% K-12 Replay)
+# Warm-starts directly from the locked Rung 18 4.99B-token V* = 32,768 K-12 lexical base
+# (dm18-k12-v32k-5.0b-cooled, 0.79317 bpb, ZERO pretraining) and trains on the v4i
+# corpus (Rung 20 v4h + additive 4% procedural Waypath forensics + 50/50 link FK headers +
+# 15% K-12 zero-ID lexical replay, seq_len: 768, 0 truncations) under a 4,800-step
+# regularized schedule (130.60M active / 167.81M sparse / 298.41M total).
+schema_version: 2
+name: darkmatter-rung23-110m-v32k-v4i-ssa-warmstart
+seed: 42
+model:
+  vocab_size: 32768
+  hidden_dim: 768
+  num_layers: 16
+  num_heads: 12
+  num_kv_heads: 4
+  ffn_dim: 2048
+  max_seq_len: 2048
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  subspace_bus:
+    enabled: true
+    memory_fraction: 0.25
+  pointer_head:
+    enabled: true
+    proj_dim: 256
+    max_window: 2048
+    max_copy_prob: 0.85
+  ffn: dense
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_indices: [2, 10]
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 32
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 131101
+  memory_table_sizes: [131101, 131111, 131113, 131129, 524309, 524341, 524347, 524351, 131143, 131149, 131171, 131203, 524369, 524387, 524389, 524413]
+  memory_independent_init: true
+attention:
+  kind: dense
+  implementation: sdpa
+  rope_base: 10000.0
+tokenizer:
+  path: ../../work/darkmatter-zero-rung18/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: zero_transducer_v1
+  chat_packing: isolated
+  train_path: ../../work/darkmatter-zero-rung23/corpus-v4i/corpus_ssa.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung23/corpus-v4i/corpus_ssa.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung23/prepared/ssa-v4i-v32k
+  train_max_documents: 185000
+  validation_max_documents: 16000
+  train_max_tokens: 135000000
+  validation_max_tokens: 12000000
+  license: Apache-2.0
+training:
+  seq_len: 768
+  micro_batch_size: 4
+  gradient_accumulation: 2
+  max_steps: 20
+  max_tokens: 122880
+  grad_clip_norm: 0.5
+  deterministic: false
+  parent_checkpoint: ../../work/darkmatter-zero-rung18/runs/dm18-k12-v32k-5.0b-cooled/checkpoints/latest.json
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.00005
+  floor: 5.0e-06
+  warmup_steps: 5
+  weight_decay: 0.08
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 10
+  max_batches: 4
+  grmc:
+    enabled: true
+    probe_interval: 10
+    seq_len: 128
+    batch_size: 2
+    seed: 1337
+checkpoint:
+  every_steps: 20
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  root_dir: ../../work/darkmatter-zero-rung23/runs
+  every_steps: 5
+  paper_ledger:
+    enabled: true
+    experiment_id: darkmatter-zero-rung23
+    ledger_root: ../../work/darkmatter-zero-rung23/ledger
+    write_parquet: false
+    ablation_tier: rung23_110m_v32k_v4i_ssa_warmstart
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32

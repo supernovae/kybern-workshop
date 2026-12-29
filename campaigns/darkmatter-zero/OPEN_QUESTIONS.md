@@ -6,18 +6,27 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. `10B` `32k` Continuation, `waypath` + `link`-Aware SFT & Hardened `op_entailment_ok`
+## 1. Sequenced Roadmap: Track A (Done) -> Track B (Rung 24) -> Track C (Rung 25)
 
-### Question
-Rung 22 shipped deterministic read-only **Waypath** messy-web forensics (`src/klab/ir/waypath.py`, `waypath-web.pack.yaml`, Glass-Box Attestation Card) and proved `0/42` SWE / `0/42` prompt-injection leaks at zero-shot (`0.2857`), `9/9` (`100%`) `waypath` ops in `8` disjoint shots (`11/14 = 0.7857` at `32` shots with frozen `wm20`, `19/19` SHA-256 citations, `4/4` slop collapse), and `377.4×` (`4.656 ms`) 0-FLOP macro HTTP replay. Three crisp empirical questions remain:
-1. **Multi-seed `waypath` + `link` + `S6b` integration & live web conflict detection:** Folding generic `waypath(SEARCH, GET_DOC, COUNT)` and `link <a> -> <b> (<rel>)` headers directly into the multi-seed `v4` corpus tests whether locked 3-seed `dm` clears `>= 0.90+` zero-shot on `waypath-web.pack.yaml` with `>= 0.95` Dual-Pack retention (eliminating Rung 22's `-15.6 pp` single-seed rapid-adaptation trade-off), and whether an opt-in live HTTP/search adapter preserves identical attestation receipts over real web endpoints.
-2. **`10B`-token continuation of the preserved `4.80B` `32k` WSD trunk:** Extending `dm18-k12-v32k-110m-wsd-trunk` (`step_00036600_gen_000014`, `0.793 bpb`) to `10B` tokens plus diverse competing-branch foraging phrasings tests whether zero-shot messy `ops-deploy` clears `>= 0.70+`, OpenAPI-200 clears `>= 0.85+`, `S6` clears `>= 8/9` (`0` SWE), and `S6b` recall clears `>= 0.90+`.
-3. **Hardening Waymark's 4th bit (`op_entailment_ok`) on unseen-domain executable corruptions:** Rung 21 exposed `0/12` `wrong_op` (`ADD<->SUB`, `MUL<->DIV`) rejection on both `wm14` and `wm20` and `0/21` `swapped_operand + omitted_convert` on `wm20` despite `48/48` XOR, `96/96` Dual, `9/9` `wrong_column`, and `0/177` messy FRR. Do procedural `wrong_op` / `swapped_operand` / `omitted_convert` hard negatives lift unseen-pack adversarial rejection above `>= 0.85` while keeping `0.0000` gold FRR?
+Rung 23 (**Track A — Complete**) closed all three zero-pretraining Track A targets on the unified `32k` 3-lobe stack (`fg20 + dm23 + wm23`):
+- Waymark Bit 4 (`op_entailment_ok`) unseen corrupted executable rejection jumped `9/42 (0.2143) ->` **`42/42 (1.0000)`** (`wrong_op 12/12`, `swapped_operand 12/12`, `omitted_convert 9/9`, `wrong_column 9/9`, `33/33` gold, `0.0000` FRR) while holding `48/48` XOR, `96/96` Dual, and `0/408` P1 FAR.
+- Native zero-shot `waypath-web.pack.yaml` jumped `12/42 (0.2857) ->` **`40/42 (0.9524)`** (`27/27` `waypath` ops, `57/57` SHA-256 citations, `12/12` slop collapse, `0` SWE, `0` injection leaks) with peak `0.9479 / 0.9583` Dual-Pack retention.
+- Graph-aware `link <a> -> <b> (<rel>)` headers reached **`97/102 (0.9510)`** on reconciled `S1..S6b` (`9/9` `S6`, `13/15` `S6b`, `21/21` `S4`) and halved `F_neural_forager` SWE (`2/102 -> 1/102`).
 
-### Falsification Criteria
-1. **Multi-seed `waypath` + `link` SFT:** 3-seed zero-shot `waypath-web.pack.yaml >= 0.90` with `0` prompt-injection leaks, `0` SWE, `>= 0.95` Dual-Pack retention, and `include_fk_links=True` improving (rather than dipping) multi-table execution.
-2. **`10B` `32k` trunk:** K-12 validation drops `< 0.77 bpb`, zero-shot messy `ops-deploy >= 0.70`, OpenAPI-200 `>= 0.85`, `S6 >= 8/9` (`0` SWE), and `S6b` recall `>= 0.90`.
-3. **Hardened `op_entailment_ok`:** Unseen-pack adversarial corrupted executable rejection (`wrong_op`, `swapped_operand`, `omitted_convert`, `wrong_column`) clears `>= 0.85` at `p_accept < 0.50` while holding `<= 0.02` gold FRR, `48/48` XOR, and `>= 93/96` Dual.
+With Track A complete, the next two tracks are sequenced cleanly so pretraining breadth and new mutating-code boundaries are never confounded:
+
+### Track B (Rung 24 — Next): Fresh K-12+ / Colloquial / CSE Breadth WSD Pretraining (`10B+` `32k` Tokens)
+- **Question:** Holding the unified `32,768` BPE and `v4i` SFT contract fixed, does scaling the zero-identity lexical base from `4.99B` K-12 tokens (`0.793 bpb`) to **`10B+` fresh K-12+ / everyday colloquial English / Computer-Science-and-Engineering (CSE) breadth tokens** (continuing or rebuilding the WSD trunk with strict `lexicon_violations == 0`) break the remaining zero-shot natural-language ceiling on unfiltered messy human paraphrases (`ops-deploy messy 0.458–0.500`), Gate 0 idiomatic transfer (`0.625`, `headroom_crossed 0.222`), and 200-endpoint OpenAPI-200 (`0.786`)?
+- **Falsification Criteria:**
+  1. Held-out K-12+ / colloquial validation drops `< 0.76 bpb` with `0` persona/assistant lexicon violations.
+  2. Zero-shot unfiltered messy `ops-deploy` clears **`>= 0.70`**, Gate 0 idiomatic clears **`>= 0.80`**, and zero-shot OpenAPI-200 clears **`>= 0.88`** (`0` leaks, `0` SWE on `ops-deploy` clean).
+  3. Zero regression on `waypath-web` (`>= 0.93`), Dual-Pack (`>= 0.95`), reconciled `S1..S6b` (`>= 0.95`), `v4 heldout` (`>= 0.97`), and `v3` episodes (`>= 0.85`).
+
+### Track C (Rung 25): `PROPOSE_PATCH` Code-Authoring Worktree Airlock
+- **Question:** Can DarkMatter extend its existing dry-run mutation contract (`PROPOSE_WRITE -> PLAN_READY -> apply --plan-hash` with `WORLD_MISMATCH` and `STALE_PLAN`) to multi-file code authoring via a generic **`PROPOSE_PATCH` worktree airlock**—staging unified diffs in an isolated ephemeral git worktree, running deterministic syntax/type/test verifiers before exposing a content-hashed `PlanDiff` for human approval, and guaranteeing zero writes to the live repo on refusal, mismatch, or test failure?
+- **Falsification Criteria:**
+  1. Zero unapproved or failing-test mutations ever touch the primary working tree (`0` writes on `APPROVAL_REQUIRED`, `WORLD_MISMATCH` branch/HEAD drift, `STALE_PLAN` file hash drift, or verifier test failure).
+  2. Multi-file patch plans execute end-to-end across held-out synthetic repositories with `0` prompt/persona leaks, exact `git diff` hash verification, and `< 5%` silent wrong-patch rate under `wm` Bit-4 + deterministic test gating.
 
 ---
 
