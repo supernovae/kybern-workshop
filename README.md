@@ -60,8 +60,8 @@ Open the [experiment directory](experiments/README.md) to choose a study by ques
 | **Astronomy Relations** | Triples and factorized representations of the same pinned Wikidata assertions from ten planetary and dwarf-planet families. | **CPU pilot completed.** Factorization used 25% fewer serialized training tokens. At matched optimizer update time, held-out triples loss rose by 0.296 nats across three paired seeds. Both arms scored 25% on the astronomy context panel. | [Source and preparation](examples/relational-knowledge-microlab/real-domains/README.md) · [Training results](examples/relational-knowledge-microlab/real-domains/exposure/README.md#cpu-result) · [Expansion and retention](examples/relational-knowledge-microlab/real-domains/expansion/README.md) |
 | **Basic Synthetic CPU** | An offline end-to-end check: synthetic text, BPE tokenizer, one training step, evaluation and a run report. | **Ready to run.** Offline on CPU, no downloads. | [Recipe Guide](examples/synthetic-cpu/README.md) · [Offline Check (kybern.dev)](https://kybern.dev/models/cpu-smoke/) |
 | **Waymark (`258M` -> `400M` active -> `1.20B+` hybrid)** | A pure from-scratch, capability-directed Hybrid Engram-GQA-MTP typed System-One decision model (`choice`, `truth`/`noul`, `ordinal`/`score` in one forward pass): `[2, 3]`-gram Engram (`sparse_row_adagrad`), 1-block MTP, multi-worker procedural world simulation (`klab corpus mechanisms`), isolated soft-target `decision_kl + Brier` SFT across 30 task families, and per-kind temperature + `truth_yes_bias` calibration. | **Baseline (`258M` active / `400M` total) completed on four Arc Pro B70s** (`2.252` nats Stage-1a loss, `51.96%` retrieval test, `65.58%` binary donor, `0.689` JevBench Brier, `0.057` ECE, `18.0 ms` p50). **Next target configured:** `400M-active` (`671M` total, `8.0B` tokens, HuggingFace release candidate), followed by `1.20B` (`25B–40B` tokens) and `2.40B` scale-ups. | [Recipe & Training Goals](experiments/waymark/README.md) · [400M-Active Target](experiments/waymark/stage1a-400m-active-8b.yaml) · [Baseline Results](experiments/waymark/results/2026-11-30-baseline.md) |
-| **Devmind (1.25B, 845M active)** | A from-scratch, development-leaning decoder with dense attention, pretrained at 4,096 tokens and extended to 32,768, with n-gram memory from the first update: pinned sources, a 12B-token mixture, pretraining, long-context, chat and preference stages. | **Defined, not trained.** Declarations load with Lab; the pretraining configuration was measured on four Arc Pro B70s at about 36k targets/s (synthetic tokens). The README lists the measured numbers and the open Lab gaps. | [Recipe](experiments/devmind/README.md) · [Corpus](experiments/devmind/corpus/README.md) · [Post-training](experiments/devmind/post-training/README.md) |
-| **DarkMatter (`49.7M` Forager + `130.6M` Transducer + `49.7M` Waymark + Conditional `130.6M` Lobe 4 Code Synth, Unified `32k`)** | A persona-free unified `32,768`-vocab modular natural-language symbolic compiler over deterministic compute: a `49.69M`-active upstream **Forager** (`fg20`, closed-loop bounded 2-hop `PROBE -> INSPECT -> RE-PROBE` over `200+` tables/endpoints) grounds schemas or halts early (`PROVEN_ABSENT` / `HALT_BUDGET_EXHAUSTED`, `0` downstream FLOPs) before a `130.60M`-active dual-Engram **Transducer** (`dm28`, `14.86B` code/agentic/K-12-anchor base, `d=768, 16L`, `CPLMPointerHead`, zero PKM) and a conditional `130.60M`-active **Code Patch Synthesizer** (`cs28` / `cs29r2`, dormant at `0` FLOPs outside `PROPOSE_PATCH`, backed by content-addressed `PatchPayloadStore` `patch:<sha16>` handles) lower prompts behind a hard Rust compiler wall (`crates/klab-ir`) and a calibrated `49.69M`-active **Waymark** gate (`wm26`, `waymark_gate_v1`), execute valid `LOOKUP`/`CALC`/`CALL` DAGs, dry-run `PROPOSE_WRITE` / `PROPOSE_REPLACE` / `PROPOSE_PATCH` -> `PLAN_READY` mutations (`WORLD_MISMATCH`, `STALE_PLAN`, transitive reverse-import tests, ephemeral `git worktree` + hidden-oracle verification, stateless 2-round `NormalizedStepFeedback` assertion-delta Markov repair), zero-FLOP Merkle-DAG macros (`klab.ir.crystallize`), or explicit halts across a finite 8-primitive kernel (`sqlite`, `fts`, `waypath`, `code`, `repo`, `units`, `sympy`, `state`, generic OpenAPI 3.x HTTP + `klab.backends` / `klab.toolchains` plugins) driven purely by declarative 3-Graph `pack.yaml` manifests (`klab fabric serve` Glass-Box UI), then wipe the prompt and KV cache before declarative `[EGRESS]`. | **Rung 29 Track C Phase 4 completed (`model-lab#995`, `0` retraining of Lobes 1–3; `v4 final` QUALIFIED `0.9557`).** Building on Rung 28's `14.86B` base (`0.6667` zero-shot `ops-deploy` messy / `1.0000` clean, `1.0000` `waypath-web`, `0.9974` `v4 heldout`, `0.8810` `OpenAPI-200`, `cs28` `11/12` Tier 3a & `15/18` Tier 4), Rung 29 shipped concrete `--tb=short` pytest assertion-delta feedback, core isolated Ruff defaults (`E4,E7,E9,F`), bounded 2-round Markov repair, and a 78-archetype (`1,887` AST mutants, `0%` AST overlap, `seq_len: 1024`) bug factory: unlocking previously unsolved `ho_06_eviction_count` (`2/3`) & `ho_10_peak_count` (`1/3`) (`6/30 ->` **`8/30 = 0.2667`**, `100%` oracle fidelity vs `6/30` locked `cs28` control), proving Live 4-Lobe Cold-Resume (`s43 -> s42`), and falsifying Round-0 baseline feedback injection (`8/30` `fb=False` vs `4/30` `fb=True` -> `include_baseline_feedback=False` default), while isolating real-world non-synthetic bug-fix corpora & asymmetric Lobe 4 scaling as the next lever. | [Architecture](campaigns/darkmatter-zero/ARCHITECTURE.md) · [Evidence](campaigns/darkmatter-zero/EVIDENCE.md) · [Experiments](campaigns/darkmatter-zero/EXPERIMENTS.md) · [Open Questions](campaigns/darkmatter-zero/OPEN_QUESTIONS.md) · [Rung 29 Report](campaigns/darkmatter-zero/results/2026-12-30-rung29-assertion-delta-and-algo-factory.md) |
+| **Devmind (1.25B, 845M active)** | A from-scratch, development-leaning decoder with dense attention and `[2, 3]`-gram Engram memory: pinned sources, a 12B-token mixture, 4K pretraining, long-context promotion, chat, and preference stages. | **Pretraining & 16K stage completed.** 12B-token 4K pretraining (`devmind-pretrain-r3-a18`, val loss `2.019`) and 16K long-context (`devmind-lc16k-abf-500m`, RoPE base `1M`, held-out loss `1.9970`) finished and verified; 32K, chat, and preference stages remain. | [Recipe](experiments/devmind/README.md) · [Status](experiments/devmind/STATUS.md) · [Corpus](experiments/devmind/corpus/README.md) · [Post-training](experiments/devmind/post-training/README.md) |
+| **DarkMatter (4-Lobe Unified `32k`: `230.0M` Default / `360.6M` Conditional Active)** | A persona-free modular natural-language symbolic compiler over deterministic compute: **Lobe 1 Forager** (`49.69M` active / `20.98M` sparse, 2-hop `PROBE -> INSPECT`), **Lobe 2 Transducer** (`130.60M` active / `167.81M` sparse, `14.86B` WSD base), **Lobe 3 Waymark Gate** (`49.69M` active / `20.98M` sparse, calibrated `T*`), and **Conditional Lobe 4 Code Patch Synthesizer** (`130.60M` active / `167.81M` sparse, dormant at `0` FLOPs outside `PROPOSE_PATCH`). Default 3-lobe path: `229.98M` active (`459.97M` fwd FLOPs/tok); conditional 4-lobe path: `360.58M` active (`721.16M` fwd FLOPs/tok). Enforced by a Rust compiler wall (`crates/klab-ir`), 8 finite kernel primitives (`sqlite`, `fts`, `waypath`, `code`, `repo`, `units`, `sympy`, `state` + OpenAPI 3.x & plugins), zero-FLOP macros, and 6 declarative `pack.yaml` manifests (`klab fabric serve`). | **Rung 29 completed (`v4 final` qualified `0.9557`, 3 paired seeds, `0` leaks).** 6 declarative packs including `waypath-web` (`1.0000`) and `code-airlock` (`1.0000` Tiers 1–2, `11/12` `PROPOSE_PATCH`, `15/18` live repair on `cs28`), `0.6667` zero-shot messy paraphrases (`1.0000` clean), `0.9974` `v4 heldout`, live 4-lobe Cold-Resume Brain Transplant (`s43 -> s42`), and `8/30` (`100%` hidden-oracle fidelity) on frozen AST-disjoint algorithms (`cs29r2`). Next: real-world verified bug-fix corpora and asymmetric Lobe 4 scaling. | [Architecture](campaigns/darkmatter-zero/ARCHITECTURE.md) · [Evidence](campaigns/darkmatter-zero/EVIDENCE.md) · [Experiments](campaigns/darkmatter-zero/EXPERIMENTS.md) · [Open Questions](campaigns/darkmatter-zero/OPEN_QUESTIONS.md) · [Rung 29 Report](campaigns/darkmatter-zero/results/2026-12-30-rung29-assertion-delta-and-algo-factory.md) |
 
 ---
 
@@ -76,17 +76,19 @@ git clone https://github.com/supernovae/kybern-workshop.git
 
 cd model-lab
 uv sync --locked --extra cpu --dev
+. .venv/bin/activate
 export KLAB_WORK_DIR="$HOME/.local/share/klab"
 ```
+
+All commands below assume the activated `model-lab` `.venv`. If you prefer not to activate it, prefix any command with `uv run --project /path/to/model-lab --locked klab`.
 
 ### 1. Run a Quick Offline CPU Smoke Test
 
 Check that your install works end to end. This downloads nothing (more in the [offline installation check on kybern.dev](https://kybern.dev/models/cpu-smoke/)):
 
 ```sh
-uv run --locked --extra cpu klab readiness smoke --family dense \
-  --output "$KLAB_WORK_DIR/first-run"
-uv run --locked --extra cpu klab dashboard --runs-dir "$KLAB_WORK_DIR/first-run/runs"
+klab readiness smoke --family dense --output "$KLAB_WORK_DIR/first-run"
+klab dashboard --runs-dir "$KLAB_WORK_DIR/first-run/runs"
 ```
 
 To run the same stages from declarations, follow [`examples/synthetic-cpu/README.md`](examples/synthetic-cpu/README.md).
@@ -99,27 +101,46 @@ output head trains a worse model than the full head, and how much of the logit
 gradient each passes back:
 
 ```sh
-# From the model-lab checkout:
-KLAB="uv run --project $PWD --locked --extra cpu klab"
 WORK="$KLAB_WORK_DIR/experiments/tinystories-microlab"
 mkdir -p "$WORK"
 cp -R ../kybern-workshop/examples/tinystories-microlab/{declarations,policy.yaml,rank-32.yaml,rank-sweep.yaml} "$WORK"/
 cd "$WORK"
-$KLAB data lock declarations/source.yaml --output source.lock.json
-$KLAB data snapshot source.lock.json --output snapshot
-$KLAB tokenizer train declarations/tokenizer.yaml
-$KLAB try rank-32.yaml --vs declarations/run.yaml --config policy.yaml --backend cpu
+klab data lock declarations/source.yaml --output source.lock.json
+klab data snapshot source.lock.json --output snapshot
+klab tokenizer train declarations/tokenizer.yaml
+klab try rank-32.yaml --vs declarations/run.yaml --config policy.yaml --backend cpu
 ```
 
 When `try` finishes, it prints a `TRY_ID`. Use it to read the verdict, dig into the runs, or open the dashboard:
 
 ```sh
-$KLAB report TRY_ID
-$KLAB explore TRY_ID
-$KLAB dashboard
+klab report TRY_ID
+klab explore TRY_ID
+klab dashboard
 ```
 
-### 3. Train the TinyStories Base Model on a GPU
+### 3. Run DarkMatter Interactive Glass-Box UI
+
+Verify all six declarative DarkMatter Knowledge Packs offline and launch the local Glass-Box web demo (using `--demo-replay` on CPU without model weights, or pass `--run-id` / `--waymark-run-id` for live neural serving):
+
+```sh
+cd ../kybern-workshop/campaigns/darkmatter-zero
+klab fabric selftest \
+  --pack packs/lab-repo.pack.yaml \
+  --pack packs/biotech-bench.pack.yaml \
+  --pack packs/ops-deploy.pack.yaml \
+  --pack packs/openapi-platform.pack.yaml \
+  --pack packs/waypath-web.pack.yaml \
+  --pack packs/code-airlock.pack.yaml
+klab fabric serve \
+  --pack packs/lab-repo.pack.yaml \
+  --pack packs/biotech-bench.pack.yaml \
+  --pack packs/waypath-web.pack.yaml \
+  --pack packs/code-airlock.pack.yaml \
+  --demo-replay
+```
+
+### 4. Train the TinyStories Base Model on a GPU
 
 The [base recipe](experiments/tinystories/README.md) walks through every step on a
 registered accelerator runtime: pinning and cleaning the data, fitting the
@@ -172,7 +193,7 @@ The website walks through these recipes in more detail:
 ```text
 kybern-workshop/
 ├── campaigns/
-│   └── darkmatter-zero/       # DarkMatter: unified 32k 3-lobe zero-identity symbolic compiler, Waymark gate & Rung 0–21 receipts
+│   └── darkmatter-zero/       # DarkMatter: unified 32k 4-lobe compiler, 6 declarative packs & Rung 0–29 receipts
 ├── components/                # Python package for custom model parts (the only Python here)
 ├── examples/
 │   ├── custom-attention/      # Train with an attention kind from components/

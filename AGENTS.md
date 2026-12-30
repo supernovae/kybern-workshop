@@ -96,9 +96,10 @@ missing from it:
   `memory_prefetch_workers`, `lr_schedule` or sparse-memory optimizer scales)
   toward generic H100/NVLink defaults without a measured `klab runtime tune` or
   `klab try` comparison on that hardware.
-- **Check recipe-local `AGENTS.md` files** (such as
-  [`experiments/darkmatter/AGENTS.md`](experiments/darkmatter/AGENTS.md)) before
-  editing or launching a long multi-stage experiment.
+- **Check campaign and recipe documentation** (such as
+  [`campaigns/darkmatter-zero/ARCHITECTURE.md`](campaigns/darkmatter-zero/ARCHITECTURE.md)
+  and [`campaigns/darkmatter-zero/README.md`](campaigns/darkmatter-zero/README.md))
+  before editing or launching a long multi-stage experiment.
 - **Poll long phases with `klab runtime status`.** During multi-hour `train`,
   `stage`, `score-rho1`, `engram-sizing`, `distill-rsd` or `rlvr` runs, poll
   `klab runtime status TARGET --json` to check progress, completion estimates,

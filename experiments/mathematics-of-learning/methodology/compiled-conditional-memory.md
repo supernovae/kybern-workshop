@@ -47,7 +47,7 @@ exceptions, wrong routing and override failures, not just mean loss.
   [visible-hint controls](rare-evidence-positive-result.md) measure how
   often explicit evidence appears, how reliable it is and whether a
   model uses it. They do not measure rare fact retention in weights.
-- In [DarkMatter Phase 3D](../../darkmatter/ablations/phase3d-device-engram-reader.md),
+- In [DarkMatter Phase 3D](../../sparse-memory-ablations/phase3d-device-engram-reader.md),
   the exact-map reference was correct on 16/16 labels; the proposed
   frozen-reader vector substitutions failed all eight strict reciprocal
   pairs. Keep payload correctness, coordinate compatibility, exact

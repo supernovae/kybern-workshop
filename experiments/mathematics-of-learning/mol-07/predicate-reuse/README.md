@@ -4,7 +4,7 @@ The historical single-capacity warmup comparison reported qualified
 checkpoints, but its exact endpoint payloads could not be located in the
 configured and retained research stores. This probe uses two available
 fixed-inequality checkpoints instead. The
-[prior binding check](../../../darkmatter/capability-directed/results/rocm-synthetic-recall.md#exact-binding-before-a-fixed-state-decision)
+[prior binding check](../../../capability-directed-learning/results/rocm-synthetic-recall.md#exact-binding-before-a-fixed-state-decision)
 qualified their standalone XOR prompt on its own development panel.
 
 For 12 fresh ticket wrappers, cross the 16 possible four-bit inputs. Ask

@@ -8,7 +8,7 @@ training another curriculum. The
 [Python sequence rule](https://docs.python.org/3.15/library/stdtypes.html#common-sequence-operations)
 normalizes a negative index to `len(sequence) + index` in the in-range
 cases tested here. Related prior evidence is the
-[four-value lookup control](../darkmatter/capability-directed/iterator-state/lookup-controls.md):
+[four-value lookup control](../capability-directed-learning/iterator-state/lookup-controls.md):
 two roughly 10M-parameter models kept exact lookup on most fresh groups.
 
 **Result:** [The frozen comparison missed its controls](RESULT.md). No training followed.

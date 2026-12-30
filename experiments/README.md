@@ -38,6 +38,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 | [Gradient routing](gradient-routing/README.md) | Test whether full-rank head factorization changes learning from a matched initial function. |
 | [Muon and AdamW rate controls](muon-rate-controls/README.md) | Separate group learning rates under fixed RMS matching instead of moving warmup, decay, and both optimizers at once. |
 | [Resident-first model qualification](resident-first/README.md) | Compare device-resident sparse hybrids and verify what fits, trains, and serves locally. |
+| [Sparse-memory ablations (A0–A4 & Phase 3B–3H)](sparse-memory-ablations/README.md) | Test dense, Engram, PKM, and GRMC ablations plus device-Engram and PKM positive controls. |
 | [Capability-directed learning](capability-directed-learning/README.md) | Measure whether curriculum, coverage, or memory interventions improve specific held-out capabilities. |
 | [Iterator-state transfer](iterator-transfer/README.md) | Separate recalling seen values from applying an iterator state rule on new code. |
 | [Python semantics and corpus enrichment](python-semantics/README.md) | Test whether static Python relations and verified examples help transfer without a model teacher. |
@@ -50,7 +51,7 @@ Start with a question, not a model family. Each row below points to a top-level 
 
 ## Model recipes and examples
 
-- [DarkMatter](darkmatter/README.md), [Waymark](waymark/README.md), [DevMind](devmind/README.md), and [TinyStories](tinystories/README.md) own model definitions and their dependent corpus, training, and post-training stages.
+- [DarkMatter](../campaigns/darkmatter-zero/README.md), [Waymark](waymark/README.md), [DevMind](devmind/README.md), and [TinyStories](tinystories/README.md) own model definitions and their dependent corpus, training, and post-training stages.
 - [Offline CPU installation check](../examples/synthetic-cpu/README.md), [TinyStories CPU microlab](../examples/tinystories-microlab/README.md), and [custom attention example](../examples/custom-attention/README.md) are starting points for using the tools.
 
 New independently runnable research starts under `experiments/<question>/`, even if it uses one of the model recipes. Put its protocol, declarations, reproduction commands and compact results there; link the baseline instead of copying it. Keep dependent model recipes with their model. For established studies with published paths, the top-level directory gives a working entry point and the original files remain the source of truth until a tested migration can preserve their references.

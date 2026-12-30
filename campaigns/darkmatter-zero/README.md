@@ -2,7 +2,7 @@
 
 **Overview** · [Architecture](ARCHITECTURE.md) · [Evidence](EVIDENCE.md) · [Experiments](EXPERIMENTS.md) · [Open Questions](OPEN_QUESTIONS.md)
 
-This campaign holds the immutable YAML declarations, commands, and pilot records for **DarkMatter**—a persona-free unified `32,768`-vocab modular natural-language symbolic compiler composed strictly over serialized interfaces: a `49.69M`-active upstream **Forager** (`fg20`, closed-loop 2-hop `PROBE -> INSPECT`), a `130.60M`-active dual-depth Engram **Transducer** (`dm28`, warm-started from `dm28`'s `14.86B` code/agentic/K-12-anchor base, zero PKM) and conditional `130.60M`-active **Code Patch Synthesizer** (`cs28`, dormant at `0` FLOPs outside `PROPOSE_PATCH`) behind a deterministic Rust compiler boundary (`crates/klab-ir`) and pluggable `klab.backends` / `klab fabric` multi-backend `StepFabricRunner` + zero-FLOP SSA macro crystallization (`klab.ir.crystallize`), and a separate `49.69M`-active calibrated **Waymark** discriminative gate (`wm26`).
+This campaign holds the immutable YAML declarations, commands, and pilot records for **DarkMatter**—a persona-free unified `32,768`-vocab modular natural-language symbolic compiler composed strictly over serialized interfaces: a `49.69M`-active upstream **Forager** (`fg20`, closed-loop 2-hop `PROBE -> INSPECT`), a `130.60M`-active dual-depth Engram **Transducer** (`dm28`, warm-started from `dm28`'s `14.86B` code/agentic/K-12-anchor base, zero PKM) and conditional `130.60M`-active **Code Patch Synthesizer** (`cs28` / `cs29r2`, dormant at `0` FLOPs outside `PROPOSE_PATCH`) behind a deterministic Rust compiler boundary (`crates/klab-ir`) and pluggable `klab.backends` / `klab fabric` multi-backend `StepFabricRunner` + zero-FLOP SSA macro crystallization (`klab.ir.crystallize`), and a separate `49.69M`-active calibrated **Waymark** discriminative gate (`wm26`).
 
 - **[Architecture](ARCHITECTURE.md):** 3-Graph separation (`pack.yaml`), 3-lobe composition + upstream Epistemic Foraging + conditional Lobe 4, flat-SSA + ByteLevel `Ġ` ABI, Rust + Waymark two-layer airlock, gated mutations, step-function workflow normalization (`NormalizedStepFeedback`), zero-FLOP crystallization, and Cold-Resume.
 - **[Evidence](EVIDENCE.md):** Current measured capabilities, Active / Sparse / Active-FLOPs accounting across all 4 lobes, qualified `v1`–`v4 final` + zero-shot multi-pack + messy-human stress (`0.6667`) + `0/8/32/128`-shot adaptation curve + Waymark Bit-4 & binding + Cold-Resume + 3-lobe 200-distractor foraging + Code Airlock 4-tier repair (`11/12` `PROPOSE_PATCH`, `15/18` live repair) receipts, and honest limitations.
@@ -62,11 +62,17 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 
 ## Current Status (Rung 29 Track C Phase 4 — Assertion-Delta Feedback, 78-Archetype AST-Mutation Factory & 2×2 Causal Ablation)
 
-- **Unified `32,768`-Vocab Composition (`229.98M` default 3-lobe / `360.58M` conditional 4-lobe on `PROPOSE_PATCH`, serialized UTF-8 boundaries only):**
-  - Lobe 1: `fg20` (`49.69M` active, **`32,768` BPE**, locked `4.430B` `32k` K-12 base, bounded 2-hop `PROBE -> INSPECT` Forager: `1.0000` val syntax, `0.9783` exact, **`18/18` (`1.0000`) `S5` groundable recall**, **`9/9` (`1.0000`) `S6` 2-hop recall**)
-  - Lobe 2: `dm28` (`130.60M` active, **`32,768` BPE**, `14.863B` code/agentic/K-12-anchor WSD base + unchanged R26 `v4j` SFT)
-  - Lobe 3: `wm26` (`49.69M` active, **`32,768` BPE**, locked `4.430B` `32k` K-12 base, calibrated `sidecar_auto T*` Waymark gate: **`42/42` (`1.0000`) unseen corrupted executable rejection with `0.0000` gold FRR**, **`48/48` XOR**, **`96/96` 128-Dual**, **`0.9877` P1 / `0/408` FAR**)
-  - Lobe 4 (Conditional): `cs28` / `cs29r2` (`130.60M` active, **`32,768` BPE**, `14.863B` code/agentic/K-12-anchor WSD base; **dormant = `0` FLOPs** outside `PROPOSE_PATCH`; `cs28` leads Tier 3a `11/12` & Tier 4 `15/18`, while `cs29r2` unlocked `ho_06`/`ho_10` to `8/30` on frozen Tier 3b)
+### Current 4-Lobe Unified `32,768`-Vocab Sizing (`klab inspect`)
+
+| Lobe | Role | Checkpoint | Active Params | Sparse Lookup Params | Total Params | Approx. Active FLOPs/tok (`fwd`) | Active When |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| **Lobe 1** | Upstream Forager | `fg20` *(locked R20)* | `49.69M` | `20.98M` | `70.67M` | `99.38M` | Open-world `200+`-table foraging |
+| **Lobe 2** | Primary Core Transducer | `dm28` *(locked R28, `14.86B` base)* | `130.60M` | `167.81M` | `298.41M` | `261.20M` | All queries (`[INGRESS]` / `[EGRESS]`) |
+| **Lobe 3** | Discriminative Waymark Gate | `wm26` *(locked R26, `T*`)* | `49.69M` | `20.98M` | `70.67M` | `99.38M` | Candidate gating (`K=4`) |
+| **Lobe 4** | Conditional Code Patch Synth | `cs28` / `cs29r2` | `130.60M` | `167.81M` | `298.41M` | **`0` dormant** / `261.20M` | Strictly on `code.PROPOSE_PATCH` |
+
+Default 3-lobe active footprint: **`229.98M` active (`459.97M` fwd FLOPs/tok)**. Conditional 4-lobe footprint on `PROPOSE_PATCH`: **`360.58M` active (`721.16M` fwd FLOPs/tok)**.
+
 - **Measured Highlights (Rungs 28–29, `3` Paired Seeds, `0` Leaks):**
   - **Rung 29 Track C Phase 4 (`model-lab#995` @ `97f8a022`, `0` retraining of Lobes 1–3, frozen `HELD_OUT_CODE_ORACLE_SUITE`):** Added concrete `--tb=short` pytest assertion-delta extraction, core isolated Ruff defaults (`E4,E7,E9,F`) in configless repos (`10/10` frozen gold fixes pass; locked `cs28` control confirmed `0.0 pp` free lift at `6/30`), bounded 2-round Markov repair, and a 78-archetype (`1,887` AST mutants, `0%` AST overlap, `0` truncations at `seq_len: 1024`) bug factory: unlocked two previously unsolved unseen stateful algorithms (`ho_06_eviction_count 2/3`, `ho_10_peak_count 1/3`), lifting frozen Tier 3b to **`8/30` (`0.2667`, `100%` oracle fidelity)** on `cs29r2_best`, proved Live 4-Lobe Cold-Resume (`s43 -> s42`, `0` chat replay, `0` stale worktrees), and cleanly falsified Round-0 baseline feedback injection (`8/30` `fb=False` vs `4/30` `fb=True` -> `include_baseline_feedback=False` default), while honestly recording synthetic-archetype dilution on Tier 4 (`15/18 -> 11/18`). See [Rung 29 Report](results/2026-12-30-rung29-assertion-delta-and-algo-factory.md).
   - **Rung 28 Overnight `14.86B` WSD Causal Check (`model-lab` @ `258fe250`, zero engine edits, locked `fg20`/`wm26`):** Continuing the un-decayed `9.59B` trunk across `5.27B` tokens with `15%` Rung 17 K-12 Anchor Replay set new all-time best `bpb` on `r17_k12_val` (`0.77685`), `r6a_val` (`0.84408`), and `r28_code_agentic_val` (`0.69788`, `-14.6%`); lifted zero-shot `ops-deploy` messy paraphrases `+20.84 pp` to **`0.6667`** (`clean 1.0000`), `waypath-web` to **`1.0000`** (`42/42`, `0` SWE, `0` leaks), `v4 heldout` to **`0.9974`** (`383/384`), `OpenAPI-200` to **`0.8810`** (`0` SWE on `best`), `code-airlock` unseen-20 to **`0.8167`**, Lobe 4 `cs28` Tier 3a `PROPOSE_PATCH` to **`11/12` (`0.9167`)**, and Tier 4 live multi-line repair `+16.67 pp` to **`15/18` (`0.8333`, `[5, 5, 5]`)** with `32/32` (`100%`) hidden-oracle fidelity, while honestly showing Tier 3b AST-disjoint bugs flat at `6/30` (`0.2000`) and `v3` episodes dipping to `0.6944`. See [Rung 28 Report](results/2026-12-30-rung28-wsd-15b-code-agentic.md).
@@ -255,6 +261,15 @@ This campaign holds the immutable YAML declarations, commands, and pilot records
 | `xpu-b70-rung26-wm35m-v32k-v4j-sft.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention + chunked output head overlay for Rung 26 `wm26` (`seq_len: 768`, `7,800` steps, `cosine 1.8e-5 -> 1.8e-6`, `warmup 500`, `grad_clip_norm 0.5`) |
 | `codesynth-rung27-110m-v32k-lobe4.yaml` | Rung 27 `130.60M`-active conditional Lobe 4 Code Patch Synthesizer (`cs27`, warm-started from `dm24` `9.79B` base on `23` archetype-disjoint `0%`-AST-overlap synthesis archetypes, dormant = `0` FLOPs outside `PROPOSE_PATCH`; **`10/12 = 0.8333` `code-airlock` novel-prompt `PROPOSE_PATCH`**, **`12/18 = 0.6667` live multi-line repair**, **`28/28 = 100%` hidden-oracle fidelity**, **`6/30 = 0.2000`** unseen-algorithm floor, live 4-lobe Cold-Resume Brain Transplant) |
 | `xpu-b70-rung27-cs110m-v32k-lobe4.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention + chunked output head overlay for Rung 27 `cs27` (`3,600` steps, `cosine 5.0e-5 -> 5.0e-6`, `warmup 250`, `grad_clip_norm 0.5`, `wd 0.08`) |
+| `darkmatter-rung28-110m-v32k-code-agentic-continuation.yaml` | Rung 28 `130.60M`-active (`298.41M` total, `32k` BPE) overnight WSD continuation (`9.59B -> 14.60B` trunk -> `14.86B` cooled, `15%` R17 K-12 anchor + fresh code/SWE/FineMath/K-12+; all-time `r17_k12_val 0.77685 bpb`, `r28_code_agentic_val 0.69788 bpb`) |
+| `xpu-b70-rung28-v32k-code-agentic-wsd-4gpu.overlay.yaml` | 4× Intel Arc Pro B70 `zero2` + `bf16_sr` + FlexAttention open-ended WSD continuation overlay (`9.59B -> 14.60B` trunk) |
+| `xpu-b70-rung28-v32k-code-agentic-cooldown-4gpu.overlay.yaml` | 4× Intel Arc Pro B70 `zero2` + `bf16_sr` + FlexAttention `1 - sqrt(t/T)` branched cooldown overlay (`14.60B -> 14.86B` cooled) |
+| `darkmatter-rung28-110m-v32k-v4j-ssa-warmstart.yaml` | Rung 28 `130.60M`-active `dm28` warm-started from `14.86B` cooled base on unchanged R26 `v4j` SFT (`0.6667` `ops-deploy` messy / `1.0000` clean, `1.0000` `waypath-web`, `0.9974` `v4 heldout`, `0.8810` `OpenAPI-200`, `0.8167` `code-airlock` unseen-20) |
+| `xpu-b70-rung28-dm110m-v32k-v4j-warmstart.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay matching Rung 26 `v4j` (`5,200` steps) |
+| `codesynth-rung28-110m-v32k-lobe4.yaml` | Rung 28 `130.60M`-active conditional Lobe 4 (`cs28`, warm-started from `14.86B` cooled base on unchanged R27 `code_synth` SFT; **`11/12` Tier 3a `PROPOSE_PATCH`**, **`15/18 = 0.8333` Tier 4 live repair**, `32/32` hidden-oracle fidelity, `6/30` frozen Tier 3b control) |
+| `xpu-b70-rung28-cs110m-v32k-lobe4.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay matching Rung 27 `cs27` (`3,600` steps) |
+| `codesynth-rung29-110m-v32k-lobe4.yaml` | Rung 29 `130.60M`-active conditional Lobe 4 (`cs29r2`, `seq_len: 1024`, `0` truncations, 78-archetype / `1,887`-AST-mutant bug factory, `0%` canonical-AST overlap; unlocked `ho_06_eviction_count` `2/3` & `ho_10_peak_count` `1/3`, **`8/30 = 0.2667` frozen Tier 3b**, `100%` oracle fidelity, live 4-lobe Cold-Resume `s43 -> s42`) |
+| `xpu-b70-rung29-cs110m-v32k-lobe4.overlay.yaml` | Single-B70 `bf16` + `fp32` master weights + FlexAttention overlay for Rung 29 `cs29r2` (`seq_len: 1024`, `3,600` steps, `cosine 5.0e-5 -> 5.0e-6`, `warmup 250`, `grad_clip_norm 0.5`, `wd 0.08`) |
 
 ## Commands
 
@@ -307,8 +322,19 @@ PROPOSE_WRITE(table=thermal_nodes, key_col=node_id, key_val="N1000", field=limit
 klab fabric apply --session ../../work/darkmatter-zero/session.json --plan-hash <PLAN_HASH>
 klab fabric macro list --store ../../work/darkmatter-zero/macros.json
 
-# 7. Declarative 3-Graph Knowledge Packs, 4-Pane Glass-Box Web Demo & Selftest (model-lab#928)
-klab fabric pack validate packs/lab-repo.pack.yaml packs/biotech-bench.pack.yaml
-klab fabric selftest --pack packs/lab-repo.pack.yaml --pack packs/biotech-bench.pack.yaml
-klab fabric serve --pack packs/lab-repo.pack.yaml --pack packs/biotech-bench.pack.yaml --demo-replay
+# 7. Declarative 3-Graph Knowledge Packs (all 6 packs), Selftest & Glass-Box Web Demo
+klab fabric pack validate packs/*.pack.yaml
+klab fabric selftest \
+  --pack packs/lab-repo.pack.yaml \
+  --pack packs/biotech-bench.pack.yaml \
+  --pack packs/ops-deploy.pack.yaml \
+  --pack packs/openapi-platform.pack.yaml \
+  --pack packs/waypath-web.pack.yaml \
+  --pack packs/code-airlock.pack.yaml
+klab fabric serve \
+  --pack packs/lab-repo.pack.yaml \
+  --pack packs/biotech-bench.pack.yaml \
+  --pack packs/waypath-web.pack.yaml \
+  --pack packs/code-airlock.pack.yaml \
+  --demo-replay
 ```

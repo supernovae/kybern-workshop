@@ -2,7 +2,7 @@
 
 Two paired seeds trained 9,982,080-parameter models from the same within-seed weight bytes on four Arc Pro B70s. All arms completed 2,048 updates and 393,216 supervised targets. The repeat arm presents an identical copy of each of 16,384 observations. The contrast arm instead swaps the positions of all three irrelevant values, preserving tokens as a multiset, the query, the answer and the decisive list slot. Native preparation confirmed all supervision masks and supervised IDs matched. Different arrangements are not independent new answer labels. Existing development families are reused; finals remain unopened.
 
-This is an intervention on nuisance arrangement, not identifier diversity, depth or model size. The retained operating point is the [varied-name lookup study](../../../darkmatter/capability-directed/iterator-state/README.md#identifier-diversity-across-model-sizes).
+This is an intervention on nuisance arrangement, not identifier diversity, depth or model size. The retained operating point is the [varied-name lookup study](../../../capability-directed-learning/iterator-state/README.md#identifier-diversity-across-model-sizes).
 
 ## Acquisition trajectories
 

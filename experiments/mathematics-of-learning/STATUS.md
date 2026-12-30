@@ -270,13 +270,13 @@ This is a system control, not learned resolution of which source
 applies.
 
 **Close the current real receipt candidate (MOL-06/10/12).** The
-[published DarkMatter records](../darkmatter/resident-first/README.md#first-matched-quality-screen-narrow-overtook-wide-on-the-short-loss-panel)
+[published DarkMatter records](../resident-first/README.md#first-matched-quality-screen-narrow-overtook-wide-on-the-short-loss-panel)
 separate wall time, matched targets, and two validation panels.
 At the same target count, 577.61 versus 494.37 seconds gives
 14.41% less time or 16.84% more targets per second. Those numbers
 are computable directly; they do not establish better coding.
 Each checkpoint got 0/3 repairs and no full evidence pair.
-The pack-wide [loss follow-up](../darkmatter/resident-first/FULL-VALIDATION.md)
+The pack-wide [loss follow-up](../resident-first/FULL-VALIDATION.md)
 did not measure capability. Keep deterministic metric lookup and
 reject the stronger claim; this source does not qualify a training test.
 

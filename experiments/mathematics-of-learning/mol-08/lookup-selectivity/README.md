@@ -2,7 +2,7 @@
 
 This is a development-only, forward-only intervention on the two retained
 9,982,080-parameter varied-name list checkpoints. The
-[original lookup controls](../../../darkmatter/capability-directed/iterator-state/lookup-controls.md)
+[original lookup controls](../../../capability-directed-learning/iterator-state/lookup-controls.md)
 establish that these models can already answer held-out lookup prompts in
 their normal format. This avoids the failed positive control in
 [MOL-00](../../mol-00/list-evidence/RESULT.md). No new training, GPUs,

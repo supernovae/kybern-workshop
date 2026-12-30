@@ -1,7 +1,7 @@
 # Do starting weights or example order change when lookup is learned?
 
 [Mathematics of Learning](../mathematics-of-learning/README.md) |
-[Previous exact-generation baseline](../darkmatter/capability-directed/iterator-state/README.md#repeated-practice-model-width-and-identifier-diversity)
+[Previous exact-generation baseline](../capability-directed-learning/iterator-state/README.md#repeated-practice-model-width-and-identifier-diversity)
 
 The [modular-addition screen](../modular-addition-qualification/RESULT.md)
 never cleared the held-out gate. For this pilot, reuse the 4.52M Python
