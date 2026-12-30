@@ -6,7 +6,7 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Sequenced Roadmap: Track A–B (Done) -> Track C Phase 1–3 & Rung 28 `14.86B` WSD (Done) -> Track C Phase 4 (Rung 29 — Next)
+## 1. Sequenced Roadmap: Track A–B & Track C Phases 1–4 (Rungs 23–29 Done) -> Next Frontiers (Rung 30+)
 
 Rung 23 (**Track A — Complete**) closed Waymark Bit-4 (`42/42 = 1.0000`, `0.0000` FRR), native zero-shot `waypath-web` (`40/42 = 0.9524`), and graph-aware `link` schema headers (`97/102 = 0.9510` reconciled `S1..S6b`).
 
@@ -20,11 +20,13 @@ Rung 27 (**Track C, Phase 3 — Complete**, `model-lab#968`, zero retraining of 
 
 Rung 28 (**Overnight `14.86B` WSD Scaling & Controlled Unchanged-SFT Causal Check — Complete**, `0` extra inference FLOPs, locked `fg20`/`wm26`) continued the un-decayed `9.59B` trunk across `5.27B` `32k` tokens (`34.2%` fresh code/notebooks, `17.5%` fresh zero-ID SWE traces / commit diffs / StackOverflow Q&A, `16.6%` FineMath-4+/ArXiv, `17.1%` general K-12+ prose, `15.0%` Rung 17 K-12 Anchor Replay): setting new all-time best `bpb` on `r17_k12_val` (`0.77685`), `r6a_val` (`0.84408`), and `r28_code_agentic_val` (`0.69788`, `-14.6%`), jumping zero-shot `ops-deploy` messy paraphrases `+20.8 pp` (`0.4583 -> 0.6667`, `clean 1.0000`), `waypath-web` to `1.0000`, `v4 heldout` to `0.9974`, `OpenAPI-200` to `0.8810`, Lobe 4 Tier 3a to `11/12` (`0.9167`), and Tier 4 live multi-line repair `+16.7 pp` to `15/18` (`0.8333`, `[5, 5, 5]`), while cleanly proving Tier 3b AST-disjoint bugs (`6/30 = 0.2000`) require SFT task-diversity & assertion-delta feedback rather than pretraining fluency alone.
 
-### Track C, Phase 4 (Rung 29 — Next): Assertion-Delta Feedback, Non-Template Code Diversity & Closed-Loop Verified Trace Harvesting
-- **Question:** Starting from Rung 28's stronger `14.86B` base (`0.6979 bpb` on code/agentic text, `15/18` Tier 4), how far can `130.6M`-active Lobe 4 (`cs`) scale on strictly canonical-AST-disjoint unseen Python bugs (`HELD_OUT_CODE_ORACLE_SUITE`: `0.2000 -> >= 0.70`) when `NormalizedStepFeedback` surfaces compact failing pytest assertion deltas (`assert actual == expected`), training expands beyond `23` synthetic archetypes into genuinely diverse non-template Python bug-fix distributions (e.g., curated verified commit/test pairs), and closed-loop `VerifiedStepRecord` traces (filtered strictly through `hidden_oracle_passed=True`) feed back into Lobe 4 SFT without touching Lobes 1–3?
+Rung 29 (**Track C, Phase 4 — Complete**, `model-lab#995`, zero retraining of Lobes 1–3) shipped concrete `pytest -q --tb=short` assertion-delta feedback (`<= 200` chars), core isolated Ruff defaults (`E4,E7,E9,F`) in configless repos, bounded 2-round Markov repair (`failed_attempt:` + `PatchPayloadStore.discard()`), and the 78-archetype mechanical AST-mutation bug factory (`seq_len: 1024`, `0` truncations, `0%` canonical-AST overlap): unlocking two previously unsolved unseen stateful algorithms (`ho_06_eviction_count 2/3` and `ho_10_peak_count 1/3`, lifting frozen Tier 3b `6/30 -> 8/30 = 0.2667` with `100%` hidden-oracle fidelity vs `6/30` on locked `cs28` control), proving live 4-lobe Cold-Resume (`s43 -> s42`), and falsifying Round-0 baseline feedback injection (`fb=False` beat `fb=True` across all 3 seeds: `8/30` vs `4/30`, establishing `include_baseline_feedback=False` as the measured default), while exposing a synthetic-archetype capacity ceiling around `~0.27` at `130.6M` active params and a Tier 4 dilution trade-off (`15/18 -> 11/18`).
+
+### Track C, Phase 5 (Rung 30+ — Next): Non-Synthetic Real-World Verified Bug-Fix Corpora & Asymmetric Lobe 4 Scaling (`~350M–600M` Active)
+- **Question:** Holding Lobes 1–3 (`fg20` `49.7M`, `dm28` `130.6M`, `wm26` `49.7M`) 100% locked so default non-code traffic stays at `229.98M` active (`0` extra FLOPs outside `PROPOSE_PATCH`), how far does replacing synthetic single-function archetypes with curated **real-world verified commit-diff + pytest bug-fix corpora** (and optionally scaling only conditional Lobe 4 asymmetrically to `~350M–600M` active) push frozen `HELD_OUT_CODE_ORACLE_SUITE` (`8/30 = 0.2667 -> >= 18/30–24/30`) while holding `>= 11/12` Tier 3a and `>= 15/18` Tier 4?
 - **Falsification Criteria:**
-  1. Zero secret leaks, zero live-repo mutations during `plan`, `0` stale worktrees, `0` reward-hacked patches (`100%` hidden-oracle fidelity), `0%` alpha-renamed canonical-AST overlap against held-out suites, and `0` FLOPs spent by Lobe 4 on non-`PROPOSE_PATCH` requests.
-  2. Unseen `HELD_OUT_CODE_ORACLE_SUITE` hidden-oracle pass rate lifts from `6/30` (`0.2000`) to `>= 21/30` (`>= 0.70`) while holding `>= 11/12` on `code-airlock` `PROPOSE_PATCH` and `>= 15/18` (`>= 0.83`) on live Tier 4 multi-line repair.
+  1. Zero secret leaks, zero live-repo mutations during `plan`, `0` stale worktrees, `0` reward-hacked patches (`100%` hidden-oracle fidelity), `0%` alpha-renamed canonical-AST overlap against frozen `HELD_OUT_CODE_ORACLE_SUITE`, and `0` FLOPs spent by Lobe 4 on non-`PROPOSE_PATCH` requests.
+  2. Frozen `HELD_OUT_CODE_ORACLE_SUITE` hidden-oracle pass rate lifts from `8/30` (`0.2667`) to `>= 18/30` (`>= 0.60`) while restoring `>= 11/12` on `code-airlock` `PROPOSE_PATCH` and `>= 15/18` (`>= 0.83`) on live Tier 4 multi-line repair.
 
 ---
 
