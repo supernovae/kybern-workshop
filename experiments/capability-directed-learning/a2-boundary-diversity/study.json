@@ -1,5 +1,5 @@
 {
-  "directory": "experiments/darkmatter/capability-directed/a2-boundary-diversity",
+  "directory": "experiments/capability-directed-learning/a2-boundary-diversity",
   "name": "DarkMatter A2 Boundary Pair Proximity Study (20M Targets, Quad B70)",
   "recipe": {
     "path": "configs/a2_copacked_s43.yaml",

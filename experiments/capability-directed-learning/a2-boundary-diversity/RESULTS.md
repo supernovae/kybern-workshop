@@ -4,7 +4,7 @@
 
 - **Repositories & Commits:**
   - `model-lab`: `d657c71b26bb56faaa07818dce408e63b470c68d` (PR `#846`, includes fused `F.rms_norm` on fast-weight PKM `(U, V)` operator codes; runtime `source_sha256: 9523fcdc901eaa8ce2f31b5f2d070d6d01c13ebaf55dba1ca71f0c33f258c112`). Zero trainer or model changes were made for this pilot.
-  - `kybern-workshop` base `main`: `3ecab8aec31d7925d920af61d144843dff81a492`; canonical parent recipe [`A2_hybrid_fast_weights.yaml`](../../ablations/A2_hybrid_fast_weights.yaml) (`sha256: d051d7bf24ebd5204cf3bd19ceb5f8023e6b92e9108518427a601ec0cb15ae12`, model name `darkmatter-ablation-a2-hybrid-fast-weights`).
+  - `kybern-workshop` base `main`: `3ecab8aec31d7925d920af61d144843dff81a492`; canonical parent recipe [`A2_hybrid_fast_weights.yaml`](../../sparse-memory-ablations/A2_hybrid_fast_weights.yaml) (`sha256: d051d7bf24ebd5204cf3bd19ceb5f8023e6b92e9108518427a601ec0cb15ae12`, model name `darkmatter-ablation-a2-hybrid-fast-weights`).
 - **Hybrid Parameter & Compute Sizing ([`a2_canonical_inspect.json`](receipts/a2_canonical_inspect.json)):**
 
 | Model Name | Active Params (FLOP-bearing) | Sparse Lookup Params (PKM + Engram) | Active FLOPs / Token (`seq_len=4096`) | Total Declared Params |

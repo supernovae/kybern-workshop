@@ -24,9 +24,9 @@ Holding `V* = 32,768` ByteLevel BPE, the `130.60M`-active Lobe 4 architecture (`
 
 | Lobe | Role | Checkpoint | Vocab | Active Params | Sparse Lookup Params | Total Params | Approx. Active FLOPs/tok (`fwd` / `fwd+bwd`) | Active When |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **Lobe 1** | Upstream Forager | `fg20` *(locked R20)* | `32,768` | `49.69M` | `33.56M` | `83.25M` | `99.38M` / `298.13M` | Open-world `200+`-table foraging |
+| **Lobe 1** | Upstream Forager | `fg20` *(locked R20)* | `32,768` | `49.69M` | `20.98M` | `70.67M` | `99.38M` / `298.13M` | Open-world `200+`-table foraging |
 | **Lobe 2** | Primary Core Transducer | `dm28` *(locked R28)* | `32,768` | `130.60M` | `167.81M` | `298.41M` | `261.20M` / `783.59M` | All queries (`[INGRESS]` / `[EGRESS]`) |
-| **Lobe 3** | Discriminative Waymark Gate | `wm26` *(locked R26, `T*`)* | `32,768` | `49.69M` | `33.56M` | `83.25M` | `99.38M` / `298.13M` | Candidate gating (`K=4`) |
+| **Lobe 3** | Discriminative Waymark Gate | `wm26` *(locked R26, `T*`)* | `32,768` | `49.69M` | `20.98M` | `70.67M` | `99.38M` / `298.13M` | Candidate gating (`K=4`) |
 | **Lobe 4** | Conditional Code Patch Synth | **`cs29r2`** *(Rung 29)* | `32,768` | `130.60M` | `167.81M` | `298.41M` | **`0` dormant** / `261.20M` on `PROPOSE_PATCH` | **Strictly on `code.PROPOSE_PATCH`** |
 
 Default 3-lobe active footprint remains **`229.98M`** (`0` extra FLOPs on SQLite, FTS, Waypath, OpenAPI, Units, SymPy, State, or Code Airlock Tiers 1–2). Conditional 4-lobe active footprint on `PROPOSE_PATCH` is `360.58M`.

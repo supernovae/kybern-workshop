@@ -29,7 +29,7 @@ klab grmc generate-probes \
 2. Prepare the shared `ablation` token cache once, then build the sibling `<prepared_root>.routing/` surprise sidecar used by `A3` and `A4` (`A0..A2` read the same untouched prepared root):
 
 ```sh
-PREPARED=$(klab data prepare experiments/darkmatter/ablations/A0_dense_matched_flops.yaml)
+PREPARED=$(klab data prepare experiments/sparse-memory-ablations/A0_dense_matched_flops.yaml)
 klab data score-routing \
   --prepared-root "$PREPARED" \
   --reference-checkpoint "$WORK/runs/rho1-reference-001" \
@@ -46,7 +46,7 @@ for RUNG in \
   A2_hybrid_fast_weights \
   A3_hybrid_grmc \
   A4_darkmatter_full; do
-  klab train "experiments/darkmatter/ablations/${RUNG}.yaml" \
+  klab train "experiments/sparse-memory-ablations/${RUNG}.yaml" \
     --run-id "dm-${RUNG}-s42" \
     --runtime intel-arc
 done

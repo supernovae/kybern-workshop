@@ -2,7 +2,7 @@
 
 Four retained 9.98M checkpoints learned single-call `islice` and
 `takewhile` tasks with either emitted-count or consumed-count auxiliary
-supervision. Their [original experiment](../../../darkmatter/capability-directed/iterator-state/README.md#standard-library-composition-emitted-versus-consumed-counts)
+supervision. Their [original experiment](../../../capability-directed-learning/iterator-state/README.md#standard-library-composition-emitted-versus-consumed-counts)
 found the counts substantially easier than generating the next value.
 Here the exact same prompt and endpoint rank all values in the displayed
 source plus the explicit exhaustion sentinel. The answer key never

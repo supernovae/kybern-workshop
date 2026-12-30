@@ -14,10 +14,13 @@ From your `model-lab` checkout:
 
 ```sh
 uv sync --locked --extra cpu --dev
+. .venv/bin/activate
 export KLAB_WORK_DIR="$HOME/.local/share/klab"
-uv run --locked --extra cpu klab readiness smoke --family dense --output "$KLAB_WORK_DIR/first-run"
-uv run --locked --extra cpu klab dashboard --runs-dir "$KLAB_WORK_DIR/first-run/runs"
+klab readiness smoke --family dense --output "$KLAB_WORK_DIR/first-run"
+klab dashboard --runs-dir "$KLAB_WORK_DIR/first-run/runs"
 ```
+
+If you prefer not to activate `.venv`, prefix commands with `uv run --project /path/to/model-lab --locked klab`.
 
 ## Option 2: Run this recipe's declarations
 

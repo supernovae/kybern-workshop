@@ -4,7 +4,7 @@
 
 This is a development-only behavior check, not a training comparison. Use
 both varied-name 9.98M list lookup checkpoints at 2,048 updates from the
-[identifier study](../../../darkmatter/capability-directed/iterator-state/README.md#identifier-diversity-across-model-sizes).
+[identifier study](../../../capability-directed-learning/iterator-state/README.md#identifier-diversity-across-model-sizes).
 Preserve the original prompt form and reuse known value strings, but use
 24 base tuples and their target-changing alternates that do not occur
 in either original training arm or the prior evaluation panel. This
