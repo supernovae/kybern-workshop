@@ -1,0 +1,60 @@
+# Intel Arc Pro B70 XPU overlay for Rung 28 Lobe 4 Code Patch Synthesizer (cs28, 130.60M active, 32,768 BPE).
+# Identical 3,600-step regularized 32k SFT schedule to Rung 27: cosine 5e-5 -> 5e-6, warmup 250,
+# grad_clip_norm 0.5, weight_decay 0.08, fp32 master weights, bf16 compute, FlexAttention.
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 768
+  micro_batch_size: 16
+  gradient_accumulation: 1
+  max_steps: 3600
+  max_tokens: 44236800
+  grad_clip_norm: 0.5
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.00005
+  floor: 5.0e-06
+  warmup_steps: 250
+  weight_decay: 0.08
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 250
+  max_batches: 24
+  grmc:
+    enabled: true
+    probe_interval: 500
+    seq_len: 128
+    batch_size: 2
+    seed: 1337
+checkpoint:
+  every_steps: 600
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  every_steps: 50
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: fp32
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 4096
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
