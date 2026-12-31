@@ -1,0 +1,99 @@
+# DarkMatter Rung 30 Arm 2 — Curated Real-World Bug-Fix Blend SFT (cs30-400m-realmix, 391.30M Active, 32k BPE)
+# Warm-starts from the locked Rung 30 5.00B-token code-first cooled base (cs30-400m-code-v32k-5b-cooled)
+# and trains on a 50/50 blend of clean regenerated code_synth (core_family_weight=2.0) + 4,837 verified
+# single-function real-world Python bug-fix pairs (4,709 unique canonical target ASTs, 0% overlap with
+# frozen HELD_OUT_CODE_ORACLE_SUITE and code-airlock.pack.yaml, 10% R30 code-first replay, seq_len 1024).
+schema_version: 2
+name: codesynth-rung30-400m-v32k-arm2-realmix
+seed: 42
+model:
+  vocab_size: 32768
+  hidden_dim: 1152
+  num_layers: 24
+  num_heads: 18
+  num_kv_heads: 6
+  ffn_dim: 3072
+  max_seq_len: 1024
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  subspace_bus:
+    enabled: true
+    memory_fraction: 0.25
+  pointer_head:
+    enabled: true
+    proj_dim: 256
+    max_window: 1024
+    max_copy_prob: 0.85
+  ffn: dense
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_indices: [2, 14]
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 32
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 131101
+  memory_table_sizes: [131101, 131111, 131113, 131129, 524309, 524341, 524347, 524351, 131143, 131149, 131171, 131203, 524369, 524387, 524389, 524413]
+  memory_independent_init: true
+attention:
+  kind: dense
+  implementation: sdpa
+  rope_base: 10000.0
+tokenizer:
+  path: ../../work/darkmatter-zero-rung18/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: zero_transducer_v1
+  chat_packing: isolated
+  train_path: ../../work/darkmatter-zero-rung30/corpus-arm2-realmix/code_synth.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung30/corpus-arm2-realmix/code_synth.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung30/prepared/arm2-realmix-v32k-s1024
+  train_max_documents: 68000
+  validation_max_documents: 3747
+  train_max_tokens: 80000000
+  validation_max_tokens: 6000000
+  license: Apache-2.0
+training:
+  seq_len: 1024
+  micro_batch_size: 4
+  gradient_accumulation: 2
+  max_steps: 20
+  max_tokens: 163840
+  grad_clip_norm: 0.5
+  deterministic: false
+  parent_checkpoint: ../../work/darkmatter-zero-rung30/runs/cs30-400m-code-v32k-5b-cooled/checkpoints/latest.json
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 0.00003
+  floor: 3.0e-06
+  warmup_steps: 5
+  weight_decay: 0.08
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 10
+  max_batches: 4
+  grmc:
+    enabled: true
+    probe_interval: 10
+    seq_len: 128
+    batch_size: 2
+    seed: 1337
+checkpoint:
+  every_steps: 20
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  root_dir: ../../work/darkmatter-zero-rung30/runs
+  every_steps: 5
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32
