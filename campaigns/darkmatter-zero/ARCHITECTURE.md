@@ -129,7 +129,7 @@ Waymark reads `(schema, prompt, serialized_ir)` and outputs the 16-state joint d
 3. `scope_ok` (request within declared capabilities)
 4. `op_entailment_ok` (selected op, arguments, or OOS code matches prompt intent)
 
-Production serving loads a checkpoint-bound `WaymarkCalibration` JSON sidecar (`checkpoint_sha256`, validation-fitted temperature `T*`, `veto_threshold`, `selection_policy`) and refuses mismatched checkpoints loudly. Under `--waymark-veto-then-joint`:
+Production serving loads a checkpoint-bound `WaymarkCalibration` JSON sidecar (`checkpoint_sha256`, validation-fitted temperature `T*`, `veto_threshold`, `selection_policy`, and backward-compatible `diff_visible: bool = False`) and refuses mismatched checkpoints loudly. For `code.PROPOSE_PATCH` candidates, diff-visible checkpoints (`wm31`, `diff_visible: true`) receive `format_waymark_patch_prompt(...)` with a bounded unified diff block (`<= 1200` chars) rather than an opaque `patch:<sha16>` handle alone. Under `--waymark-veto-then-joint`:
 1. Filter statically valid candidates (`K=4`) to those with `p_structural = P(prov=1, suff=1, scope=1) >= threshold`.
 2. If none pass, halt fail-closed with runner-owned **`GATE_EXHAUSTED`** (zero backend execution).
 3. Among surviving candidates, select the highest 4-bit joint `p_accept = P(1, 1, 1, 1)`.
@@ -174,6 +174,6 @@ Before `[EGRESS]` runs, the raw user prompt is discarded and the KV cache is wip
 - `klab fabric pack validate <pack.yaml>` — schema-validate a declarative 3-Graph pack
 - `klab fabric selftest --pack <pack.yaml>` — run deterministic security, precision, and pack self-test
 - `klab fabric run|plan|apply|explain|macro` — execute, stage dry-run mutations, apply by `--plan-hash`, inspect flattened macros
-- `klab fabric serve --pack ...` — launch the zero-dependency 4-pane Glass-Box web UI (`LIVE NEURAL` or `--demo-replay`) showing live SSA compilation, Rust + Waymark airlock scores, `PLAN_READY` / `STALE_PLAN` approval flow, Waypath Attestation Cards, Code Airlock Worktree Verification Cards, the `[EGRESS]` air-gap barrier, and 0-FLOP macro crystallization
+- `klab fabric serve --pack ...` — launch the zero-dependency 4-pane Glass-Box web UI (`LIVE NEURAL` or `--demo-replay`) showing live SSA compilation, Rust + Waymark airlock scores, `PLAN_READY` / `STALE_PLAN` approval flow, Waypath Attestation Cards, Code Airlock Worktree Verification Cards, the 10-step Guided Code-Airlock & Cold-Resume Brain-Swap flow (`GET /api/guided_demo`, `POST /api/guided_demo/step`, `POST /api/cold_resume_swap`), the `[EGRESS]` air-gap barrier, and 0-FLOP macro crystallization
 
-See [Evidence](EVIDENCE.md) for current measured numbers, [Experiments](EXPERIMENTS.md) for the Rung 0–30 iteration record, and [Open Questions](OPEN_QUESTIONS.md) for active research frontiers.
+See [Evidence](EVIDENCE.md) for current measured numbers, [Experiments](EXPERIMENTS.md) for the Rung 0–31 iteration record, and [Open Questions](OPEN_QUESTIONS.md) for active research frontiers.
