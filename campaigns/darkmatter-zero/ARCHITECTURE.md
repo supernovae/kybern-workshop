@@ -64,9 +64,9 @@ The standard production stack unifies all three lobes on the **`32,768`-token By
 | **Lobe 1: Forager (`fg`)** | `d=512, 12L` dense GQA (`max_seq_len: 1024`), block-2 Engram (`32K`–`131K` × `32`), zero PKM; emits `PROBE(...)` queries | `49.69M` / `20.98M` / `70.67M` | `99.39M` / `298.16M` | `35.01M` / `55.99M` |
 | **Lobe 2: Transducer (`dm`)** | `d=768, 16L` dense GQA (`max_seq_len: 2048`), `SubspaceBus`, dual-depth `[2, 10]` Engram (`131K`/`524K` × `32`), `CPLMPointerHead` (`max_window=2048`, incremental `PointerKVCache`), zero PKM | `130.60M` / `167.81M` / `298.41M` | `261.20M` / `783.59M` | `108.58M` / `276.39M` |
 | **Lobe 3: Waymark Gate (`wm`)** | `d=512, 12L` dense GQA (`max_seq_len: 1024`), block-2 Engram (`32K`–`131K` × `32`), zero PKM, `waymark_gate_v1` 16-state joint head (`A..P`) | `49.69M` / `20.98M` / `70.67M` | `99.39M` / `298.16M` | `35.01M` / `55.99M` |
-| **Lobe 4: Code Synthesizer (`cs`, conditional)** | `d=768, 16L` dense GQA (`max_seq_len: 2048`), `SubspaceBus`, `[2, 10]` Engram, `CPLMPointerHead`; emits `<\|patch\|>...<\|/patch\|>` bodies into `PatchPayloadStore` (`0` FLOPs outside `PROPOSE_PATCH`) | `130.60M` / `167.81M` / `298.41M` | `261.20M` / `783.59M` | — |
+| **Lobe 4: Code Synthesizer (`cs`, conditional)** | `d=1152, 24L` dense GQA (`18Q/6KV`, `ffn=3072`, `max_seq_len: 1024`), `SubspaceBus`, `[2, 14]` Engram, `CPLMPointerHead`; emits `<\|patch\|>...<\|/patch\|>` bodies into `PatchPayloadStore` (`0` FLOPs outside `PROPOSE_PATCH`; `130.6M` `d=768, 16L` variant hot-swappable via Cold-Resume) | `391.30M` / `167.81M` / `559.11M` | `782.61M` / `2,347.82M` | `130.60M` / `298.41M` *(compact `32k`)* |
 | **Default 3-Lobe Path (non-`PROPOSE_PATCH`)** | Serialized UTF-8 boundaries (`Lobe 1` early exits spend `0` Lobe 2/3 FLOPs; `Lobe 4` dormant = `0` FLOPs) | **`229.98M` / `209.76M` / `439.75M`** | **`459.97M` / `1,379.90M`** | `178.60M` / `388.37M` |
-| **Conditional 4-Lobe `PROPOSE_PATCH` Path** | Adds `Lobe 4 (cs)` behind content-addressed `PatchPayloadStore` (`patch:<sha16>`) + Rust + worktree + `wm` | **`360.58M` / `377.57M` / `738.15M`** | **`721.16M` / `2,163.49M`** | — |
+| **Conditional 4-Lobe `PROPOSE_PATCH` Path** | Adds asymmetric `391.30M` `Lobe 4 (cs30-400m)` behind content-addressed `PatchPayloadStore` (`patch:<sha16>`) + Rust + worktree + `wm` | **`621.29M` / `377.57M` / `998.86M`** | **`1,242.57M` / `3,727.72M`** | `360.58M` / `738.15M` *(w/ `130.6M` Lobe 4)* |
 
 ### Closed-Loop Bounded 2-Hop Epistemic Foraging (`src/klab/ir/foraging.py`)
 
@@ -176,4 +176,4 @@ Before `[EGRESS]` runs, the raw user prompt is discarded and the KV cache is wip
 - `klab fabric run|plan|apply|explain|macro` — execute, stage dry-run mutations, apply by `--plan-hash`, inspect flattened macros
 - `klab fabric serve --pack ...` — launch the zero-dependency 4-pane Glass-Box web UI (`LIVE NEURAL` or `--demo-replay`) showing live SSA compilation, Rust + Waymark airlock scores, `PLAN_READY` / `STALE_PLAN` approval flow, Waypath Attestation Cards, Code Airlock Worktree Verification Cards, the `[EGRESS]` air-gap barrier, and 0-FLOP macro crystallization
 
-See [Evidence](EVIDENCE.md) for current measured numbers, [Experiments](EXPERIMENTS.md) for the Rung 0–27 iteration record, and [Open Questions](OPEN_QUESTIONS.md) for active research frontiers.
+See [Evidence](EVIDENCE.md) for current measured numbers, [Experiments](EXPERIMENTS.md) for the Rung 0–30 iteration record, and [Open Questions](OPEN_QUESTIONS.md) for active research frontiers.

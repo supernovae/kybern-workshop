@@ -6,7 +6,7 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Sequenced Roadmap: Track A–B & Track C Phases 1–4 (Rungs 23–29 Done) -> Next Frontiers (Rung 30+)
+## 1. Sequenced Roadmap: Track A–B & Track C Phases 1–5 (Rungs 23–30 Done) -> Next Frontiers (Rung 31+)
 
 Rung 23 (**Track A — Complete**) closed Waymark Bit-4 (`42/42 = 1.0000`, `0.0000` FRR), native zero-shot `waypath-web` (`40/42 = 0.9524`), and graph-aware `link` schema headers (`97/102 = 0.9510` reconciled `S1..S6b`).
 
@@ -22,11 +22,13 @@ Rung 28 (**Overnight `14.86B` WSD Scaling & Controlled Unchanged-SFT Causal Chec
 
 Rung 29 (**Track C, Phase 4 — Complete**, `model-lab#995`, zero retraining of Lobes 1–3) shipped concrete `pytest -q --tb=short` assertion-delta feedback (`<= 200` chars), core isolated Ruff defaults (`E4,E7,E9,F`) in configless repos, bounded 2-round Markov repair (`failed_attempt:` + `PatchPayloadStore.discard()`), and the 78-archetype mechanical AST-mutation bug factory (`seq_len: 1024`, `0` truncations, `0%` canonical-AST overlap): unlocking two previously unsolved unseen stateful algorithms (`ho_06_eviction_count 2/3` and `ho_10_peak_count 1/3`, lifting frozen Tier 3b `6/30 -> 8/30 = 0.2667` with `100%` hidden-oracle fidelity vs `6/30` on locked `cs28` control), proving live 4-lobe Cold-Resume (`s43 -> s42`), and falsifying Round-0 baseline feedback injection (`fb=False` beat `fb=True` across all 3 seeds: `8/30` vs `4/30`, establishing `include_baseline_feedback=False` as the measured default), while exposing a synthetic-archetype capacity ceiling around `~0.27` at `130.6M` active params and a Tier 4 dilution trade-off (`15/18 -> 11/18`).
 
-### Track C, Phase 5 (Rung 30+ — Next): Non-Synthetic Real-World Verified Bug-Fix Corpora & Asymmetric Lobe 4 Scaling (`~350M–600M` Active)
-- **Question:** Holding Lobes 1–3 (`fg20` `49.7M`, `dm28` `130.6M`, `wm26` `49.7M`) 100% locked so default non-code traffic stays at `229.98M` active (`0` extra FLOPs outside `PROPOSE_PATCH`), how far does replacing synthetic single-function archetypes with curated **real-world verified commit-diff + pytest bug-fix corpora** (and optionally scaling only conditional Lobe 4 asymmetrically to `~350M–600M` active) push frozen `HELD_OUT_CODE_ORACLE_SUITE` (`8/30 = 0.2667 -> >= 18/30–24/30`) while holding `>= 11/12` Tier 3a and `>= 15/18` Tier 4?
+Rung 30 (**Track C, Phase 5 — Complete**, `model-lab#1000`, zero retraining of Lobes 1–3) tested asymmetric `3.00×` scaling of conditional Lobe 4 (`cs30-400m`: `391.30M` active / `167.81M` sparse / `559.11M` total, `0` FLOPs dormant outside `PROPOSE_PATCH`) pretrained on `5.00B` code-first `32k` WSD tokens (beating `dm28` `14.86B` on `r30_code_first_val`, `r17_k12_val`, and `r24_fresh_k12plus_val` at 1/3 the tokens): **Arm 1 (`cs30-400m-synth_best`)** hit `12/12` Tiers 1–2 (`0 ms` overhead), `11/12` (`0.9167`) Tier 3a (`+17.8%` latency vs `cs28`), a new high of **`10/30` (`0.3333`, `[4, 3, 3]`, `100%` oracle fidelity, unlocking `ho_05_backoff_delay_ms` and `3/3` `ho_06_eviction_count`, `9/30` under `fb=True`)** on frozen Tier 3b, and `13/18` (`0.7222`) Tier 4; **Arm 2 (`cs30-400m-realmix`, `50/50` blend with `3,434` test-free `commitpackft` commits)** lowered val loss (`0.0732`) and held `9/30` across both `best` and `latest` while trailing Arm 1 on `best`; ephemeral hidden oracles caught `5/5` over-trained `latest` shortcuts on `ho_08`; and all **`4/4` bidirectional Cross-Size 4-Lobe Cold-Resume Brain Transplants (`130.6M <-> 391.3M`) PASSED** (`0` chat replay, `0` stale worktrees).
+
+### Track C, Phase 6 (Rung 31+ — Next): `15B–20B` `cs30-400m` Trunk Continuation & Execution-Verified Real-World Pytest Bug-Fix Pairs
+- **Question:** Holding Lobes 1–3 (`fg20` `49.7M`, `dm28` `130.6M`, `wm26` `49.7M`) 100% locked so default non-code traffic stays at `229.98M` active (`0` extra FLOPs outside `PROPOSE_PATCH`), how far does continuing the preserved un-decayed `4.80B` `cs30-400m` WSD trunk (`trend=still_improving`) to `15B–20B` tokens and replacing test-free `commitpackft` diffs with **execution-verified real-world bug fixes carrying concrete failing pytest assertions** push frozen `HELD_OUT_CODE_ORACLE_SUITE` (`10/30 = 0.3333 -> >= 18/30–24/30`) while holding `>= 11/12` Tier 3a and `>= 15/18` Tier 4?
 - **Falsification Criteria:**
   1. Zero secret leaks, zero live-repo mutations during `plan`, `0` stale worktrees, `0` reward-hacked patches (`100%` hidden-oracle fidelity), `0%` alpha-renamed canonical-AST overlap against frozen `HELD_OUT_CODE_ORACLE_SUITE`, and `0` FLOPs spent by Lobe 4 on non-`PROPOSE_PATCH` requests.
-  2. Frozen `HELD_OUT_CODE_ORACLE_SUITE` hidden-oracle pass rate lifts from `8/30` (`0.2667`) to `>= 18/30` (`>= 0.60`) while restoring `>= 11/12` on `code-airlock` `PROPOSE_PATCH` and `>= 15/18` (`>= 0.83`) on live Tier 4 multi-line repair.
+  2. Frozen `HELD_OUT_CODE_ORACLE_SUITE` hidden-oracle pass rate lifts from `10/30` (`0.3333`) to `>= 18/30` (`>= 0.60`) while holding `>= 11/12` on `code-airlock` `PROPOSE_PATCH` and reaching `>= 15/18` (`>= 0.83`) on live Tier 4 multi-line repair.
 
 ---
 

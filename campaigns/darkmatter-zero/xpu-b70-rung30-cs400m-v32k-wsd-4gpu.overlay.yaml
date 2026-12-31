@@ -1,0 +1,65 @@
+# 4x Intel Arc Pro B70 XPU overlay (ZeRO-2, BF16_SR, FlexAttention, chunked output head)
+# for Rung 30 cs30-400m open-ended code-first WSD trunk (0 -> 4.80B tokens on V* = 32,768).
+# Gate 0 measured winner: mbs=16 x grad_accum=8 (2 microbatches/GPU x 4 GPUs = 131,072 tok/step),
+# activation_checkpointing=false, output_head_chunk_tokens=4096 -> 84,808.7 tok/s (+28.0% vs ffn_only),
+# peak reserved VRAM 21.29 GiB / 31.89 GiB per B70 (~15.7h optimizer time for 36,621 steps = 4.800B tokens).
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 1024
+  micro_batch_size: 16
+  gradient_accumulation: 8
+  max_steps: 36621
+  max_tokens: 4799987712
+  grad_clip_norm: 1.0
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: wsd
+  peak: 0.0003
+  floor: 0.00003
+  warmup_steps: 500
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 5.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 3000
+  max_batches: 16
+  grmc:
+    enabled: true
+    probe_interval: 3000
+    seq_len: 128
+    batch_size: 4
+    seed: 1337
+checkpoint:
+  every_steps: 3000
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  every_steps: 50
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  secondary_device_indices: [1, 2, 3]
+  precision: bf16
+  master_weight_dtype: bf16_sr
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 4096
+  parallel:
+    mode: zero2
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: false
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
