@@ -1,0 +1,64 @@
+# Single-GPU Intel Arc Pro B70 XPU overlay for Rung 34 cs34-400m-hunk Lobe 4 SFT
+# (391.30M active, 32k BPE, targeted <|hunk|> ABI + scaled execution-verified real Python
+# + 35% clean code replay, gentle anti-overfit schedule).
+# Runs 3 paired seeds in parallel across GPUs with full fp32 master weights, bf16 compute,
+# FlexAttention, ffn_only activation checkpointing, and chunked output head (2048).
+# 300 steps x 16 effective examples = 4,800 updates (~0.35 epochs over 13,775 train rows;
+# 4.92M token ceiling, 0 truncations at seq_len 1024).
+attention:
+  kind: dense
+  implementation: flex
+  rope_base: 10000.0
+training:
+  seq_len: 1024
+  micro_batch_size: 8
+  gradient_accumulation: 2
+  max_steps: 300
+  max_tokens: 4915200
+  grad_clip_norm: 0.5
+  deterministic: false
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 1.0e-05
+  floor: 1.0e-06
+  warmup_steps: 40
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 50
+  max_batches: 24
+  grmc:
+    enabled: true
+    probe_interval: 500
+    seq_len: 128
+    batch_size: 2
+    seed: 1337
+checkpoint:
+  every_steps: 100
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  every_steps: 25
+runtime:
+  engine: pytorch
+  backend: xpu
+  device_index: 0
+  precision: bf16
+  master_weight_dtype: fp32
+  compile_transformer_blocks: true
+  compile_output_head_loss: false
+  output_head_chunk_tokens: 2048
+  memory:
+    policy: balanced
+    estimate_policy: observe
+    max_device_memory_fraction: 0.9
+    activation_checkpointing:
+      enabled: true
+      strategy: ffn_only
+    activation_offload:
+      enabled: false
