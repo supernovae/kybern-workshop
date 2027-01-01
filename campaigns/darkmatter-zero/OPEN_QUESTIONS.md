@@ -6,7 +6,7 @@ This page tracks the unresolved technical and scientific questions after the `v4
 
 ---
 
-## 1. Sequenced Roadmap: Track A–B & Track C Phases 1–9 (Rungs 23–34 Done) -> Next Frontiers (Rung 35+)
+## 1. Sequenced Roadmap: Track A–B & Track C Phases 1–10 (Rungs 23–35 Done) -> Next Frontiers (Rung 36+)
 
 Rung 23 (**Track A — Complete**) closed Waymark Bit-4 (`42/42 = 1.0000`, `0.0000` FRR), native zero-shot `waypath-web` (`40/42 = 0.9524`), and graph-aware `link` schema headers (`97/102 = 0.9510` reconciled `S1..S6b`).
 
@@ -32,16 +32,18 @@ Rung 33 (**Track C, Phase 8 — Complete**, `model-lab#1015` @ `6999736d`, zero 
 
 Rung 34 (**Track C, Phase 9 — Complete**, `model-lab#1016` @ `757793cc`, zero new pretraining, locked Lobes 1–2) shipped targeted `<|hunk|>` edits inside `PatchPayloadStore` (`max_new_tokens = 512`), docstring-visible Waymark (`wm34`, `spec_visible: true`, Policy 3 `WAYMARK_VETO` recovery), and multi-threaded `3..65`-line `compile-exec-bugfix` (`pytest`/`unittest`/`assert`/`doctest` -> `991` unique execution-verified functions, `396` >= 15 lines, `1,802` failing AST-mutant pytest pairs, `0%` AST overlap). `wm34` held `48/48` XOR, `96/96` Dual, `0.9902` P1, `33/33` Bit-4 (`0/21` FRR), and `24/24` `hv@05`, while crushing `5/5` live `code_final_v1` hidden-fail patches below `0.0310` (`cf28_lru_hits`: `0.9925 -> 0.0310`). Under Policy 1 (`min_p_accept=None`), 3-seed `cs34-400m-hunk + wm34` hit an all-time perfect **`18/18` (`1.0000`) Tier 4**, `11/12` Tier 3a, and `12/30` frozen Tier 3b (unlocking `3/3` `ho_03_prorated_charge`, `100%` oracle fidelity, `0` regret, `100%` `<|hunk|>` adoption), and cut `code_final_v1` `PATCH_FENCE_INVALID` `7 -> 4/90`. Policy 2/3 (`min_p_accept=0.05`) cut `code_final_v1` false-positive `PLAN_READY` `-40%` (`5 -> 3/90`) and proved live Policy 3 recovery on `s43`, while `code_final_v1` attribution isolated **`43/90` (`47.8%`) `HUNK_NOT_FOUND`** from exact un-numbered `<<<OLD` matching.
 
-### Track C, Phase 10 (Rung 35+ — Next): Line-Numbered Hunk Anchoring + `<|patch|>` Fallback, Guard-Replacement `wm35`, Multi-Invariant Real-Repo Scale (`>= 3,000` Functions) & Freshly Sealed `code_final_v2`
-- **Question:** Addressing the exact bottlenecks measured in Rung 34 while keeping Lobes 1–2 (`fg20`, `dm28`) locked (`229.98M` default active, `0` FLOPs dormant for Lobe 4):
-  1. Numbering symbol lines (`L01: ...`) in Lobe 4's prompt and anchoring hunks by line range (plus automatic `<|patch|>` fallback after `HUNK_NOT_FOUND`) to eliminate the `43/90` `HUNK_NOT_FOUND` wall on longer functions,
-  2. Adding valid guard-replacement positive diffs to `code_diff_waymark.py` so `wm35` clears the remaining `veto_05..08_valid` FRR (`12/12 -> 0/12`) while preserving `24/24` `hv@05` and live `min_p_accept` precision, and
-  3. Scaling `compile-exec-bugfix` to `>= 3,000` multi-branch/stateful real-repo Python bug fixes (`0%` AST overlap) —
-  how far does conditional Lobe 4 lift `code_final_v1` hidden-oracle solves (`0/90 -> ?`) before sealing and qualifying a fresh `code_final_v2`?
+Rung 35 (**Track C, Phase 10 — Complete**, `model-lab#1017` @ `7b26cd95`, zero new pretraining, locked Lobes 1–2) shipped `L1| `-numbered symbol prompts, snapshot-bound bottom-up line-range hunks (`<<<Lstart-Lend`, `STALE_SOURCE_CONTEXT` on file drift), native `doctest.DocTestRunner` lifting `compile-exec-bugfix` to `1,055` unique real Python functions (`464` >= 15 lines, `1,987` failing AST-mutant pairs, `0%` AST overlap), and per-site guard-replacement triples in `code_diff_waymark.py` (`wm35-b3`, deterministic `K`, `0` label conflicts). Line-range hunks eliminated `HUNK_NOT_FOUND` completely (`43/90 -> 0/90`, `0` OOR/OVL/SBV across `360` evals) and unlocked the first-ever hidden-oracle solve on `code_final_v1` (`cf26_token_bucket`, `s42`, Policy 1), while `wm35-b3` proved PR `#1017` B3 causally (`24/24` `hv@05` vs `19/24` pre-B3) and delivered `8/8` (`100%`) hidden-valid live Policy 3 recoveries (`0` core-tier TP loss under `min_p_accept=0.05`). Meanwhile, raw payload inspection cleanly isolated two deeper bottlenecks: zero-scratchpad line-coordinate commitment + `58.8%` 1-line AST-mutant dominance (`37/90` `SYNTAX_ERROR` + `43/90` `CHECK_FAILED` on long `code_final_v1` functions), and `355`-spec × `197`-pass Bit-4 memorization on `code_diff_waymark`.
+
+### Track C, Phase 11 (Rung 36+ — Next): Reasoned Localization Scratchpad / Hybrid Patch Routing, Multi-Line Real-Repo Bug Diversity, Code-Diff Early Stopping & Freshly Sealed `code_final_v2`
+- **Question:** Addressing the exact bottlenecks isolated in Rung 35 while keeping Lobes 1–2 (`fg20`, `dm28`) locked (`229.98M` default active, `0` FLOPs dormant for Lobe 4):
+  1. Adding a bounded structured `<|diagnose|>` line-localization step before `<<<Lstart-Lend` (or hybrid length routing keeping full-body `<|patch|>` at `max_new_tokens = 512` for `<= 30`-line functions and reserving `<<<Lstart-Lend` for `> 30`-line edits) to recover sequential execution tracing without reintroducing `HUNK_NOT_FOUND`,
+  2. Rebalancing Lobe 4 SFT away from 1-line AST-mutant dominance (`58.8%`) toward multi-line real-world verified bug fixes (`>= 2,000–3,000` functions, `0%` AST overlap), and
+  3. Including `code_diff_waymark.validation.jsonl` in Waymark early stopping and adding execution-verified real Python diffs to break the `355`-spec × `197`-pass Bit-4 memorization ceiling —
+  how far does conditional Lobe 4 lift `code_final_v1` hidden-oracle solves (`1/90 -> ?`) alongside Tier 3b (`>= 15/30`) and Tier 4 (`>= 17/18`) before sealing and qualifying a fresh `code_final_v2`?
 - **Falsification Criteria:**
   1. Zero secret leaks, zero live-repo mutations during `plan`, `0` stale worktrees, `0%` canonical-AST overlap against frozen `HELD_OUT_CODE_ORACLE_SUITE`, `code_final_v1`, and freshly sealed `code_final_v2`, `0` `diff_truncated`, and `0` FLOPs spent by Lobe 4 on non-`PROPOSE_PATCH` requests.
-  2. `HUNK_NOT_FOUND` on `code_final_v1` drops from `43/90` (`47.8%`) to `<= 5/90` (`<= 5.6%`) and `PATCH_FENCE_INVALID` reaches `0/90`.
-  3. `code_final_v1` hidden-oracle solves rise decisively above `0/90` (`>= 18/90`) alongside `>= 15/30` frozen Tier 3b and `>= 17/18` Tier 4 before unsealing `code_final_v2` once.
+  2. `SYNTAX_ERROR` on `code_final_v1` drops from `37/90` (`41.1%`) to `<= 5/90` (`<= 5.6%`) while keeping `HUNK_NOT_FOUND <= 3/90` and `PATCH_FENCE_INVALID <= 2/90`.
+  3. `code_final_v1` hidden-oracle solves rise decisively above `1/90` (`>= 18/90`) alongside `>= 15/30` frozen Tier 3b and `>= 17/18` Tier 4, and Waymark `24-case tau=0.05` FRR drops from `21/36` to `<= 4/36` at `24/24` `hv@05` before unsealing `code_final_v2` once.
 
 ---
 
