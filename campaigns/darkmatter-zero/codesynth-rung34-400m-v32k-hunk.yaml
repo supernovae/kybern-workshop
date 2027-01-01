@@ -1,0 +1,103 @@
+# DarkMatter Rung 34 Targeted Hunk-Edit + Scaled Execution-Verified Real-Python Lobe 4 SFT
+# (cs34-400m-hunk, 391.30M Active / 167.81M Sparse / 559.11M Total, 32k BPE)
+# Warm-starts from locked Rung 32 10.00B-token code-first cooled base
+# (cs32-400m-code-v32k-10b-cooled) on a low-repetition blend of clean 78-archetype
+# code_synth (5,400 rows, core_family_weight=2.0, hunk_fraction=0.8), 991 execution-verified
+# real-world Python functions (3..65 lines across pytest, unittest, inline assert, and doctest;
+# 1,802 failing AST-mutant pytest pairs -> 3,554 rows, hunk_fraction=0.8), and 35% clean R32
+# code replay (4,821 rows; 13,775 train / 600 val; 0% canonical-AST and identifier overlap
+# with packs, frozen HELD_OUT_CODE_ORACLE_SUITE, and code_final_v1).
+schema_version: 2
+name: codesynth-rung34-400m-v32k-hunk
+seed: 42
+model:
+  vocab_size: 32768
+  hidden_dim: 1152
+  num_layers: 24
+  num_heads: 18
+  num_kv_heads: 6
+  ffn_dim: 3072
+  max_seq_len: 1024
+  rms_norm_eps: 1.0e-06
+  tie_embeddings: true
+  subspace_bus:
+    enabled: true
+    memory_fraction: 0.25
+  pointer_head:
+    enabled: true
+    proj_dim: 256
+    max_window: 1024
+    max_copy_prob: 0.85
+  ffn: dense
+  memory: ngram
+  memory_storage: device
+  memory_injection: after_block
+  memory_block_indices: [2, 14]
+  memory_ngram_size: 3
+  memory_ngram_orders: [2, 3]
+  memory_hash_heads: 4
+  memory_dim: 32
+  memory_conv_kernel_size: 4
+  memory_hash_seed: 42
+  memory_table_size: 131101
+  memory_table_sizes: [131101, 131111, 131113, 131129, 524309, 524341, 524347, 524351, 131143, 131149, 131171, 131203, 524369, 524387, 524389, 524413]
+  memory_independent_init: true
+attention:
+  kind: dense
+  implementation: sdpa
+  rope_base: 10000.0
+tokenizer:
+  path: ../../work/darkmatter-zero-rung18/tokenizer/tokenizer.json
+dataset:
+  source: local_chat
+  chat_template: zero_transducer_v1
+  chat_packing: isolated
+  train_path: ../../work/darkmatter-zero-rung34/corpus-cs34-hunk-execmix/code_synth.train.jsonl
+  validation_path: ../../work/darkmatter-zero-rung34/corpus-cs34-hunk-execmix/code_synth.validation.jsonl
+  cache_dir: ../../work/darkmatter-zero-rung34/prepared/cs34-hunk-execmix-v32k-s1024
+  train_max_documents: 15000
+  validation_max_documents: 600
+  train_max_tokens: 55000000
+  validation_max_tokens: 5000000
+  license: Apache-2.0
+training:
+  seq_len: 1024
+  micro_batch_size: 4
+  gradient_accumulation: 2
+  max_steps: 20
+  max_tokens: 163840
+  grad_clip_norm: 0.5
+  deterministic: false
+  parent_checkpoint: ../../work/darkmatter-zero-rung32/runs/cs32-400m-code-v32k-10b-cooled/checkpoints/latest.json
+optimizer:
+  name: adamw
+  lr_schedule: cosine
+  peak: 1.0e-05
+  floor: 1.0e-06
+  warmup_steps: 5
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  memory_table_optimizer: sparse_row_adagrad
+  memory_table_lr_multiplier: 1.0
+  memory_table_weight_decay: 0.0
+evaluation:
+  every_steps: 10
+  max_batches: 4
+  grmc:
+    enabled: true
+    probe_interval: 10
+    seq_len: 128
+    batch_size: 2
+    seed: 1337
+checkpoint:
+  every_steps: 20
+  keep_periodic: false
+  save_on_new_best: true
+  background: false
+logging:
+  root_dir: ../../work/darkmatter-zero-rung34/runs
+  every_steps: 5
+runtime:
+  engine: pytorch
+  backend: cpu
+  precision: fp32
